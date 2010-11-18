@@ -16,6 +16,23 @@
       "revId": "627cadd3a7711b5ee4ad3e2296cc0b4f846d6a62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA9n///us\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003004
+      },
+      "writtenOn": "2010-11-18T05:53:21Z",
+      "side": 1,
+      "message": "Can we assume the minor number of first partition is always the minor of disk plus 1? So we can say:\n\npartNode \u003d MKDEV(MAJOR(diskNode), MINOR(diskNode) + 1);",
+      "revId": "627cadd3a7711b5ee4ad3e2296cc0b4f846d6a62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
