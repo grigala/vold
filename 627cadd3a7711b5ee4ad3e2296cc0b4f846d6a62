@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "AAAA9n///uk\u003d",
+        "filename": "DirectVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003004
+      },
+      "writtenOn": "2010-11-18T06:05:38Z",
+      "side": 1,
+      "message": "I will use a more compact form like:\n\n    return MKDEV(mDiskMajor, (mPartIdx \u003c 0) ? mDiskMinor : mPartMinors[mPartIdx - 1]);",
+      "revId": "627cadd3a7711b5ee4ad3e2296cc0b4f846d6a62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA9n///ug\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1003004
+      },
+      "writtenOn": "2010-11-18T06:05:38Z",
+      "side": 1,
+      "message": "bool initMbr \u003d false;\n\nThis is C++ code. It\u0027s better to use C++ keyword to indicate a boolean value.",
+      "revId": "627cadd3a7711b5ee4ad3e2296cc0b4f846d6a62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA9n///us\u003d",
         "filename": "Volume.cpp",
         "patchSetId": 2
@@ -30,6 +64,23 @@
       "writtenOn": "2010-11-18T05:53:21Z",
       "side": 1,
       "message": "Can we assume the minor number of first partition is always the minor of disk plus 1? So we can say:\n\npartNode \u003d MKDEV(MAJOR(diskNode), MINOR(diskNode) + 1);",
+      "revId": "627cadd3a7711b5ee4ad3e2296cc0b4f846d6a62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA9n///uc\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1003004
+      },
+      "writtenOn": "2010-11-18T06:05:38Z",
+      "side": 1,
+      "message": "initMbr \u003d true;",
       "revId": "627cadd3a7711b5ee4ad3e2296cc0b4f846d6a62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
