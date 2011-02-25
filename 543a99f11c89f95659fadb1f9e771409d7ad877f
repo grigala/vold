@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA+3//3cQ\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1005508
+      },
+      "writtenOn": "2011-02-25T10:32:49Z",
+      "side": 1,
+      "message": "Agree, it should be O_RDONLY. Can you please change it Johan.",
+      "parentUuid": "AAAA+3//3c4\u003d",
+      "revId": "543a99f11c89f95659fadb1f9e771409d7ad877f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA+3//3c0\u003d",
         "filename": "Volume.cpp",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2011-02-25T07:24:08Z",
       "side": 1,
       "message": "Curious: why not \u003c\u003d ? \nWill 32MB exact size fall under this category or next?",
+      "revId": "543a99f11c89f95659fadb1f9e771409d7ad877f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//3cM\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1005508
+      },
+      "writtenOn": "2011-02-25T10:32:49Z",
+      "side": 1,
+      "message": "As far as I know it is correct as it is, i.e. exact 32 MB should get type PC_PART_TYPE_FAT12_64MB",
+      "parentUuid": "AAAA+3//3ck\u003d",
       "revId": "543a99f11c89f95659fadb1f9e771409d7ad877f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
