@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//3c4\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001861
+      },
+      "writtenOn": "2011-02-25T07:20:29Z",
+      "side": 1,
+      "message": "Why not open just O_RDONLY?",
+      "revId": "543a99f11c89f95659fadb1f9e771409d7ad877f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//3c0\u003d",
+        "filename": "Volume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001861
+      },
+      "writtenOn": "2011-02-25T07:20:29Z",
+      "side": 1,
+      "message": "Can we optimize to have just one Open() call and get both disksize and blocksize - then close the fd?",
+      "revId": "543a99f11c89f95659fadb1f9e771409d7ad877f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
