@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABCH///+k\u003d",
+        "filename": "Devmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-07T23:36:15Z",
+      "side": 1,
+      "message": "Two comments:\n\n* Android supports strlcpy(), which does null termination for you.  Probably better to use strlcpy() instead of strncpy().\n\n* I\u0027ve never been a big fan of silent truncation.  Can we error out if strlcpy() return greater than or equal to sizeof(io-\u003ename)?\n\nif (name) {\n  int x \u003d strlcpy(io-\u003ename, name, sizeof(io-\u003ename));\n  if (x \u003e\u003d sizeof(io-\u003ename)) { abort(); }\n\n(I would use assert, but it could get compiled out...)",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABCH///+g\u003d",
+        "filename": "Devmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-07T23:36:15Z",
+      "side": 1,
+      "message": "strlcpy, no need for assertion (not user supplied string)",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABCH///+U\u003d",
+        "filename": "Devmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-07T23:36:15Z",
+      "side": 1,
+      "message": "Can you please factor out the \"4096\" and put it into it\u0027s own variable or #define?",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABCH///+M\u003d",
+        "filename": "Loop.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-07T23:36:15Z",
+      "side": 1,
+      "message": "strlcpy, no need for \"-1\"",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABCH///+I\u003d",
+        "filename": "Loop.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-07T23:36:15Z",
+      "side": 1,
+      "message": "strlcpy, no need for \"-1\"",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABCH///94\u003d",
+        "filename": "vdc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-07T23:36:15Z",
+      "side": 1,
+      "message": "strlcat makes this a lot simpler.  you only need to supply the buffer size of final_cmd.\n\nstrlcat(final_cmd, cmp, sizeof(final_cmd));\n\nAnd, as before, can you error out if silent truncation would occur?",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
