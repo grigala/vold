@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAABDX///ac\u003d",
+        "filename": "Devmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1006308
+      },
+      "writtenOn": "2011-06-22T11:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAABCH///+k\u003d",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAABCH///+g\u003d",
         "filename": "Devmapper.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2011-06-07T23:36:15Z",
       "side": 1,
       "message": "strlcpy, no need for assertion (not user supplied string)",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABDX///aY\u003d",
+        "filename": "Devmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1006308
+      },
+      "writtenOn": "2011-06-22T11:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAABCH///+g\u003d",
       "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAABDX///aU\u003d",
+        "filename": "Devmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1006308
+      },
+      "writtenOn": "2011-06-22T11:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAABCH///+U\u003d",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAABCH///+M\u003d",
         "filename": "Loop.cpp",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2011-06-07T23:36:15Z",
       "side": 1,
       "message": "strlcpy, no need for \"-1\"",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABDX///aQ\u003d",
+        "filename": "Loop.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1006308
+      },
+      "writtenOn": "2011-06-22T11:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAABCH///+M\u003d",
       "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAABDX///aM\u003d",
+        "filename": "Loop.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1006308
+      },
+      "writtenOn": "2011-06-22T11:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAABCH///+I\u003d",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAABCH///94\u003d",
         "filename": "vdc.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2011-06-07T23:36:15Z",
       "side": 1,
       "message": "strlcat makes this a lot simpler.  you only need to supply the buffer size of final_cmd.\n\nstrlcat(final_cmd, cmp, sizeof(final_cmd));\n\nAnd, as before, can you error out if silent truncation would occur?",
+      "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABDX///aI\u003d",
+        "filename": "vdc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1006308
+      },
+      "writtenOn": "2011-06-22T11:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAABCH///94\u003d",
       "revId": "0cc60d5ef11f12d4cdf10f6f4ad605edcb991e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
