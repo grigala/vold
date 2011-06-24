@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABDX//+Z4\u003d",
+        "filename": "vdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-24T22:34:39Z",
+      "side": 1,
+      "message": "shouldn\u0027t this just be \n\n  ret \u003d strlcat(final_cmd, cmp, sizeof(final_cmd));\n\nThe third argument of strLcat differs from strNcat.  In strLcat, the third argument represents the size of the destination buffer.  In strNcat, the third argument represents the number of bytes of src to write into the destination buffer.\n\nPlease see the \"design decisions\" section of http://www.usenix.org/event/usenix99/full_papers/millert/millert.pdf for more details.",
+      "revId": "4f6960bb0d08c7252c382466953efbbe3338232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABDX//+Z0\u003d",
+        "filename": "vdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2011-06-24T22:34:39Z",
+      "side": 1,
+      "message": "please use spaces instead of tabs (here and below).\n\nAlso, the return value check on this line is incorrect.  The return value for strlcat is strlen(final_cmd) + strlen(cmp).\n\nhttp://www.openbsd.org/cgi-bin/man.cgi?query\u003dstrlcat",
+      "revId": "4f6960bb0d08c7252c382466953efbbe3338232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
