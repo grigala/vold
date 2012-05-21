@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAFl3////c\u003d",
+        "filename": "NetlinkManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-05-21T18:32:58Z",
+      "side": 1,
+      "message": "This should use spaces instead of a tab",
+      "revId": "444ff59b439b2638562f1a6fbc4856a7a089783d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
