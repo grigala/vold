@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAJU3///k4\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-09-21T19:48:55Z",
+      "side": 1,
+      "message": "While you\u0027re here, could you change this to return -1 if the return value is \u003e\u003d sizeof(mountPoint)?\n\nYou can do this in a follow-on change, because it probably should be done everywhere. A truncated mountpoint name can only end in tears.",
+      "revId": "a54e13a3dca8ad15141a9f1084b6e121caeddce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
