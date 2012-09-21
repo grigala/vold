@@ -16,6 +16,24 @@
       "revId": "a54e13a3dca8ad15141a9f1084b6e121caeddce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAJW3///94\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1013887
+      },
+      "writtenOn": "2012-09-21T19:50:19Z",
+      "side": 1,
+      "message": "Sure thing.",
+      "parentUuid": "AAAJU3///k4\u003d",
+      "revId": "a54e13a3dca8ad15141a9f1084b6e121caeddce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
