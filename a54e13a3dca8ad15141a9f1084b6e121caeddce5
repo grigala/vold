@@ -52,6 +52,24 @@
       "revId": "a54e13a3dca8ad15141a9f1084b6e121caeddce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAJU3///jo\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-09-21T20:21:36Z",
+      "side": 1,
+      "message": "Taking care of the other instances would be great. No need to include any of them (including this one) in this change.",
+      "parentUuid": "AAAJW3///9g\u003d",
+      "revId": "a54e13a3dca8ad15141a9f1084b6e121caeddce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
