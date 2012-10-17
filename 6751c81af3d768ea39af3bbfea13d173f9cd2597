@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAKdn///tA\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-10-17T19:17:43Z",
+      "side": 1,
+      "message": "this part conflicts. I\u0027ll rebase it and upload",
+      "revId": "6751c81af3d768ea39af3bbfea13d173f9cd2597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
