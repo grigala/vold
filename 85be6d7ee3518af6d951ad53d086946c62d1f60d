@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAKdn///Pc\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2012-10-17T23:21:54Z",
+      "side": 1,
+      "message": "set errno here?",
+      "revId": "85be6d7ee3518af6d951ad53d086946c62d1f60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAKdn///PY\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2012-10-17T23:21:54Z",
+      "side": 1,
+      "message": "Do we need the size_t cast here?",
+      "revId": "85be6d7ee3518af6d951ad53d086946c62d1f60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAKdn///PU\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2012-10-17T23:21:54Z",
+      "side": 1,
+      "message": "Do we need the size_t cast here?",
+      "revId": "85be6d7ee3518af6d951ad53d086946c62d1f60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAKdn///PI\u003d",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2012-10-17T23:21:54Z",
+      "side": 1,
+      "message": "Do we need the size_t cast here (here and below)",
+      "revId": "85be6d7ee3518af6d951ad53d086946c62d1f60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
