@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee2691a_bb0573d9",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2013-11-15T21:14:24Z",
+      "side": 1,
+      "message": "it\u0027s okay for emulated_source to be missing, and it should fall through to the getVolumeForFile() path below.\n\nhowever, this bug has already been fixed in an upcoming release by this change:\n\nChange-Id: I46a8d6b38e3c093e20e1e5c4f01efc13d1960ad4",
+      "revId": "2b0ac160d2bf83c726c0c6ec5c88a65e22e3e94c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
