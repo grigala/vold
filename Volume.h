@@ -26,7 +26,6 @@ class VolumeManager;
 class Volume {
 private:
     int mState;
-    int mFlags;
 
 public:
     static const int State_Init       = -1;
@@ -57,6 +56,7 @@ protected:
     int mPartIdx;
     int mOrigPartIdx;
     bool mRetryMount;
+    int mFlags;
 
     /*
      * The major/minor tuple of the currently mounted filesystem.
