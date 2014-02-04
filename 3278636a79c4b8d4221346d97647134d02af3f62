@@ -16,6 +16,24 @@
       "revId": "3278636a79c4b8d4221346d97647134d02af3f62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2292620_f72d3aaa",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2014-02-04T17:42:55Z",
+      "side": 1,
+      "message": "Hmm...I see now that it used to always return -1 but that was changed when I unified with the init built-in command to return -errno since that is what is done by the built-in commands.  Wondering we need to change that and what else might be broken by that change...",
+      "parentUuid": "122dda29_f8df6d7e",
+      "revId": "3278636a79c4b8d4221346d97647134d02af3f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
