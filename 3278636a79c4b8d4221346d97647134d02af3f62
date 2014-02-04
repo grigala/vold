@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "122dda29_f8df6d7e",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2014-02-04T17:39:24Z",
+      "side": 1,
+      "message": "Check for \u003c 0, not just -1.  selinux_android_restorecon() returns -errno.\nWondering if we ought to make it dependent on privateFile or not as they do with DAC modes, but I guess this should always work as long as we specify in file_contexts.",
+      "revId": "3278636a79c4b8d4221346d97647134d02af3f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
