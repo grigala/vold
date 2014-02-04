@@ -34,6 +34,24 @@
       "revId": "3278636a79c4b8d4221346d97647134d02af3f62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2292620_b737c2f8",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1013157
+      },
+      "writtenOn": "2014-02-04T17:50:10Z",
+      "side": 1,
+      "message": "We might have to change similar code out in frameworks/native/cmds/dumpstate/utils.c. I copied that line from there :)\n\nIt would seem that we should be placing the asec_public_file label for all non-private files. Not sure how that would work since its a path lookup and the default is asec_apk_file. I guess we could label everything with the  asec_public_file then switch over to the asec_apk_file is it\u0027s a private file but that just seems wrong.",
+      "parentUuid": "122dda29_f8df6d7e",
+      "revId": "3278636a79c4b8d4221346d97647134d02af3f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
