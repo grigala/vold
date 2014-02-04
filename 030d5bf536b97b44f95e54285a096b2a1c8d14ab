@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9221ca33_ff70b764",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2014-02-04T17:23:21Z",
+      "side": 1,
+      "message": "Is there a reason why a restorecon failure isn\u0027t treated in the same way as other failures in this code?\n\nShould we add a line which says:\n\nSLOGE(....);\nresult |\u003d -1;",
+      "revId": "030d5bf536b97b44f95e54285a096b2a1c8d14ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
