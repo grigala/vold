@@ -16,6 +16,24 @@
       "revId": "030d5bf536b97b44f95e54285a096b2a1c8d14ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d226e24e_13afac0e",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1013157
+      },
+      "writtenOn": "2014-02-04T17:26:39Z",
+      "side": 1,
+      "message": "I guess it\u0027s whether we want the asec container to fail if the restorecon fails or if we\u0027re ok with the image still being mounted but using the asec_apk_file label (non world readable). I\u0027ll make the change to be consistent.",
+      "parentUuid": "9221ca33_ff70b764",
+      "revId": "030d5bf536b97b44f95e54285a096b2a1c8d14ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
