@@ -292,8 +292,13 @@ void CommandListener::AsecCmd::listAsecsInDirectory(SocketClient *cli, const cha
         return;
     }
 
-    size_t dirent_len = offsetof(struct dirent, d_name) +
-            fpathconf(dirfd(d), _PC_NAME_MAX) + 1;
+    long name_max = fpathconf(dirfd(d), _PC_NAME_MAX);
+    if (name_max < 0) {
+        cli->sendMsg(ResponseCode::OperationFailed, "Failed to get filesystem stat of asec dir", true);
+        closedir(d);
+        return;
+    }
+    size_t dirent_len = offsetof(struct dirent, d_name) + name_max + 1;
 
     struct dirent *dent = (struct dirent *) malloc(dirent_len);
     if (dent == NULL) {
