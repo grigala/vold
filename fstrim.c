@@ -16,6 +16,7 @@
 
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <errno.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
@@ -37,6 +38,8 @@
 
 #define FSTRIM_WAKELOCK "dofstrim"
 
+extern struct fstab *fstab;
+
 static unsigned long long get_boot_time_ms(void)
 {
     struct timespec t;
@@ -57,7 +60,6 @@ static void *do_fstrim_filesystems(void *ignored)
     int ret = 0;
     struct fstrim_range range = { 0 };
     struct stat sb;
-    extern struct fstab *fstab;
 
     SLOGI("Starting fstrim work...\n");
 
@@ -123,6 +125,11 @@ int fstrim_filesystems(void)
 {
     pthread_t t;
     int ret;
+
+    if (!fstab) {
+        SLOGE("Cannot fstrim when fstab is NULL\n");
+        return -EINVAL;
+    }
 
     /* Get a wakelock as this may take a while, and we don't want the
      * device to sleep on us.
