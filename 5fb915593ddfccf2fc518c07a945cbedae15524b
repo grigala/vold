@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5c1bf53_9463e495",
+        "filename": "DirectVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2014-04-24T19:00:00Z",
+      "side": 1,
+      "message": "Add a * at the end also.\nThat will ensure that the notation is consistent with preconceptions about file globbing (man 3 glob).\n\nAnd at that point support\n  prefix*\n  *postfix\n  *midfix* \u003c\u003c\u003c what you want here.\n  prefix \u003c\u003c\u003c Then we can warn if this is seen.\n\nEither deal with \u0027*\u0027 here, or, because mPath and PathCollection are very localized, PathCollection could be changed to a List\u003cPathInfo*\u003e, and\n\nPathInfo {\n  char *stringToMatch;\n  enum MatchType { full, prefix, postfix, midfix };\n  MatchType matchType;\n  bool MatchString(const char *otherPath);\n  /** Strips \u0027*\u0027, sets up matchType */\n  PathInfo(char *verySimplePathGlobString);\n}",
+      "range": {
+        "startLine": 99,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "5fb915593ddfccf2fc518c07a945cbedae15524b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
