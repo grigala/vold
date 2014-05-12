@@ -318,6 +318,15 @@ int VolumeManager::createAsec(const char *id, unsigned int numSectors, const cha
     unsigned fatSize = (((numSectors * 4) / 512) + 1) * 2;
     unsigned numImgSectors = numSectors + fatSize + 2;
 
+    if (usingExt4) {
+        // Ext4 started to reserve 2% or 4096 clusters, whichever is smaller for
+        // preventing costly operations or unexpected ENOSPC error.
+        // Ext4::format() uses default block size without clustering.
+        unsigned clusterSectors = 4096 / 512;
+        unsigned reservedSectors = (unsigned) (numImgSectors * 0.02 + 0.99);
+        numImgSectors += reservedSectors > (4096 * clusterSectors) ? (4096 * clusterSectors) : reservedSectors;
+    }
+
     if (numImgSectors % 63) {
         numImgSectors += (63 - (numImgSectors % 63));
     }
