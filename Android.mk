@@ -22,13 +22,10 @@ common_src_files := \
 common_c_includes := \
 	system/extras/ext4_utils \
 	external/openssl/include \
-	external/stlport/stlport \
-	bionic \
 	external/scrypt/lib/crypto
 
 common_shared_libraries := \
 	libsysutils \
-	libstlport \
 	libcutils \
 	liblog \
 	libdiskconfig \
@@ -57,6 +54,12 @@ LOCAL_STATIC_LIBRARIES := $(common_static_libraries)
 
 LOCAL_MODULE_TAGS := eng tests
 
+ifeq (,$(TARGET_BUILD_APPS))
+include external/libcxx/libcxx.mk
+else
+include external/stlport/libstlport.mk
+endif
+
 include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
@@ -74,6 +77,12 @@ LOCAL_CFLAGS := -Werror=format
 LOCAL_SHARED_LIBRARIES := $(common_shared_libraries)
 
 LOCAL_STATIC_LIBRARIES := $(common_static_libraries)
+
+ifeq (,$(TARGET_BUILD_APPS))
+include external/libcxx/libcxx.mk
+else
+include external/stlport/libstlport.mk
+endif
 
 include $(BUILD_EXECUTABLE)
 
