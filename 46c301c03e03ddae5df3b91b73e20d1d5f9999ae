@@ -1,0 +1,8 @@
+Code-Review+2: JP Abgrall <jpa@google.com>
+Code-Review+1: Yong Yao <yong.yao@intel.com>
+Verified+1: JP Abgrall <jpa@google.com>
+Submitted-by: JP Abgrall <jpa@google.com>
+Submitted-at: Tue, 27 May 2014 19:19:32 +0000
+Reviewed-on: https://android-review.googlesource.com/89432
+Project: platform/system/vold
+Branch: refs/heads/master
