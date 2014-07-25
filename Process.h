@@ -30,6 +30,7 @@ public:
 private:
     static int readSymLink(const char *path, char *link, size_t max);
     static int pathMatchesMountPoint(const char *path, const char *mountPoint);
+	static int getTargetPath(const char *path, char *targetPathBuf, int len);
 };
 
 #endif
