@@ -1,0 +1,7 @@
+Verified+1: Deckard Autoverifier <deckard@android.com>
+Code-Review+2: JP Abgrall <jpa@google.com>
+Submitted-by: JP Abgrall <jpa@google.com>
+Submitted-at: Fri, 15 Aug 2014 02:46:35 +0000
+Reviewed-on: https://android-review.googlesource.com/99574
+Project: platform/system/vold
+Branch: refs/heads/master
