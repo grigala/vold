@@ -475,7 +475,9 @@ int Volume::mountVol() {
     }
 
     SLOGE("Volume %s found no suitable devices for mounting :(\n", getLabel());
-    setState(Volume::State_Idle);
+    if (getState() != Volume::State_NoMedia) {
+        setState(Volume::State_Idle);
+    }
 
     return -1;
 }
