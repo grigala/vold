@@ -1,0 +1,7 @@
+Verified+1: Deckard Autoverifier <deckard@android.com>
+Code-Review+2: Paul Lawrence <paullawrence@google.com>
+Submitted-by: Alex Klyubin <klyubin@google.com>
+Submitted-at: Fri, 19 Sep 2014 22:41:09 +0000
+Reviewed-on: https://android-review.googlesource.com/106830
+Project: platform/system/vold
+Branch: refs/heads/master
