@@ -563,6 +563,12 @@ int Volume::unmountVol(bool force, bool revert) {
 
     // TODO: determine failure mode if FUSE times out
 
+    /* Current volume state could have been changed during sleep */
+    if (getState() == Volume::State_NoMedia) {
+        SLOGW("Volume %s has already been unmounted", getLabel());
+        return 0;
+    }
+
     if (providesAsec && doUnmount(Volume::SEC_ASECDIR_EXT, force) != 0) {
         SLOGE("Failed to unmount secure area on %s (%s)", getMountpoint(), strerror(errno));
         goto out_mounted;
