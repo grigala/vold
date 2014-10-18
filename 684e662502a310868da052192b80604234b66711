@@ -1,0 +1,7 @@
+Verified+1: Deckard Autoverifier <deckard@android.com>
+Code-Review+2: Nick Kralevich <nnk@google.com>
+Submitted-by: Nick Kralevich <nnk@google.com>
+Submitted-at: Sat, 18 Oct 2014 23:02:30 +0000
+Reviewed-on: https://android-review.googlesource.com/109323
+Project: platform/system/vold
+Branch: refs/heads/master
