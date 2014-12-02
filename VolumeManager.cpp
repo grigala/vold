@@ -864,6 +864,11 @@ int VolumeManager::createAsec(const char *id, unsigned long numSectors, const ch
     }
 
     /*
+     * Wait for the device mapper node to be created.
+     */
+    waitForDevMapper(dmDevice);
+
+    /*
      * Drop down the superblock at the end of the file
      */
     if (writeSuperBlock(loopDevice, &sb, numImgSectors)) {
