@@ -16,6 +16,23 @@
       "revId": "e542a75f0a7865d9077d48b859e9f4dbf2f14eca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_65146665",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2014-12-15T20:04:40Z",
+      "side": 1,
+      "message": "Did you want to do this for vdc as well?",
+      "revId": "e542a75f0a7865d9077d48b859e9f4dbf2f14eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
