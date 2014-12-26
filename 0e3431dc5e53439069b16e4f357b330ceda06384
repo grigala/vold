@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8158a81b_b25bfe4a",
+        "filename": "DirectVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1017283
+      },
+      "writtenOn": "2014-12-26T03:49:58Z",
+      "side": 1,
+      "message": "I\u0027m unsure as to whether the loop is necessary here for the same reason as above, or whether the array actually needs to be reset to handle disk changes. I also don\u0027t know how to go about testing this, since I don\u0027t have any idea as to how to trigger a disk change on my devices.",
+      "revId": "0e3431dc5e53439069b16e4f357b330ceda06384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
