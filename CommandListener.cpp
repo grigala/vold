@@ -23,6 +23,8 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <fs_mgr.h>
+#include <mntent.h>
+#include <stdio.h>
 #include <string.h>
 
 #define LOG_TAG "VoldCmdListener"
@@ -100,14 +102,20 @@ int CommandListener::DumpCmd::runCommand(SocketClient *cli,
         cli->sendMsg(ResponseCode::CommandOkay, "Devmapper dump failed", true);
     }
     cli->sendMsg(0, "Dumping mounted filesystems", false);
-    FILE *fp = fopen("/proc/mounts", "r");
+    FILE* fp = setmntent("/proc/mounts", "r");
     if (fp) {
-        char line[1024];
-        while (fgets(line, sizeof(line), fp)) {
-            line[strlen(line)-1] = '\0';
-            cli->sendMsg(0, line, false);;
+        char buf[1024];
+        mntent* mentry;
+        while ((mentry = getmntent(fp)) != NULL) {
+            snprintf(buf, sizeof(buf), "%s %s %s %s %d %d", mentry->mnt_fsname,
+                                                            mentry->mnt_dir,
+                                                            mentry->mnt_type,
+                                                            mentry->mnt_opts,
+                                                            mentry->mnt_freq,
+                                                            mentry->mnt_passno);
+            cli->sendMsg(0, buf, false);
         }
-        fclose(fp);
+        endmntent(fp);
     }
 
     cli->sendMsg(ResponseCode::CommandOkay, "dump complete", false);
