@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce3acdc4_9afa31cb",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-01-05T23:17:02Z",
+      "side": 1,
+      "message": "is this safe? do we know that vold can only be doing one of these traversals at once? (it\u0027s not single-threaded is it?)",
+      "revId": "ee985e649015969e5b4c521c2899c6f38491f271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e445558_d2af829f",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-01-05T23:17:02Z",
+      "side": 1,
+      "message": "asprintf?",
+      "revId": "ee985e649015969e5b4c521c2899c6f38491f271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
