@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee5eb12a_4d63edaf",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2015-01-06T04:24:25Z",
+      "side": 1,
+      "message": "getmntent is thread safe in bionic.",
+      "parentUuid": "ce3acdc4_9afa31cb",
+      "revId": "ee985e649015969e5b4c521c2899c6f38491f271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e445558_d2af829f",
         "filename": "CommandListener.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-01-05T23:17:02Z",
       "side": 1,
       "message": "asprintf?",
+      "revId": "ee985e649015969e5b4c521c2899c6f38491f271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee5eb12a_8d48c52a",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2015-01-06T04:24:25Z",
+      "side": 1,
+      "message": "If using asprintf, we need to malloc/free as much as the loop count. The buf[1024] is enough here, as the internal buffer of getmntent is also 1024 bytes.",
+      "parentUuid": "8e445558_d2af829f",
       "revId": "ee985e649015969e5b4c521c2899c6f38491f271",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
