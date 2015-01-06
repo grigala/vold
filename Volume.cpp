@@ -123,6 +123,7 @@ Volume::Volume(VolumeManager *vm, const fstab_rec* rec, int flags) {
     mCurrentlyMountedKdev = -1;
     mPartIdx = rec->partnum;
     mRetryMount = false;
+    pthread_mutex_init(&mLock, NULL);
 }
 
 Volume::~Volume() {
@@ -476,7 +477,6 @@ int Volume::mountVol() {
 
     SLOGE("Volume %s found no suitable devices for mounting :(\n", getLabel());
     setState(Volume::State_Idle);
-
     return -1;
 }
 

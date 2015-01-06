@@ -168,7 +168,9 @@ int DirectVolume::handleBlockEvent(NetlinkEvent *evt) {
                 }
             } else if (action == NetlinkEvent::NlActionRemove) {
                 if (!strcmp(devtype, "disk")) {
+                    pthread_mutex_lock(&mLock);
                     handleDiskRemoved(dp, evt);
+                    pthread_mutex_unlock(&mLock);
                 } else {
                     handlePartitionRemoved(dp, evt);
                 }

@@ -1457,13 +1457,17 @@ int VolumeManager::mountObb(const char *img, const char *key, int ownerGid) {
 
 int VolumeManager::mountVolume(const char *label) {
     Volume *v = lookupVolume(label);
+    int rc = -1;
 
     if (!v) {
         errno = ENOENT;
         return -1;
     }
 
-    return v->mountVol();
+    pthread_mutex_lock(v->getMutex());
+    rc = v->mountVol();
+    pthread_mutex_unlock(v->getMutex());
+    return rc;
 }
 
 int VolumeManager::listMountedObbs(SocketClient* cli) {

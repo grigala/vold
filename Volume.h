@@ -57,6 +57,7 @@ protected:
     int mPartIdx;
     int mOrigPartIdx;
     bool mRetryMount;
+    pthread_mutex_t mLock;
 
     /*
      * The major/minor tuple of the currently mounted filesystem.
@@ -75,7 +76,8 @@ public:
     const char* getUuid() { return mUuid; }
     const char* getUserLabel() { return mUserLabel; }
     int getState() { return mState; }
-    int getFlags() { return mFlags; };
+    int getFlags() { return mFlags; }
+    pthread_mutex_t* getMutex() { return &mLock; }
 
     /* Mountpoint of the raw volume */
     virtual const char *getMountpoint() = 0;
