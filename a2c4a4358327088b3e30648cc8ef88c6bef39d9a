@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e3d619e_f1cd8296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-13T22:10:00Z",
+      "side": 1,
+      "message": "Which two? Have you actually seen this happen?\n\n\nI vaguely remember this being all single threaded in the SocketListener and NetlinkListener. vold\u0027s main() only starts a single listener thread. Events are handled in sequence, so until a partition event is handled (DirectVolume::handleBlockEvent), the removal will not be processed.",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
