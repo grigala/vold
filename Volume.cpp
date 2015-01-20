@@ -329,6 +329,7 @@ int Volume::mountVol() {
     dev_t deviceNodes[4];
     int n, i;
     char errmsg[255];
+    int rc = -1;
 
     int flags = getFlags();
     bool providesAsec = (flags & VOL_PROVIDES_ASEC) != 0;
@@ -475,9 +476,10 @@ int Volume::mountVol() {
     }
 
     SLOGE("Volume %s found no suitable devices for mounting :(\n", getLabel());
+    rc = errno;
     setState(Volume::State_Idle);
 
-    return -1;
+    return rc;
 }
 
 int Volume::mountAsecExternal() {
