@@ -298,7 +298,7 @@ void DirectVolume::handleDiskChanged(const char * /*devpath*/,
     for (int i = 0; i < MAX_PARTITIONS; i++)
         mPartMinors[i] = -1;
 
-    if (getState() != Volume::State_Formatting) {
+    if (getState() != Volume::State_Formatting && getState() != Volume::State_Idle) {
         if (mDiskNumParts == 0) {
             setState(Volume::State_Idle);
         } else {
