@@ -339,14 +339,16 @@ int Volume::mountVol() {
     char crypto_state[PROPERTY_VALUE_MAX];
     char encrypt_progress[PROPERTY_VALUE_MAX];
 
-    property_get("vold.decrypt", decrypt_state, ""); 
-    property_get("vold.encrypt_progress", encrypt_progress, ""); 
+    property_get("vold.decrypt", decrypt_state, "");
+    property_get("vold.encrypt_progress", encrypt_progress, "");
 
     /* Don't try to mount the volumes if we have not yet entered the disk password
      * or are in the process of encrypting.
      */
     if ((getState() == Volume::State_NoMedia) ||
-        ((!strcmp(decrypt_state, "1")  || encrypt_progress[0]) && providesAsec)) {
+        ((!strcmp(decrypt_state, "trigger_restart_min_framework") ||
+                (atoi(encrypt_progress) > 0 && atoi(encrypt_progress) < 100))
+                && providesAsec)) {
         snprintf(errmsg, sizeof(errmsg),
                  "Volume %s %s mount failed - no media",
                  getLabel(), getFuseMountpoint());
