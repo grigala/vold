@@ -22,6 +22,30 @@
       "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b763314_ccb14352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1017344
+      },
+      "writtenOn": "2015-01-22T07:07:00Z",
+      "side": 1,
+      "message": "Yes. I do see there are total three threads running in the context of vold. One is main thread and other two threads are of socket listeners with below call stack. I verified this by generating tombstone of vold process. Though I\u0027m not sure from where do they get invoked.\n \n    #00  pc 000208c0  /system/lib/libc.so (select+16)\n    #01  pc 0000258b  /system/lib/libsysutils.so (SocketListener::runListener()+218)\n    #02  pc 00002757  /system/lib/libsysutils.so (SocketListener::threadStart(void*)+2)\n    #03  pc 0000d2c0  /system/lib/libc.so (__thread_entry+72)\n    #04  pc 0000d458  /system/lib/libc.so (pthread_create+240)",
+      "parentUuid": "6e3d619e_f1cd8296",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
