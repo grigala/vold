@@ -474,8 +474,10 @@ int Volume::mountVol() {
         return 0;
     }
 
+    int erno = errno;
     SLOGE("Volume %s found no suitable devices for mounting :(\n", getLabel());
     setState(Volume::State_Idle);
+    errno = erno;
 
     return -1;
 }
