@@ -46,6 +46,23 @@
       "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b763314_60668e99",
+        "filename": "DirectVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1005082
+      },
+      "writtenOn": "2015-01-23T07:25:06Z",
+      "side": 1,
+      "message": "It seems to need lock while handle to remove partition, too.",
+      "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
