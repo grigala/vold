@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6bcab3df_098e4d8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-24T00:39:55Z",
+      "side": 1,
+      "message": "One listener is for the Commands (e.g. when running the command vdc, or when the framework needs to send commands to vold).\n\nOne listener is for the uevents which deals with media insertion/removal.\n\nSo I still don\u0027t see the race condition.",
+      "parentUuid": "6b763314_ccb14352",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b763314_60668e99",
         "filename": "DirectVolume.cpp",
         "patchSetId": 1
