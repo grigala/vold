@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8b8a879b_dfc7bb75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1005082
+      },
+      "writtenOn": "2015-01-24T02:54:36Z",
+      "side": 1,
+      "message": "While vold handle mount command (from framework), media can be ejected(removed) by user.",
+      "parentUuid": "6bcab3df_098e4d8f",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "a2c4a4358327088b3e30648cc8ef88c6bef39d9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b763314_60668e99",
         "filename": "DirectVolume.cpp",
         "patchSetId": 1
