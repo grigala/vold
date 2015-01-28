@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7bfb38b_ec464341",
+        "filename": "cryptfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-01-28T19:46:46Z",
+      "side": 1,
+      "message": "shouldn\u0027t this just be a regular property_get?",
+      "revId": "c19cb9c8329781dad649f37e6bc3f0f120cb2afc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
