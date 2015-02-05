@@ -327,6 +327,7 @@ static void ioctl_init(struct dm_ioctl *io, size_t dataSize, const char *name, u
     io->flags = flags;
     if (name) {
         strncpy(io->name, name, sizeof(io->name));
+        io->name[sizeof(io->name) - 1] = 0;
     }
 }
 
