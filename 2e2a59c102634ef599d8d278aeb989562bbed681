@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cc26457_5435cc75",
+        "filename": "cryptfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-05T20:10:20Z",
+      "side": 1,
+      "message": "we should probably switch to strlcpy instead. (and all the other strncpy calls in vold.)",
+      "revId": "2e2a59c102634ef599d8d278aeb989562bbed681",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
