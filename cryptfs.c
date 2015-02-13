@@ -1927,7 +1927,10 @@ int cryptfs_setup_volume(const char *label, int major, int minor,
 
     sprintf(real_blkdev, "/dev/block/vold/%d:%d", major, minor);
 
-    get_crypt_ftr_and_key(&sd_crypt_ftr);
+    if (get_crypt_ftr_and_key(&sd_crypt_ftr)) {
+        SLOGE("Error getting crypt footer and key");
+        return -1;
+    }
 
     /* Update the fs_size field to be the size of the volume */
     int fd = open(real_blkdev, O_RDONLY);
