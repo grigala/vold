@@ -3793,3 +3793,8 @@ void cryptfs_clear_password()
         password_expiry_time = 0;
     }
 }
+
+int cryptfs_enable_file()
+{
+    return e4crypt_enable(DATA_MNT_POINT);
+}
