@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03dccefb_eda9625a",
+        "filename": "cryptfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-03-30T18:26:13Z",
+      "side": 1,
+      "message": "To make this code clear to the reader, I\u0027d initialize nr_sec to 0.",
+      "revId": "8951baef30cfb8e5c4a97106fa8e61c12025fa7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
