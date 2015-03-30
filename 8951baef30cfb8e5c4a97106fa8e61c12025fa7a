@@ -16,6 +16,24 @@
       "revId": "8951baef30cfb8e5c4a97106fa8e61c12025fa7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_8cb5a834",
+        "filename": "cryptfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-30T18:28:46Z",
+      "side": 1,
+      "message": "well, that\u0027s in the get_bldev_size contract, but since you\u0027re the one maintaining the encryption stuff, \u0027done\u0027 for this file.",
+      "parentUuid": "03dccefb_eda9625a",
+      "revId": "8951baef30cfb8e5c4a97106fa8e61c12025fa7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
