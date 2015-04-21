@@ -22,6 +22,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include <sys/socket.h>
 #include <sys/select.h>
@@ -42,6 +43,78 @@ int main(int argc, char **argv) {
     char *progname;
 
     progname = argv[0];
+
+    if (strcmp(argv[1], "file_benchmark") == 0) {
+        struct timespec start;
+        clock_gettime(CLOCK_BOOTTIME, &start);
+
+        if (argc != 6) {
+            printf("Needs 3 integer parameters - count size reads repeat\n");
+            return -1;
+        }
+        const int count = atoi(argv[2]);
+        const size_t size = atoi(argv[3]);
+        const int reads = atoi(argv[4]);
+        const int repeat = atoi(argv[5]);
+
+        printf ("count = %d, size = %zu, reads = %d, repeat = %d\n",
+                count, size, reads, repeat);
+
+        char* buffer = malloc(size);
+        memset(buffer, 0, size);
+
+        for(int i = 0; i < repeat; ++i)
+        {
+            for(int j = 0; j < count; ++j) {
+                char name[10];
+                sprintf(name, "%d", j);
+                FILE* f = fopen(name, "wb");
+                if (!f) {
+                    printf("failed to open %s for writing\n", name);
+                    return -1;
+                }
+                if (fwrite(buffer, 1, size, f) != size) {
+                    printf("failed to write to %s\n", name);
+                    return -1;
+                }
+                fclose(f);
+            }
+
+            for (int k = 0; k < reads; ++k)
+                for(int j = 0; j < count; ++j) {
+                    char name[10];
+                    sprintf(name, "%d", j);
+                    FILE* f = fopen(name, "rb");
+                    if (!f) {
+                        printf("failed to open %s for reading\n", name);
+                        return -1;
+                    }
+                    if (fread(buffer, 1, size, f) != size) {
+                        printf("failed to read from %s\n", name);
+                        return -1;
+                    }
+                    fclose(f);
+                }
+
+            for(int j = 0; j < count; ++j) {
+                char name[10];
+                sprintf(name, "%d", j);
+                if (remove(name)) {
+                    printf("failed to delete %s\n", name);
+                    return -1;
+                }
+            }
+        }
+
+        struct timespec finish;
+        clock_gettime(CLOCK_BOOTTIME, &finish);
+
+        double elapsed = finish.tv_sec + finish.tv_nsec * 0.000000001
+          - start.tv_sec - start.tv_nsec * 0.000000001;
+
+        printf( "Took %f\n", elapsed);
+        return 0;
+    }
 
     wait_for_socket = argc > 1 && strcmp(argv[1], "--wait") == 0;
     if(wait_for_socket) {
