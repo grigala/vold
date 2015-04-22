@@ -3819,6 +3819,16 @@ int cryptfs_enable_file()
     return e4crypt_enable(DATA_MNT_POINT);
 }
 
+int cryptfs_createnewuserdir(int userHandle __unused, const char *path) {
+    SLOGD("In cryptfs_createnewuserdir");
+    int rc = mkdir(path, S_IRWXU | S_IRWXG | S_IXOTH);
+    if (rc) {
+        return rc;
+    }
+    // ext4enc:TODO: if we're doing file encryption, set a crypto policy
+    return chmod(path, S_IRWXU | S_IRWXG | S_IXOTH);
+}
+
 int cryptfs_create_default_ftr(struct crypt_mnt_ftr* crypt_ftr, __attribute__((unused))int key_length)
 {
     if (cryptfs_init_crypt_mnt_ftr(crypt_ftr)) {
