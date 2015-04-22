@@ -253,6 +253,8 @@ extern "C" {
                              unsigned char* master_key);
   int cryptfs_set_password(struct crypt_mnt_ftr* ftr, const char* password,
                            const unsigned char* master_key);
+  // FIXME comment
+  int cryptfs_createnewuserdir(int userHandle, const char *path);
 #ifdef __cplusplus
 }
 #endif
