@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0d43e30_16333c71",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-04-23T17:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309d9a70_8e256a64",
+      "range": {
+        "startLine": 628,
+        "startChar": 29,
+        "endLine": 628,
+        "endChar": 30
+      },
+      "revId": "91f4f3ebd1b0a5e5a63f5b4218bb1c084540b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b566fa_0d9b1674",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2015-04-23T04:20:54Z",
       "side": 1,
       "message": "uncomment?",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "91f4f3ebd1b0a5e5a63f5b4218bb1c084540b89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_ff8a22b2",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-04-23T17:27:32Z",
+      "side": 1,
+      "message": "Covered by the ext4enc:TODO",
+      "parentUuid": "90b566fa_0d9b1674",
       "range": {
         "startLine": 194,
         "startChar": 12,
