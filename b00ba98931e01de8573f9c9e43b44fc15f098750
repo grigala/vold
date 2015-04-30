@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90fd66eb_c30f0567",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-04-30T16:22:05Z",
+      "side": 1,
+      "message": "People thing of keys in bits, so keeping this, but added static_assert that it\u0027s a multiple of 8",
+      "parentUuid": "b0598aea_8be371ce",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "b00ba98931e01de8573f9c9e43b44fc15f098750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0598aea_abe8adaa",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "300cbaed_cc58c2e0",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-04-30T16:22:05Z",
+      "side": 1,
+      "message": "Added ext4enc:TODO to explain and prompt for later fix",
+      "parentUuid": "b0598aea_abe8adaa",
+      "range": {
+        "startLine": 324,
+        "startChar": 36,
+        "endLine": 324,
+        "endChar": 56
+      },
+      "revId": "b00ba98931e01de8573f9c9e43b44fc15f098750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "705392ca_497105d9",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2015-04-30T15:05:15Z",
       "side": 1,
       "message": "Should we static_assert that key_length /8 \u003c\u003d sizeof(ext4_key.raw)?",
+      "range": {
+        "startLine": 325,
+        "startChar": 50,
+        "endLine": 326,
+        "endChar": 37
+      },
+      "revId": "b00ba98931e01de8573f9c9e43b44fc15f098750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f8f2fa_dd419efd",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-04-30T16:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705392ca_497105d9",
       "range": {
         "startLine": 325,
         "startChar": 50,
