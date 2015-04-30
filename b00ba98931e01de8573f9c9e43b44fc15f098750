@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0598aea_8be371ce",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-04-30T15:05:15Z",
+      "side": 1,
+      "message": "We assume everywhere this is divisible by 8, so maybe we should just store it in bytes.",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "b00ba98931e01de8573f9c9e43b44fc15f098750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0598aea_abe8adaa",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-04-30T15:05:15Z",
+      "side": 1,
+      "message": "Why not key_length/8?",
+      "range": {
+        "startLine": 324,
+        "startChar": 36,
+        "endLine": 324,
+        "endChar": 56
+      },
+      "revId": "b00ba98931e01de8573f9c9e43b44fc15f098750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "705392ca_497105d9",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-04-30T15:05:15Z",
+      "side": 1,
+      "message": "Should we static_assert that key_length /8 \u003c\u003d sizeof(ext4_key.raw)?",
+      "range": {
+        "startLine": 325,
+        "startChar": 50,
+        "endLine": 326,
+        "endChar": 37
+      },
+      "revId": "b00ba98931e01de8573f9c9e43b44fc15f098750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
