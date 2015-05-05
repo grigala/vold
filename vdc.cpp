@@ -1,0 +1,187 @@
+/*
+ * Copyright (C) 2008-2015 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <sstream>
+
+#include <errno.h>
+#include <poll.h>
+#include <stdio.h>
+#include <unistd.h>
+
+#include <cutils/sockets.h>
+
+#include <private/android_filesystem_config.h>
+
+static const int timeout_ms = 10000;
+
+static void usage(char *progname);
+static int do_monitor(int sock, bool stop_after_cmd);
+static int do_cmd(int sock, int argc, char **argv);
+
+int main(int argc, char **argv) {
+    int sock;
+    int wait_for_socket;
+    char *progname;
+
+    progname = argv[0];
+
+    wait_for_socket = argc > 1 && strcmp(argv[1], "--wait") == 0;
+    if(wait_for_socket) {
+        argv++;
+        argc--;
+    }
+
+    if(argc < 2) {
+        usage(progname);
+        exit(5);
+    }
+
+    while ((sock = socket_local_client("vold",
+                                 ANDROID_SOCKET_NAMESPACE_RESERVED,
+                                 SOCK_STREAM)) < 0) {
+        if(!wait_for_socket) {
+            fprintf(stderr, "Error connecting (%s)\n", strerror(errno));
+            exit(4);
+        } else {
+            sleep(1);
+        }
+    }
+
+    if (!strcmp(argv[1], "monitor")) {
+        exit(do_monitor(sock, false));
+    } else {
+        exit(do_cmd(sock, argc, argv));
+    }
+}
+
+static int do_cmd(int sock, int argc, char **argv) {
+    std::stringstream ss;
+    ss << "0";
+
+    for (int i = 1; i < argc; i++) {
+        if (!strchr(argv[i], ' ')) {
+            ss << " " << argv[i];
+        } else {
+            ss << " \"" << argv[i] << "\"";
+        }
+    }
+
+    auto final_cmd = ss.str();
+    if (write(sock, final_cmd.c_str(), final_cmd.size() + 1) !=
+            (ssize_t) final_cmd.size()) {
+        perror("write");
+        return errno;
+    }
+
+    return do_monitor(sock, true);
+}
+
+static int read_msg_int(const char *name, char **msgp, int *out) {
+    char *mp = *msgp;
+    while (isdigit(*mp)) {
+        mp++;
+    }
+    char *start = *msgp;
+    if (*mp == '\0') {
+        *msgp = mp;
+    } else if (*mp == ' ') {
+        *msgp = mp + 1;
+    } else {
+        fprintf(stderr, "Unable to parse %s\n", name);
+        return -1;
+    }
+    *out = atoi(start);
+    return 0;
+}
+
+static int do_monitor(int sock, bool stop_after_cmd) {
+    if (!stop_after_cmd)
+        printf("[Connected to Vold]\n");
+
+    char buffer[4096];
+    char *bufp = buffer;
+    while (true) {
+        struct pollfd poll_sock = {sock, POLLIN, 0};
+
+        int rc = poll(&poll_sock, 1, timeout_ms);
+        if (rc < 0) {
+            fprintf(stderr, "Error in poll %s\n", strerror(errno));
+            return -1;
+        }
+        if (!(poll_sock.revents & POLLIN)) {
+            fprintf(stderr, "Timeout\n");
+            return -1;
+        }
+
+        rc = read(sock, bufp, buffer + sizeof(buffer) - bufp);
+        if (rc <= 0) {
+            if (rc == 0) {
+                fprintf(stderr, "Zero sized response from vold - did it crash?\n");
+            } else {
+                fprintf(stderr, "Error reading data (%s)\n", strerror(errno));
+            }
+            return -1;
+        }
+        char *p = bufp;
+        bufp += rc;
+        char *msg_start = buffer;
+        for (; p < bufp; p++) {
+            if (*p == '\0') {
+                puts(msg_start);
+                if (stop_after_cmd) {
+                    char *msgp = msg_start;
+                    int code;
+                    if (read_msg_int("code", &msgp, &code) < 0) {
+                        return -1;
+                    }
+                    if (code < 600 || code >= 700) {
+                        int sequence;
+                        if (read_msg_int("sequence number", &msgp, &sequence) < 0) {
+                            return -1;
+                        }
+                        if (sequence != 0) {
+                            fprintf(stderr, "Unexpected vold sequence number %d\n",
+                                sequence);
+                            return -1;
+                        }
+                        // This is the message we've been waiting for.
+                        return (code >= 200 && code < 300) ? 0 : -1;
+                    }
+                }
+                // prepare to process the next command
+                msg_start = p + 1;
+            }
+        }
+        if (msg_start > buffer) {
+            if (msg_start < bufp) {
+                memmove(buffer, msg_start, bufp - msg_start);
+            }
+            bufp -= msg_start - buffer;
+        }
+        if (bufp == buffer + sizeof(buffer)) {
+            buffer[70] = '\0';
+            fprintf(stderr, "Too large a response from vold\n");
+            fprintf(stderr, "%s...\n", buffer);
+            return -1;
+        }
+    }
+}
+
+static void usage(char *progname) {
+    fprintf(stderr,
+            "Usage: %s [--wait] <monitor>|<cmd> [arg1] [arg2...]\n", progname);
+ }
+
