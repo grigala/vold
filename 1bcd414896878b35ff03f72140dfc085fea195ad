@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d1e2d58_af4f0248",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-06T18:52:28Z",
+      "side": 1,
+      "message": "if you really want to read the exact amount you\u0027re asking for, use android::base::ReadFully.\n\nin cases where you\u0027re reading/writing a whole file to/from a std::string, see the convenience routines \u003cbase/file.h\u003e.",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24a5a6_a00a7356",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 7
@@ -87,6 +104,40 @@
       "writtenOn": "2015-05-06T18:33:43Z",
       "side": 1,
       "message": "naming",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_4fa3ce7e",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-06T18:52:28Z",
+      "side": 1,
+      "message": "use unique_ptr here.",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_efb17ac1",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-06T18:52:28Z",
+      "side": 1,
+      "message": "never use readdir_r. http://elliotth.blogspot.com/2012/10/how-not-to-use-readdirr3.html",
       "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
