@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008 The Android Open Source Project
+ * Copyright (C) 2008-2015 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,26 +14,21 @@
  * limitations under the License.
  */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <string.h>
-#include <signal.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <stdlib.h>
+#include <sstream>
 
-#include <sys/socket.h>
-#include <sys/select.h>
-#include <sys/time.h>
-#include <sys/types.h>
-#include <sys/un.h>
+#include <errno.h>
+#include <poll.h>
+#include <stdio.h>
+#include <unistd.h>
 
 #include <cutils/sockets.h>
 #include <private/android_filesystem_config.h>
 
+static const int timeout_ms = 10000;
+static const int only_sequence_no = 0;
+
 static void usage(char *progname);
-static int do_monitor(int sock, int stop_after_cmd);
+static int do_monitor(int sock, bool stop_after_cmd);
 static int do_cmd(int sock, int argc, char **argv);
 
 int main(int argc, char **argv) {
@@ -66,104 +61,139 @@ int main(int argc, char **argv) {
     }
 
     if (!strcmp(argv[1], "monitor")) {
-        exit(do_monitor(sock, 0));
+        exit(do_monitor(sock, false));
     } else {
         exit(do_cmd(sock, argc, argv));
     }
 }
 
 static int do_cmd(int sock, int argc, char **argv) {
-    char final_cmd[255] = "0 "; /* 0 is a (now required) sequence number */
-    int i;
-    size_t ret;
+    std::stringstream ss;
+    ss << only_sequence_no;
 
-    for (i = 1; i < argc; i++) {
-        char *cmp;
-
-        if (!strchr(argv[i], ' '))
-            asprintf(&cmp, "%s%s", argv[i], (i == (argc -1)) ? "" : " ");
-        else
-            asprintf(&cmp, "\"%s\"%s", argv[i], (i == (argc -1)) ? "" : " ");
-
-        ret = strlcat(final_cmd, cmp, sizeof(final_cmd));
-        if (ret >= sizeof(final_cmd))
-            abort();
-        free(cmp);
+    for (int i = 1; i < argc; i++) {
+        if (!strchr(argv[i], ' ')) {
+            ss << " " << argv[i];
+        } else {
+            ss << " \"" << argv[i] << "\"";
+        }
     }
 
-    if (write(sock, final_cmd, strlen(final_cmd) + 1) < 0) {
-        perror("write");
-        return errno;
+    
+    auto final_cmd = ss.str();
+    auto rc = write(sock, final_cmd.c_str(), final_cmd.size() + 1);
+    if (rc != (ssize_t) (final_cmd.size() +1)) {
+        if (rc < 0) {
+            perror("write");
+            return errno;
+        } else {
+            fprintf(stderr, "Short write, should be %lu was %ld\n",
+                final_cmd.size() +1, rc);
+            return -1;
+        }
     }
 
-    return do_monitor(sock, 1);
+    return do_monitor(sock, true);
 }
 
-static int do_monitor(int sock, int stop_after_cmd) {
-    char *buffer = (char *) malloc(4096);
+static int read_msg_int(const char *name, char **msgp, int *out) {
+    char *mp = *msgp;
+    while (isdigit(*mp)) {
+        mp++;
+    }
+    if (mp == *msgp) {
+        fprintf(stderr, "Doesn't start with digit: %s\n", name);
+        return -1;
+    }
+    char *start = *msgp;
+    if (*mp == '\0') {
+        *msgp = mp;
+    } else if (*mp == ' ') {
+        *msgp = mp + 1;
+    } else {
+        fprintf(stderr, "Unable to parse: %s\n", name);
+        return -1;
+    }
+    *out = atoi(start);
+    return 0;
+}
 
+static int do_monitor(int sock, bool stop_after_cmd) {
     if (!stop_after_cmd)
         printf("[Connected to Vold]\n");
 
-    while(1) {
-        fd_set read_fds;
-        struct timeval to;
-        int rc = 0;
+    char buffer[4096];
+    char *bufp = buffer;
+    while (true) {
+        // Invariant: bufp points into buffer, and there are no nulls
+        // in the half-open interval between them
+        struct pollfd poll_sock = {sock, POLLIN, 0};
 
-        to.tv_sec = 10;
-        to.tv_usec = 0;
-
-        FD_ZERO(&read_fds);
-        FD_SET(sock, &read_fds);
-
-        if ((rc = select(sock +1, &read_fds, NULL, NULL, &to)) < 0) {
-            fprintf(stderr, "Error in select (%s)\n", strerror(errno));
-            free(buffer);
-            return errno;
-        } else if (!rc) {
-            continue;
+        int rc = poll(&poll_sock, 1, timeout_ms);
+        if (rc < 0) {
+            fprintf(stderr, "Error in poll %s\n", strerror(errno));
+            return -1;
+        }
+        if (!(poll_sock.revents & POLLIN)) {
             fprintf(stderr, "[TIMEOUT]\n");
             return ETIMEDOUT;
-        } else if (FD_ISSET(sock, &read_fds)) {
-            memset(buffer, 0, 4096);
-            if ((rc = read(sock, buffer, 4096)) <= 0) {
-                if (rc == 0)
-                    fprintf(stderr, "Lost connection to Vold - did it crash?\n");
-                else
-                    fprintf(stderr, "Error reading data (%s)\n", strerror(errno));
-                free(buffer);
-                if (rc == 0)
-                    return ECONNRESET;
+        }
+
+        rc = read(sock, bufp, buffer + sizeof(buffer) - bufp);
+        if (rc <= 0) {
+            if (rc == 0) {
+                fprintf(stderr, "Zero sized response from vold - did it crash?\n");
+                return ECONNRESET;
+            } else {
+                fprintf(stderr, "Error reading data (%s)\n", strerror(errno));
                 return errno;
             }
-
-            int offset = 0;
-            int i = 0;
-
-            for (i = 0; i < rc; i++) {
-                if (buffer[i] == '\0') {
+        }
+        char *p = bufp;
+        bufp += rc;
+        char *msg_start = buffer;
+        for (; p < bufp; p++) {
+            // Invariant: there are no nulls in the half-open interval between
+            // msg_start and p
+            if (*p == '\0') {
+                puts(msg_start);
+                if (stop_after_cmd) {
+                    char *msgp = msg_start;
                     int code;
-                    char tmp[4];
-
-                    strlcpy(tmp, buffer + offset, sizeof(tmp));
-                    code = atoi(tmp);
-
-                    printf("%s\n", buffer + offset);
-                    if (stop_after_cmd) {
-                        if (code >= 200 && code < 600)
-                            return 0;
+                    if (read_msg_int("code", &msgp, &code) < 0) {
+                        return -1;
                     }
-                    offset = i + 1;
+                    if (code < 600 || code >= 700) {
+                        // Not an unsolicited message, check the sequence no
+                        int sequence;
+                        if (read_msg_int("sequence number", &msgp, &sequence) < 0) {
+                            return -1;
+                        }
+                        if (sequence != only_sequence_no) {
+                            fprintf(stderr, "Unexpected vold sequence number %d\n",
+                                sequence);
+                            return -1;
+                        }
+                        // This is the message we've been waiting for.
+                        return (code >= 200 && code < 300) ? 0 : -1;
+                    }
                 }
+                // prepare to process the next message
+                msg_start = p + 1;
             }
         }
+        memmove(buffer, msg_start, bufp - msg_start);
+        bufp -= msg_start - buffer;
+        if (bufp == buffer + sizeof(buffer)) {
+            buffer[70] = '\0';
+            fprintf(stderr, "Too large a response from vold\n");
+            fprintf(stderr, "%s...\n", buffer);
+            return -1;
+        }
     }
-    free(buffer);
-    return 0;
 }
 
 static void usage(char *progname) {
     fprintf(stderr,
             "Usage: %s [--wait] <monitor>|<cmd> [arg1] [arg2...]\n", progname);
  }
-
