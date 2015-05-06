@@ -7,13 +7,18 @@
 #include <sstream>
 
 #include <errno.h>
+#include <dirent.h>
 #include <sys/mount.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
 #include <cutils/properties.h>
 #include <openssl/sha.h>
 
 #include "unencrypted_properties.h"
 #include "key_control.h"
 #include "cryptfs.h"
+#include "ext4_crypt_init_extensions.h"
 
 #define LOG_TAG "Ext4Crypt"
 #include "cutils/log.h"
@@ -455,4 +460,149 @@ int e4crypt_set_field(const char* path, const char* fieldname,
 {
     return GetPropsOrAltProps(path).GetChild(properties::props)
         .Set(fieldname, std::string(value)) ? 0 : -1;
+}
+
+int e4crypt_get_user_key(
+    const char *mount_path,
+    const char *user_handle,
+    unsigned char *user_key,
+    int user_key_size,
+    bool create_if_absent)
+{
+    // ext4enc:TODO get the path properly
+    auto key_path = std::string() + mount_path + "/system/users/" +
+        user_handle + "/data_key";
+    int fd = open(key_path.c_str(),
+        create_if_absent ? O_RDWR | O_CREAT : O_RDONLY, S_IRUSR | S_IWUSR);
+    if (fd < 0) {
+        SLOGE("Unable to open %s (%s)",
+            key_path.c_str(), strerror(errno));
+        return -1;
+    }
+    int rc = read(fd, user_key, user_key_size);
+    if (rc == user_key_size) {
+        return 0;
+    }
+    if (rc != 0) {
+        if (rc < 0) {
+            SLOGE("Unable to read %s (%s)",
+                key_path.c_str(), strerror(errno));
+        } else {
+            SLOGE("Unexpected short read from %s (%d/%d)",
+                key_path.c_str(), rc, user_key_size);
+        }
+        close(fd);
+        return -1;
+    }
+    if (!create_if_absent) {
+        SLOGE("No key found in %s", key_path.c_str());
+        close(fd);
+        return -1;
+    }
+    int randomfd = open("/dev/urandom", O_RDONLY);
+    if (randomfd < 0) {
+        SLOGE("Unable to open /dev/urandom (%s)", strerror(errno));
+        close(fd);
+        return -1;
+    }
+    rc = read(randomfd, user_key, user_key_size);
+    close(randomfd);
+    if (rc != user_key_size) {
+        if (rc < 0) {
+            SLOGE("Unable to read /dev/urandom (%s)", strerror(errno));
+        } else {
+            SLOGE("Unexpected short read /dev/urandom)");
+        }
+        close(fd);
+        return -1;
+    }
+    rc = write(fd, user_key, user_key_size);
+    if (rc != user_key_size) {
+        if (rc < 0) {
+            SLOGE("Unable to write %s (%s)",
+                key_path.c_str(), strerror(errno));
+        } else {
+            SLOGE("Unexpected short write to %s (%d/%d)",
+                key_path.c_str(), rc, user_key_size);
+        }
+        close(fd);
+        return -1;
+    }
+    close(fd);
+    return 0;
+}
+
+int e4crypt_set_user_policy(const char *mount_path, const char *user_handle,
+                            const char *path, bool create_if_absent)
+{
+    unsigned char user_key[key_length / 8];
+    if (e4crypt_get_user_key(mount_path, user_handle,
+            user_key, sizeof(user_key), create_if_absent)) {
+        return -1;
+    }
+    auto raw_ref = e4crypt_install_key(user_key);
+    if (raw_ref.empty()) {
+        return -1;
+    }
+    return do_policy_set(path, raw_ref.c_str(), raw_ref.size());
+}
+
+int e4crypt_createnewuserdir(const char *user_handle, const char *path) {
+    SLOGD("In cryptfs_createnewuserdir");
+    int rc = mkdir(path, S_IRWXU | S_IRWXG | S_IXOTH);
+    if (rc) {
+        return rc;
+    }
+    rc = chmod(path, S_IRWXU | S_IRWXG | S_IXOTH);
+    if (rc) {
+        return rc;
+    }
+    if (e4crypt_crypto_complete(DATA_MNT_POINT) == 0) {
+        e4crypt_set_user_policy(DATA_MNT_POINT, user_handle, path, true);
+    }
+    return 0;
+}
+
+static bool is_numeric(const char *name) {
+    for (const char *p = name; *p != '\0'; p++) {
+        if (!isdigit(*p))
+            return false;
+    }
+    return true;
+}
+
+int e4crypt_setusercryptopolicies(const char *dir)
+{
+    if (e4crypt_crypto_complete(DATA_MNT_POINT) != 0) {
+        return 0;
+    }
+    DIR* dirp = opendir(dir);
+    if (!dirp) {
+        SLOGE("Unable to read directory %s, error %s\n",
+            dir, strerror(errno));
+        return -1;
+    }
+    for (;;) {
+        struct dirent entry;
+        struct dirent *result;
+        int rc = readdir_r(dirp, &entry, &result);
+        // ext4enc:TODO this isn't nice error handling
+        if (rc || !result) {
+            break;
+        }
+        if (result->d_type != DT_DIR || !is_numeric(result->d_name)) {
+            continue; // skips user 0, which is a symlink
+        }
+        auto user_dir = std::string() + dir + "/" + result->d_name;
+        // ext4enc:TODO don't hardcode /data
+        if (e4crypt_set_user_policy("/data", result->d_name,
+                user_dir.c_str(), false)) {
+            // If this function fails, it's srs bsns, stop the boot.
+            SLOGE("Unable to set policy on %s\n",
+                user_dir.c_str());
+            return -1;
+        }
+    }
+    closedir(dirp);
+    return 0;
 }

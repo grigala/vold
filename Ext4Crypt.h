@@ -17,5 +17,7 @@ int e4crypt_get_field(const char* path, const char* fieldname,
                       char* value, size_t len);
 int e4crypt_set_field(const char* path, const char* fieldname,
                       const char* value);
+int e4crypt_setusercryptopolicies(const char *path);
+int e4crypt_createnewuserdir(const char *user_handle, const char *path);
 
 __END_DECLS
