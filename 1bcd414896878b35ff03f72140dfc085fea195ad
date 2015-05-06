@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24a5a6_a00a7356",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "close(fd)\n\nOr switch to ifstream to avoid this kind of housekeeping",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d19f971_ebbf2c9b",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "This code is duplicating previous code isn\u0027t it? Perhaps add a ext4enc:TODO to amalgamate them?",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_94a7b935",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "Consistent naming? We\u0027re using blah_blah_blah",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_f4970dc1",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "Add a ext4enc:TODO to handle errors from this",
+      "range": {
+        "startLine": 561,
+        "startChar": 8,
+        "endLine": 561,
+        "endChar": 31
+      },
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_f4102dd3",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "naming",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_34e1054e",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "Prob no slang ...",
+      "range": {
+        "startLine": 600,
+        "startChar": 44,
+        "endLine": 600,
+        "endChar": 52
+      },
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_f4394d51",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2015-05-06T18:33:43Z",
+      "side": 1,
+      "message": "closedir?",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
