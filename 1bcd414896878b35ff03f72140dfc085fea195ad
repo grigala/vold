@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ad24d1ad_d60adad2",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_af4f0248",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24a5a6_a00a7356",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cd290587_37aebae7",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24a5a6_a00a7356",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d19f971_ebbf2c9b",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2015-05-06T18:33:43Z",
       "side": 1,
       "message": "This code is duplicating previous code isn\u0027t it? Perhaps add a ext4enc:TODO to amalgamate them?",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd290587_17b3be4d",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d19f971_ebbf2c9b",
       "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -93,6 +147,30 @@
     },
     {
       "key": {
+        "uuid": "ad24d1ad_b6174ef9",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_f4970dc1",
+      "range": {
+        "startLine": 561,
+        "startChar": 8,
+        "endLine": 561,
+        "endChar": 31
+      },
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d1e2d58_f4102dd3",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 7
@@ -127,6 +205,24 @@
     },
     {
       "key": {
+        "uuid": "cd290587_f7b71236",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_4fa3ce7e",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d1e2d58_efb17ac1",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 7
@@ -138,6 +234,24 @@
       "writtenOn": "2015-05-06T18:52:28Z",
       "side": 1,
       "message": "never use readdir_r. http://elliotth.blogspot.com/2012/10/how-not-to-use-readdirr3.html",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd290587_d7b41634",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_efb17ac1",
       "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -167,6 +281,30 @@
     },
     {
       "key": {
+        "uuid": "ad24d1ad_961452f5",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_34e1054e",
+      "range": {
+        "startLine": 600,
+        "startChar": 44,
+        "endLine": 600,
+        "endChar": 52
+      },
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d1e2d58_f4394d51",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 7
@@ -178,6 +316,24 @@
       "writtenOn": "2015-05-06T18:33:43Z",
       "side": 1,
       "message": "closedir?",
+      "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad24d1ad_76432606",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T16:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_f4394d51",
       "revId": "1bcd414896878b35ff03f72140dfc085fea195ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
