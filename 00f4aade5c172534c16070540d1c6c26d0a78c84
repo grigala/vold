@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d62a1ee_af201dc7",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T08:50:01Z",
+      "side": 1,
+      "message": "NULL?",
+      "range": {
+        "startLine": 426,
+        "startChar": 15,
+        "endLine": 426,
+        "endChar": 16
+      },
+      "revId": "00f4aade5c172534c16070540d1c6c26d0a78c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad24d1ad_b307604b",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T08:50:01Z",
+      "side": 1,
+      "message": "NULL as before?",
+      "range": {
+        "startLine": 433,
+        "startChar": 15,
+        "endLine": 433,
+        "endChar": 16
+      },
+      "revId": "00f4aade5c172534c16070540d1c6c26d0a78c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd290587_f4def005",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-07T08:50:01Z",
+      "side": 1,
+      "message": "If the password is cleared, we return an empty string in e4crypt_get_password, while in other error cases we return NULL. It seems nicer to be consistent; we could set the expiry time to zero when we clear the password?",
+      "range": {
+        "startLine": 449,
+        "startChar": 4,
+        "endLine": 449,
+        "endChar": 38
+      },
+      "revId": "00f4aade5c172534c16070540d1c6c26d0a78c84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
