@@ -1699,6 +1699,12 @@ int cryptfs_restart(void)
             return rc;
         }
 
+        rc = property_set("vold.decrypt", "trigger_post_fs_data");
+        if (rc) {
+            SLOGE("Failed to prep data fs");
+            return rc;
+        }
+
         property_set("vold.decrypt", "trigger_restart_framework");
         return 0;
     }
