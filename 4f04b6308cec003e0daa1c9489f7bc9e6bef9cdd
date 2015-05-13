@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd290587_42a1821d",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-13T09:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24a5a6_ea39619f",
+      "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24a5a6_ca434504",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-07T17:12:36Z",
       "side": 1,
       "message": "or\n\n  key_path \u003d android::base::StringPrintf(\"%s/misc/vold/user_keys/%s\", mount_path, user_handle);\n\nor\n\n  const std::string\u0026 mount_path,\n  const std::string\u0026 user_handle,\n\n  ...\n\n  key_path \u003d mount_path + \"/misc/vold/user_keys/\" + user_handle;\n\nor\n\n  key_path \u003d std::string(mount_path) + \"/misc/vold/user_keys/\" + std::string(user_handle);",
+      "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd290587_62ac7e17",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-13T09:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24a5a6_ca434504",
       "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ad24d1ad_214e764a",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-13T09:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e2d58_f0eb8ba6",
+      "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd24a5a6_2a02b9c4",
         "filename": "Ext4Crypt.cpp",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2015-05-07T17:16:17Z",
       "side": 1,
       "message": "whitespace",
+      "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd290587_82a76a35",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-13T09:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24a5a6_2a02b9c4",
       "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -98,6 +170,24 @@
       "writtenOn": "2015-05-07T17:12:36Z",
       "side": 1,
       "message": "since mkdir isn\u0027t a function that returns an errno value\n\n  return -1;\n\nis clearer. (at which point you can lose \u0027rc\u0027 too.)",
+      "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd290587_a2b82653",
+        "filename": "Ext4Crypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2015-05-13T09:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd24a5a6_2a34f988",
       "revId": "4f04b6308cec003e0daa1c9489f7bc9e6bef9cdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
