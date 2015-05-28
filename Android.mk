@@ -18,7 +18,8 @@ common_src_files := \
 	Ext4Crypt.cpp \
 	VoldUtil.c \
 	fstrim.c \
-	cryptfs.c
+	cryptfs.c \
+	Benchmark.cpp \
 
 common_c_includes := \
 	system/extras/ext4_utils \
