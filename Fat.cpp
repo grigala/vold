@@ -64,7 +64,7 @@ int Fat::check(const char *fsPath) {
         args[1] = "-p";
         args[2] = "-f";
         args[3] = fsPath;
-
+rechk:
         rc = android_fork_execvp(ARRAY_SIZE(args), (char **)args, &status,
                 false, true);
         if (rc != 0) {
@@ -95,7 +95,7 @@ int Fat::check(const char *fsPath) {
             if (pass++ <= 3) {
                 SLOGW("Filesystem modified - rechecking (pass %d)",
                         pass);
-                continue;
+                goto rechk;
             }
             SLOGE("Failing check after too many rechecks");
             errno = EIO;
