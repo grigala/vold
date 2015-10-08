@@ -118,38 +118,41 @@ status_t PrepareDir(const std::string& path, mode_t mode, uid_t uid, gid_t gid) 
     }
 }
 
-status_t ForceUnmount(const std::string& path) {
+static status_t tryUnmount(const std::string& path) {
     const char* cpath = path.c_str();
+
     if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
         return OK;
     }
+
+    status_t res = -errno;
     PLOG(WARNING) << "Failed to unmount " << path;
 
+    return res;
+}
+
+static void killProcesses(const char *path, const char *boundMount, int signum)
+{
     sleep(5);
-    Process::killProcessesWithOpenFiles(cpath, SIGINT);
-
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
-        return OK;
+    Process::killProcessesWithOpenFiles(path, signum);
+    if (boundMount) {
+        Process::killProcessesWithOpenFiles(boundMount, signum);
     }
-    PLOG(WARNING) << "Failed to unmount " << path;
+}
 
-    sleep(5);
-    Process::killProcessesWithOpenFiles(cpath, SIGTERM);
+status_t ForceUnmount(const std::string& path, const char *boundMount) {
+    const char* cpath = path.c_str();
+    static const int signums[] = { SIGINT, SIGTERM, SIGKILL };
 
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
-        return OK;
+    for (int signum : signums) {
+        if (tryUnmount(path) == OK) {
+            return OK;
+        }
+
+        killProcesses(cpath, boundMount, signum);
     }
-    PLOG(WARNING) << "Failed to unmount " << path;
 
-    sleep(5);
-    Process::killProcessesWithOpenFiles(cpath, SIGKILL);
-
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
-        return OK;
-    }
-    PLOG(ERROR) << "Failed to unmount " << path;
-
-    return -errno;
+    return tryUnmount(path);
 }
 
 status_t BindMount(const std::string& source, const std::string& target) {

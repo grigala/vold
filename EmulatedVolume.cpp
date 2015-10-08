@@ -113,7 +113,7 @@ status_t EmulatedVolume::doUnmount() {
         mFusePid = 0;
     }
 
-    ForceUnmount(mFuseDefault);
+    ForceUnmount(mFuseDefault, "/storage/emulated");
     ForceUnmount(mFuseRead);
     ForceUnmount(mFuseWrite);
 
