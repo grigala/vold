@@ -173,6 +173,11 @@ static void bringOnline(const std::shared_ptr<VolumeBase>& vol) {
 void MoveTask::run() {
     acquire_wake_lock(PARTIAL_WAKE_LOCK, kWakeLock);
 
+    // Modifies volumes, take lock to ensure that no commands
+    // are handled during this time.
+    VolumeManager *vm = VolumeManager::Instance();
+    std::lock_guard<std::mutex> lock(vm->getLock());
+
     std::string fromPath;
     std::string toPath;
 
