@@ -172,6 +172,8 @@ static void bringOnline(const std::shared_ptr<VolumeBase>& vol) {
 
 void MoveTask::run() {
     acquire_wake_lock(PARTIAL_WAKE_LOCK, kWakeLock);
+    VolumeManager *vm = VolumeManager::Instance();
+    std::unique_lock<std::mutex> vmLock(vm->getLock(), std::defer_lock);
 
     std::string fromPath;
     std::string toPath;
@@ -201,8 +203,12 @@ void MoveTask::run() {
     // NOTE: MountService watches for this magic value to know
     // that move was successful
     notifyProgress(82);
+
+    // changing volumes, lock to avoid race with incomming commands
+    vmLock.lock();
     bringOnline(mFrom);
     bringOnline(mTo);
+    vmLock.unlock();
 
     // Step 4: clean up old data
     if (execRm(fromPath, 85, 15) != OK) {
