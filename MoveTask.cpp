@@ -201,8 +201,13 @@ void MoveTask::run() {
     // NOTE: MountService watches for this magic value to know
     // that move was successful
     notifyProgress(82);
-    bringOnline(mFrom);
-    bringOnline(mTo);
+    {
+        VolumeManager *vm = VolumeManager::Instance();
+        // changing volumes, lock to avoid race with incomming commands
+        std::lock_guard<std::mutex> lock(vm->getLock());
+        bringOnline(mFrom);
+        bringOnline(mTo);
+    }
 
     // Step 4: clean up old data
     if (execRm(fromPath, 85, 15) != OK) {
