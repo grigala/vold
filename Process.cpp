@@ -107,13 +107,15 @@ int Process::checkFileDescriptorSymLinks(int pid, const char *mountPoint, char *
 
         char link[PATH_MAX];
 
-        if (readSymLink(path, link, sizeof(link)) && pathMatchesMountPoint(link, mountPoint)) {
-            if (openFilename) {
-                memset(openFilename, 0, max);
-                strlcpy(openFilename, link, max);
+        if (readSymLink(path, link, sizeof(link))) {
+            if ((pathMatchesMountPoint(link, mountPoint)) || (pathMatchesMountPoint(link, "/storage/emulated/0")) || (pathMatchesMountPoint(link, "/sdcard"))) {
+                if (openFilename) {
+                    memset(openFilename, 0, max);
+                    strlcpy(openFilename, link, max);
+                }
+                closedir(dir);
+                return 1;
             }
-            closedir(dir);
-            return 1;
         }
     }
 
