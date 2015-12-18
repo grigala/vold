@@ -212,6 +212,12 @@ int CommandListener::VolumeCmd::runCommand(SocketClient *cli,
         int mountFlags = (argc > 3) ? atoi(argv[3]) : 0;
         userid_t mountUserId = (argc > 4) ? atoi(argv[4]) : -1;
 
+        int retryCnt = 3;
+        while(vol->getState() == android::vold::VolumeBase::State::kBadRemoval && retryCnt != 0) {
+            usleep(10000); //sleep 30 ms cumulative for case of Bad removal state hoping the state corrects automatically to unmounted.
+            retryCnt--;
+        }
+
         vol->setMountFlags(mountFlags);
         vol->setMountUserId(mountUserId);
 

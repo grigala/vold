@@ -69,9 +69,26 @@ status_t VolumeBase::setPartGuid(const std::string& partGuid) {
     return OK;
 }
 
+
+const std::string VolumeBase::printState() {
+    switch(mState) {
+        case State::kUnmounted: return "kUnmounted" ;
+        case State::kChecking: return "kChecking";
+        case State::kMounted: return "kMounted";
+        case State::kMountedReadOnly: return "kMountedReadOnly";
+        case State::kFormatting: return "kFormatting:";
+        case State::kEjecting: return "kEjecting";
+        case State::kUnmountable: return "kUnmountable";
+        case State::kRemoved: return "kRemoved";
+        case State::kBadRemoval: return "kBadRemoval";
+        default : return "Unknown state";
+    }
+}
+
+
 status_t VolumeBase::setMountFlags(int mountFlags) {
     if ((mState != State::kUnmounted) && (mState != State::kUnmountable)) {
-        LOG(WARNING) << getId() << " flags change requires state unmounted or unmountable";
+        LOG(WARNING) << getId() << " flags change requires state unmounted or unmountable current state = " << printState();
         return -EBUSY;
     }
 
