@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a4ef783_a5acbe09",
+        "filename": "cryptfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1078558
+      },
+      "writtenOn": "2015-12-21T06:29:09Z",
+      "side": 1,
+      "message": "done",
+      "range": {
+        "startLine": 2375,
+        "startChar": 66,
+        "endLine": 2375,
+        "endChar": 78
+      },
+      "revId": "f0a4687597a8d33e309f93c74813071ec1e312a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
