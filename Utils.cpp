@@ -567,5 +567,20 @@ std::string DefaultFstabPath() {
     return StringPrintf("/fstab.%s", hardware);
 }
 
+bool IsRunningInEmulator() {
+    static int sIsRunningInEmulator = -1;
+    char qemu[PROPERTY_VALUE_MAX];
+
+    if (sIsRunningInEmulator == -1) {
+        property_get("ro.kernel.qemu", qemu, "");
+        if (qemu[0] == '1') {
+            sIsRunningInEmulator = 1;
+        } else {
+            sIsRunningInEmulator = 0;
+        }
+    }
+    return sIsRunningInEmulator;
+}
+
 }  // namespace vold
 }  // namespace android
