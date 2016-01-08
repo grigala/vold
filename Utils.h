@@ -97,6 +97,9 @@ dev_t GetDevice(const std::string& path);
 
 std::string DefaultFstabPath();
 
+/* Checks if Android is running in QEMU */
+bool IsRunningInEmulator();
+
 }  // namespace vold
 }  // namespace android
 

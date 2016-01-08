@@ -52,6 +52,8 @@ security_context_t sBlkidUntrustedContext = nullptr;
 security_context_t sFsckContext = nullptr;
 security_context_t sFsckUntrustedContext = nullptr;
 
+static int sIsRunningInEmulator = -1;
+
 static const char* kBlkidPath = "/system/bin/blkid";
 static const char* kKeyPath = "/data/misc/vold";
 
@@ -565,6 +567,19 @@ std::string DefaultFstabPath() {
     char hardware[PROPERTY_VALUE_MAX];
     property_get("ro.hardware", hardware, "");
     return StringPrintf("/fstab.%s", hardware);
+}
+
+bool IsRunningInEmulator() {
+    char qemu[PROPERTY_VALUE_MAX];
+    if (sIsRunningInEmulator == -1) {
+        property_get("ro.kernel.qemu", qemu, "");
+        if (qemu[0] == '1') {
+            sIsRunningInEmulator = 1;
+        } else {
+            sIsRunningInEmulator = 0;
+        }
+    }
+    return sIsRunningInEmulator;
 }
 
 }  // namespace vold
