@@ -29,6 +29,7 @@
 
 #include <vector>
 #include <fcntl.h>
+#include <fnmatch.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -66,6 +67,10 @@ static const unsigned int kMajorBlockScsiO = 134;
 static const unsigned int kMajorBlockScsiP = 135;
 static const unsigned int kMajorBlockMmc = 179;
 
+// Not including the "/sys" prefix. Must agree with the emulator's fstab entry
+// for the virtual SD card (defined in device/generic/goldfish/fstab.ranchu).
+static const char* kVirtioBlkDevPath = "/devices/*/block/vdd";
+
 static const char* kGptBasicData = "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7";
 static const char* kGptAndroidMeta = "19A710A2-B3CA-11E4-B026-10604B889DCF";
 static const char* kGptAndroidExpand = "193D1EA4-B3CA-11E4-B075-10604B889DCF";
@@ -75,6 +80,26 @@ enum class Table {
     kMbr,
     kGpt,
 };
+
+bool IsVirtioBlkDevice(const std::string& eventPath) {
+    /*
+     * The new emulator's "ranchu" virtual board no longer includes a goldfish
+     * MMC-based SD card device; instead, it emulates SD cards with virtio-blk,
+     * which has been supported by upstream kernel and QEMU for quite a while.
+     * Unfortunately, the virtio-blk block device driver does not use a fixed
+     * major number, but relies on the kernel to assign one from a specific
+     * range of block majors, which are allocated for "LOCAL/EXPERIMENAL USE"
+     * per Documentation/devices.txt. This is true even for the latest Linux
+     * kernel (4.4; see init() in drivers/block/virtio_blk.c).
+     *
+     * For that reason, vold cannot rely on the major number to detect a
+     * virtio-blk based SD card. A better way is to check the device's sysfs
+     * path to see if it matches the pattern of sysfs paths used by virtual SD
+     * cards on ranchu.
+     */
+    return IsRunningInEmulator()
+            && !fnmatch(kVirtioBlkDevPath, eventPath.c_str(), 0);
+}
 
 Disk::Disk(const std::string& eventPath, dev_t device,
         const std::string& nickname, int flags) :
@@ -231,7 +256,13 @@ status_t Disk::readMetadata() {
         break;
     }
     default: {
-        LOG(WARNING) << "Unsupported block major type" << major(mDevice);
+        if (IsVirtioBlkDevice(mEventPath)) {
+            LOG(DEBUG) << "Recognized unknown block major " << major(mDevice)
+                    << " as virtio-blk (emulator's virtual SD card device)";
+            mLabel = "Virtual";
+            break;
+        }
+        LOG(WARNING) << "Unsupported block major type " << major(mDevice);
         return -ENOTSUP;
     }
     }
@@ -506,6 +537,13 @@ int Disk::getMaxMinors() {
             return -errno;
         }
         return atoi(tmp.c_str());
+    }
+    default: {
+        if (IsVirtioBlkDevice(mEventPath)) {
+            // drivers/block/virtio_blk.c has "#define PART_BITS 4", so max is
+            // 2^4 - 1 = 15
+            return 15;
+        }
     }
     }
 

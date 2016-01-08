@@ -118,6 +118,10 @@ private:
     DISALLOW_COPY_AND_ASSIGN(Disk);
 };
 
+/* Checks if an event path represents a virtio-blk device, used by the emulator
+ * for SD card emulation */
+bool IsVirtioBlkDevice(const std::string& eventPath);
+
 }  // namespace vold
 }  // namespace android
 
