@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e798c691_ab4c19c7",
+        "filename": "Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-01-20T11:29:54Z",
+      "side": 1,
+      "message": "super-nit: Generally speaking, the following form is better for constant string arrays:\n\n  static const char kVirtioBlkDevPath[] \u003d \"...\";\n\nBecause it avoids creating a global mutable pointer that needs to be relocated at load time in the shared library or executable.\n\nHowever, I can see that the other form is already used by the code, so choose whatever form you prefer.",
+      "revId": "5c1accd8be6db7cba3426b6b316d826ece90834b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8780ea14_8d3ae506",
+        "filename": "Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-01-20T11:29:54Z",
+      "side": 1,
+      "message": "nit: If kVirtioBlkDevPath is not used outside of this function, I\u0027d recommend putting its definition inside it.",
+      "revId": "5c1accd8be6db7cba3426b6b316d826ece90834b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6777760f_ecec3fb1",
+        "filename": "Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000411
+      },
+      "writtenOn": "2016-01-20T11:29:54Z",
+      "side": 1,
+      "message": "nit: put definition inside IsRunningInEmulator() function.",
+      "revId": "5c1accd8be6db7cba3426b6b316d826ece90834b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
