@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f49a3677_467b72c6",
+        "filename": "cryptfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1037321
+      },
+      "writtenOn": "2016-01-26T21:13:59Z",
+      "side": 1,
+      "message": "So if the block bitmap is not enabled then you will automatically assume the block is free?",
+      "range": {
+        "startLine": 2375,
+        "startChar": 43,
+        "endLine": 2375,
+        "endChar": 48
+      },
+      "revId": "50c7a9b794f4e91e8f5729142f953cd86b6563b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
