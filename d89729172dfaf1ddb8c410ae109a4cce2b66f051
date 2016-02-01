@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9462dabe_11a67cdd",
+        "filename": "secontext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2016-02-01T20:49:37Z",
+      "side": 1,
+      "message": "this is only needed because you forgot to include secontext.h in this file. You only include Utils.h.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "d89729172dfaf1ddb8c410ae109a4cce2b66f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
