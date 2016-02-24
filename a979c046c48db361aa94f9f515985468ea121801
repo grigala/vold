@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82bb7df1_b4c34b01",
+        "filename": "MoveTask.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2016-02-24T18:05:07Z",
+      "side": 1,
+      "message": "I\u0027d use \"80, 1\" for the values here.  To be on the safe side, we shouldn\u0027t let progress go past the special value of \"82\" above, which signals a successful copy.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 27
+      },
+      "revId": "a979c046c48db361aa94f9f515985468ea121801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
