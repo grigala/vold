@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82bb7df1_3484dbcb",
+        "filename": "MoveTask.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2016-02-24T18:07:47Z",
+      "side": 1,
+      "message": "Please use RAII best-practices by adding a scope like this:\n\n  {\n    std::lock_guard\u003cstd::mutex\u003e lock(vm-\u003egetLock());\n    bringOnline(mFrom);\n    bringOnline(mTo);\n  }",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 18
+      },
+      "revId": "d0a4e704e9a2e83644ad5d0ee1be0617e89926e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
