@@ -223,10 +223,16 @@ status_t Disk::readMetadata() {
         // matching whatever is silk-screened on the card.  To reduce
         // user confusion, this list doesn't contain white-label manfid.
         switch (manfid) {
+        case 0x000002: mLabel = "TOSHIBA"; break;
         case 0x000003: mLabel = "SanDisk"; break;
+        case 0x000013: mLabel = "KINGMAX"; break;
         case 0x00001b: mLabel = "Samsung"; break;
+        case 0x00001d: mLabel = "ADATA"; break;
         case 0x000028: mLabel = "Lexar"; break;
+        case 0x000041: mLabel = "Kingston"; break;
         case 0x000074: mLabel = "Transcend"; break;
+        case 0x000082: mLabel = "SONY"; break;
+        case 0x000083: mLabel = "PNY"; break;
         }
         break;
     }
