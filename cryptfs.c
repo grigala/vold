@@ -3295,8 +3295,6 @@ int cryptfs_changepw(int crypt_type, const char *newpw)
         SLOGE("Encrypt master key failed: %d", rc);
         return -1;
     }
-    /* save the key */
-    put_crypt_ftr_and_key(&crypt_ftr);
 
 #ifdef CONFIG_HW_DISK_ENCRYPTION
     if (!strcmp((char *)crypt_ftr.crypto_type_name, "aes-xts")) {
@@ -3313,6 +3311,10 @@ int cryptfs_changepw(int crypt_type, const char *newpw)
         }
     }
 #endif
+
+    /* save the key */
+    put_crypt_ftr_and_key(&crypt_ftr);
+
     return 0;
 }
 
