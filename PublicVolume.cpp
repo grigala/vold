@@ -202,6 +202,9 @@ status_t PublicVolume::doUnmount() {
 
     ForceUnmount(kAsecPath);
 
+    if (getMountFlags() & MountFlags::kVisible) {
+        KillProcessesUsingPath(getPath());
+    }
     ForceUnmount(mFuseDefault);
     ForceUnmount(mFuseRead);
     ForceUnmount(mFuseWrite);
