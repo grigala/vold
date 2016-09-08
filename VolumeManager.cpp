@@ -402,6 +402,38 @@ nsecs_t VolumeManager::benchmarkPrivate(const std::string& id) {
     return android::vold::BenchmarkPrivate(path);
 }
 
+int VolumeManager::apCardCompliant(const std::string& id) {
+    for (auto disk : mDisks) {
+        auto vol = disk->findVolume(id);
+        if (vol != nullptr) {
+            const std::string& path = vol->getPath();
+            if (!path.empty()) {
+                char app_perf_class;
+                std::string ssr_path(disk->getSysPath() + "/device/ssr");
+                int ssr_fd = open(ssr_path.c_str(), O_RDONLY);
+                if (ssr_fd < 0) {
+                    SLOGE("Failed to open %s(%s)", ssr_path.c_str(), strerror(errno));
+                    return -1;
+                }
+                if (lseek(ssr_fd, 43, SEEK_SET) < 0) {
+                    SLOGE("Failed to lseek for Application Performance Class Bit(%s)", strerror(errno));
+                    close(ssr_fd);
+                    return -1;
+                }
+                if (read(ssr_fd, &app_perf_class, 1) != 1) {
+                    SLOGE("Failed to read %s(%s)", ssr_path.c_str(), strerror(errno));
+                    close(ssr_fd);
+                    return -1;
+                }
+                close(ssr_fd);
+                return (app_perf_class - '0' ? 0 : -1);
+            }
+        }
+    }
+    LOG(WARNING) << "Failed to find volume for " << id;
+    return -1;
+}
+
 int VolumeManager::forgetPartition(const std::string& partGuid) {
     std::string normalizedGuid;
     if (android::vold::NormalizeHex(partGuid, normalizedGuid)) {

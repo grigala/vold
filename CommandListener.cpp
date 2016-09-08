@@ -264,6 +264,10 @@ int CommandListener::VolumeCmd::runCommand(SocketClient *cli,
         return cli->sendMsg(ResponseCode::CommandOkay,
                 android::base::StringPrintf("%" PRId64, res).c_str(), false);
 
+    } else if (cmd == "ap_card_compliant" && argc > 2) {
+        // m_card_compliant [volId]
+        std::string id(argv[2]);
+        return sendGenericOkFail(cli, vm->apCardCompliant(id));
     } else if (cmd == "forget_partition" && argc > 2) {
         // forget_partition [partGuid]
         std::string partGuid(argv[2]);

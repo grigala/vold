@@ -122,6 +122,9 @@ public:
 
     nsecs_t benchmarkPrivate(const std::string& id);
 
+    /* Returns 0 if card is Application Performance Class compliant. */
+    int apCardCompliant(const std::string& id);
+
     int forgetPartition(const std::string& partGuid);
 
     int onUserAdded(userid_t userId, int userSerialNumber);
