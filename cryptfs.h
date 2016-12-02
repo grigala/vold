@@ -26,6 +26,7 @@
  * partition.
  */
 
+#include <stdint.h>
 #include <stdbool.h>
 #include <cutils/properties.h>
 
@@ -85,8 +86,16 @@
 /* Maximum allowed keymaster blob size. */
 #define KEYMASTER_BLOB_SIZE 2048
 
-/* __le32 and __le16 defined in system/extras/ext4_utils/ext4_utils.h */
-#define __le8  unsigned char
+#ifdef __BIONIC__
+# include <sys/types.h>
+#else
+# define __le32 uint32_t
+# define __le16 uint16_t
+#endif
+
+#define __le8  uint8_t
+#define    u8  uint8_t
+#define    u64 uint64_t
 
 #if !defined(SHA256_DIGEST_LENGTH)
 #define SHA256_DIGEST_LENGTH 32

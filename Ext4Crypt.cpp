@@ -45,8 +45,8 @@
 #define MANAGE_MISC_DIRS 0
 
 #include <cutils/fs.h>
-#include <ext4_utils/ext4_crypt.h>
-#include <ext4_utils/key_control.h>
+#include <ext4_crypt/ext4_crypt.h>
+#include <ext4_crypt/key_control.h>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>

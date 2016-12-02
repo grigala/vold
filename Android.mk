@@ -48,6 +48,8 @@ common_shared_libraries := \
 	libdiskconfig \
 	libhardware_legacy \
 	liblogwrap \
+	libext2fs \
+	libext4_crypt \
 	libext4_utils \
 	libf2fs_sparseblock \
 	libcrypto_utils \

@@ -38,8 +38,7 @@
 #include <openssl/evp.h>
 #include <openssl/sha.h>
 #include <errno.h>
-#include <ext4_utils/ext4.h>
-#include <ext4_utils/ext4_utils.h>
+#include <ext2fs/ext2fs.h>
 #include <linux/kdev_t.h>
 #include <fs_mgr.h>
 #include <time.h>
@@ -72,6 +71,10 @@
 
 #ifdef CONFIG_HW_DISK_ENCRYPTION
 #include "cryptfs_hw.h"
+#endif
+
+#ifndef min
+# define min(a, b) ((a) < (b) ? (a) : (b))
 #endif
 
 #define DM_CRYPT_BUF_SIZE 4096
@@ -497,34 +500,18 @@ static void get_device_scrypt_params(struct crypt_mnt_ftr *ftr) {
 
 static unsigned int get_fs_size(char *dev)
 {
-    int fd, block_size;
-    struct ext4_super_block sb;
-    off64_t len;
+    blk64_t len;
+    ext2_filsys fs;
 
-    if ((fd = open(dev, O_RDONLY|O_CLOEXEC)) < 0) {
-        SLOGE("Cannot open device to get filesystem size ");
-        return 0;
-    }
-
-    if (lseek64(fd, 1024, SEEK_SET) < 0) {
-        SLOGE("Cannot seek to superblock");
-        return 0;
-    }
-
-    if (read(fd, &sb, sizeof(sb)) != sizeof(sb)) {
+    if (ext2fs_open(dev, EXT2_FLAG_SUPER_ONLY, 0, 0, unix_io_manager, &fs)) {
         SLOGE("Cannot read superblock");
         return 0;
     }
 
-    close(fd);
-
-    if (le32_to_cpu(sb.s_magic) != EXT4_SUPER_MAGIC) {
-        SLOGE("Not a valid ext4 superblock");
-        return 0;
-    }
-    block_size = 1024 << sb.s_log_block_size;
     /* compute length in bytes */
-    len = ( ((off64_t)sb.s_blocks_count_hi << 32) + sb.s_blocks_count_lo) * block_size;
+    len = ext2fs_blocks_count(fs->super) *  EXT2_BLOCK_SIZE(fs->super);
+
+    ext2fs_free(fs);
 
     /* return length in sectors */
     return (unsigned int) (len / 512);
@@ -2321,7 +2308,7 @@ static void update_progress(struct encryptGroupsData* data, int is_used)
     }
 }
 
-static void log_progress(struct encryptGroupsData const* data, bool completed)
+static void log_progress_ext4(ext2_filsys fs, struct encryptGroupsData const* data, bool completed)
 {
     // Precondition - if completed data = 0 else data != 0
 
@@ -2331,23 +2318,23 @@ static void log_progress(struct encryptGroupsData const* data, bool completed)
     // Need to close existing 'Encrypting from' log?
     if (completed || (offset != -1 && data->offset != offset)) {
         SLOGI("Encrypted to sector %" PRId64,
-              offset / info.block_size * CRYPT_SECTOR_SIZE);
+              offset / EXT2_BLOCK_SIZE(fs->super) * CRYPT_SECTOR_SIZE);
         offset = -1;
     }
 
     // Need to start new 'Encrypting from' log?
     if (!completed && offset != data->offset) {
         SLOGI("Encrypting from sector %" PRId64,
-              data->offset / info.block_size * CRYPT_SECTOR_SIZE);
+              data->offset / EXT2_BLOCK_SIZE(fs->super) * CRYPT_SECTOR_SIZE);
     }
 
     // Update offset
     if (!completed) {
-        offset = data->offset + (off64_t)data->count * info.block_size;
+        offset = data->offset + (off64_t)data->count * EXT2_BLOCK_SIZE(fs->super);
     }
 }
 
-static int flush_outstanding_data(struct encryptGroupsData* data)
+static int flush_outstanding_data_ext4(ext2_filsys fs, struct encryptGroupsData* data)
 {
     if (data->count == 0) {
         return 0;
@@ -2355,73 +2342,56 @@ static int flush_outstanding_data(struct encryptGroupsData* data)
 
     SLOGV("Copying %d blocks at offset %" PRIx64, data->count, data->offset);
 
-    if (pread64(data->realfd, data->buffer,
-                info.block_size * data->count, data->offset)
-        <= 0) {
-        SLOGE("Error reading real_blkdev %s for inplace encrypt",
-              data->real_blkdev);
+    if (io_channel_read_blk64(fs->io, data->offset / EXT2_BLOCK_SIZE(fs->super),
+                              data->count, data->buffer)) {
+        SLOGE("Error reading real_blkdev %s for inplace encrypt", data->real_blkdev);
         return -1;
     }
 
     if (pwrite64(data->cryptofd, data->buffer,
-                 info.block_size * data->count, data->offset)
+                 EXT2_BLOCK_SIZE(fs->super) * data->count, data->offset)
         <= 0) {
         SLOGE("Error writing crypto_blkdev %s for inplace encrypt",
               data->crypto_blkdev);
         return -1;
     } else {
-      log_progress(data, false);
+      log_progress_ext4(fs, data, false);
     }
 
     data->count = 0;
     data->last_written_sector = (data->offset + data->count)
-                                / info.block_size * CRYPT_SECTOR_SIZE - 1;
+                                / EXT2_BLOCK_SIZE(fs->super) * CRYPT_SECTOR_SIZE - 1;
     return 0;
 }
 
-static int encrypt_groups(struct encryptGroupsData* data)
+static int encrypt_groups_ext4(ext2_filsys fs, struct encryptGroupsData* data)
 {
-    unsigned int i;
-    u8 *block_bitmap = 0;
+    dgrp_t i;
     unsigned int block;
     off64_t ret;
     int rc = -1;
 
-    data->buffer = malloc(info.block_size * BLOCKS_AT_A_TIME);
+    data->buffer = malloc(EXT2_BLOCK_SIZE(fs->super) * BLOCKS_AT_A_TIME);
     if (!data->buffer) {
         SLOGE("Failed to allocate crypto buffer");
         goto errout;
     }
 
-    block_bitmap = malloc(info.block_size);
-    if (!block_bitmap) {
-        SLOGE("failed to allocate block bitmap");
-        goto errout;
-    }
-
-    for (i = 0; i < aux_info.groups; ++i) {
+    for (i = 0; i < fs->group_desc_count; ++i) {
         SLOGI("Encrypting group %d", i);
 
-        u32 first_block = aux_info.first_data_block + i * info.blocks_per_group;
-        u32 block_count = min(info.blocks_per_group,
-                             aux_info.len_blocks - first_block);
+        blk64_t first_block = ext2fs_group_first_block(fs, i);
+        blk64_t block_count = ext2fs_group_blocks_count(fs, i);
+        blk64_t bg_bitmap_loc = ext2fs_block_bitmap_loc(fs, i);
 
-        off64_t offset = (u64)info.block_size
-                         * aux_info.bg_desc[i].bg_block_bitmap;
-
-        ret = pread64(data->realfd, block_bitmap, info.block_size, offset);
-        if (ret != (int)info.block_size) {
-            SLOGE("failed to read all of block group bitmap %d", i);
-            goto errout;
-        }
-
-        offset = (u64)info.block_size * first_block;
+        off64_t offset = first_block * EXT2_BLOCK_SIZE(fs->super);
 
         data->count = 0;
 
         for (block = 0; block < block_count; block++) {
-            int used = (aux_info.bg_desc[i].bg_flags & EXT4_BG_BLOCK_UNINIT) ?
-                    0 : bitmap_get_bit(block_bitmap, block);
+            int used = 0;
+            if (!ext2fs_bg_flags_test(fs, i, EXT2_BG_BLOCK_UNINIT))
+                used = ext2fs_test_block_bitmap(fs->block_map, first_block + block);
             update_progress(data, used);
             if (used) {
                 if (data->count == 0) {
@@ -2429,17 +2399,17 @@ static int encrypt_groups(struct encryptGroupsData* data)
                 }
                 data->count++;
             } else {
-                if (flush_outstanding_data(data)) {
+                if (flush_outstanding_data_ext4(fs, data)) {
                     goto errout;
                 }
             }
 
-            offset += info.block_size;
+            offset += EXT2_BLOCK_SIZE(fs->super);
 
             /* Write data if we are aligned or buffer size reached */
-            if (offset % (info.block_size * BLOCKS_AT_A_TIME) == 0
+            if (offset % (EXT2_BLOCK_SIZE(fs->super) * BLOCKS_AT_A_TIME) == 0
                 || data->count == BLOCKS_AT_A_TIME) {
-                if (flush_outstanding_data(data)) {
+                if (flush_outstanding_data_ext4(fs, data)) {
                     goto errout;
                 }
             }
@@ -2451,7 +2421,7 @@ static int encrypt_groups(struct encryptGroupsData* data)
             }
 
         }
-        if (flush_outstanding_data(data)) {
+        if (flush_outstanding_data_ext4(fs, data)) {
             goto errout;
         }
     }
@@ -2460,9 +2430,8 @@ static int encrypt_groups(struct encryptGroupsData* data)
     rc = 0;
 
 errout:
-    log_progress(0, true);
+    log_progress_ext4(fs, 0, true);
     free(data->buffer);
-    free(block_bitmap);
     return rc;
 }
 
@@ -2473,7 +2442,8 @@ static int cryptfs_enable_inplace_ext4(char *crypto_blkdev,
                                        off64_t tot_size,
                                        off64_t previously_encrypted_upto)
 {
-    u32 i;
+    dgrp_t i;
+    ext2_filsys fs;
     struct encryptGroupsData data;
     int rc; // Can't initialize without causing warning -Wclobbered
 
@@ -2485,13 +2455,6 @@ static int cryptfs_enable_inplace_ext4(char *crypto_blkdev,
     memset(&data, 0, sizeof(data));
     data.real_blkdev = real_blkdev;
     data.crypto_blkdev = crypto_blkdev;
-
-    if ( (data.realfd = open(real_blkdev, O_RDWR|O_CLOEXEC)) < 0) {
-        SLOGE("Error opening real_blkdev %s for inplace encrypt. err=%d(%s)\n",
-              real_blkdev, errno, strerror(errno));
-        rc = -1;
-        goto errout;
-    }
 
     // Wait until the block device appears.  Re-use the mount retry values since it is reasonable.
     int retries = RETRY_MOUNT_ATTEMPTS;
@@ -2508,14 +2471,14 @@ static int cryptfs_enable_inplace_ext4(char *crypto_blkdev,
         }
     }
 
-    if (setjmp(setjmp_env)) {
-        SLOGE("Reading ext4 extent caused an exception\n");
+    if (ext2fs_open(real_blkdev, EXT2_FLAG_RW, 0, 0, unix_io_manager, &fs)) {
+        SLOGE("Failed to read ext4 superblock from real_blkdev %s\n", real_blkdev);
         rc = -1;
         goto errout;
     }
 
-    if (read_ext(data.realfd, 0) != 0) {
-        SLOGE("Failed to read ext4 extent\n");
+    if (ext2fs_read_bitmaps(fs)) {
+        SLOGE("Failed to read ext4 bitmaps from real_blkdev %s\n", real_blkdev);
         rc = -1;
         goto errout;
     }
@@ -2527,8 +2490,8 @@ static int cryptfs_enable_inplace_ext4(char *crypto_blkdev,
     SLOGI("Encrypting ext4 filesystem in place...");
 
     data.tot_used_blocks = data.numblocks;
-    for (i = 0; i < aux_info.groups; ++i) {
-      data.tot_used_blocks -= aux_info.bg_desc[i].bg_free_blocks_count;
+    for (i = 0; i < fs->group_desc_count; ++i) {
+      data.tot_used_blocks -= ext2fs_group_desc(fs, fs->group_desc, i)->bg_free_blocks_count;
     }
 
     data.one_pct = data.tot_used_blocks / 100;
@@ -2542,7 +2505,7 @@ static int cryptfs_enable_inplace_ext4(char *crypto_blkdev,
     data.time_started = time_started.tv_sec;
     data.remaining_time = -1;
 
-    rc = encrypt_groups(&data);
+    rc = encrypt_groups_ext4(fs, &data);
     if (rc) {
         SLOGE("Error encrypting groups");
         goto errout;
@@ -2552,7 +2515,10 @@ static int cryptfs_enable_inplace_ext4(char *crypto_blkdev,
     rc = 0;
 
 errout:
-    close(data.realfd);
+    if (ext2fs_close_free(&fs)) {
+        SLOGE("Error flushing changes to the blk_dev\n");
+        rc = -1;
+    }
     close(data.cryptofd);
 
     return rc;
