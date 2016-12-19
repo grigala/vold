@@ -503,6 +503,9 @@ int VolumeManager::linkPrimary(userid_t userId) {
                 strerror(errno));
         return -errno;
     }
+
+    property_set("vold.media_ready", "1");
+    SLOGD("Triggered vold.media_ready=1\n");
     return 0;
 }
 
