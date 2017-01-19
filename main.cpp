@@ -106,13 +106,13 @@ int main(int argc, char** argv) {
         exit(1);
     }
 
-    if (process_config(vm)) {
-        PLOG(ERROR) << "Error reading configuration... continuing anyways";
-    }
-
     if (nm->start()) {
         PLOG(ERROR) << "Unable to start NetlinkManager";
         exit(1);
+    }
+
+    if (process_config(vm)) {
+        PLOG(ERROR) << "Error reading configuration... continuing anyways";
     }
 
     coldboot("/sys/block");
