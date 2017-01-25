@@ -1,0 +1,9 @@
+Autosubmit+1: Wei Wang <wvw@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Wei Wang <wvw@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 25 Jan 2017 19:42:43 +0000
+Reviewed-on: https://android-review.googlesource.com/328219
+Project: platform/system/vold
+Branch: refs/heads/master
