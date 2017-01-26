@@ -78,6 +78,8 @@ static const char* kGptBasicData = "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7";
 static const char* kGptAndroidMeta = "19A710A2-B3CA-11E4-B026-10604B889DCF";
 static const char* kGptAndroidExpand = "193D1EA4-B3CA-11E4-B075-10604B889DCF";
 
+static const uint64_t kMaxMbrPartitionMb = 2 * 1024 * 1024;
+
 enum class Table {
     kUnknown,
     kMbr,
@@ -385,35 +387,25 @@ status_t Disk::unmountAll() {
     return OK;
 }
 
-status_t Disk::partitionPublic() {
-    int res;
-
-    // TODO: improve this code
-    destroyAllVolumes();
-    mJustPartitioned = true;
-
-    // First nuke any existing partition table
-    std::vector<std::string> cmd;
-    cmd.push_back(kSgdiskPath);
-    cmd.push_back("--zap-all");
-    cmd.push_back(mDevPath);
-
-    // Zap sometimes returns an error when it actually succeeded, so
-    // just log as warning and keep rolling forward.
-    if ((res = ForkExecvp(cmd)) != 0) {
-        LOG(WARNING) << "Failed to zap; status " << res;
-    }
-
+static int partitionPublicMbr(const std::string& blkDevPath)
+{
     struct disk_info dinfo;
     memset(&dinfo, 0, sizeof(dinfo));
+
+    if (blkDevPath.empty()) {
+        LOG(ERROR) << "Device path is invalid";
+        return -1;
+    }
 
     if (!(dinfo.part_lst = (struct part_info *) malloc(
             MAX_NUM_PARTS * sizeof(struct part_info)))) {
         return -1;
     }
 
+    char *devPath = strdup(blkDevPath.c_str());
+
     memset(dinfo.part_lst, 0, MAX_NUM_PARTS * sizeof(struct part_info));
-    dinfo.device = strdup(mDevPath.c_str());
+    dinfo.device = devPath;
     dinfo.scheme = PART_SCHEME_MBR;
     dinfo.sect_size = 512;
     dinfo.skip_lba = 2048;
@@ -437,6 +429,78 @@ out:
     free(pinfo->name);
     free(dinfo.device);
     free(dinfo.part_lst);
+
+    return rc;
+}
+
+static int partitionPublicGpt(const std::string& blkDevPath)
+{
+    if (blkDevPath.empty()) {
+        LOG(ERROR) << "Device path is invalid";
+        return -1;
+    }
+
+    // Generate a public partition GUID
+    std::string partGuidRaw;
+    if (ReadRandomBytes(16, partGuidRaw)) {
+        LOG(ERROR) << "Failed to generate GUID";
+        return -EIO;
+    }
+
+    std::string partGuid;
+    StrToHex(partGuidRaw, partGuid);
+
+    // Now let's build the new GPT table. We heavily rely on sgdisk to
+    // force optimal alignment on the created partitions.
+    std::vector<std::string> cmd;
+    cmd.clear();
+    cmd.push_back(kSgdiskPath);
+
+    // Define a single public partition filling the entire disk.
+    cmd.push_back("--new=0:0:-0");
+    cmd.push_back(StringPrintf("--typecode=0:%s", kGptBasicData));
+    cmd.push_back(StringPrintf("--partition-guid=0:%s", partGuid.c_str()));
+    cmd.push_back("--change-name=0:shared");
+
+    cmd.push_back(blkDevPath);
+
+    int res;
+    if ((res = ForkExecvp(cmd)) != 0) {
+        LOG(ERROR) << "Failed to partition; status " << res;
+        return res;
+    }
+
+    return OK;
+}
+
+status_t Disk::partitionPublic() {
+    int res;
+
+    // TODO: improve this code
+    destroyAllVolumes();
+    mJustPartitioned = true;
+
+    // First nuke any existing partition table
+    std::vector<std::string> cmd;
+    cmd.push_back(kSgdiskPath);
+    cmd.push_back("--zap-all");
+    cmd.push_back(mDevPath);
+
+    // Zap sometimes returns an error when it actually succeeded, so
+    // just log as warning and keep rolling forward.
+    if ((res = ForkExecvp(cmd)) != 0) {
+        LOG(WARNING) << "Failed to zap; status " << res;
+    }
+
+    int rc = 0;
+    uint64_t sizeMb = mSize / 1024 / 1024;
+    if (sizeMb < kMaxMbrPartitionMb) {
+        LOG(INFO) << "Partitioning a public disk with MBR, size=" << sizeMb << " MB";
+        rc = partitionPublicMbr(mDevPath);
+    } else {
+        LOG(INFO) << "Partitioning a public disk with GPT, size=" << sizeMb << " MB";
+        rc = partitionPublicGpt(mDevPath);
+    }
 
     return rc;
 }
