@@ -15,6 +15,7 @@
  */
 
 #include "fs/Vfat.h"
+#include "fs/Exfat.h"
 #include "PublicVolume.h"
 #include "Utils.h"
 #include "VolumeManager.h"
@@ -94,14 +95,10 @@ status_t PublicVolume::doMount() {
     // TODO: expand to support mounting other filesystems
     readMetadata();
 
-    if (mFsType != "vfat") {
-        LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
-        return -EIO;
-    }
-
-    if (vfat::Check(mDevPath)) {
-        LOG(ERROR) << getId() << " failed filesystem check";
-        return -EIO;
+    status_t status = checkFs(mFsType);
+    if (status != OK) {
+        PLOG(ERROR) << getId() << " failed filesystem check " << mFsType;
+        return status;
     }
 
     // Use UUID as stable name, if available
@@ -128,10 +125,10 @@ status_t PublicVolume::doMount() {
         return -errno;
     }
 
-    if (vfat::Mount(mDevPath, mRawPath, false, false, false,
-            AID_MEDIA_RW, AID_MEDIA_RW, 0007, true)) {
+    status = mountFs(mFsType);
+    if (status != OK) {
         PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
-        return -EIO;
+        return status;
     }
 
     if (getMountFlags() & MountFlags::kPrimary) {
@@ -235,9 +232,61 @@ status_t PublicVolume::doFormat(const std::string& fsType) {
             LOG(ERROR) << getId() << " failed to format";
             return -errno;
         }
+    } else if (fsType == "exfat") {
+        if (WipeBlockDevice(mDevPath) != OK) {
+            LOG(WARNING) << getId() << " failed to wipe";
+        }
+        if (exfat::Format(mDevPath, 0, "android", 0, 0)) {
+            LOG(ERROR) << getId() << " failed to format";
+            return -errno;
+        }
     } else {
         LOG(ERROR) << "Unsupported filesystem " << fsType;
         return -EINVAL;
+    }
+
+    return OK;
+}
+
+bool PublicVolume::isSupportedFs(const std::string& fsType) {
+    if (fsType != "vfat" && fsType != "exfat") {
+        LOG(ERROR) << getId() << " unsupported filesystem " << fsType;
+        return false;
+    }
+    return true;
+}
+
+status_t PublicVolume::checkFs(const std::string& fsType) {
+    if (!isSupportedFs(fsType)) {
+        return -EIO;
+    }
+
+    if (fsType == "vfat" && vfat::Check(mDevPath)) {
+        return -EIO;
+    }
+
+    if (fsType == "exfat" && exfat::Check(mDevPath)) {
+        return -EIO;
+    }
+
+    return OK;
+}
+
+status_t PublicVolume::mountFs(const std::string& fsType) {
+    if (!isSupportedFs(fsType)) {
+        return -EIO;
+    }
+
+    if (mFsType == "vfat") {
+        if (vfat::Mount(mDevPath, mRawPath, false, false, false,
+                        AID_MEDIA_RW, AID_MEDIA_RW, 0007, true)) {
+            return -EIO;
+        }
+    } else if (mFsType == "exfat") {
+        if (exfat::Mount(mDevPath, mRawPath, false, false, false,
+                         AID_MEDIA_RW, AID_MEDIA_RW, 0007, true)) {
+            return -EIO;
+        }
     }
 
     return OK;

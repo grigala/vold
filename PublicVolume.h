@@ -74,6 +74,10 @@ private:
     /* User-visible filesystem label */
     std::string mFsLabel;
 
+    bool isSupportedFs(const std::string& fsType);
+    status_t checkFs(const std::string& fsType);
+    status_t mountFs(const std::string& fsType);
+
     DISALLOW_COPY_AND_ASSIGN(PublicVolume);
 };
 
