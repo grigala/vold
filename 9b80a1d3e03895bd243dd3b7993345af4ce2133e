@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c31c6da3_1715fab4",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2017-03-07T02:23:57Z",
+      "side": 1,
+      "message": "can we narrow down the device required for vold rather than re-sending events for everything under sys/block?",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "9b80a1d3e03895bd243dd3b7993345af4ce2133e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
