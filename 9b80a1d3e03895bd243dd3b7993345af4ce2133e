@@ -46,6 +46,30 @@
       "revId": "9b80a1d3e03895bd243dd3b7993345af4ce2133e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "029a419c_004c0c48",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2017-03-07T03:20:51Z",
+      "side": 1,
+      "message": "We are doing it at coldboot phase already but the issue is that vold is not running yet at that stage and vold is not getting uevent for the necessary block device. If we can narrow down the scope, it will be best. If that device is partner specific, this may be the best we can do. Anyway, please take a look at what vold is waiting.",
+      "parentUuid": "da6d6c30_00da3183",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "9b80a1d3e03895bd243dd3b7993345af4ce2133e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
