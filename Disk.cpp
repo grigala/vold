@@ -337,6 +337,9 @@ status_t Disk::readPartitions() {
                 case 0x0e: // W95 FAT16 (LBA)
                     createPublicVolume(partDevice);
                     break;
+                default:
+                    LOG(ERROR) << "Unsupported filesystem type: " << type;
+                    break;
                 }
             } else if (table == Table::kGpt) {
                 const char* typeGuid = strtok(nullptr, kSgdiskToken);
