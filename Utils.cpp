@@ -610,7 +610,14 @@ std::string BuildDataUserCePath(const char* volumeUuid, userid_t userId) {
     std::string data(BuildDataPath(volumeUuid));
     if (volumeUuid == nullptr) {
         if (userId == 0) {
-            return StringPrintf("%s/data", data.c_str());
+            std::string legacy = StringPrintf("%s/data", data.c_str());
+            struct stat sb;
+            if (lstat(legacy.c_str(), &sb) == 0 && S_ISDIR(sb.st_mode)) {
+                /* /data/data is dir, return /data/data for legacy system */
+                return legacy;
+            } else {
+                return StringPrintf("%s/user/%u", data.c_str(), userId);
+            }
         } else {
             return StringPrintf("%s/user/%u", data.c_str(), userId);
         }
