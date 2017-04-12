@@ -27,6 +27,7 @@
 #include <cutils/klog.h>
 #include <cutils/properties.h>
 #include <cutils/sockets.h>
+#include <logwrap/logwrap.h>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,6 +50,23 @@ struct selabel_handle *sehandle;
 
 using android::base::StringPrintf;
 
+static void ShutdownVold() {
+    const char* vdc_argv[] = {"/system/bin/vdc", "volume", "shutdown"};
+    int status;
+    android_fork_execvp_ext(arraysize(vdc_argv), (char**)vdc_argv, &status, true, LOG_KLOG, true,
+                            nullptr, nullptr, 0);
+}
+
+static void signal_handler(int signum) {
+
+    if (signum == SIGTERM) {
+        LOG(INFO) << "Vold recieved SIGTERM...";
+	ShutdownVold();
+        LOG(INFO) << "Vold volume shutdown complete, exiting...";
+        exit(0);
+    }
+}
+
 int main(int argc, char** argv) {
     setenv("ANDROID_LOG_TAGS", "*:v", 1);
     android::base::InitLogging(argv, android::base::LogdLogger(android::base::SYSTEM));
@@ -66,6 +84,12 @@ int main(int argc, char** argv) {
     NetlinkManager *nm;
 
     parse_args(argc, argv);
+
+    struct sigaction action;
+    memset(&action, 0, sizeof(struct sigaction));
+    action.sa_handler = signal_handler;
+    sigaction(SIGTERM, &action, NULL);
+
 
     sehandle = selinux_android_file_context_handle();
     if (sehandle) {
