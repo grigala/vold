@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df889743_13bfb593",
+        "filename": "vold.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1013433
+      },
+      "writtenOn": "2017-04-13T18:07:02Z",
+      "side": 1,
+      "message": "shutdown after_apps sigterm",
+      "revId": "a0b592b76e7ed41d9101c4d27be744732bcb9cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
