@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd82bf7_7f8d58d5",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2017-04-14T20:35:09Z",
+      "side": 1,
+      "message": "As before, would be good to reduce nesting and repetition here. Can we refactor this so that \"return StringPrintf(\"%s/user/%u\", data.c_str(), userid)\" only appears once, perhaps by putting it last and removing all the \"else\" branches? We can also combine the first two \"if\" statements into one.",
+      "revId": "0fc776ad5a4a34cd5dc3e6d3ee109b5af5cb5b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
