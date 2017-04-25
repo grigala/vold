@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f80079_5a1a7405",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2017-04-25T22:46:13Z",
+      "side": 1,
+      "message": "Is this signal safe?  There\u0027s at least the fd_mutex mutex that it uses internally, so we couldn\u0027t use this API anywhere else if we\u0027re doing it in this signal handler.",
+      "revId": "4f3f3cf04535e4a30f9278a1a75795ee389a697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dd44e72_79831a4b",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2017-04-25T22:46:13Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "4f3f3cf04535e4a30f9278a1a75795ee389a697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a52696_695233a9",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2017-04-25T22:46:13Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 91,
+        "startChar": 32,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "4f3f3cf04535e4a30f9278a1a75795ee389a697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
