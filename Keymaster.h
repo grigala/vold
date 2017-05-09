@@ -27,6 +27,8 @@
 #include <android-base/macros.h>
 #include <keystore/authorization_set.h>
 
+#include "Utils.h"
+
 namespace android {
 namespace vold {
 using ::android::hardware::keymaster::V3_0::IKeymasterDevice;
