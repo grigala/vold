@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "fd7da5d4_9b3003de",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1013433
+      },
+      "writtenOn": "2017-05-15T22:52:02Z",
+      "side": 1,
+      "message": "Yeah we abandoned this approach because of the racyness. The newer approach is to use onshutdown via init.rc and call this command directly, wait for it to return before killing vold.",
+      "parentUuid": "48ac67f8_3389e8e2",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "4f3f3cf04535e4a30f9278a1a75795ee389a697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10a52696_695233a9",
         "filename": "main.cpp",
         "patchSetId": 3
