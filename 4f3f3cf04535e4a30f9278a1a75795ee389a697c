@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "48ac67f8_3389e8e2",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2017-05-15T22:20:56Z",
+      "side": 1,
+      "message": "does this even work if vold finishes by exit(0) while sending command? There is a race between two processes and it is not guaranteed to work. It is better to call the cleanup call directly rather than going through vdc. VolumeManager *vm \u003d VolumeManager::Instance();\n    std::lock_guard\u003cstd::mutex\u003e lock(vm-\u003egetLock()); vm-\u003eshutdown(); ...",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "4f3f3cf04535e4a30f9278a1a75795ee389a697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10a52696_695233a9",
         "filename": "main.cpp",
         "patchSetId": 3
