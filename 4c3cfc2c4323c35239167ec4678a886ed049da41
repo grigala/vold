@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e908f060_7659a9f7",
+        "filename": "NetlinkManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1066743
+      },
+      "writtenOn": "2017-07-11T22:52:22Z",
+      "side": 1,
+      "message": "Added a comment",
+      "parentUuid": "ce3791a6_a426db49",
+      "range": {
+        "startLine": 68,
+        "startChar": 39,
+        "endLine": 68,
+        "endChar": 53
+      },
+      "revId": "4c3cfc2c4323c35239167ec4678a886ed049da41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318cf56a_1cff2888",
         "filename": "NetlinkManager.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-11T01:37:31Z",
       "side": 1,
       "message": "The message should be updated.",
+      "range": {
+        "startLine": 69,
+        "startChar": 43,
+        "endLine": 69,
+        "endChar": 57
+      },
+      "revId": "4c3cfc2c4323c35239167ec4678a886ed049da41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e98e8a7b_1c477891",
+        "filename": "NetlinkManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1066743
+      },
+      "writtenOn": "2017-07-11T22:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318cf56a_1cff2888",
       "range": {
         "startLine": 69,
         "startChar": 43,
