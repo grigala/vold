@@ -22,6 +22,30 @@
       "revId": "c865adaa3b502a37670f131a68b716323860e942",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1de83e1_49c112b5",
+        "filename": "NetlinkManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1066743
+      },
+      "writtenOn": "2017-07-12T15:03:29Z",
+      "side": 1,
+      "message": "rmem_max is configurable through sysctl, so I\u0027d rather not assume the value and keep SO_RCVBUFFORCE for maximum compatibility.",
+      "parentUuid": "224014d1_ebc714e9",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "c865adaa3b502a37670f131a68b716323860e942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
