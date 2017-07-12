@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "224014d1_ebc714e9",
+        "filename": "NetlinkManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1067793
+      },
+      "writtenOn": "2017-07-12T05:37:43Z",
+      "side": 1,
+      "message": "(I was more curious why SO_RCVBUFFORCE was needed at all because we\u0027re not setting a value that would require it.\nrmem_max is 128k and we\u0027re setting 64k.)",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "c865adaa3b502a37670f131a68b716323860e942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
