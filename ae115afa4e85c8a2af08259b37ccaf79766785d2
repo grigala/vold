@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a89fc86_57d6821c",
+        "filename": "cryptfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2017-07-16T17:37:52Z",
+      "side": 1,
+      "message": "this check is always false",
+      "range": {
+        "startLine": 2031,
+        "startChar": 46,
+        "endLine": 2031,
+        "endChar": 52
+      },
+      "revId": "ae115afa4e85c8a2af08259b37ccaf79766785d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
