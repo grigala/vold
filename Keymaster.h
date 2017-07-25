@@ -64,7 +64,8 @@ class KeymasterOperation {
         : mDevice{d}, mOpHandle{h} {}
     std::shared_ptr<IKeymasterDevice> mDevice;
     keymaster_operation_handle_t mOpHandle;
-    DISALLOW_COPY_AND_ASSIGN(KeymasterOperation);
+    KeymasterOperation(const KeymasterOperation&) = delete;
+    KeymasterOperation & operator=(const KeymasterOperation&) = delete;
     friend class Keymaster;
 };
 
@@ -88,7 +89,8 @@ class Keymaster {
 
   private:
     std::shared_ptr<IKeymasterDevice> mDevice;
-    DISALLOW_COPY_AND_ASSIGN(Keymaster);
+    Keymaster(const Keymaster&) = delete;
+    Keymaster & operator=(const Keymaster&) = delete;
 };
 
 template <keymaster_tag_t Tag>
