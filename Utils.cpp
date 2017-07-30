@@ -119,33 +119,52 @@ status_t PrepareDir(const std::string& path, mode_t mode, uid_t uid, gid_t gid) 
     }
 }
 
+static status_t TryUnmountWithSync(const char *path)
+{
+    status_t err = OK;
+
+    while(umount2(path, UMOUNT_NOFOLLOW) &&
+        errno != EINVAL && errno != ENOENT) {
+        // when failed to unmount twice
+        if (err != OK)
+            break;
+
+        err = EBUSY;
+
+        // some stackable fs doesn't hand down sync_fs()
+        // so use sync() instead.
+        sync();
+
+        msleep(50);
+    }
+    return err;
+}
+
 status_t ForceUnmount(const std::string& path) {
     const char* cpath = path.c_str();
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
+    if (TryUnmountWithSync(cpath) == OK) {
         return OK;
     }
     // Apps might still be handling eject request, so wait before
     // we start sending signals
-    sleep(5);
+    sleep(4);
 
     Process::killProcessesWithOpenFiles(cpath, SIGINT);
-    sleep(5);
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
+    sleep(2);
+    if (TryUnmountWithSync(cpath) == OK) {
         return OK;
     }
 
     Process::killProcessesWithOpenFiles(cpath, SIGTERM);
-    sleep(5);
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
+    sleep(2);
+    if (TryUnmountWithSync(cpath) == OK) {
         return OK;
     }
-
     Process::killProcessesWithOpenFiles(cpath, SIGKILL);
-    sleep(5);
-    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
+    sleep(2);
+    if (TryUnmountWithSync(cpath) == OK) {
         return OK;
     }
-
     return -errno;
 }
 
