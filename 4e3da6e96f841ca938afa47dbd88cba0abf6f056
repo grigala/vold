@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Tom Cherry <tomcherry@google.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Verified+1: Elliott Hughes <enh@google.com>
+Submitted-by: Elliott Hughes <enh@google.com>
+Submitted-at: Wed, 02 Aug 2017 17:12:19 +0000
+Reviewed-on: https://android-review.googlesource.com/449678
+Project: platform/system/vold
+Branch: refs/heads/master
