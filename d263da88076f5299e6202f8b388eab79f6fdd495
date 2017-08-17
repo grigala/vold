@@ -1,0 +1,10 @@
+Verified+1: Keun-young Park <keunyoung@google.com>
+Code-Review+2: Keun-young Park <keunyoung@google.com>
+Code-Review+1: Daniel Rosenberg <drosen@google.com>
+Code-Review+2: Paul Lawrence <paullawrence@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Keun-young Park <keunyoung@google.com>
+Submitted-at: Thu, 17 Aug 2017 22:10:22 +0000
+Reviewed-on: https://android-review.googlesource.com/457377
+Project: platform/system/vold
+Branch: refs/heads/master
