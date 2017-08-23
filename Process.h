@@ -23,12 +23,13 @@ class Process {
 public:
     static int killProcessesWithOpenFiles(const char *path, int signal);
     static int getPid(const char *s);
+    static int handleBusyMount(int dirfd, int pid, const char *rootns, const char *cmdline, const char *mountPoint, int signal);
     static int checkSymLink(int pid, const char *path, const char *name);
     static int checkFileMaps(int pid, const char *path);
     static int checkFileMaps(int pid, const char *path, char *openFilename, size_t max);
     static int checkFileDescriptorSymLinks(int pid, const char *mountPoint);
     static int checkFileDescriptorSymLinks(int pid, const char *mountPoint, char *openFilename, size_t max);
-    static void getProcessName(int pid, char *buffer, size_t max);
+    static void getProcessName(int pid, std::string& out_name);
 private:
     static int readSymLink(const char *path, char *link, size_t max);
     static int pathMatchesMountPoint(const char *path, const char *mountPoint);
