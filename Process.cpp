@@ -28,9 +28,21 @@
 #include <signal.h>
 
 #define LOG_TAG "ProcessKiller"
+
+#include <android-base/file.h>
+#include <android-base/stringprintf.h>
+#include <android-base/logging.h>
 #include <cutils/log.h>
 
+#include <vector>
+#include <android-base/strings.h>
+#include <sys/mount.h>
+#include <sys/wait.h>
+
 #include "Process.h"
+
+using android::base::ReadFileToString;
+using android::base::StringPrintf;
 
 int Process::readSymLink(const char *path, char *link, size_t max) {
     struct stat s;
@@ -40,10 +52,10 @@ int Process::readSymLink(const char *path, char *link, size_t max) {
         return 0;
     if ((s.st_mode & S_IFMT) != S_IFLNK)
         return 0;
-   
-    // we have a symlink    
+
+    // we have a symlink
     length = readlink(path, link, max- 1);
-    if (length <= 0) 
+    if (length <= 0)
         return 0;
     link[length] = 0;
     return 1;
@@ -63,16 +75,9 @@ int Process::pathMatchesMountPoint(const char* path, const char* mountPoint) {
     return 0;
 }
 
-void Process::getProcessName(int pid, char *buffer, size_t max) {
-    int fd;
-    snprintf(buffer, max, "/proc/%d/cmdline", pid);
-    fd = open(buffer, O_RDONLY | O_CLOEXEC);
-    if (fd < 0) {
-        strcpy(buffer, "???");
-    } else {
-        int length = read(fd, buffer, max - 1);
-        buffer[length] = 0;
-        close(fd);
+void Process::getProcessName(int pid, std::string& out_name) {
+    if (!ReadFileToString(StringPrintf("/proc/%d/cmdline", pid), &out_name)) {
+        out_name = "???";
     }
 }
 
@@ -103,7 +108,7 @@ int Process::checkFileDescriptorSymLinks(int pid, const char *mountPoint, char *
         
         // append the file name, after truncating to parent directory
         path[parent_length] = 0;
-        strcat(path, de->d_name);
+        strlcat(path, de->d_name, PATH_MAX);
 
         char link[PATH_MAX];
 
@@ -161,6 +166,100 @@ int Process::checkSymLink(int pid, const char *mountPoint, const char *name) {
     return 0;
 }
 
+static int SaneReadLinkAt(int dirfd, const char* path, char* buf, size_t bufsiz) {
+    ssize_t len = readlinkat(dirfd, path, buf, bufsiz);
+    if (len < 0 || len == (ssize_t) bufsiz) {
+        return -1;
+    } else {
+        buf[len] = '\0';
+        return 0;
+    }
+}
+
+int Process::handleBusyMount(int dfd, int pid, const char *rootns,
+	const char *cmdline, const char *mountpoint, int signal) {
+    std::string path = std::to_string(pid) + "/mounts";
+    // The process could end during traversing
+    int fd = openat(dfd, path.c_str(), O_RDONLY);
+    if (fd < 0)
+        return -1;
+
+    // Read & check if the process has the specific mount
+    std::string mounts;
+    int err = !android::base::ReadFdToString(fd, &mounts);
+    close(fd);
+    if (err) {
+        SLOGE("Failed to read /proc/%d/mounts: %s", pid, strerror(errno));
+        return -1;
+    }
+
+    bool skip = true;
+    for(const auto &mnt : android::base::Split(mounts, "\n")) {
+        if (android::base::Split(mnt, " ")[1] == mountpoint) {
+            skip = false;
+            break;
+        }
+    }
+
+    if (skip)
+        return -1;
+
+    path = std::to_string(pid) + "/ns/mnt";
+    // We purposefully leave the namespace open across the fork
+	fd = openat(dfd, path.c_str(), O_RDONLY);
+	if (fd < 0)
+        return -1;
+
+    SLOGD("Process %s (%d) has the mount %s", cmdline, pid, mountpoint);
+
+    pid_t child;
+    if (!(child = fork())) {
+        if (setns(fd, CLONE_NEWNS) != 0)
+            SLOGE("Failed to setns for %d : %s", pid, strerror(errno));
+        else if (umount2(mountpoint, UMOUNT_NOFOLLOW) &&
+            errno != EINVAL && errno != ENOENT)
+            SLOGE("Failed to umount %s for %s (%d) : %s", mountpoint,
+                cmdline, pid, strerror(errno));
+        else {
+            SLOGI("Successfully umount %s for %s (%d)", mountpoint, cmdline, pid);
+            _exit(0);
+        }
+
+        char openfile[PATH_MAX];
+        if (checkFileDescriptorSymLinks(pid, mountpoint, openfile, sizeof(openfile)))
+            SLOGE("Process %s (%d) has open file %s", cmdline, pid, openfile);
+        else if (checkFileMaps(pid, mountpoint, openfile, sizeof(openfile)))
+            SLOGE("Process %s (%d) has open filemap for %s", cmdline, pid, openfile);
+        else if (checkSymLink(pid, mountpoint, "cwd"))
+            SLOGE("Process %s (%d) has cwd within %s", cmdline, pid, mountpoint);
+        else if (checkSymLink(pid, mountpoint, "root"))
+            SLOGE("Process %s (%d) has chroot within %s", cmdline, pid, mountpoint);
+        else if (checkSymLink(pid, mountpoint, "exe"))
+            SLOGE("Process %s (%d) has executable path within %s", cmdline, pid, mountpoint);
+        else do {
+            char ns[PATH_MAX];
+            if (SaneReadLinkAt(dfd, path.c_str(), ns, PATH_MAX) == -1)
+                SLOGW("Failed to read namespace for %s (%d) : %s", cmdline, pid, strerror(errno));
+            else if (strcmp(rootns, ns)) {
+                SLOGE("Process %s (%d) has busy mount %s", cmdline, pid, mountpoint);
+                break;
+            } else
+                SLOGE("Process %s (%d) is skipped due to root namespace", cmdline, pid);
+            _exit(0);
+        } while(0);
+
+        if (signal) {
+             SLOGW("Sending %s to process %d", strsignal(signal), pid);
+             kill(pid, signal);
+        }
+        _exit(1);
+    }
+    close(fd);
+
+    return child;
+}
+
+
 int Process::getPid(const char *s) {
     int result = 0;
     while (*s) {
@@ -181,42 +280,46 @@ int Process::killProcessesWithOpenFiles(const char *path, int signal) {
     int count = 0;
     DIR* dir;
     struct dirent* de;
+    char rootns[PATH_MAX];
+    std::vector<int> childs;
 
     if (!(dir = opendir("/proc"))) {
         SLOGE("opendir failed (%s)", strerror(errno));
         return count;
     }
 
+    // Figure out root namespace to compare against below
+    if (SaneReadLinkAt(dirfd(dir), "1/ns/mnt", rootns, PATH_MAX) == -1) {
+		SLOGE("Failed to readlink root namespace: %s", strerror(errno));
+		closedir(dir);
+        return count;
+    }
+
+    SLOGW("Kill process opening %s", path);
     while ((de = readdir(dir))) {
         int pid = getPid(de->d_name);
-        char name[PATH_MAX];
-
         if (pid == -1)
             continue;
-        getProcessName(pid, name, sizeof(name));
 
-        char openfile[PATH_MAX];
+        std::string name;
+        getProcessName(pid, name);
 
-        if (checkFileDescriptorSymLinks(pid, path, openfile, sizeof(openfile))) {
-            SLOGE("Process %s (%d) has open file %s", name, pid, openfile);
-        } else if (checkFileMaps(pid, path, openfile, sizeof(openfile))) {
-            SLOGE("Process %s (%d) has open filemap for %s", name, pid, openfile);
-        } else if (checkSymLink(pid, path, "cwd")) {
-            SLOGE("Process %s (%d) has cwd within %s", name, pid, path);
-        } else if (checkSymLink(pid, path, "root")) {
-            SLOGE("Process %s (%d) has chroot within %s", name, pid, path);
-        } else if (checkSymLink(pid, path, "exe")) {
-            SLOGE("Process %s (%d) has executable path within %s", name, pid, path);
-        } else {
+        // let's skip all kernel threads since it cannot be killed
+        if (name.empty())
             continue;
-        }
 
-        if (signal != 0) {
-            SLOGW("Sending %s to process %d", strsignal(signal), pid);
-            kill(pid, signal);
-            count++;
-        }
+        int child = handleBusyMount(dirfd(dir), pid, rootns, name.c_str(), path, signal);
+        if (child >= 0)
+            childs.push_back(child);
     }
     closedir(dir);
+
+    for(const auto &child : childs) {
+        int status;
+
+        // Wait until current umount process ends
+        TEMP_FAILURE_RETRY(waitpid(child, &status, 0));
+        count += !!status;
+    }
     return count;
 }
