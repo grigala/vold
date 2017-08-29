@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "487f6500_34a33f97",
+        "filename": "NetlinkManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1066743
+      },
+      "writtenOn": "2017-08-29T16:33:50Z",
+      "side": 1,
+      "message": "aw crap, you\u0027re right, and we had already discovered that in https://android-review.googlesource.com/c/platform/system/netd/+/427340/6/server/NetlinkManager.cpp (where it uses the correct order).\n\nLet me send another review to swap these out.",
+      "parentUuid": "cf29cf47_ff0559f3",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "c865adaa3b502a37670f131a68b716323860e942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "224014d1_ebc714e9",
         "filename": "NetlinkManager.cpp",
         "patchSetId": 3
