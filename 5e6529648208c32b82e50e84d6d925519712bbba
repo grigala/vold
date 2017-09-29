@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f59d65f_3c66c2f9",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2017-09-29T20:32:23Z",
+      "side": 1,
+      "message": "use static_cast. Also add an explanatory comment.",
+      "range": {
+        "startLine": 126,
+        "startChar": 55,
+        "endLine": 126,
+        "endChar": 76
+      },
+      "revId": "5e6529648208c32b82e50e84d6d925519712bbba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
