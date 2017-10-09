@@ -22,6 +22,30 @@
       "revId": "5e6529648208c32b82e50e84d6d925519712bbba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b7b907_fa03c114",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1232835
+      },
+      "writtenOn": "2017-10-09T09:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f59d65f_3c66c2f9",
+      "range": {
+        "startLine": 126,
+        "startChar": 55,
+        "endLine": 126,
+        "endChar": 76
+      },
+      "revId": "5e6529648208c32b82e50e84d6d925519712bbba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
