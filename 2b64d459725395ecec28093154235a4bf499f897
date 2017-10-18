@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa15f58_d915444a",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "This is the logging form used in this file.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d2cb02_46b22958",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "deprecated. _today_ we only use log/log.h for native C code, cutils/log.h can report a deprecation warning, breaking builds if -Werror\n\nReplace SLOG below instead.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d05a92_b9571e41",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "ssize_t is preferred over ptrdiff_t in all cases _except_ direct math on pointer content.\n\nUsually these are the same size, but can differ (for example, for CHERI architectures) but size_t/ssize_t represents the range of differences between two pointers, whereas ptrdiff_t is the size of the pointer plus tags or attributes so it may be directly added to intptr_t.",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f465b7b_21cc0467",
+        "filename": "CommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "This is incorrect logging, use android::base logging in C++ files\n\nLOG_TO(SYSTEM, DEBUG) \u003c\u003c buffer;",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a89218e_6f025d74",
+        "filename": "CryptCommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "nit: android::base::logging included, really whole file should use it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09fd8bc2_65772042",
+        "filename": "CryptCommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "nit: deprecated, either replace with log/log.h or drop completely and use android::base logging",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f54f24b4_14c6b8cf",
+        "filename": "CryptCommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "ssize_t is preferred over ptrdiff_t.",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be8b675a_bba51234",
+        "filename": "CryptCommandListener.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-10-18T21:19:42Z",
+      "side": 1,
+      "message": "nit: This is a C++ file, typically we would switch to android::base logging \u0027LOG_TO(SYSTEM, DEBUG) \u003c\u003c buffer;\u0027, but all other logging in this file is still the legacy C native logging so change required in the context of this CL, but a cleanup should be done.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "2b64d459725395ecec28093154235a4bf499f897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
