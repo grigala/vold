@@ -69,18 +69,21 @@ CommandListener::CommandListener() :
 }
 
 #if DUMP_ARGS
+#include "cutils/log.h"
+
 void CommandListener::dumpArgs(int argc, char **argv, int argObscure) {
     char buffer[4096];
     char *p = buffer;
+    constexpr ptrdiff_t lim = sizeof(buffer)-1;
 
     memset(buffer, 0, sizeof(buffer));
     int i;
     for (i = 0; i < argc; i++) {
-        unsigned int len = strlen(argv[i]) + 1; // Account for space
+        ptrdiff_t len = strlen(argv[i]) + 1; // Account for space
         if (i == argObscure) {
             len += 2; // Account for {}
         }
-        if (((p - buffer) + len) < (sizeof(buffer)-1)) {
+        if (((p - buffer) + len) < lim) {
             if (i == argObscure) {
                 *p++ = '{';
                 *p++ = '}';
