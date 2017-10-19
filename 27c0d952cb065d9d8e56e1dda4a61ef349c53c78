@@ -1,0 +1,9 @@
+Code-Review+2: Jeff Sharkey <jsharkey@google.com>
+Code-Review+2: Jeff Sharkey <jsharkey@android.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Chih-hung Hsieh <chh@google.com>
+Submitted-by: Chih-hung Hsieh <chh@google.com>
+Submitted-at: Thu, 19 Oct 2017 22:33:51 +0000
+Reviewed-on: https://android-review.googlesource.com/516097
+Project: platform/system/vold
+Branch: refs/heads/master
