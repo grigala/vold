@@ -594,6 +594,10 @@ int VolumeManager::remountUid(uid_t uid, const std::string& mode) {
 
     // Poke through all running PIDs look for apps running as UID
     while ((de = readdir(dir))) {
+        if(Process::getPid(de->d_name) == -1) {
+            continue;
+	}
+
         pidFd = -1;
         nsFd = -1;
 
