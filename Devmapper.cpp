@@ -236,7 +236,7 @@ int Devmapper::create(const char *name, const char *loopFile, const char *key,
             "twofish %s 0 %s 0", key, loopFile);
     cryptParams += strlen(cryptParams) + 1;
     cryptParams = (char *) _align(cryptParams, 8);
-    tgt->next = cryptParams - buffer;
+    tgt->next = cryptParams - (char *) tgt;
 
     if (ioctl(fd, DM_TABLE_LOAD, io)) {
         SLOGE("Error loading mapping table (%s)", strerror(errno));
