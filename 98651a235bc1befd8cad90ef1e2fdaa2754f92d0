@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9cc16bb_9e6fec1f",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2017-11-13T23:21:01Z",
+      "side": 1,
+      "message": "Looks like a cherry-pick from internal master?\n\nAlso, is this enabling file-based encryption?  (I think this file is focused on full-disk encryption, and the crypto is provided by dm-crypt.)",
+      "range": {
+        "startLine": 1951,
+        "startChar": 17,
+        "endLine": 1951,
+        "endChar": 29
+      },
+      "revId": "98651a235bc1befd8cad90ef1e2fdaa2754f92d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
