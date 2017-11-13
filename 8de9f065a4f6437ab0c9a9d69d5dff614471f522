@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc110141_b7d8b93e",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2017-11-13T23:22:40Z",
+      "side": 1,
+      "message": "What happens if the underlying kernel doesn\u0027t support it?\n\nFor example, over in fs/Ext4.cpp we guard it using this check:\n\n    if (android::base::GetBoolProperty(\"vold.has_quota\", false)) {",
+      "range": {
+        "startLine": 1952,
+        "startChar": 0,
+        "endLine": 1953,
+        "endChar": 26
+      },
+      "revId": "8de9f065a4f6437ab0c9a9d69d5dff614471f522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
