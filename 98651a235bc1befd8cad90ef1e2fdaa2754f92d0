@@ -22,6 +22,30 @@
       "revId": "98651a235bc1befd8cad90ef1e2fdaa2754f92d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86bf8cb9_4f21a2c8",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2017-11-13T23:29:42Z",
+      "side": 1,
+      "message": "Yes, I cherry-picked this from internal master to avoid conflicts. And, yes, this enables FBE.",
+      "parentUuid": "b9cc16bb_9e6fec1f",
+      "range": {
+        "startLine": 1951,
+        "startChar": 17,
+        "endLine": 1951,
+        "endChar": 29
+      },
+      "revId": "98651a235bc1befd8cad90ef1e2fdaa2754f92d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
