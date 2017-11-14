@@ -22,6 +22,30 @@
       "revId": "8de9f065a4f6437ab0c9a9d69d5dff614471f522",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5548b5a_b5c3e949",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2017-11-14T00:19:01Z",
+      "side": 1,
+      "message": "Old kernel has no problem regarding to this. BTW, AOSP doesn\u0027t have this in Ext4.cpp. I\u0027m not sure whether or not it\u0027d be safe to use this. It looks like requiring backporting work.",
+      "parentUuid": "dc110141_b7d8b93e",
+      "range": {
+        "startLine": 1952,
+        "startChar": 0,
+        "endLine": 1953,
+        "endChar": 26
+      },
+      "revId": "8de9f065a4f6437ab0c9a9d69d5dff614471f522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
