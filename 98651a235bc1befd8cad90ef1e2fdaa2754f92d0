@@ -1,0 +1,10 @@
+Autosubmit+1: Jaegeuk Kim <jaegeuk@google.com>
+Code-Review+1: Jin Qian <jinqian@google.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Jaegeuk Kim <jaegeuk@google.com>
+Submitted-by: Jaegeuk Kim <jaegeuk@google.com>
+Submitted-at: Tue, 14 Nov 2017 01:06:25 +0000
+Reviewed-on: https://android-review.googlesource.com/536316
+Project: platform/system/vold
+Branch: refs/heads/master
