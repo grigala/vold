@@ -242,6 +242,9 @@ static int process_config(VolumeManager *vm, bool* has_adoptable) {
                     || property_get_bool("vold.debug.default_primary", false)) {
                 flags |= android::vold::Disk::Flags::kDefaultPrimary;
             }
+            if (fs_mgr_is_visible(&fstab->recs[i])) {
+                flags |= android::vold::Disk::Flags::kVisible;
+            }
 
             vm->addDiskSource(std::shared_ptr<VolumeManager::DiskSource>(
                     new VolumeManager::DiskSource(sysPattern, nickname, flags)));
