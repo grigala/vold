@@ -23,6 +23,8 @@
 #include "model/Disk.h"
 #include "sehandle.h"
 
+#include "MultiLogger.h"
+
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 #include <android-base/stringprintf.h>
@@ -59,8 +61,12 @@ using android::fs_mgr::ReadDefaultFstab;
 
 int main(int argc, char** argv) {
     atrace_set_tracing_enabled(false);
-    setenv("ANDROID_LOG_TAGS", "*:d", 1);  // Do not submit with verbose logs enabled
-    android::base::InitLogging(argv, android::base::LogdLogger(android::base::SYSTEM));
+    // DO NOT SUBMIT: this change is for debugging purposes only
+    // and enables verbose logs.
+    setenv("ANDROID_LOG_TAGS", "*:v", 1);  // Do not submit with verbose logs enabled
+    android::vold::MultiLogger multi_logger = {android::base::KernelLogger,
+                                               android::base::LogdLogger(android::base::SYSTEM)};
+    android::base::InitLogging(argv, multi_logger);
 
     LOG(INFO) << "Vold 3.0 (the awakening) firing up";
 
