@@ -24,6 +24,8 @@
 #include "cryptfs.h"
 #include "sehandle.h"
 
+#include "MultiLogger.h"
+
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 #include <android-base/stringprintf.h>
@@ -53,7 +55,9 @@ using android::base::StringPrintf;
 int main(int argc, char** argv) {
     atrace_set_tracing_enabled(false);
     setenv("ANDROID_LOG_TAGS", "*:v", 1);
-    android::base::InitLogging(argv, android::base::LogdLogger(android::base::SYSTEM));
+    android::vold::MultiLogger multi_logger = {android::base::KernelLogger,
+                                               android::base::LogdLogger(android::base::SYSTEM)};
+    android::base::InitLogging(argv, multi_logger);
 
     LOG(INFO) << "Vold 3.0 (the awakening) firing up";
 

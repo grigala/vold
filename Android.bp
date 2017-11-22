@@ -148,7 +148,7 @@ cc_binary {
         "vold_default_libs",
     ],
 
-    srcs: ["main.cpp"],
+    srcs: ["main.cpp", "MultiLogger.cpp"],
     static_libs: ["libvold"],
     product_variables: {
         arc: {
