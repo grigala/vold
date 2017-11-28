@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b9106e4_2e7c861a",
+        "filename": "Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2017-11-28T16:50:53Z",
+      "side": 1,
+      "message": "Please call these vars:\n\n  kSysfsMmcMaxMinorsDeprecated\n  kSysfsMmcMaxMinors",
+      "revId": "f55663e35673ff8f23d1c3d825f1276419cd093c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
