@@ -2332,6 +2332,9 @@ int cryptfs_enable_internal(char *howarg, int crypt_type, const char *passwd,
     create_crypto_blk_dev(&crypt_ftr, decrypted_master_key, real_blkdev, crypto_blkdev,
                           CRYPTO_BLOCK_DEVICE);
 
+    /* Destroy the decrypted key in memory when it is not used anymore */
+    memset(decrypted_master_key, 0, sizeof(decrypted_master_key));
+
     /* If we are continuing, check checksums match */
     rc = 0;
     if (previously_encrypted_upto) {
