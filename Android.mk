@@ -93,6 +93,8 @@ ifeq ($(TARGET_USERIMAGES_USE_EXT4), true)
   endif
 endif
 
+ifneq ($(TARGET_BUILD_PDK),)
+
 include $(CLEAR_VARS)
 
 LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
@@ -135,6 +137,8 @@ LOCAL_STATIC_LIBRARIES := $(common_static_libraries)
 LOCAL_REQUIRED_MODULES := $(required_modules)
 
 include $(BUILD_EXECUTABLE)
+
+endif  # $(TARGET_BUILD_PDK)
 
 include $(CLEAR_VARS)
 
