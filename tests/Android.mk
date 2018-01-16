@@ -1,3 +1,5 @@
+ifneq ($(TARGET_BUILD_PDK),)
+
 # Build the unit tests.
 LOCAL_PATH := $(call my-dir)
 
@@ -38,3 +40,5 @@ LOCAL_MODULE := vold_cryptfs_scrypt_hidlization_equivalence_test
 LOCAL_MODULE_TAGS := eng tests
 
 include $(BUILD_NATIVE_TEST)
+
+endif  # $(TARGET_BUILD_PDK)
