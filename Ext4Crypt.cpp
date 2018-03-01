@@ -467,6 +467,10 @@ static bool emulated_lock(const std::string& path) {
 }
 
 static bool emulated_unlock(const std::string& path, mode_t mode) {
+    if (access(path.c_str(), F_OK) != 0) {
+        LOG(INFO) << "Does not exist, not emulating unlock: " << path;
+        return true;
+    }
     if (chmod(path.c_str(), mode) != 0) {
         PLOG(ERROR) << "Failed to chmod " << path;
         // FIXME temporary workaround for b/26713622
