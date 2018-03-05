@@ -266,6 +266,7 @@ status_t Disk::readMetadata() {
         case 0x000003: mLabel = "SanDisk"; break;
         case 0x00001b: mLabel = "Samsung"; break;
         case 0x000028: mLabel = "Lexar"; break;
+        case 0x000041: mLabel = "Kingston"; break;
         case 0x000074: mLabel = "Transcend"; break;
         }
         break;
