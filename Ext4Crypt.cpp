@@ -762,7 +762,7 @@ bool e4crypt_prepare_user_storage(const char* volume_uuid, userid_t user_id, int
 
         if (!prepare_dir(system_ce_path, 0770, AID_SYSTEM, AID_SYSTEM)) return false;
         if (!prepare_dir(misc_ce_path, 01771, AID_SYSTEM, AID_MISC)) return false;
-        if (!prepare_dir(media_ce_path, 0770, AID_MEDIA_RW, AID_MEDIA_RW)) return false;
+        if (!prepare_dir(media_ce_path, 0770, multiuser_get_uid(user_id, AID_MEDIA_RW), multiuser_get_uid(user_id, AID_MEDIA_RW))) return false;
         if (!prepare_dir(user_ce_path, 0771, AID_SYSTEM, AID_SYSTEM)) return false;
 
         // For now, FBE is only supported on internal storage
