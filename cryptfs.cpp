@@ -1969,13 +1969,15 @@ static int cryptfs_enable_wipe(char *crypto_blkdev, off64_t size, int type)
         args[4] = "encrypt";
         args[5] = "-O";
         args[6] = "quota";
-        args[7] = crypto_blkdev;
-        snprintf(size_str, sizeof(size_str), "%" PRId64, size);
-        args[8] = size_str;
-        num_args = 9;
+        args[7] = "-w";
+        args[8] = "512";
+        args[9] = crypto_blkdev;
+        snprintf(size_str, sizeof(size_str), "%" PRId64, size / (4096 / 512));
+        args[10] = size_str;
+        num_args = 11;
         SLOGI("Making empty filesystem with command %s %s %s %s %s %s %s %s %s\n",
               args[0], args[1], args[2], args[3], args[4], args[5],
-              args[6], args[7], args[8]);
+              args[6], args[7], args[8], args[9], args[10]);
     } else {
         SLOGE("cryptfs_enable_wipe(): unknown filesystem type %d\n", type);
         return -1;
