@@ -30,7 +30,7 @@
 
 #define LOG_TAG "Vold"
 
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include <sysutils/SocketClient.h>
 

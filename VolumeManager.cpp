@@ -40,7 +40,7 @@
 #include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
 #include <cutils/fs.h>
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include <selinux/android.h>
 
