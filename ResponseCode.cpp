@@ -20,7 +20,7 @@
 
 #define LOG_TAG "Vold"
 
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include "ResponseCode.h"
 

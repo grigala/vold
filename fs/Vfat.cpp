@@ -39,8 +39,8 @@
 
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
-#include <cutils/log.h>
 #include <cutils/properties.h>
+#include <log/log.h>
 #include <selinux/selinux.h>
 
 #include <logwrap/logwrap.h>

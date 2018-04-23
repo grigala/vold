@@ -21,7 +21,7 @@
 
 #define LOG_TAG "Vold"
 
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include <sysutils/NetlinkEvent.h>
 #include "NetlinkHandler.h"

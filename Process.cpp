@@ -32,7 +32,7 @@
 #include <android-base/file.h>
 #include <android-base/stringprintf.h>
 #include <android-base/logging.h>
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include "Process.h"
 

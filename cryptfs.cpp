@@ -20,6 +20,8 @@
  *
  */
 
+#define LOG_TAG "Cryptfs"
+
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
@@ -47,11 +49,10 @@
 #include <selinux/selinux.h>
 #include "cryptfs.h"
 #include "secontext.h"
-#define LOG_TAG "Cryptfs"
-#include "cutils/log.h"
 #include "cutils/properties.h"
 #include "cutils/android_reboot.h"
 #include "hardware_legacy/power.h"
+#include "log/log.h"
 #include <logwrap/logwrap.h>
 #include "ScryptParameters.h"
 #include "VolumeManager.h"
