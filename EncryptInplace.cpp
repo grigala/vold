@@ -32,7 +32,7 @@
 
 #include "cutils/properties.h"
 #define LOG_TAG "EncryptInplace"
-#include "cutils/log.h"
+#include "log/log.h"
 
 // HORRIBLE HACK, FIXME
 #include "cryptfs.h"

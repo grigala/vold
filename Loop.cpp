@@ -30,7 +30,7 @@
 
 #define LOG_TAG "Vold"
 
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
