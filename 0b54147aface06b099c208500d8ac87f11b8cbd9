@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18eb0111_b2657bf7",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-04-26T19:09:18Z",
+      "side": 1,
+      "message": "This is also a substantive change. I totally support making it, I just don\u0027t want to mix it into the reorder change. Same for every other new header in this file - let\u0027s reorder first, so what\u0027s being changed stands out. Thanks for doing this!",
+      "revId": "0b54147aface06b099c208500d8ac87f11b8cbd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3380dce9_d428af51",
+        "filename": "cryptfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-04-26T19:09:18Z",
+      "side": 1,
+      "message": "Your instinct to separate out the reorders from the substantive changes is a very good one, I think, but it looks like this change still has some substantive changes, like this one.",
+      "revId": "0b54147aface06b099c208500d8ac87f11b8cbd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
