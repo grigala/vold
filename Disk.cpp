@@ -73,6 +73,7 @@ static const unsigned int kMajorBlockScsiP = 135;
 static const unsigned int kMajorBlockMmc = 179;
 static const unsigned int kMajorBlockExperimentalMin = 240;
 static const unsigned int kMajorBlockExperimentalMax = 254;
+static const unsigned int kMajorBlockNvme = 259;
 
 static const char* kGptBasicData = "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7";
 static const char* kGptAndroidMeta = "19A710A2-B3CA-11E4-B026-10604B889DCF";
@@ -268,6 +269,16 @@ status_t Disk::readMetadata() {
         case 0x000028: mLabel = "Lexar"; break;
         case 0x000074: mLabel = "Transcend"; break;
         }
+        break;
+    }
+    case kMajorBlockNvme: {
+        std::string path(mSysPath + "/device/model");
+        std::string tmp;
+        if (!ReadFileToString(path, &tmp)) {
+            PLOG(WARNING) << "Failed to read vendor from " << path;
+            return -errno;
+        }
+        mLabel = tmp;
         break;
     }
     default: {
@@ -573,6 +584,9 @@ int Disk::getMaxMinors() {
             return -errno;
         }
         return atoi(tmp.c_str());
+    }
+    case kMajorBlockNvme: {
+        return 64;
     }
     default: {
         if (isVirtioBlkDevice(majorId)) {
