@@ -114,6 +114,7 @@ private:
     void destroyAllVolumes();
 
     int getMaxMinors();
+    bool isNvmeBlkDevice(unsigned int major);
 
     DISALLOW_COPY_AND_ASSIGN(Disk);
 };
