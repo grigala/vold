@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fcff3ad9_ab394740",
+        "filename": "Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-14T18:57:16Z",
+      "side": 1,
+      "message": "Looking closer at kernel docs, this isn\u0027t a real major dedicated to NVME:\n\n\"259 block\tBlock Extended Major\"\n\nSo we can\u0027t call it NVME here, since it could be claimed by another block type, at least from my reading?\n\nWe need a way to identify what kind of block device we\u0027re dealing with.  For example, we had to hack some stuff into place for the emulator to get it\u0027s virtio block device recognized, and we might need to cook up some similar magic to detect NVME devices.  :/\n\nEither way, this isn\u0027t as straightforward as I originally anticipated.  :(",
+      "revId": "113e33d1e933133b55418820e9dbd5f6ca5128dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d08c8476_44360c2c",
         "filename": "Disk.cpp",
         "patchSetId": 1
