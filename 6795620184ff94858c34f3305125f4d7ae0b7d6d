@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fec74991_906b043b",
+        "filename": "Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-14T23:09:12Z",
+      "side": 1,
+      "message": "Does it need to be visible outside this file?  I\u0027d recommend making it static like above method.",
+      "revId": "6795620184ff94858c34f3305125f4d7ae0b7d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651ff5f7_6fabaa0f",
+        "filename": "Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-14T23:09:12Z",
+      "side": 1,
+      "message": "Please use std::string methods to be safer; maybe you\u0027re looking for this:\n\nhttp://en.cppreference.com/w/cpp/string/basic_string/find",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "6795620184ff94858c34f3305125f4d7ae0b7d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
