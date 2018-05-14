@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08c8476_44360c2c",
+        "filename": "Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-14T17:57:11Z",
+      "side": 1,
+      "message": "What\u0027s a typical example of this value?  Since this label is blended into the UI, we\u0027re aiming for something nice and short, like \"Samsung\".\n\nSpecifically, we\u0027re trying to avoid long confusing names like \"Samsung SSD 960 EVO NVMe M.2 500GB\".",
+      "revId": "113e33d1e933133b55418820e9dbd5f6ca5128dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9afc272e_bbbe2b95",
+        "filename": "Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-14T17:57:11Z",
+      "side": 1,
+      "message": "Where does this value come from?  Please document all magic numbers.  :)",
+      "range": {
+        "startLine": 589,
+        "startChar": 7,
+        "endLine": 589,
+        "endChar": 18
+      },
+      "revId": "113e33d1e933133b55418820e9dbd5f6ca5128dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
