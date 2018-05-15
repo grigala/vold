@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b213e55_4f75b72b",
+        "filename": "Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-15T17:29:03Z",
+      "side": 1,
+      "message": "Sorry to be pedantic here, but can you mirror the level of detail given for the virtio device above?  Mention the exact kernel file and #define where the maximum partitions are coming from.\n\nAlso, the comment is misleading, since MBR really only supports 4 primary partitions.  Are you positive that \"128\" is an sgdisk-specific limitation?",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 66
+      },
+      "revId": "d554b5e704cf6b0922678405c99fc88de2506a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
