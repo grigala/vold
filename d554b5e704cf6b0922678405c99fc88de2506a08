@@ -22,6 +22,30 @@
       "revId": "d554b5e704cf6b0922678405c99fc88de2506a08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f93b5e_c91411fe",
+        "filename": "Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000414
+      },
+      "writtenOn": "2018-05-15T19:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b213e55_4f75b72b",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 66
+      },
+      "revId": "d554b5e704cf6b0922678405c99fc88de2506a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
