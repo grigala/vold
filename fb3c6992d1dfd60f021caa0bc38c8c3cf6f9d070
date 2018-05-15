@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f818f7e6_d9fda024",
+        "filename": "Disk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-05-15T16:07:51Z",
+      "side": 1,
+      "message": "Add more details here; mention the kernel driver attempts \u003c\u003c 20, but we limit it locally.",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 51
+      },
+      "revId": "fb3c6992d1dfd60f021caa0bc38c8c3cf6f9d070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
