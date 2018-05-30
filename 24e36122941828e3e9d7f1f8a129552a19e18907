@@ -22,6 +22,30 @@
       "revId": "24e36122941828e3e9d7f1f8a129552a19e18907",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0339a8e1_1c5f07c9",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1066743
+      },
+      "writtenOn": "2018-05-30T23:36:46Z",
+      "side": 1,
+      "message": "derp. it was.",
+      "parentUuid": "cb94fac0_d91abb29",
+      "range": {
+        "startLine": 1454,
+        "startChar": 17,
+        "endLine": 1454,
+        "endChar": 20
+      },
+      "revId": "24e36122941828e3e9d7f1f8a129552a19e18907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
