@@ -118,9 +118,9 @@ status_t Check(const std::string& source) {
             errno = EIO;
             return -1;
         }
-    } while (0);
+    } while (1);
 
-    return 0;
+    //return 0;
 }
 
 status_t Mount(const std::string& source, const std::string& target, bool ro,
