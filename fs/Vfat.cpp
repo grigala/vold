@@ -39,6 +39,7 @@
 
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
+#include <android-base/unique_fd.h>
 #include <cutils/log.h>
 #include <cutils/properties.h>
 #include <selinux/selinux.h>
@@ -50,6 +51,7 @@
 #include "VoldUtil.h"
 
 using android::base::StringPrintf;
+using android::base::unique_fd;
 
 namespace android {
 namespace vold {
@@ -176,9 +178,20 @@ status_t Format(const std::string& source, unsigned long numSectors) {
     cmd.push_back("32");
     cmd.push_back("-O");
     cmd.push_back("android");
-    cmd.push_back("-c");
-    cmd.push_back("64");
     cmd.push_back("-A");
+
+    // Ideally we want 64 sectors-per-cluster, but we're willing to let the
+    // tool calculate a valid value when the partition is too small.
+    unique_fd fd(open(source.c_str(), O_RDONLY | O_CLOEXEC));
+    if (fd.get() != -1) {
+        uint64_t size;
+        if (!ioctl(fd.get(), BLKGETSIZE64, &size)) {
+            if (size / 512 / 64 >= 65525) {
+                cmd.push_back("-c");
+                cmd.push_back("64");
+            }
+        }
+    }
 
     if (numSectors) {
         cmd.push_back("-s");
