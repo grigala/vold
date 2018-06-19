@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a92eb3dd_054261bd",
+        "filename": "fs/Vfat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-06-19T21:36:39Z",
+      "side": 0,
+      "message": "Confirmed this\u0027ll pick FAT16 for smaller devices, and gracefully upgrade to FAT32 when the device is large enough.  :)  Below outputs for 512MB, 2GB, and 34GB:\n\n     15475            newfs_msdos  I  /system/bin/newfs_msdos: warning, /dev/block/vold/public:7,1 is not a character device\n     15475            newfs_msdos  I  /system/bin/newfs_msdos: ioctl(HDIO_GETGEO) failed, but will use sane values: Not a typewriter\n     15475            newfs_msdos  I  /dev/block/vold/public:7,1: 1045920 sectors in 32685 FAT16 clusters (16384 bytes/cluster)\n     15475            newfs_msdos  I  BytesPerSec\u003d512 SecPerClust\u003d32 ResSectors\u003d32 FATs\u003d2 RootDirEnts\u003d512 Media\u003d0xf0 FATsecs\u003d128 SecPerTrack\u003d63 Heads\u003d64 HiddenSecs\u003d0 HugeSectors\u003d1046495\n\n     11545            newfs_msdos  I  /system/bin/newfs_msdos: warning, /dev/block/vold/public:7,1 is not a character device\n     11545            newfs_msdos  I  /system/bin/newfs_msdos: ioctl(HDIO_GETGEO) failed, but will use sane values: Not a typewriter\n     11545            newfs_msdos  I  /dev/block/vold/public:7,1: 6310848 sectors in 98607 FAT32 clusters (32768 bytes/cluster)\n     11545            newfs_msdos  I  BytesPerSec\u003d512 SecPerClust\u003d64 ResSectors\u003d58 FATs\u003d2 Media\u003d0xf0 SecPerTrack\u003d63 Heads\u003d64 HiddenSecs\u003d0 HugeSectors\u003d6314047 FATsecs\u003d771 RootCluster\u003d2 FSInfo\u003d1 Backup\u003d2\n\n     15126            newfs_msdos  I  /system/bin/newfs_msdos: warning, /dev/block/vold/public:7,1 is not a character device\n     15126            newfs_msdos  I  /system/bin/newfs_msdos: ioctl(HDIO_GETGEO) failed, but will use sane values: Not a typewriter\n     15126            newfs_msdos  I  /dev/block/vold/public:7,1: 71266176 sectors in 1113534 FAT32 clusters (32768 bytes/cluster)\n     15126            newfs_msdos  I  BytesPerSec\u003d512 SecPerClust\u003d64 ResSectors\u003d68 FATs\u003d2 Media\u003d0xf0 SecPerTrack\u003d63 Heads\u003d64 HiddenSecs\u003d0 HugeSectors\u003d71301087 FATsecs\u003d8702 RootCluster\u003d2 FSInfo\u003d1 Backup\u003d2",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "142702dc82d1a6dd8d34c044e759a99ef89ab2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
