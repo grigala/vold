@@ -22,6 +22,23 @@
       "revId": "142702dc82d1a6dd8d34c044e759a99ef89ab2de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c7e5e8_eceea5f8",
+        "filename": "fs/Vfat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2018-06-19T22:27:49Z",
+      "side": 0,
+      "message": "Should we keep -c 64 (so that we would use 32KiB blocks?)",
+      "revId": "142702dc82d1a6dd8d34c044e759a99ef89ab2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
