@@ -39,6 +39,24 @@
       "revId": "142702dc82d1a6dd8d34c044e759a99ef89ab2de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a24a93_7f4c9bb9",
+        "filename": "fs/Vfat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-06-20T15:53:37Z",
+      "side": 0,
+      "message": "Answered in separate thread; per the output above, we do end up using 64-sectors-per-cluster once the device is large enough.",
+      "parentUuid": "16c7e5e8_eceea5f8",
+      "revId": "142702dc82d1a6dd8d34c044e759a99ef89ab2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
