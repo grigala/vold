@@ -226,7 +226,14 @@ status_t VolumeBase::unmount() {
     mVolumes.clear();
 
     status_t res = doUnmount();
-    setState(State::kUnmounted);
+
+    if (!res) {
+        setState(State::kUnmounted);
+    } else {
+        LOG(ERROR) << res << "unmount failed, change state to mounted";
+        setState(State::kMounted);
+    }
+
     return res;
 }
 

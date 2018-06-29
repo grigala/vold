@@ -198,18 +198,28 @@ status_t PublicVolume::doMount() {
 }
 
 status_t PublicVolume::doUnmount() {
+    int res;
+
     // Unmount the storage before we kill the FUSE process. If we kill
     // the FUSE process first, most file system operations will return
     // ENOTCONN until the unmount completes. This is an exotic and unusual
     // error code and might cause broken behaviour in applications.
     KillProcessesUsingPath(getPath());
 
-    ForceUnmount(kAsecPath);
+    res = ForceUnmount(kAsecPath);
+    if (res < 0) return res;
 
-    ForceUnmount(mFuseDefault);
-    ForceUnmount(mFuseRead);
-    ForceUnmount(mFuseWrite);
-    ForceUnmount(mRawPath);
+    res = ForceUnmount(mFuseDefault);
+    if (res < 0) return res;
+
+    res = ForceUnmount(mFuseRead);
+    if (res < 0) return res;
+
+    res = ForceUnmount(mFuseWrite);
+    if (res < 0) return res;
+
+    res = ForceUnmount(mRawPath);
+    if (res < 0) return res;
 
     rmdir(mFuseDefault.c_str());
     rmdir(mFuseRead.c_str());
