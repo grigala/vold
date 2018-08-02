@@ -126,9 +126,9 @@ status_t EmulatedVolume::doUnmount() {
     // ENOTCONN until the unmount completes. This is an exotic and unusual
     // error code and might cause broken behaviour in applications.
     KillProcessesUsingPath(getPath());
-    ForceUnmount(mFuseDefault);
-    ForceUnmount(mFuseRead);
-    ForceUnmount(mFuseWrite);
+    ForceUnmount(mFuseDefault, getPath());
+    ForceUnmount(mFuseRead, getPath());
+    ForceUnmount(mFuseWrite, getPath());
 
     rmdir(mFuseDefault.c_str());
     rmdir(mFuseRead.c_str());
