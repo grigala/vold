@@ -226,9 +226,10 @@ status_t PublicVolume::doUnmount() {
 
     ForceUnmount(kAsecPath);
 
-    ForceUnmount(mFuseDefault);
-    ForceUnmount(mFuseRead);
-    ForceUnmount(mFuseWrite);
+    ForceUnmount(mFuseDefault, getPath());
+    ForceUnmount(mFuseRead, getPath());
+    ForceUnmount(mFuseWrite, getPath());
+
     ForceUnmount(mRawPath);
 
     if (mFusePid > 0) {
