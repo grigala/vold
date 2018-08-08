@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d277af1_8f4d1a3f",
+        "filename": "Utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-08-08T23:16:02Z",
+      "side": 1,
+      "message": "AIUI non-const ref params are frowned upon in Android - if you want to modify a param, take a pointer.",
+      "revId": "a7bd9e022a1bf20d93ce86c71ad76b86ebbdb555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94100089_e2ee12ef",
+        "filename": "Utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-08-08T23:16:02Z",
+      "side": 1,
+      "message": "As above, also sectors these days are 4096 bits, so this needs a different name; GetBlockDev512Sectors or something?",
+      "revId": "a7bd9e022a1bf20d93ce86c71ad76b86ebbdb555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
