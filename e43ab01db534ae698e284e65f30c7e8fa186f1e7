@@ -16,6 +16,24 @@
       "revId": "e43ab01db534ae698e284e65f30c7e8fa186f1e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e1b037d_b109f674",
+        "filename": "vold.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-08-09T16:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0493141b_2a0a672b",
+      "revId": "e43ab01db534ae698e284e65f30c7e8fa186f1e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
