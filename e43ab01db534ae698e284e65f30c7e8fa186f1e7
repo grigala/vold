@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0493141b_2a0a672b",
+        "filename": "vold.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-08-09T16:38:06Z",
+      "side": 1,
+      "message": "Why are you changing the GID name?  It needs to remain \"reserved_disk\", since that\u0027s the group name defined over in android_filesystem_config.h",
+      "revId": "e43ab01db534ae698e284e65f30c7e8fa186f1e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
