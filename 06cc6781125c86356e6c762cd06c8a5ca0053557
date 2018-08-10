@@ -16,6 +16,24 @@
       "revId": "06cc6781125c86356e6c762cd06c8a5ca0053557",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437d575d_f2606164",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-10T21:46:37Z",
+      "side": 1,
+      "message": "Ack; I can add a timeout here if HAL takes too long to execute. One more question here: when vold continues its execution, should it explicitly tell the HAL to stop the garbage collection? Or just leave it there until it finishes in the background?\n\nCan this execution be in the background completely, and HAL just immediately returns?",
+      "parentUuid": "b0b9e786_e5a01ae6",
+      "revId": "06cc6781125c86356e6c762cd06c8a5ca0053557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
