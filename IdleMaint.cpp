@@ -23,11 +23,12 @@
 
 #include <android-base/chrono_utils.h>
 #include <android-base/file.h>
-#include <android-base/stringprintf.h>
 #include <android-base/logging.h>
+#include <android-base/stringprintf.h>
+#include <android/hardware/health/filesystem/1.0/IFileSystem.h>
 #include <fs_mgr.h>
-#include <private/android_filesystem_config.h>
 #include <hardware_legacy/power.h>
+#include <private/android_filesystem_config.h>
 
 #include <dirent.h>
 #include <sys/mount.h>
@@ -42,6 +43,8 @@ using android::base::Realpath;
 using android::base::StringPrintf;
 using android::base::Timer;
 using android::base::WriteStringToFile;
+using android::hardware::health::filesystem::V1_0::IFileSystem;
+using android::hardware::health::filesystem::V1_0::Result;
 
 namespace android {
 namespace vold {
@@ -255,7 +258,7 @@ static int stopGc(const std::list<std::string>& paths) {
     return android::OK;
 }
 
-static void runDevGc(void) {
+static void runDevGcFstab(void) {
     std::unique_ptr<fstab, decltype(&fs_mgr_free_fstab)> fstab(fs_mgr_read_fstab_default(),
                                                                fs_mgr_free_fstab);
     struct fstab_rec *rec = NULL;
@@ -305,6 +308,31 @@ static void runDevGc(void) {
         PLOG(WARNING) << "Stop Dev GC failed on " << path;
     }
     return;
+}
+
+static void runDevGcOnHal(sp<IFileSystem> service) {
+    LOG(DEBUG) << "Start Dev GC on HAL";
+    auto ret = service->garbageCollect();
+    if (!ret.isOk()) {
+        LOG(WARNING) << "Cannot call garbageCollect on HAL: " << ret.description();
+        return;
+    }
+    Result result = ret;
+    if (result != Result::SUCCESS) {
+        LOG(WARNING) << "Error when calling garbageCollect on HAL: " << toString(result);
+        return;
+    }
+    LOG(DEBUG) << "Stop Dev GC on HAL";
+}
+
+static void runDevGc(void) {
+    auto service = IFileSystem::getService();
+    if (service != nullptr) {
+        runDevGcOnHal(service);
+    } else {
+        // fallback to legacy code path
+        runDevGcFstab();
+    }
 }
 
 int RunIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) {
