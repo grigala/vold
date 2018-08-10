@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0b9e786_e5a01ae6",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-08-10T21:21:45Z",
+      "side": 1,
+      "message": "What is the contract of this HAL?  We need to ensure that we can cancel the request if it\u0027s takes too long, since our idle maintenance service up in the OS runs for ~10 minutes, and that time is subject to change.",
+      "revId": "06cc6781125c86356e6c762cd06c8a5ca0053557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
