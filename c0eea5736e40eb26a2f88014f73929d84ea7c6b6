@@ -1,0 +1,10 @@
+Verified+1: Jaegeuk Kim <jaegeuk@google.com>
+Code-Review+1: Jaegeuk Kim <jaegeuk@google.com>
+Code-Review+2: Jeff Sharkey <jsharkey@android.com>
+Autosubmit+1: Jaegeuk Kim <jaegeuk@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 13 Aug 2018 20:54:11 +0000
+Reviewed-on: https://android-review.googlesource.com/727349
+Project: platform/system/vold
+Branch: refs/heads/master
