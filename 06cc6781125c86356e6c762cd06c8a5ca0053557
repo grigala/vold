@@ -34,6 +34,24 @@
       "revId": "06cc6781125c86356e6c762cd06c8a5ca0053557",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "449c7fff_75838873",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-15T21:57:16Z",
+      "side": 1,
+      "message": "I have updated the interface of the HAL. Right now, the contract is that all garbageCollect() calls must return immediately. vold controls the timeout.\n\nPlease see new patchset.",
+      "parentUuid": "437d575d_f2606164",
+      "revId": "06cc6781125c86356e6c762cd06c8a5ca0053557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
