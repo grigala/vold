@@ -46,6 +46,30 @@
       "revId": "a3e4119787fcee0f9f723021f83dbb1d1321b275",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69729679_01675fcd",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1226510
+      },
+      "writtenOn": "2018-08-16T13:15:28Z",
+      "side": 1,
+      "message": "It is GiB. The specification states that this applies to sizes 32896 * 1024 * 1024 bytes. The comment has been updated to indicate the approximate size (\u003e~32GiB) and the actual size check was updated to follow the specification.",
+      "parentUuid": "d452b5f5_73f6c7eb",
+      "range": {
+        "startLine": 263,
+        "startChar": 19,
+        "endLine": 263,
+        "endChar": 45
+      },
+      "revId": "a3e4119787fcee0f9f723021f83dbb1d1321b275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
