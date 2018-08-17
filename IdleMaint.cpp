@@ -97,8 +97,7 @@ static void addFromVolumeManager(std::list<std::string>* paths,
 }
 
 static void addFromFstab(std::list<std::string>* paths, PathTypes path_type) {
-    std::unique_ptr<fstab, decltype(&fs_mgr_free_fstab)> fstab(fs_mgr_read_fstab_default(),
-                                                               fs_mgr_free_fstab);
+    std::unique_ptr<fstab> fstab(fs_mgr_read_fstab_default());
     struct fstab_rec *prev_rec = NULL;
 
     for (int i = 0; i < fstab->num_entries; i++) {
@@ -256,8 +255,7 @@ static int stopGc(const std::list<std::string>& paths) {
 }
 
 static void runDevGc(void) {
-    std::unique_ptr<fstab, decltype(&fs_mgr_free_fstab)> fstab(fs_mgr_read_fstab_default(),
-                                                               fs_mgr_free_fstab);
+    std::unique_ptr<fstab> fstab(fs_mgr_read_fstab_default());
     struct fstab_rec *rec = NULL;
 
     for (int i = 0; i < fstab->num_entries; i++) {
