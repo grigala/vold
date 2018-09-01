@@ -22,7 +22,6 @@ cc_defaults {
         "-warnings-as-errors=clang-analyzer-security*,cert-*",
     ],
 }
-
 cc_defaults {
     name: "vold_default_libs",
 
@@ -47,8 +46,7 @@ cc_defaults {
         "libdiskconfig",
         "libext4_utils",
         "libf2fs_sparseblock",
-        "libhardware",
-        "libhardware_legacy",
+        "libpower",
         "libhidlbase",
         "libhwbinder",
         "libkeymaster4support",
