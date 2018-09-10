@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cacc9d57_4a5b6883",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-09-10T17:19:46Z",
+      "side": 0,
+      "message": "Hmm, I\u0027d avoid removing the method, since it\u0027s still used by an internal branch.",
+      "revId": "732def209c157ca1a186ec5b27b05fe1f282ca9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
