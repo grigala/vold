@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2ac89b9_5017425e",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-09-11T15:35:30Z",
+      "side": 1,
+      "message": "I\u0027m not understanding how these help, since we just called KillProcessesUsingPath(getPath()) before all these, so nobody should be left using the paths?",
+      "revId": "7184b491eacde7bf562312f382c66ab78d559e05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
