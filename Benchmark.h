@@ -24,8 +24,7 @@
 namespace android {
 namespace vold {
 
-void Benchmark(const std::string& path,
-        const android::sp<android::os::IVoldTaskListener>& listener);
+void Benchmark(const std::string& path, const android::sp<android::os::IVoldTaskListener>& listener);
 
 }  // namespace vold
 }  // namespace android
