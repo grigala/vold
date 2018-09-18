@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ad52fd1_154f85d6",
+        "filename": "Benchmark.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Hmm, it pushes past the column limit?  Smells broken somehow.",
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc88be19_d491a2ed",
+        "filename": "MoveStorage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "This just looks wrong; I think the linter is drunk.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 8
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e9cba8c_830e74e3",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Terrible to read; NOLINT?",
+      "range": {
+        "startLine": 420,
+        "startChar": 25,
+        "endLine": 474,
+        "endChar": 22
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32abc11_a0906606",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "This is harder to read; any chance we can NOLINT this block?",
+      "range": {
+        "startLine": 159,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bd2514_7b62c2a0",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Noisy to push across all these lines; NOLINT?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9316445_49d791ff",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Harder to read; can we NOLINT?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 18
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9413bd1f_19397d83",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Harder to read; can we NOLINT?",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 84,
+        "endChar": 27
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddaa5d0c_6cac7d78",
+        "filename": "model/ObbVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Hmm, line is too long?",
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5aa6d96_093a6ef9",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Harder to read; can we NOLINT both of these?",
+      "range": {
+        "startLine": 167,
+        "startChar": 37,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9db2464_6576fadc",
+        "filename": "model/VolumeBase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-09-18T20:49:22Z",
+      "side": 1,
+      "message": "Style guide requires {} if it goes onto a new line.",
+      "revId": "1da87c5158d78349219a533b1285738843df19e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
