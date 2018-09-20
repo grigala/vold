@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Jeff Sharkey <jsharkey@google.com>
+Verified+1: Paul Crowley <paulcrowley@google.com>
+Autosubmit+1: Paul Crowley <paulcrowley@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 20 Sep 2018 17:14:33 +0000
+Reviewed-on: https://android-review.googlesource.com/762342
+Project: platform/system/vold
+Branch: refs/heads/master
