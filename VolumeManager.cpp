@@ -410,7 +410,7 @@ int VolumeManager::setPrimary(const std::shared_ptr<android::vold::VolumeBase>& 
     return 0;
 }
 
-static int unmount_tree(const std::string& prefix) {
+int VolumeManager::unmount_tree(const std::string& prefix) {
     FILE* fp = setmntent("/proc/mounts", "r");
     if (fp == NULL) {
         PLOG(ERROR) << "Failed to open /proc/mounts";

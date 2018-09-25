@@ -137,6 +137,8 @@ class VolumeManager {
     void handleDiskChanged(dev_t device);
     void handleDiskRemoved(dev_t device);
 
+    static int unmount_tree(const std::string& prefix);
+
     std::mutex mLock;
     std::mutex mCryptLock;
 
