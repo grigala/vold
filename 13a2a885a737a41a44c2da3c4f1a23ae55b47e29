@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b19d691_1468975b",
+        "filename": "Utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2018-09-27T17:33:08Z",
+      "side": 1,
+      "message": "Oops, missed this detail.",
+      "parentUuid": "b370a03e_51f65fe4",
+      "revId": "13a2a885a737a41a44c2da3c4f1a23ae55b47e29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef7bd9d9_76e73c85",
         "filename": "VolumeManager.cpp",
         "patchSetId": 2
