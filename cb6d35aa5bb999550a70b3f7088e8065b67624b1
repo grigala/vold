@@ -34,6 +34,24 @@
       "revId": "cb6d35aa5bb999550a70b3f7088e8065b67624b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1ac421_c340b3db",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-10-02T21:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0896ff8b_c215c32f",
+      "revId": "cb6d35aa5bb999550a70b3f7088e8065b67624b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
