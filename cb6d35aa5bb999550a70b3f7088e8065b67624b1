@@ -16,6 +16,24 @@
       "revId": "cb6d35aa5bb999550a70b3f7088e8065b67624b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0896ff8b_c215c32f",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-10-02T16:43:26Z",
+      "side": 1,
+      "message": "I want it to unmount it on user builds, but not on userdebug builds because it is the overlayfs backing storage. If it is unmounted, overlayfs adb remount handling gets borken.\n\nFor my own paranoid security reasons I want this to compiled out, rather than checking ro.debuggable at runtime.\n\nI understand that there are reasons to check at runtime instead, I am hoping that the stakeholders will rule on this.",
+      "parentUuid": "b226a4bf_58e8e0f1",
+      "revId": "cb6d35aa5bb999550a70b3f7088e8065b67624b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
