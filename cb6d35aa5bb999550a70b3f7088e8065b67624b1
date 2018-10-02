@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b226a4bf_58e8e0f1",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-10-02T16:32:48Z",
+      "side": 1,
+      "message": "Do we need this check?  This shouldn\u0027t exist except for debuggable devices, but even if it does, unmounting it isn\u0027t going to be a problem.",
+      "revId": "cb6d35aa5bb999550a70b3f7088e8065b67624b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
