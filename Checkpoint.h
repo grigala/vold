@@ -17,26 +17,29 @@
 #ifndef _CHECKPOINT_H
 #define _CHECKPOINT_H
 
+#include <binder/Status.h>
 #include <string>
+
+using android::binder::Status;
 
 namespace android {
 namespace vold {
 
-bool cp_startCheckpoint(int retry);
+Status cp_startCheckpoint(int retry);
 
-bool cp_commitChanges();
+Status cp_commitChanges();
 
-void cp_abortChanges();
+Status cp_abortChanges();
 
 bool cp_needsRollback();
 
 bool cp_needsCheckpoint();
 
-bool cp_prepareCheckpoint();
+Status cp_prepareCheckpoint();
 
-bool cp_restoreCheckpoint(const std::string& mountPoint);
+Status cp_restoreCheckpoint(const std::string& mountPoint);
 
-bool cp_markBootAttempt();
+Status cp_markBootAttempt();
 
 }  // namespace vold
 }  // namespace android
