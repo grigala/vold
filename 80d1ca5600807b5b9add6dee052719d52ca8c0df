@@ -1,0 +1,10 @@
+Verified+1: Paul Lawrence <paullawrence@google.com>
+Verified+1: Daniel Rosenberg <drosen@google.com>
+Autosubmit+1: Paul Lawrence <paullawrence@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Paul Lawrence <paullawrence@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 16 Oct 2018 01:25:32 +0000
+Reviewed-on: https://android-review.googlesource.com/787759
+Project: platform/system/vold
+Branch: refs/heads/master
