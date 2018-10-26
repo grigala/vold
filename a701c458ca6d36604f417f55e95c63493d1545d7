@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f7e835c_9b060eba",
+        "filename": "FsCrypt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2018-10-26T17:00:30Z",
+      "side": 1,
+      "message": "Makes you wonder why we don\u0027t use a namespace here instead of repeating the prefix over and over.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "a701c458ca6d36604f417f55e95c63493d1545d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
