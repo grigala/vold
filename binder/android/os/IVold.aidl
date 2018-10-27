@@ -58,8 +58,9 @@ interface IVold {
     void runIdleMaint(IVoldTaskListener listener);
     void abortIdleMaint(IVoldTaskListener listener);
 
-    FileDescriptor mountAppFuse(int uid, int pid, int mountId);
-    void unmountAppFuse(int uid, int pid, int mountId);
+    FileDescriptor mountAppFuse(int uid, int mountId);
+    void unmountAppFuse(int uid, int mountId);
+    FileDescriptor openAppFuseFile(int uid, int mountId, int fileId, int flags);
 
     void fdeCheckPassword(@utf8InCpp String password);
     void fdeRestart();
