@@ -1076,6 +1076,24 @@ static std::string extra_params_as_string(const std::vector<std::string>& extra_
     return extra_params;
 }
 
+static uint64_t gettime_ns() {
+    timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    return static_cast<uint64_t>(now.tv_sec) * UINT64_C(1000000000) + now.tv_nsec;
+}
+
+static int wait_for_file(const char *filename, int timeout)
+{
+    struct stat info;
+    uint64_t timeout_time_ns = gettime_ns() + timeout * UINT64_C(1000000000);
+    int ret = -1;
+
+    while (gettime_ns() < timeout_time_ns && ((ret = stat(filename, &info)) < 0))
+        usleep(10000);
+
+    return ret;
+}
+
 static int create_crypto_blk_dev(struct crypt_mnt_ftr* crypt_ftr, const unsigned char* master_key,
                                  const char* real_blk_name, char* crypto_blk_name, const char* name,
                                  uint32_t flags) {
@@ -1087,6 +1105,7 @@ static int create_crypto_blk_dev(struct crypt_mnt_ftr* crypt_ftr, const unsigned
     int retval = -1;
     int version[3];
     int load_count;
+    int ret;
     std::vector<std::string> extra_params_vec;
 
     if ((fd = open("/dev/device-mapper", O_RDWR | O_CLOEXEC)) < 0) {
@@ -1135,6 +1154,14 @@ static int create_crypto_blk_dev(struct crypt_mnt_ftr* crypt_ftr, const unsigned
 
     if (ioctl(fd, DM_DEV_SUSPEND, io)) {
         SLOGE("Cannot resume the dm-crypt device\n");
+        goto errout;
+    }
+
+    /* Wait for the dm device to be create, since after this format
+       and read metadata will happen, this requires /dev/block/dm-xx */
+    ret = wait_for_file(crypto_blk_name, 1);
+    if (ret < 0) {
+        SLOGE("End wait dm device with ret=%d,err=%s\n", ret, strerror(errno));
         goto errout;
     }
 
