@@ -134,6 +134,7 @@ cc_library_static {
         arc: {
             exclude_srcs: [
                 "AppFuseUtil.cpp",
+                "model/EmulatedVolume.cpp",
                 "model/ObbVolume.cpp",
             ],
             static_libs: [
