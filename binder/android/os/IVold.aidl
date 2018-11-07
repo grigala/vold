@@ -54,6 +54,11 @@ interface IVold {
                                 int ownerGid);
     void destroyObb(@utf8InCpp String volId);
 
+    binder::Status createStubVolume(const std::string& sourcePath, const std::string& mountPath,
+                                    const std::string& fsType, const std::string& fsUuid,
+                                    const std::string& fsLabel, std::string* _aidl_return);
+    binder::Status destroyStubVolume(const std::string& volId);
+
     void fstrim(int fstrimFlags, IVoldTaskListener listener);
     void runIdleMaint(IVoldTaskListener listener);
     void abortIdleMaint(IVoldTaskListener listener);
