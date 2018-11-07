@@ -1,3 +1,4 @@
+// Test-build
 cc_defaults {
     name: "vold_default_flags",
 
