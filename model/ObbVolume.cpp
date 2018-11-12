@@ -42,7 +42,7 @@ namespace vold {
 ObbVolume::ObbVolume(int id, const std::string& sourcePath, const std::string& sourceKey,
                      gid_t ownerGid)
     : VolumeBase(Type::kObb) {
-    setId(StringPrintf("obb:%d", id));
+    setId(StringPrintf("obb%d", id));
     mSourcePath = sourcePath;
     mSourceKey = sourceKey;
     mOwnerGid = ownerGid;
