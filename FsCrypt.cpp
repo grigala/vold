@@ -174,6 +174,16 @@ static void fixate_user_ce_key(const std::string& directory_path, const std::str
         LOG(DEBUG) << "Renaming " << to_fix << " to " << current_path;
         if (rename(to_fix.c_str(), current_path.c_str()) != 0) {
             PLOG(WARNING) << "Unable to rename " << to_fix << " to " << current_path;
+        } else {
+            int fd = TEMP_FAILURE_RETRY(open(current_path.c_str(), O_RDONLY));
+            if(fd == -1) {
+                LOG(DEBUG) << "Failed to open " << current_path;
+                return;
+            }
+            if(fsync(fd) == -1){
+                LOG(DEBUG) << "Failed to fsync " << current_path;
+            }
+            close(fd);
         }
     }
 }
