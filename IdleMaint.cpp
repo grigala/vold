@@ -57,6 +57,7 @@ namespace vold {
 enum class PathTypes {
     kMountPoint = 1,
     kBlkDevice,
+    kZramDevice,
 };
 
 enum class IdleMaintStats {
@@ -108,6 +109,15 @@ static void addFromFstab(std::list<std::string>* paths, PathTypes path_type) {
 
     for (int i = 0; i < fstab->num_entries; i++) {
         auto fs_type = std::string(fstab->recs[i].fs_type);
+
+        /* Find zram devices */
+        if (path_type == PathTypes::kZramDevice && fs_type == "swap") {
+            std::string blk_device(fstab->recs[i].blk_device);
+            blk_device.erase(0, std::string("/dev/block/").size());
+            paths->push_back(blk_device);
+            continue;
+        }
+
         /* Skip raw partitions */
         if (fs_type == "emmc" || fs_type == "mtd") {
             continue;
@@ -365,6 +375,23 @@ static void runDevGc(void) {
     }
 }
 
+static int FlushColdpages(void) {
+    std::list<std::string> paths;
+    addFromFstab(&paths, PathTypes::kZramDevice);
+
+    for (const auto& path : paths) {
+        std::string sys_path = "/sys/block/" + path;
+        LOG(INFO) << "Flush cold pages started on " << sys_path;
+        if (!WriteStringToFile("idle", sys_path + "/writeback")) {
+            PLOG(WARNING) << "Flush cold pages failed on " << sys_path;
+        }
+        if (!WriteStringToFile("all", sys_path + "/idle")) {
+            PLOG(WARNING) << "Mark cold pages failed on " << sys_path;
+        }
+    }
+    return android::OK;
+}
+
 int RunIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) {
     std::unique_lock<std::mutex> lk(cv_m);
     if (idle_maint_stat != IdleMaintStats::kStopped) {
@@ -401,6 +428,7 @@ int RunIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) {
     if (!gc_aborted) {
         Trim(nullptr);
         runDevGc();
+        FlushColdpages();
     }
 
     if (listener) {
