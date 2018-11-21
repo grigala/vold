@@ -74,20 +74,8 @@ status_t Format(const std::string& source) {
     std::vector<std::string> cmd;
     cmd.push_back(kMkfsPath);
 
-    cmd.push_back("-f");
-    cmd.push_back("-d1");
-
-    if (android::base::GetBoolProperty("vold.has_quota", false)) {
-        cmd.push_back("-O");
-        cmd.push_back("quota");
-    }
-    if (fscrypt_is_native()) {
-        cmd.push_back("-O");
-        cmd.push_back("encrypt");
-    }
-
-    cmd.push_back("-O");
-    cmd.push_back("verity");
+    cmd.push_back("-g");
+    cmd.push_back("android");
 
     cmd.push_back(source);
     return ForkExecvp(cmd);
