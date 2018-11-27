@@ -16,6 +16,24 @@
       "revId": "885b22f7998266cc511d71a0475e2a02f6df7853",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491c447f_e61f3659",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-11-27T22:09:11Z",
+      "side": 1,
+      "message": "Old kernels will do nothing regardless the feature bits are set or not.\nIndeed, I missed one case where 1) kernel supports quota, 2) /data is using quota, 3) sdcard is injected, 4) vold.has_quota is false, 5) user tries to format sdcard. Does this reasonable scenario?",
+      "parentUuid": "79238955_607fdc43",
+      "revId": "885b22f7998266cc511d71a0475e2a02f6df7853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
