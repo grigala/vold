@@ -561,7 +561,11 @@ static int fdeEnableInternal(int32_t passwordType, const std::string& password,
         if (rc == 0) {
             return 0;
         } else if (tries == 0) {
-            KillProcessesWithOpenFiles(DATA_MNT_POINT, SIGKILL);
+            char value[PROPERTY_VALUE_MAX];
+            property_get("vold.encrypt_progress", value, "");
+            if (strcmp(value, "error_not_encrypted")) {
+                KillProcessesWithOpenFiles(DATA_MNT_POINT, SIGKILL);
+            }
         }
     }
 
