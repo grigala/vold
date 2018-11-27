@@ -261,14 +261,15 @@ status_t ReadMetadataUntrusted(const std::string& path, std::string* fsType, std
     return readMetadata(path, fsType, fsUuid, fsLabel, true);
 }
 
-status_t ForkExecvp(const std::vector<std::string>& args) {
-    return ForkExecvp(args, nullptr);
+status_t ForkExecvp(const std::vector<std::string>& args, security_context_t context) {
+    std::vector<std::string> output;
+    return ForkExecvp(args, output, context);
 }
 
-status_t ForkExecvp(const std::vector<std::string>& args, security_context_t context) {
-    std::lock_guard<std::mutex> lock(kSecurityLock);
+status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::string>& output,
+                    security_context_t context) {
     size_t argc = args.size();
-    char** argv = (char**)calloc(argc, sizeof(char*));
+    char** argv = (char**)calloc(argc + 1, sizeof(char*));
     for (size_t i = 0; i < argc; i++) {
         argv[i] = (char*)args[i].c_str();
         if (i == 0) {
@@ -277,72 +278,62 @@ status_t ForkExecvp(const std::vector<std::string>& args, security_context_t con
             LOG(DEBUG) << "    " << args[i];
         }
     }
-
-    if (context) {
-        if (setexeccon(context)) {
-            LOG(ERROR) << "Failed to setexeccon";
-            abort();
-        }
-    }
-    status_t res = android_fork_execvp(argc, argv, NULL, false, true);
-    if (context) {
-        if (setexeccon(nullptr)) {
-            LOG(ERROR) << "Failed to setexeccon";
-            abort();
-        }
-    }
-
-    free(argv);
-    return res;
-}
-
-status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::string>& output) {
-    return ForkExecvp(args, output, nullptr);
-}
-
-status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::string>& output,
-                    security_context_t context) {
-    std::lock_guard<std::mutex> lock(kSecurityLock);
-    std::string cmd;
-    for (size_t i = 0; i < args.size(); i++) {
-        cmd += args[i] + " ";
-        if (i == 0) {
-            LOG(DEBUG) << args[i];
-        } else {
-            LOG(DEBUG) << "    " << args[i];
-        }
-    }
+    argv[argc] = NULL;
     output.clear();
 
-    if (context) {
-        if (setexeccon(context)) {
-            LOG(ERROR) << "Failed to setexeccon";
-            abort();
+    int fd[2];
+    status_t res = -1;
+    pid_t pid = -1;
+
+    if (pipe2(fd, O_CLOEXEC) == 0) {
+        std::lock_guard<std::mutex> lock(kSecurityLock);
+        if (context) {
+            if (setexeccon(context)) {
+                LOG(ERROR) << "Failed to setexeccon";
+                abort();
+            }
         }
-    }
-    FILE* fp = popen(cmd.c_str(), "r");  // NOLINT
-    if (context) {
-        if (setexeccon(nullptr)) {
-            LOG(ERROR) << "Failed to setexeccon";
-            abort();
+
+        pid = vfork(); // NOLINT
+        if (pid == 0) {
+            close(fd[0]);
+            if (fd[1] != STDOUT_FILENO)
+                dup2(fd[1], STDOUT_FILENO);
+            execvp(argv[0], argv);
+            exit(-1);
+        } else if (pid < 0)
+            res = -errno;
+
+        if (context) {
+            if (setexeccon(nullptr)) {
+                LOG(ERROR) << "Failed to setexeccon";
+                abort();
+            }
         }
+    } else
+        res = -errno;
+
+    free(argv);
+
+    if (pid > 0) {
+        close(fd[1]);
+        char line[1024] = {0};
+        while (read(fd[0], line, sizeof(line) - 1)) {
+            LOG(DEBUG) << line;
+            output.push_back(line);
+        }
+        close(fd[0]);
+        int status;
+        if (!waitpid(pid, &status, 0)) {
+            if (WIFEXITED(status))
+                res = WEXITSTATUS(status);
+            else
+                res = -ECHILD;
+        } else
+            res = -errno;
     }
 
-    if (!fp) {
-        PLOG(ERROR) << "Failed to popen " << cmd;
-        return -errno;
-    }
-    char line[1024];
-    while (fgets(line, sizeof(line), fp) != nullptr) {
-        LOG(DEBUG) << line;
-        output.push_back(std::string(line));
-    }
-    if (pclose(fp) != 0) {
-        PLOG(ERROR) << "Failed to pclose " << cmd;
-        return -errno;
-    }
-
-    return OK;
+    return res;
 }
 
 pid_t ForkExecvpAsync(const std::vector<std::string>& args) {
@@ -356,6 +347,7 @@ pid_t ForkExecvpAsync(const std::vector<std::string>& args) {
             LOG(DEBUG) << "    " << args[i];
         }
     }
+    argv[argc] = NULL;
 
     pid_t pid = fork();
     if (pid == 0) {
