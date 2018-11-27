@@ -266,7 +266,6 @@ status_t ForkExecvp(const std::vector<std::string>& args) {
 }
 
 status_t ForkExecvp(const std::vector<std::string>& args, security_context_t context) {
-    std::lock_guard<std::mutex> lock(kSecurityLock);
     size_t argc = args.size();
     char** argv = (char**)calloc(argc, sizeof(char*));
     for (size_t i = 0; i < argc; i++) {
@@ -278,17 +277,42 @@ status_t ForkExecvp(const std::vector<std::string>& args, security_context_t con
         }
     }
 
-    if (context) {
-        if (setexeccon(context)) {
-            LOG(ERROR) << "Failed to setexeccon";
-            abort();
+    int pfd[2];
+    status_t res = -1;
+
+    if (pipe2(pfd, O_CLOEXEC) == 0) {
+        kSecurityLock.lock();
+        if (context) {
+            if (setexeccon(context)) {
+                LOG(ERROR) << "Failed to setexeccon";
+                abort();
+            }
         }
-    }
-    status_t res = android_fork_execvp(argc, argv, NULL, false, true);
-    if (context) {
-        if (setexeccon(nullptr)) {
-            LOG(ERROR) << "Failed to setexeccon";
-            abort();
+
+        pid_t pid = vfork(); // NOLINT
+        if (pid == 0) {
+            close(pfd[0]);
+            dup2(pfd[1], STDOUT_FILENO);
+            execvp(argv[0], argv);
+        }
+
+        if (context) {
+            if (setexeccon(nullptr)) {
+                LOG(ERROR) << "Failed to setexeccon";
+                abort();
+            }
+        }
+
+        kSecurityLock.unlock();
+
+        if (pid > 0) {
+            close(pfd[1]);
+            char line[1024] = {0};
+            while (read(pfd[0], line, sizeof(line) - 1)) {
+                LOG(DEBUG) << line;
+            }
+            close(pfd[0]);
+            waitpid(pid, &res, 0);
         }
     }
 
@@ -302,7 +326,6 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
 
 status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::string>& output,
                     security_context_t context) {
-    std::lock_guard<std::mutex> lock(kSecurityLock);
     std::string cmd;
     for (size_t i = 0; i < args.size(); i++) {
         cmd += args[i] + " ";
@@ -314,6 +337,7 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
     }
     output.clear();
 
+    kSecurityLock.lock();
     if (context) {
         if (setexeccon(context)) {
             LOG(ERROR) << "Failed to setexeccon";
@@ -327,6 +351,7 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
             abort();
         }
     }
+    kSecurityLock.unlock();
 
     if (!fp) {
         PLOG(ERROR) << "Failed to popen " << cmd;
