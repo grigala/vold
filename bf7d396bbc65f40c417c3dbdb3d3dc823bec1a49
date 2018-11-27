@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a1da139_9ab626a2",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2018-11-27T17:37:55Z",
+      "side": 1,
+      "message": "Use scoped locks",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "bf7d396bbc65f40c417c3dbdb3d3dc823bec1a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd63ffe_23acf363",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2018-11-27T17:37:55Z",
+      "side": 1,
+      "message": "the CL message gives me no insight into why you are changing to this approach",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 9
+      },
+      "revId": "bf7d396bbc65f40c417c3dbdb3d3dc823bec1a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
