@@ -34,6 +34,24 @@
       "revId": "885b22f7998266cc511d71a0475e2a02f6df7853",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93195f46_b2604f4a",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-11-28T00:55:03Z",
+      "side": 1,
+      "message": "Let me simply abandon this patch, since it\u0027d be somehow risky to ignore those conditions.",
+      "parentUuid": "491c447f_e61f3659",
+      "revId": "885b22f7998266cc511d71a0475e2a02f6df7853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
