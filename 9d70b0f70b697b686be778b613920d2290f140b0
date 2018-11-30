@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7fd30f0_0aab9b3f",
+        "filename": "Utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1256966
+      },
+      "writtenOn": "2018-11-30T05:50:26Z",
+      "side": 1,
+      "message": "Maybe we should use vfork as much as possible.\nfork will copy the memory of parent process, it will cost some time and would be no meaningful because we call exec after it soon.",
+      "range": {
+        "startLine": 303,
+        "startChar": 8,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "9d70b0f70b697b686be778b613920d2290f140b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1dbc15e_adcda045",
+        "filename": "Utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1256966
+      },
+      "writtenOn": "2018-11-30T05:50:26Z",
+      "side": 1,
+      "message": "waitpid(): on success, returns the process ID of the child whose state has changed; if WNOHANG was specified and one or more child(ren) specified by pid exist, but have not yet changed state, then 0 is returned. On error, -1 is returned.\n\nHere should be:\nif (waitpid(pid, \u0026status, 0) ＝\u003d -1)",
+      "range": {
+        "startLine": 340,
+        "startChar": 8,
+        "endLine": 340,
+        "endChar": 37
+      },
+      "revId": "9d70b0f70b697b686be778b613920d2290f140b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
