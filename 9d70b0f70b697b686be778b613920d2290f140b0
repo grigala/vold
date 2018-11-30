@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3402152_58241db4",
+        "filename": "Utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-11-30T19:50:27Z",
+      "side": 1,
+      "message": "fork() uses copy-on-write, so the overhead is small. vfork() predates copy-on-write and is not recommended these days.\nhttps://dwheeler.com/secure-programs/Secure-Programs-HOWTO/avoid-vfork.html",
+      "parentUuid": "e7fd30f0_0aab9b3f",
+      "range": {
+        "startLine": 303,
+        "startChar": 8,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "9d70b0f70b697b686be778b613920d2290f140b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1dbc15e_adcda045",
         "filename": "Utils.cpp",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-30T05:50:26Z",
       "side": 1,
       "message": "waitpid(): on success, returns the process ID of the child whose state has changed; if WNOHANG was specified and one or more child(ren) specified by pid exist, but have not yet changed state, then 0 is returned. On error, -1 is returned.\n\nHere should be:\nif (waitpid(pid, \u0026status, 0) ＝\u003d -1)",
+      "range": {
+        "startLine": 340,
+        "startChar": 8,
+        "endLine": 340,
+        "endChar": 37
+      },
+      "revId": "9d70b0f70b697b686be778b613920d2290f140b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b79a5b_1913d13e",
+        "filename": "Utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-11-30T19:50:27Z",
+      "side": 1,
+      "message": "Good catch - thanks!",
+      "parentUuid": "e1dbc15e_adcda045",
       "range": {
         "startLine": 340,
         "startChar": 8,
