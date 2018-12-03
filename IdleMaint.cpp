@@ -94,7 +94,12 @@ static void addFromVolumeManager(std::list<std::string>* paths, PathTypes path_t
                 const std::string& fs_type = vol->getFsType();
                 if (fs_type == "f2fs" && (Realpath(vol->getRawDmDevPath(), &gc_path) ||
                                           Realpath(vol->getRawDevPath(), &gc_path))) {
+<<<<<<< HEAD   (e7a9d5 Merge "ARC++ swap for AppFuseUtil")
                     paths->push_back(std::string("/sys/fs/") + fs_type + "/" + Basename(gc_path));
+=======
+                    paths->push_back(std::string("/sys/fs/") + fs_type +
+                                     "/" + Basename(gc_path));
+>>>>>>> BRANCH (e101e8 Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
                 }
             }
         }
@@ -135,11 +140,18 @@ static void addFromFstab(std::list<std::string>* paths, PathTypes path_type) {
         } else if (path_type == PathTypes::kBlkDevice) {
             std::string gc_path;
             if (std::string(fstab->recs[i].fs_type) == "f2fs" &&
+<<<<<<< HEAD   (e7a9d5 Merge "ARC++ swap for AppFuseUtil")
                 Realpath(
                     android::vold::BlockDeviceForPath(std::string(fstab->recs[i].mount_point) + "/"),
                     &gc_path)) {
                 paths->push_back(std::string("/sys/fs/") + fstab->recs[i].fs_type + "/" +
                                  Basename(gc_path));
+=======
+                Realpath(android::vold::BlockDeviceForPath(
+                    std::string(fstab->recs[i].mount_point) + "/"), &gc_path)) {
+                paths->push_back(std::string("/sys/fs/") + fstab->recs[i].fs_type +
+                                 "/" + Basename(gc_path));
+>>>>>>> BRANCH (e101e8 Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
             }
         }
 
