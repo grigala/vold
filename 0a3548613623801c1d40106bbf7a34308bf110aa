@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fce31092_d4536f0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-06T22:35:42Z",
+      "side": 1,
+      "message": "Could you add a Test: line explaining how you test this? I\u0027d like to test it locally too.",
+      "revId": "0a3548613623801c1d40106bbf7a34308bf110aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6c0031_65080f55",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-06T22:35:42Z",
+      "side": 1,
+      "message": "This should also return -errno if it fails.",
+      "revId": "0a3548613623801c1d40106bbf7a34308bf110aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
