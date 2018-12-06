@@ -46,6 +46,30 @@
       "revId": "94c80e3eda14cbee4636348db62165cf4d21e1d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a6a799_e5f94bff",
+        "filename": "Utils.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-06T17:43:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f73fff_b05c9097",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 5
+      },
+      "revId": "94c80e3eda14cbee4636348db62165cf4d21e1d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
