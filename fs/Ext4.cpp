@@ -171,7 +171,7 @@ status_t Format(const std::string& source, unsigned long numSectors, const std::
     cmd.push_back("-M");
     cmd.push_back(target);
 
-    std::string options("has_journal");
+    std::string options("has_journal,verity");
     if (android::base::GetBoolProperty("vold.has_quota", false)) {
         options += ",quota";
     }
