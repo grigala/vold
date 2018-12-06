@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4439d32c_a808dd17",
+        "filename": "Utils.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1256966
+      },
+      "writtenOn": "2018-12-06T03:58:22Z",
+      "side": 1,
+      "message": "We must close fd[0] and fd[1] before return.\nOr we should use unique_ptr or something else to close them automaticly.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 5
+      },
+      "revId": "94c80e3eda14cbee4636348db62165cf4d21e1d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
