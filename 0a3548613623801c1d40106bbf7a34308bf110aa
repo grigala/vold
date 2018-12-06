@@ -33,6 +33,24 @@
       "revId": "0a3548613623801c1d40106bbf7a34308bf110aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9a2ff1_f3750a9b",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-06T22:42:26Z",
+      "side": 1,
+      "message": "Also it\u0027s Android code style to always use braces with \"if\", except for very simple things that fit on the same line as the \"if\".",
+      "parentUuid": "4d6c0031_65080f55",
+      "revId": "0a3548613623801c1d40106bbf7a34308bf110aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
