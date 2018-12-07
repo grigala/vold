@@ -313,7 +313,8 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
         }
         pipe_read.reset();
         dup2(pipe_write.get(), STDOUT_FILENO);
-        pipe_write.reset();
+        int flags = fcntl(STDOUT_FILENO, F_GETFD);
+        fcntl(STDOUT_FILENO, F_SETFD, ~FD_CLOEXEC & flags);
         execvp(argv[0], const_cast<char**>(argv.data()));
         PLOG(ERROR) << "exec in ForkExecvp";
         _exit(EXIT_FAILURE);
