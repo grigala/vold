@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "226b7a63_283572bf",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1256966
+      },
+      "writtenOn": "2018-12-07T01:01:36Z",
+      "side": 1,
+      "message": "android::base::Pipe also create a pipe with O_CLOEXEC too.\nAnd it is needed in parent process for security security reasons.",
+      "range": {
+        "startLine": 301,
+        "startChar": 9,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "e6d7663889aa8308e244da821f579b6a314e8a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d964e85_33632c66",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1256966
+      },
+      "writtenOn": "2018-12-07T01:01:36Z",
+      "side": 1,
+      "message": "Man page of dup2 says it will do nothing when oldfd is equal with newfd.\nAnd pipe_write.reset will close the pipe when pipe_write.get()\u003d\u003dSTDOUT_FILENO.\n\nWe must ensure fds in parent process have a O_CLOEXEC flag and this child process don\u0027t have the flag.\nUnset the O_CLOEXEC flag in the child process by fcntl.",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 27
+      },
+      "revId": "e6d7663889aa8308e244da821f579b6a314e8a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
