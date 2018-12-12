@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c260d6_6343747e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2018-12-12T00:27:43Z",
+      "side": 1,
+      "message": "fde",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a597de5_90bb002e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2018-12-12T00:27:43Z",
+      "side": 1,
+      "message": "\"Using 4096-byte sectors rather than the default of 512 improves dm-crypt performance, especially when the Adiantum encryption mode is used.\"\n\n(The performance improvement isn\u0027t restricted to Adiantum, it\u0027s just greater for it.)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1264da0_c3e7ad42",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2018-12-12T00:27:43Z",
+      "side": 1,
+      "message": "add_sector_size_param() would be slightly more logical.  This is building up the parameters  for dm-crypt, not consuming them.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 12,
+        "endLine": 1047,
+        "endChar": 36
+      },
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cbafe4_40c37c6b",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2018-12-12T00:27:43Z",
+      "side": 1,
+      "message": "I don\u0027t see the point of the UNSET variable.  How about just \n\n   property_get(DM_CRYPT_SECTOR_SIZE, sector_size, \"\");\t\n   if (strlen(sector_size) \u003e 0) {",
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
