@@ -22,6 +22,30 @@
       "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2112352c_291d7ce7",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T01:16:55Z",
+      "side": 1,
+      "message": "Is emplace_back() enough, or do you want me to explicitly add the std::move()?",
+      "parentUuid": "1228a043_5b37b39b",
+      "range": {
+        "startLine": 1054,
+        "startChar": 8,
+        "endLine": 1054,
+        "endChar": 16
+      },
+      "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
