@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eedb56f_9fbae25e",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T01:18:05Z",
+      "side": 1,
+      "message": "I know it\u0027s just used in the one place, but there seem multiple other uses of snprintf() which could be replaced by StringPrintf in a follow-up CL, so this seems appropriate.",
+      "revId": "822119cf40604b25bae75f91f49239d415f838b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
