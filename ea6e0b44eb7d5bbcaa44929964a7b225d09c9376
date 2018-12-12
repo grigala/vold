@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93a9364a_ee141930",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T00:42:22Z",
+      "side": 1,
+      "message": "Ugh.  Thank you for catching this.",
+      "parentUuid": "37c260d6_6343747e",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a597de5_90bb002e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd8f041a_f7d8c09a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T00:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a597de5_90bb002e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
