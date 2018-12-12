@@ -16,6 +16,24 @@
       "revId": "822119cf40604b25bae75f91f49239d415f838b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031252cf_80f786c5",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-12T01:22:39Z",
+      "side": 1,
+      "message": "Cool",
+      "parentUuid": "4eedb56f_9fbae25e",
+      "revId": "822119cf40604b25bae75f91f49239d415f838b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

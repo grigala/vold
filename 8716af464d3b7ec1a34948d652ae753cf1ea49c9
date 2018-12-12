@@ -70,6 +70,30 @@
       "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534dd8b0_9b66275c",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-12T01:22:39Z",
+      "side": 1,
+      "message": "There\u0027s really no need for this code to be efficient, so I wouldn\u0027t change this, but if you\u0027re ever in this situation in a tight loop it\u0027s worth knowing that emplace_back is still copying the string here, while push_back(std::move(string)) will move it.",
+      "parentUuid": "2112352c_291d7ce7",
+      "range": {
+        "startLine": 1054,
+        "startChar": 8,
+        "endLine": 1054,
+        "endChar": 16
+      },
+      "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
