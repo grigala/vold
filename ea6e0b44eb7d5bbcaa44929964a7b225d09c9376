@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "91d288a1_155ad853",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T00:36:44Z",
+      "side": 1,
+      "message": "I originally used \"add\", but didn\u0027t like it because we\u0027re only conditionally adding it.  So I used \"handle\" in the sense of handling whether or not we need to add it.  But I can switch to add.",
+      "parentUuid": "c1264da0_c3e7ad42",
+      "range": {
+        "startLine": 1047,
+        "startChar": 12,
+        "endLine": 1047,
+        "endChar": 36
+      },
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60cbafe4_40c37c6b",
         "filename": "cryptfs.cpp",
         "patchSetId": 1
@@ -82,6 +106,24 @@
       "writtenOn": "2018-12-12T00:27:43Z",
       "side": 1,
       "message": "I don\u0027t see the point of the UNSET variable.  How about just \n\n   property_get(DM_CRYPT_SECTOR_SIZE, sector_size, \"\");\t\n   if (strlen(sector_size) \u003e 0) {",
+      "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e7aaf8_18cd92ea",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T00:36:44Z",
+      "side": 1,
+      "message": "I intended it for readability so folks wouldn\u0027t need to look up property_get() and it would be pretty clear.  But if we\u0027re going to assume some more familiarity with property_get(), what do you think of:\n\n  if (property_get(DM_CRYPT_SECTOR_SIZE, sector_size, \"\") \u003e 0) {",
+      "parentUuid": "60cbafe4_40c37c6b",
       "revId": "ea6e0b44eb7d5bbcaa44929964a7b225d09c9376",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
