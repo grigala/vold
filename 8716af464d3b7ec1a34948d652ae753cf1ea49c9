@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1228a043_5b37b39b",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2018-12-12T01:02:02Z",
+      "side": 1,
+      "message": "Can we use StringPrintf here and std::move the string onto the vector?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 8,
+        "endLine": 1054,
+        "endChar": 16
+      },
+      "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
