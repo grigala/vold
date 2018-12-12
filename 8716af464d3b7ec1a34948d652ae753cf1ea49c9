@@ -46,6 +46,30 @@
       "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45cc9eff_8ec09ab5",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-12-12T01:20:33Z",
+      "side": 1,
+      "message": "Actually, I think I\u0027m misusing emplace_back() here.  I\u0027ll change this to using std::move().  Sorry.",
+      "parentUuid": "2112352c_291d7ce7",
+      "range": {
+        "startLine": 1054,
+        "startChar": 8,
+        "endLine": 1054,
+        "endChar": 16
+      },
+      "revId": "8716af464d3b7ec1a34948d652ae753cf1ea49c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
