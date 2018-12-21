@@ -67,6 +67,7 @@ cc_defaults {
 cc_library_static {
     name: "libvold_binder",
     defaults: ["vold_default_flags"],
+    recovery_available: true,
 
     srcs: [
         ":vold_aidl",
@@ -109,6 +110,7 @@ cc_library_static {
         "KeyStorage.cpp",
         "KeyUtil.cpp",
         "Keymaster.cpp",
+        "GsiService.cpp",
         "Loop.cpp",
         "MetadataCrypt.cpp",
         "MoveStorage.cpp",

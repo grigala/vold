@@ -105,6 +105,11 @@ interface IVold {
     void restoreCheckpoint(@utf8InCpp String device);
     void markBootAttempt();
 
+    void startGsiInstall(long imageSize);
+    void commitGsiChunk(FileDescriptor stream, long bytes);
+    void setGsiBootable();
+    void removeGsiInstall();
+
     @utf8InCpp String createStubVolume(@utf8InCpp String sourcePath,
             @utf8InCpp String mountPath, @utf8InCpp String fsType,
             @utf8InCpp String fsUuid, @utf8InCpp String fsLabel);
