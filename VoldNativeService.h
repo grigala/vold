@@ -129,6 +129,11 @@ class VoldNativeService : public BinderService<VoldNativeService>, public os::Bn
     binder::Status restoreCheckpoint(const std::string& mountPoint);
     binder::Status markBootAttempt();
     binder::Status abortChanges();
+
+    binder::Status startGsiInstall(int64_t gsiSize, int64_t userdataSize);
+    binder::Status commitGsiChunk(const android::base::unique_fd& stream, int64_t bytes);
+    binder::Status setGsiBootable();
+    binder::Status removeGsiInstall();
 };
 
 }  // namespace vold
