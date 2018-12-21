@@ -16,7 +16,8 @@
 
 #include "KeyUtil.h"
 
-#include <linux/fs.h>
+#include <fcntl.h>
+#include <sys/ioctl.h>
 #include <iomanip>
 #include <sstream>
 #include <string>
@@ -29,11 +30,13 @@
 
 #include "KeyStorage.h"
 #include "Utils.h"
+#include "fscrypt.h"
 
 namespace android {
 namespace vold {
 
 constexpr int FS_AES_256_XTS_KEY_SIZE = 64;
+static int fscrypt_v2_ioctl_supported = true;
 
 bool randomKey(KeyBuffer* key) {
     *key = KeyBuffer(FS_AES_256_XTS_KEY_SIZE);
@@ -99,7 +102,7 @@ static bool fscryptKeyring(key_serial_t* device_keyring) {
 
 // Install password into global keyring
 // Return raw key reference for use in policy
-bool installKey(const KeyBuffer& key, std::string* raw_ref) {
+bool installKeyLegacy(const KeyBuffer& key, std::string* raw_ref) {
     // Place fscrypt_key into automatically zeroing buffer.
     KeyBuffer fsKeyBuffer(sizeof(fscrypt_key));
     fscrypt_key& fs_key = *reinterpret_cast<fscrypt_key*>(fsKeyBuffer.data());
@@ -122,7 +125,46 @@ bool installKey(const KeyBuffer& key, std::string* raw_ref) {
     return true;
 }
 
-bool evictKey(const std::string& raw_ref) {
+// Install password into global keyring
+// Return raw key reference for use in policy
+bool installKey(const KeyBuffer& key, std::string* raw_ref) {
+    if (!fscrypt_v2_ioctl_supported) {
+        return installKeyLegacy(key, raw_ref);
+    }
+    struct fscrypt_add_key_args* args;
+    /* TODO find the constant for /data */
+    int fd = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (!fd) return false;
+    args = (struct fscrypt_add_key_args*)calloc(1, sizeof(*args) + FSCRYPT_MAX_KEY_SIZE);
+    args->raw_size = key.size();
+    memcpy(args->raw, key.data(), key.size());
+    *raw_ref = generateKeyRef(args->raw, args->raw_size);
+
+    args->key_spec.type = FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR;
+    memcpy(args->key_spec.descriptor, raw_ref->c_str(),
+           std::min(raw_ref->size(), (unsigned long)FSCRYPT_KEY_DESCRIPTOR_SIZE));
+
+    int ret = ioctl(fd, FS_IOC_ADD_ENCRYPTION_KEY, args);
+    memset(args, 0, sizeof(*args) + FSCRYPT_MAX_KEY_SIZE);
+    free(args);
+    close(fd);
+
+    if (ret >= 0) {
+        LOG(DEBUG) << "Added key ref " << *raw_ref;
+        return true;
+    }
+
+    if (errno == ENOTTY) {
+        LOG(DEBUG) << "fscrypt v2 ioctl error ENOTTY - falling back to legacy installKey";
+        fscrypt_v2_ioctl_supported = false;
+        return installKeyLegacy(key, raw_ref);
+    }
+
+    PLOG(ERROR) << "Failed to add key ref " << *raw_ref << " errno " << errno;
+    return false;
+}
+
+bool evictKeyLegacy(const std::string& raw_ref) {
     key_serial_t device_keyring;
     if (!fscryptKeyring(&device_keyring)) return false;
     bool success = true;
@@ -142,6 +184,37 @@ bool evictKey(const std::string& raw_ref) {
         }
     }
     return success;
+}
+
+bool evictKey(const std::string& raw_ref) {
+    if (!fscrypt_v2_ioctl_supported) {
+        return evictKeyLegacy(raw_ref);
+    }
+    struct fscrypt_remove_key_args args = {0};
+    int fd = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (!fd) return false;
+
+    args.flags |= FSCRYPT_REMOVE_KEY_FLAG_ALL_USERS;
+    args.key_spec.type = FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR;
+    memcpy(args.key_spec.descriptor, raw_ref.c_str(),
+           std::min(raw_ref.size(), (unsigned long)FSCRYPT_KEY_DESCRIPTOR_SIZE));
+
+    int ret = ioctl(fd, FS_IOC_REMOVE_ENCRYPTION_KEY, &args);
+    close(fd);
+
+    if (ret >= 0) {
+        LOG(DEBUG) << "Evicted key ref " << raw_ref;
+        return true;
+    }
+
+    if (errno == ENOTTY) {
+        LOG(DEBUG) << "fscrypt v2 ioctl error ENOTTY. Falling back to legacy evictKey";
+        fscrypt_v2_ioctl_supported = false;
+        return evictKeyLegacy(raw_ref);
+    }
+
+    PLOG(ERROR) << "Failed to evict key ref " << raw_ref << " errno " << errno;
+    return false;
 }
 
 bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_authentication,
