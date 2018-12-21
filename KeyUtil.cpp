@@ -16,7 +16,8 @@
 
 #include "KeyUtil.h"
 
-#include <linux/fs.h>
+#include <fcntl.h>
+#include <sys/ioctl.h>
 #include <iomanip>
 #include <sstream>
 #include <string>
@@ -25,15 +26,19 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/unique_fd.h>
 #include <keyutils.h>
 
 #include "KeyStorage.h"
 #include "Utils.h"
+#include "fscrypt_uapi.h"
 
 namespace android {
 namespace vold {
 
 constexpr int FS_AES_256_XTS_KEY_SIZE = 64;
+
+bool fscrypt_v2_ioctl_supported = true;
 
 bool randomKey(KeyBuffer* key) {
     *key = KeyBuffer(FS_AES_256_XTS_KEY_SIZE);
@@ -78,13 +83,16 @@ static bool fillKey(const KeyBuffer& key, fscrypt_key* fs_key) {
 
 static char const* const NAME_PREFIXES[] = {"ext4", "f2fs", "fscrypt", nullptr};
 
-static std::string keyname(const std::string& prefix, const std::string& raw_ref) {
+static std::string keyrefstring(const std::string& raw_ref) {
     std::ostringstream o;
-    o << prefix << ":";
     for (unsigned char i : raw_ref) {
         o << std::hex << std::setw(2) << std::setfill('0') << (int)i;
     }
     return o.str();
+}
+
+static std::string buildLegacyKeyName(const std::string& prefix, const std::string& raw_ref) {
+    return prefix + ":" + keyrefstring(raw_ref);
 }
 
 // Get the keyring we store all keys in
@@ -97,19 +105,17 @@ static bool fscryptKeyring(key_serial_t* device_keyring) {
     return true;
 }
 
-// Install password into global keyring
-// Return raw key reference for use in policy
-bool installKey(const KeyBuffer& key, std::string* raw_ref) {
+// Install a fscrypt key into the legacy global session keyring.
+static bool installKeyLegacy(const KeyBuffer& key, const std::string& raw_ref) {
     // Place fscrypt_key into automatically zeroing buffer.
     KeyBuffer fsKeyBuffer(sizeof(fscrypt_key));
     fscrypt_key& fs_key = *reinterpret_cast<fscrypt_key*>(fsKeyBuffer.data());
 
     if (!fillKey(key, &fs_key)) return false;
-    *raw_ref = generateKeyRef(fs_key.raw, fs_key.size);
     key_serial_t device_keyring;
     if (!fscryptKeyring(&device_keyring)) return false;
     for (char const* const* name_prefix = NAME_PREFIXES; *name_prefix != nullptr; name_prefix++) {
-        auto ref = keyname(*name_prefix, *raw_ref);
+        auto ref = buildLegacyKeyName(*name_prefix, raw_ref);
         key_serial_t key_id =
             add_key("logon", ref.c_str(), (void*)&fs_key, sizeof(fs_key), device_keyring);
         if (key_id == -1) {
@@ -122,12 +128,50 @@ bool installKey(const KeyBuffer& key, std::string* raw_ref) {
     return true;
 }
 
-bool evictKey(const std::string& raw_ref) {
+// Install the given encryption key to the given filesystem.
+// Returns the raw key reference, for use in policy.
+bool installKey(const KeyBuffer& key, const std::string& mountpoint, std::string* raw_ref) {
+    *raw_ref = generateKeyRef((const uint8_t*)key.data(), key.size());
+
+    if (!fscrypt_v2_ioctl_supported) {
+        return installKeyLegacy(key, *raw_ref);
+    }
+
+    KeyBuffer arg_buf(sizeof(struct fscrypt_add_key_arg) + key.size(), 0);
+    struct fscrypt_add_key_arg* arg = (struct fscrypt_add_key_arg*)arg_buf.data();
+
+    arg->raw_size = key.size();
+    memcpy(arg->raw, key.data(), key.size());
+
+    arg->key_spec.type = FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR;
+    memcpy(arg->key_spec.u.descriptor, raw_ref->c_str(), FSCRYPT_KEY_DESCRIPTOR_SIZE);
+
+    android::base::unique_fd fd(open(mountpoint.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    if (fd == -1) {
+        LOG(ERROR) << "Failed to open " << mountpoint << ": " << strerror(errno);
+        return false;
+    }
+    if (ioctl(fd, FS_IOC_ADD_ENCRYPTION_KEY, arg) == 0) {
+        LOG(DEBUG) << "Installed fscrypt key, ref " << keyrefstring(*raw_ref);
+        return true;
+    }
+    if (errno == ENOTTY) {
+        LOG(DEBUG) << "Kernel doesn't support FS_IOC_ADD_ENCRYPTION_KEY.  Falling back to "
+                      "installKeyLegacy()";
+        fscrypt_v2_ioctl_supported = false;
+        return installKeyLegacy(key, *raw_ref);
+    }
+    PLOG(ERROR) << "Failed to install fscrypt key, ref " << keyrefstring(*raw_ref) << ": "
+                << strerror(errno);
+    return false;
+}
+
+static bool evictKeyLegacy(const std::string& raw_ref) {
     key_serial_t device_keyring;
     if (!fscryptKeyring(&device_keyring)) return false;
     bool success = true;
     for (char const* const* name_prefix = NAME_PREFIXES; *name_prefix != nullptr; name_prefix++) {
-        auto ref = keyname(*name_prefix, raw_ref);
+        auto ref = buildLegacyKeyName(*name_prefix, raw_ref);
         auto key_serial = keyctl_search(device_keyring, "logon", ref.c_str(), 0);
 
         // Unlink the key from the keyring.  Prefer unlinking to revoking or
@@ -144,9 +188,40 @@ bool evictKey(const std::string& raw_ref) {
     return success;
 }
 
+bool evictKey(const std::string& mountpoint, const std::string& raw_ref) {
+    if (!fscrypt_v2_ioctl_supported) {
+        return evictKeyLegacy(raw_ref);
+    }
+
+    struct fscrypt_remove_key_arg arg;
+
+    memset(&arg, 0, sizeof(arg));
+    arg.key_spec.type = FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR;
+    memcpy(arg.key_spec.u.descriptor, raw_ref.c_str(), FSCRYPT_KEY_DESCRIPTOR_SIZE);
+
+    android::base::unique_fd fd(open(mountpoint.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    if (fd == -1) {
+        LOG(ERROR) << "Failed to open " << mountpoint << ": " << strerror(errno);
+        return false;
+    }
+    if (ioctl(fd, FS_IOC_REMOVE_ENCRYPTION_KEY, &arg) == 0) {
+        LOG(DEBUG) << "Evicted fscrypt key, ref " << keyrefstring(raw_ref);
+        return true;
+    }
+    if (errno == ENOTTY) {
+        LOG(DEBUG) << "Kernel doesn't support FS_IOC_REMOVE_ENCRYPTION_KEY.  Falling back to "
+                      "evictKeyLegacy()";
+        fscrypt_v2_ioctl_supported = false;
+        return evictKeyLegacy(raw_ref);
+    }
+    PLOG(ERROR) << "Failed to evict fscrypt key, ref " << keyrefstring(raw_ref) << ": "
+                << strerror(errno);
+    return false;
+}
+
 bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_authentication,
                            const std::string& key_path, const std::string& tmp_path,
-                           std::string* key_ref) {
+                           const std::string& volume_uuid, std::string* key_ref) {
     KeyBuffer key;
     if (pathExists(key_path)) {
         LOG(DEBUG) << "Key exists, using: " << key_path;
@@ -161,7 +236,7 @@ bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_a
         if (!storeKeyAtomically(key_path, tmp_path, key_authentication, key)) return false;
     }
 
-    if (!installKey(key, key_ref)) {
+    if (!installKey(key, BuildDataPath(volume_uuid), key_ref)) {
         LOG(ERROR) << "Failed to install key in " << key_path;
         return false;
     }
