@@ -26,6 +26,7 @@
 
 #include "Checkpoint.h"
 #include "FsCrypt.h"
+#include "GsiService.h"
 #include "MetadataCrypt.h"
 #include "cryptfs.h"
 
@@ -185,6 +186,10 @@ binder::Status checkArgumentHex(const std::string& hex) {
 
 #define ACQUIRE_CRYPT_LOCK                                                       \
     std::lock_guard<std::mutex> lock(VolumeManager::Instance()->getCryptLock()); \
+    ATRACE_CALL();
+
+#define ACQUIRE_LIVE_IMAGE_LOCK                           \
+    std::lock_guard<std::mutex> lock(GsiService::Lock()); \
     ATRACE_CALL();
 
 }  // namespace
@@ -862,6 +867,51 @@ binder::Status VoldNativeService::abortChanges() {
     ACQUIRE_LOCK;
 
     return cp_abortChanges();
+}
+
+binder::Status VoldNativeService::startGsiInstall(int64_t imageSize) {
+    ENFORCE_UID(AID_SYSTEM);
+    ACQUIRE_LIVE_IMAGE_LOCK;
+
+    auto service = GsiService::Instance();
+    if (!service->BeginInstall(imageSize)) {
+        return error(service->last_error());
+    }
+    return ok();
+}
+
+binder::Status VoldNativeService::commitGsiChunk(const android::base::unique_fd& stream,
+                                                 int64_t bytes) {
+    ENFORCE_UID(AID_SYSTEM);
+    ACQUIRE_LIVE_IMAGE_LOCK;
+
+    auto service = GsiService::Instance();
+    if (!service->CommitImageChunk(stream, bytes)) {
+        return error(service->last_error());
+    }
+    return ok();
+}
+
+binder::Status VoldNativeService::setGsiBootable() {
+    ENFORCE_UID(AID_SYSTEM);
+    ACQUIRE_LIVE_IMAGE_LOCK;
+
+    auto service = GsiService::Instance();
+    if (!service->SetGsiBootable()) {
+        return error(service->last_error());
+    }
+    return ok();
+}
+
+binder::Status VoldNativeService::removeGsiInstall() {
+    ENFORCE_UID(AID_SYSTEM);
+    ACQUIRE_LIVE_IMAGE_LOCK;
+
+    auto service = GsiService::Instance();
+    if (!service->RemoveGsiInstall()) {
+        return error(service->last_error());
+    }
+    return ok();
 }
 
 }  // namespace vold
