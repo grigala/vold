@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d4aaf37_ceb4b32b",
+        "filename": "GsiService.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1108565
+      },
+      "writtenOn": "2018-12-31T05:13:54Z",
+      "side": 1,
+      "message": "David, I think I made changes for all your TODO\u0027s here and also fixed a bunch of changes according to the latest from fiemap_writer at (https://android-review.googlesource.com/c/platform/system/core/+/856921).\n\nI stopped shot of adding the fimap_extent-\u003eLinearExtent changes, I couldn\u0027t quite understand your comment about the builder, though.",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 38
+      },
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
