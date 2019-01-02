@@ -39,6 +39,24 @@
       "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ec2578_d5e8bc98",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1108565
+      },
+      "writtenOn": "2019-01-02T20:10:01Z",
+      "side": 1,
+      "message": "ack for the first one.\n\nfor: GsiWrite \nThis is coming over binder, so there\u0027s really no better way to pass memory buffers. We deliberately want the caller to\npass in the file descriptor so we can manage it within vold and the caller doesn\u0027t have to.\n\n\nfor: GsiMakePermanent()\nThis needs much more detailed design changes and I don\u0027t think we are ready yet. It will be \"permanent\" until explicitly wiped\nor the user did factory data reset. We really don\u0027t want to make a device boot into this forever (yet).",
+      "parentUuid": "a6d71a77_6f47f7b7",
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
