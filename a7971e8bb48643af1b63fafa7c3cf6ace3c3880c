@@ -22,6 +22,23 @@
       "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6d71a77_6f47f7b7",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2019-01-02T05:37:15Z",
+      "side": 1,
+      "message": "Hi David, \nCan we have more methods below. \n// return true if the Gsi is current in use. This is used to show the notification\nboolean GsiInUse();   \n// low level write. We may use this when the data is decoded somewhere in memory\n// and does not have a corresponding fd \nboolean GsiWrite(buf, bytes);\n\n// A place holder for features in R return false if not supported yet.\nboolean GsiMakePermanent();",
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
