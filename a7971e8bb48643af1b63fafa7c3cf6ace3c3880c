@@ -57,6 +57,24 @@
       "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b5a6e9_f2112d46",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2019-01-03T03:54:01Z",
+      "side": 1,
+      "message": "\u003e ack for the first one.\n\nThat\u0027s great. :) \n\n\u003efor: GsiWrite \n\u003eThis is coming over binder, so there\u0027s really no better way to pass memory buffers. We \u003edeliberately want the caller to\n\u003epass in the file descriptor so we can manage it within vold and the caller doesn\u0027t have to.\n\nIn java side, we have a inputstream from a https socket followed by a gunzip inputstream which we can read a byte array each time. In this case, we can\u0027t use the FileDescriptor unless we save the image all in a temporarily file. But it will duplicate the storage consumption, e.g. 1.2x G -\u003e 2.5G and there\u0027s still a copy involved. In the previous attempt, we use a AIDL method like \n\nwrite(int num, in byte[] buf);\n\nBecause the network and decoding dominates the latency thus the copy overhead is negligible. \nOtherwise, we can have a AshMemory here. But it will make the design more complicated. I am not sure if we want to do this given the buffer is not the bottleneck.\n\n\n\u003efor: GsiMakePermanent()\n\u003e This needs much more detailed design changes and I don\u0027t think we are ready yet. ... \nI image it can be something like \u0027dd if\u003dgsi of\u003dsystem_a|b\u0027 but you are right. It\u0027s not the right time doing so.",
+      "parentUuid": "72ec2578_d5e8bc98",
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
