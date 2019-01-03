@@ -75,6 +75,24 @@
       "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c650cbe9_0962f246",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-01-03T18:57:13Z",
+      "side": 1,
+      "message": "If a buffer is easier than a file descriptor I\u0027ll change it - it shouldn\u0027t matter much on the adb side.",
+      "parentUuid": "e4b5a6e9_f2112d46",
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
