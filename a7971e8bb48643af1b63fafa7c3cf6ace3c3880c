@@ -111,6 +111,24 @@
       "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee4af17_0e62b201",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1108565
+      },
+      "writtenOn": "2019-01-04T18:23:33Z",
+      "side": 1,
+      "message": ".. Howard, yes. However, please be aware of the alignment issues. Vold is not doing any buffering. So, the write (buf, size) API should likely return the # of bytes written by vold and it will _always_ be multiple of the filesystem block size.\n\nSo, if you call, vold.write(buf, 7852) (cause that\u0027s the number of bytes you got in your buffer), the API will likely only return 4096 (assuming 4k block size). So, the caller will have to wait for another ((4096*2) - 7852) 340 bytes at least to arrive before making the next write call.",
+      "parentUuid": "2c81bf31_5060ae46",
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
