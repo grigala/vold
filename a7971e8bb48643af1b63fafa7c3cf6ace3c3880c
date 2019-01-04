@@ -129,6 +129,24 @@
       "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bfe617_d7eaf410",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-01-04T18:39:48Z",
+      "side": 1,
+      "message": "We could handle this on our end by caching the bytes until the next write call, since block sizes should be small.",
+      "parentUuid": "aee4af17_0e62b201",
+      "revId": "a7971e8bb48643af1b63fafa7c3cf6ace3c3880c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
