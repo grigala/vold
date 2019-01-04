@@ -427,6 +427,7 @@ int VolumeManager::remountUid(uid_t uid, const std::string& mode) {
     struct dirent* de;
     std::string rootName;
     std::string pidName;
+    std::string exeName;
     int pidFd;
     int nsFd;
     struct stat sb;
@@ -473,6 +474,22 @@ int VolumeManager::remountUid(uid_t uid, const std::string& mode) {
         }
         if (rootName == pidName) {
             LOG(WARNING) << "Skipping due to root namespace";
+            goto next;
+        }
+
+        // Some early native processes have mount namespaces that are different
+        // from that of the init. Therefore, above check can't filter them out.
+        // Since the propagation type of / is 'shared', unmounting /storage
+        // for the early native processes affects other processes including
+        // init. Filter out such processes by skipping if a process is a
+        // non-Javaa process whose UID is < AID_APP_START. (The UID condition
+        // is required to not filter out child processes spawned by apps.)
+        if (!android::vold::Readlinkat(pidFd, "exe", &exeName)) {
+            PLOG(WARNING) << "Failed to read exe name for " << de->d_name;
+            goto next;
+        }
+        if (!StartsWith(exeName, "/system/bin/app_process") && sb.st_uid < AID_APP_START) {
+            LOG(WARNING) << "Skipping due to native system process";
             goto next;
         }
 
