@@ -149,6 +149,9 @@ cc_library_static {
         debuggable: {
             cppflags: ["-D__ANDROID_DEBUGGABLE__"],
         },
+        bionicUpdatable: {
+            cflags: ["-DBIONIC_UPDATABLE"],
+        },
     },
     shared_libs: [
         "android.hardware.health.storage@1.0",
