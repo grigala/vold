@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41256e2f_ca41b9b8",
+        "filename": "MultiLogger.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1256966
+      },
+      "writtenOn": "2019-01-05T11:32:01Z",
+      "side": 1,
+      "message": "Maybe we could close the kernel-logger after user0 is unlocked.\nBefore user0 is unlocked, we need vold have a copy log to kmsg when we resolove some issues that  devices even can be unlocked.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 5
+      },
+      "revId": "2622453f5d5545e4343cb464861112b34e0f1b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
