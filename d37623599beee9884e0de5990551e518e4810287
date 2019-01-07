@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2aaf2211_63eaaefa",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2019-01-07T10:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a22780_440c18dc",
+      "range": {
+        "startLine": 485,
+        "startChar": 15,
+        "endLine": 485,
+        "endChar": 20
+      },
+      "revId": "d37623599beee9884e0de5990551e518e4810287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eef3527d_c5922235",
         "filename": "VolumeManager.cpp",
         "patchSetId": 1
@@ -116,6 +140,54 @@
       "revId": "d37623599beee9884e0de5990551e518e4810287",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77f7c3d_f4f7a221",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2019-01-07T10:29:16Z",
+      "side": 1,
+      "message": "uid can be AID_SYSTEM because there can be apps running with the system UID. The problem is that there are native processes of uid AID_SYSTEM as well. Among them, some are started before apexd (e.g. servicemanager) and thus have mount namespace IDs different from that of init.",
+      "parentUuid": "e018f07b_c5801a50",
+      "range": {
+        "startLine": 491,
+        "startChar": 75,
+        "endLine": 491,
+        "endChar": 88
+      },
+      "revId": "d37623599beee9884e0de5990551e518e4810287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f76873b_62351455",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2019-01-07T10:29:16Z",
+      "side": 1,
+      "message": "Yeah, I was too, but now I am pretty sure about this. The change in \u0027init\u0027 creates a new mount namespace only for 1) native processes 2) that are started before apexd. We only need to filter them out.\n\nI thought we might have a sysprop having pids of pre-apexd services. Although it at first seemed much more explicit than this, there could be a race condition. Furthermore, it does not track the child processes of the pre-apexd services.",
+      "parentUuid": "773cad00_24d07ee4",
+      "range": {
+        "startLine": 491,
+        "startChar": 34,
+        "endLine": 491,
+        "endChar": 57
+      },
+      "revId": "d37623599beee9884e0de5990551e518e4810287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
