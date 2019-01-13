@@ -114,6 +114,11 @@ status_t PublicVolume::doMount() {
         stableName = mFsUuid;
     }
 
+    std::string randomBytes, randomHex;
+    ReadRandomBytes(4, randomBytes);
+    StrToHex(randomBytes, randomHex);
+    stableName += "_" + randomHex;
+
     mRawPath = StringPrintf("/mnt/media_rw/%s", stableName.c_str());
 
     mFuseDefault = StringPrintf("/mnt/runtime/default/%s", stableName.c_str());
