@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a61ab9_c69dea3d",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128729
+      },
+      "writtenOn": "2019-01-15T03:19:58Z",
+      "side": 1,
+      "message": "This solving is according the latest master code:\n\nhttps://android.googlesource.com/platform/system/vold/+/refs/heads/master/cryptfs.cpp#79",
+      "revId": "15e7e44673e5a67182223642fa0ad6741f881b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
