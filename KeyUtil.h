@@ -35,6 +35,8 @@ bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_a
 bool retrieveKey(bool create_if_absent, const std::string& key_path, const std::string& tmp_path,
                  KeyBuffer* key, bool keepOld = true);
 
+extern int fscrypt_v2_ioctl_supported;
+
 }  // namespace vold
 }  // namespace android
 

@@ -36,7 +36,8 @@ namespace android {
 namespace vold {
 
 constexpr int FS_AES_256_XTS_KEY_SIZE = 64;
-static int fscrypt_v2_ioctl_supported = true;
+
+int fscrypt_v2_ioctl_supported = true;
 
 bool randomKey(KeyBuffer* key) {
     *key = KeyBuffer(FS_AES_256_XTS_KEY_SIZE);

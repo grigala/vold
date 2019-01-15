@@ -430,7 +430,9 @@ static bool evict_ce_key(userid_t user_id) {
     // If we haven't loaded the CE key, no need to evict it.
     if (lookup_key_ref(s_ce_key_raw_refs, user_id, &raw_ref)) {
         success &= android::vold::evictKey(raw_ref);
-        drop_caches();
+        if (!android::vold::fscrypt_v2_ioctl_supported) {
+            drop_caches();
+        }
     }
     s_ce_key_raw_refs.erase(user_id);
     return success;
