@@ -50,6 +50,7 @@
 #include <openssl/evp.h>
 #include <openssl/sha.h>
 #include <selinux/selinux.h>
+<<<<<<< HEAD   (a892eb Merge "Fsync directories after creating files")
 
 #include <ctype.h>
 #include <errno.h>
@@ -71,12 +72,36 @@
 #include <time.h>
 #include <unistd.h>
 
+=======
+#include "cryptfs.h"
+#include "secontext.h"
+#define LOG_TAG "Cryptfs"
+#include "cutils/log.h"
+#include "cutils/properties.h"
+#include "cutils/android_reboot.h"
+#include "hardware_legacy/power.h"
+#include <logwrap/logwrap.h>
+#include "ScryptParameters.h"
+#include "VolumeManager.h"
+#include "VoldUtil.h"
+#include "Ext4Crypt.h"
+#include "f2fs_sparseblock.h"
+#include "EncryptInplace.h"
+#include "Process.h"
+#include "Keymaster.h"
+#include "android-base/properties.h"
+#include "android-base/stringprintf.h"
+#include <bootloader_message/bootloader_message.h>
+>>>>>>> BRANCH (06084f Merge cherrypicks of [5929407, 5929627, 5929597, 5929598] in)
 extern "C" {
 #include <crypto_scrypt.h>
 }
 
 using android::base::StringPrintf;
+<<<<<<< HEAD   (a892eb Merge "Fsync directories after creating files")
 using namespace std::chrono_literals;
+=======
+>>>>>>> BRANCH (06084f Merge cherrypicks of [5929407, 5929627, 5929597, 5929598] in)
 
 #define UNUSED __attribute__((unused))
 
