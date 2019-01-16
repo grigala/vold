@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4fb6a63_09957c88",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1430712
+      },
+      "writtenOn": "2019-01-16T21:56:15Z",
+      "side": 1,
+      "message": "I wish there was a prepare_dirs method which would take an array of dirs then we wouldnt have to repeat.",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "8f63ed201a4020b36e74bd7159921b7b4902976a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
