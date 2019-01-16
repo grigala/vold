@@ -22,6 +22,30 @@
       "revId": "8f63ed201a4020b36e74bd7159921b7b4902976a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10247fe8_a645690d",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2019-01-16T22:02:58Z",
+      "side": 1,
+      "message": "I had the same comment :)\nhttps://googleplex-android-review.git.corp.google.com/c/platform/system/vold/+/3104632/4/vold_prepare_subdirs.cpp#131",
+      "parentUuid": "f4fb6a63_09957c88",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "8f63ed201a4020b36e74bd7159921b7b4902976a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
