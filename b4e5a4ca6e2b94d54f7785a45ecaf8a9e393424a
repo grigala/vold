@@ -70,6 +70,24 @@
       "revId": "b4e5a4ca6e2b94d54f7785a45ecaf8a9e393424a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9365a2a_183d6443",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-01-17T10:21:10Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "339e161a_2fecdf81",
+      "revId": "b4e5a4ca6e2b94d54f7785a45ecaf8a9e393424a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
