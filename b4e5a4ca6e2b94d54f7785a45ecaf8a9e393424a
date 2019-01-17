@@ -16,6 +16,24 @@
       "revId": "b4e5a4ca6e2b94d54f7785a45ecaf8a9e393424a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1355ccc_0b25753a",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2019-01-17T09:00:20Z",
+      "side": 1,
+      "message": "Hmm no, if prefix is a mountpoint, it will get unmounted too. The conditional above \"android::base::StartsWith(mountPoint, prefix)\" will be true even if prefix is a mountpoint.",
+      "parentUuid": "162efcf5_6e1513a8",
+      "revId": "b4e5a4ca6e2b94d54f7785a45ecaf8a9e393424a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
