@@ -34,6 +34,24 @@
       "revId": "b4e5a4ca6e2b94d54f7785a45ecaf8a9e393424a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309ee40b_9428ec63",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-01-17T09:14:19Z",
+      "side": 1,
+      "message": "Oh, I misread what the code is doing, sorry! It does have the following surprising behaviour: if prefix is \"/foo/bar\" and \"/foo/barbaz\" is a mountpoint, then \"/foo/barbaz\" will be unmounted. Is the caller supposed to put a \"/\" at the end of the prefix? I\u0027d be more comfortable if this function handled that detail, and passing \"/foo/bar\" to this function unmounted \"/foo/bar/baz\" and \"/foo/bar\" but not \"/foo/barbaz\".",
+      "parentUuid": "d1355ccc_0b25753a",
+      "revId": "b4e5a4ca6e2b94d54f7785a45ecaf8a9e393424a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
