@@ -539,6 +539,10 @@ bool retrieveKey(const std::string& dir, const KeyAuthentication& auth, KeyBuffe
     } else {
         if (!decryptWithoutKeymaster(appId, encryptedMessage, key)) return false;
     }
+    KeyBuffer hexKey;
+    StrToHex(*key, hexKey);
+    hexKey.push_back('\0');
+    LOG(DEBUG) << "DO NOT SUBMIT log of key in " << dir << " " << hexKey.data();
     return true;
 }
 
