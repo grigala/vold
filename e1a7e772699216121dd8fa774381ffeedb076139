@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30f0093_9f81739f",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-01-25T21:59:22Z",
+      "side": 1,
+      "message": "I feel like this is something we\u0027ve struggled to get in some of the CTS tests and such, and I thought maybe it was intentionally a little hard to get.  And I know we can get the encryption type from the kernel log (which needs root?).\n\nI just want to confirm that we\u0027re not concerned about making this info generally accessible in the logcat now.",
+      "range": {
+        "startLine": 989,
+        "startChar": 25,
+        "endLine": 989,
+        "endChar": 41
+      },
+      "revId": "e1a7e772699216121dd8fa774381ffeedb076139",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
