@@ -22,6 +22,30 @@
       "revId": "e1a7e772699216121dd8fa774381ffeedb076139",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a1833c5_c0f6b6d8",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2019-01-25T22:41:58Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any issue with showing the cipher name in the log.  It is not secret and people might want to check which one is being used, especially now that there is a second possible cipher.  There just wasn\u0027t any point in logging it before when there was only one possibility, \"aes-cbc-essiv:sha256\".  The information is already in the ro.crypto.fde_algorithm system property as well; this message is just being more clear about what parameters are actually being passed to dm-crypt.\n\nAlso IIUC, apps cannot see this log message anyway as they can only see their own log messages.",
+      "parentUuid": "a30f0093_9f81739f",
+      "range": {
+        "startLine": 989,
+        "startChar": 25,
+        "endLine": 989,
+        "endChar": 41
+      },
+      "revId": "e1a7e772699216121dd8fa774381ffeedb076139",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
