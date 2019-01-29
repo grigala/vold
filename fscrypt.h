@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 #ifndef _UAPI_LINUX_FSCRYPT_H
 #define _UAPI_LINUX_FSCRYPT_H
 
@@ -14,7 +15,8 @@
 #define FSCRYPT_POLICY_FLAGS_PAD_16 0x02
 #define FSCRYPT_POLICY_FLAGS_PAD_32 0x03
 #define FSCRYPT_POLICY_FLAGS_PAD_MASK 0x03
-#define FSCRYPT_POLICY_FLAGS_VALID 0x03
+#define FSCRYPT_POLICY_FLAG_DIRECT_KEY 0x04 /* use master key directly */
+#define FSCRYPT_POLICY_FLAGS_VALID 0x07
 
 /* Encryption algorithms */
 #define FSCRYPT_MODE_INVALID 0
@@ -24,6 +26,10 @@
 #define FSCRYPT_MODE_AES_256_CTS 4
 #define FSCRYPT_MODE_AES_128_CBC 5
 #define FSCRYPT_MODE_AES_128_CTS 6
+#define FSCRYPT_MODE_SPECK128_256_XTS 7 /* Removed, do not use. */
+#define FSCRYPT_MODE_SPECK128_256_CTS 8 /* Removed, do not use. */
+#define FSCRYPT_MODE_ADIANTUM 9
+#define __FSCRYPT_MODE_MAX 9
 
 /*
  * Legacy policy version; no key verification (potentially insecure).
@@ -65,12 +71,12 @@ struct fscrypt_policy_v2 {
     __u8 contents_encryption_mode;
     __u8 filenames_encryption_mode;
     __u8 flags;
-    __u8 reserved[4];
+    __u8 __reserved[4];
     __u8 master_key_identifier[FSCRYPT_KEY_IDENTIFIER_SIZE];
 };
 
 /* Struct passed to FS_IOC_GET_ENCRYPTION_POLICY_EX */
-struct fscrypt_get_policy_ex_args {
+struct fscrypt_get_policy_ex_arg {
     __u64 size; /* input/output */
     union {
         __u8 version;
@@ -80,70 +86,71 @@ struct fscrypt_get_policy_ex_args {
 };
 
 struct fscrypt_key_specifier {
-    __u32 type;
 #define FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR 1
 #define FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER 2
-    __u32 reserved;
+    __u32 type;
+    __u32 __reserved;
     union {
-        __u8 max_specifier[32];
+        __u8 __specifier_value[32]; /* reserve some extra space */
         __u8 descriptor[FSCRYPT_KEY_DESCRIPTOR_SIZE];
         __u8 identifier[FSCRYPT_KEY_IDENTIFIER_SIZE];
     };
 };
 
 /* Struct passed to FS_IOC_ADD_ENCRYPTION_KEY */
-struct fscrypt_add_key_args {
+struct fscrypt_add_key_arg {
     __u32 raw_size;
-    __u32 reserved1;
-    __u64 reserved2[2];
+    __u32 __reserved1;
+    __u64 __reserved2[2];
     struct fscrypt_key_specifier key_spec;
     __u8 raw[];
 };
 
 /* Struct passed to FS_IOC_REMOVE_ENCRYPTION_KEY */
-struct fscrypt_remove_key_args {
-    __u32 flags;
+struct fscrypt_remove_key_arg {
 #define FSCRYPT_REMOVE_KEY_FLAG_ALL_USERS 0x00000001
-    __u32 reserved1;
-    __u64 reserved2[2];
+    __u32 flags;
+    __u32 __reserved1;
+    __u64 __reserved2[2];
     struct fscrypt_key_specifier key_spec;
 };
 
 /* Struct passed to FS_IOC_GET_ENCRYPTION_KEY_STATUS */
-struct fscrypt_get_key_status_args {
+struct fscrypt_get_key_status_arg {
     /* input */
-    __u64 reserved1[3];
+    __u64 __reserved1[3];
     struct fscrypt_key_specifier key_spec;
 
     /* output */
-    __u32 status;
 #define FSCRYPT_KEY_STATUS_ABSENT 1
 #define FSCRYPT_KEY_STATUS_PRESENT 2
-#define FSCRYPT_KEY_STATUS_PARTIALLY_REMOVED 3
-    __u32 status_flags;
+#define FSCRYPT_KEY_STATUS_INCOMPLETELY_REMOVED 3
+    __u32 status;
 #define FSCRYPT_KEY_STATUS_FLAG_ADDED_BY_SELF 0x00000001
-
+    __u32 status_flags;
     __u32 user_count;
-    __u32 reserved2;
-    __u64 reserved3[6];
+    __u32 __out_reserved2;
+    __u64 __out_reserved3[6];
 };
 
 #define FS_IOC_SET_ENCRYPTION_POLICY _IOR('f', 19, struct fscrypt_policy)
 #define FS_IOC_GET_ENCRYPTION_PWSALT _IOW('f', 20, __u8[16])
 #define FS_IOC_GET_ENCRYPTION_POLICY _IOW('f', 21, struct fscrypt_policy)
 #define FS_IOC_GET_ENCRYPTION_POLICY_EX _IOWR('f', 21, __u8[9]) /* size + version */
-#define FS_IOC_ADD_ENCRYPTION_KEY _IOWR('f', 22, struct fscrypt_add_key_args)
-#define FS_IOC_REMOVE_ENCRYPTION_KEY _IOR('f', 23, struct fscrypt_remove_key_args)
-#define FS_IOC_GET_ENCRYPTION_KEY_STATUS _IOWR('f', 24, struct fscrypt_get_key_status_args)
+#define FS_IOC_ADD_ENCRYPTION_KEY _IOWR('f', 22, struct fscrypt_add_key_arg)
+#define FS_IOC_REMOVE_ENCRYPTION_KEY _IOW('f', 23, struct fscrypt_remove_key_arg)
+#define FS_IOC_GET_ENCRYPTION_KEY_STATUS _IOWR('f', 24, struct fscrypt_get_key_status_arg)
 
 /**********************************************************************/
 
 /* old names; don't add anything new here! */
+#ifndef __KERNEL__
 #define FS_POLICY_FLAGS_PAD_4 FSCRYPT_POLICY_FLAGS_PAD_4
 #define FS_POLICY_FLAGS_PAD_8 FSCRYPT_POLICY_FLAGS_PAD_8
 #define FS_POLICY_FLAGS_PAD_16 FSCRYPT_POLICY_FLAGS_PAD_16
 #define FS_POLICY_FLAGS_PAD_32 FSCRYPT_POLICY_FLAGS_PAD_32
 #define FS_POLICY_FLAGS_PAD_MASK FSCRYPT_POLICY_FLAGS_PAD_MASK
+#define FS_POLICY_FLAG_DIRECT_KEY FSCRYPT_POLICY_FLAG_DIRECT_KEY
 #define FS_POLICY_FLAGS_VALID FSCRYPT_POLICY_FLAGS_VALID
 #define FS_KEY_DESCRIPTOR_SIZE FSCRYPT_KEY_DESCRIPTOR_SIZE
 #define FS_ENCRYPTION_MODE_INVALID FSCRYPT_MODE_INVALID
@@ -153,8 +160,12 @@ struct fscrypt_get_key_status_args {
 #define FS_ENCRYPTION_MODE_AES_256_CTS FSCRYPT_MODE_AES_256_CTS
 #define FS_ENCRYPTION_MODE_AES_128_CBC FSCRYPT_MODE_AES_128_CBC
 #define FS_ENCRYPTION_MODE_AES_128_CTS FSCRYPT_MODE_AES_128_CTS
+#define FS_ENCRYPTION_MODE_SPECK128_256_XTS FSCRYPT_MODE_SPECK128_256_XTS
+#define FS_ENCRYPTION_MODE_SPECK128_256_CTS FSCRYPT_MODE_SPECK128_256_CTS
+#define FS_ENCRYPTION_MODE_ADIANTUM FSCRYPT_MODE_ADIANTUM
 #define FS_KEY_DESC_PREFIX FSCRYPT_KEY_DESC_PREFIX
 #define FS_KEY_DESC_PREFIX_SIZE FSCRYPT_KEY_DESC_PREFIX_SIZE
 #define FS_MAX_KEY_SIZE FSCRYPT_MAX_KEY_SIZE
+#endif /* !__KERNEL__ */
 
 #endif /* _UAPI_LINUX_FSCRYPT_H */

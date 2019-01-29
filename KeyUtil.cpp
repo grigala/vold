@@ -132,11 +132,11 @@ bool installKey(const KeyBuffer& key, std::string* raw_ref) {
     if (!fscrypt_v2_ioctl_supported) {
         return installKeyLegacy(key, raw_ref);
     }
-    struct fscrypt_add_key_args* args;
+    struct fscrypt_add_key_arg* args;
     /* TODO find the constant for /data */
     int fd = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     if (!fd) return false;
-    args = (struct fscrypt_add_key_args*)calloc(1, sizeof(*args) + FSCRYPT_MAX_KEY_SIZE);
+    args = (struct fscrypt_add_key_arg*)calloc(1, sizeof(*args) + FSCRYPT_MAX_KEY_SIZE);
     args->raw_size = key.size();
     memcpy(args->raw, key.data(), key.size());
     *raw_ref = generateKeyRef(args->raw, args->raw_size);
@@ -191,7 +191,7 @@ bool evictKey(const std::string& raw_ref) {
     if (!fscrypt_v2_ioctl_supported) {
         return evictKeyLegacy(raw_ref);
     }
-    struct fscrypt_remove_key_args args = {0};
+    struct fscrypt_remove_key_arg args = {0};
     int fd = open("/data", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     if (!fd) return false;
 
