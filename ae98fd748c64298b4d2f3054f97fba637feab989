@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "8c705ed1_41156e15",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-01-30T21:40:02Z",
+      "side": 1,
+      "message": "No reason other than not knowing it was an available global",
+      "parentUuid": "eaed8b26_a7faa120",
+      "revId": "ae98fd748c64298b4d2f3054f97fba637feab989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31f52b7_76a58c0b",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-01-30T21:40:02Z",
+      "side": 1,
+      "message": "Why not use the helpers here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 81
+      },
+      "revId": "ae98fd748c64298b4d2f3054f97fba637feab989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ec0d23a_cf1c6c1c",
         "filename": "IdleMaint.cpp",
         "patchSetId": 2
