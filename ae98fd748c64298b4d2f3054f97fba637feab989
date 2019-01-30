@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4315c126_f6249f88",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2019-01-30T22:24:09Z",
+      "side": 1,
+      "message": "Maybe worth using the global in some future clean up?",
+      "parentUuid": "8c705ed1_41156e15",
+      "revId": "ae98fd748c64298b4d2f3054f97fba637feab989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31f52b7_76a58c0b",
         "filename": "Checkpoint.cpp",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2019-01-30T21:40:02Z",
       "side": 1,
       "message": "Why not use the helpers here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 81
+      },
+      "revId": "ae98fd748c64298b4d2f3054f97fba637feab989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbdc83b_6b13bd80",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2019-01-30T22:24:09Z",
+      "side": 1,
+      "message": "I\u0027m explicitly deprecating the fs_mgr_... helpers in favor of checking these named flags directly.\n\nI didn\u0027t see a reason to create an is_checkpoint() function given that this is the only place that checks both checkpoint_blk || checkpoint_fs.",
+      "parentUuid": "c31f52b7_76a58c0b",
       "range": {
         "startLine": 78,
         "startChar": 12,
