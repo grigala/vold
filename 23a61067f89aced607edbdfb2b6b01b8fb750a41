@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc6fddaa_b4b091f7",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2019-02-06T00:39:12Z",
+      "side": 1,
+      "message": "Could you explicitly run the tests for this method?  And possibly add negative tests for the vuln that this fixes?\n\n./tests/Utils_test.cpp",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 14
+      },
+      "revId": "23a61067f89aced607edbdfb2b6b01b8fb750a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
