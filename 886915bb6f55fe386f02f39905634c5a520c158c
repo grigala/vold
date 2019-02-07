@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbdfb7d3_219ca59b",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-02-07T23:22:39Z",
+      "side": 1,
+      "message": "I know it happens in general, but how do we make sure this happens after the update_verifier finishes? And do we also ignore the errors below?",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "886915bb6f55fe386f02f39905634c5a520c158c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
