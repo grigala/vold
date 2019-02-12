@@ -1,0 +1,10 @@
+Verified+1: SzuWei Lin <szuweilin@google.com>
+Autosubmit+1: SzuWei Lin <szuweilin@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Hung-ying Tyan <tyanh@google.com>
+DrNo-Review+1: Hung-ying Tyan <tyanh@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 12 Feb 2019 09:04:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/901393
+Project: platform/system/vold
+Branch: refs/heads/pie-gsi
