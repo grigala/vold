@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d767512d_e9705832",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-02-13T18:14:34Z",
+      "side": 1,
+      "message": "We carry on if this fails? Given the bug says this corrupts the underlying partition, it could be better to bail",
+      "range": {
+        "startLine": 239,
+        "startChar": 17,
+        "endLine": 239,
+        "endChar": 22
+      },
+      "revId": "ee6c56ebc4738175d82456bc93f80505229c117b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
