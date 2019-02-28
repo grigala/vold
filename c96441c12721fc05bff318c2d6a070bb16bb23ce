@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e2fb9e9_b693176c",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-02-28T01:05:46Z",
+      "side": 1,
+      "message": "This could be a little more clear.\nIt would be nice to either call out which is first and second, and what the source and dest refer to (source being the location in the unchanged filesystem, and destination is the current location of that data).",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 24
+      },
+      "revId": "c96441c12721fc05bff318c2d6a070bb16bb23ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb597182_28f44173",
         "filename": "Checkpoint.cpp",
         "patchSetId": 1
