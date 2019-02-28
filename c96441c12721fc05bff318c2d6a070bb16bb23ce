@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb597182_28f44173",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-02-28T00:41:30Z",
+      "side": 1,
+      "message": "sector_t?",
+      "range": {
+        "startLine": 316,
+        "startChar": 17,
+        "endLine": 316,
+        "endChar": 25
+      },
+      "revId": "c96441c12721fc05bff318c2d6a070bb16bb23ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10ebaba_68da4dd2",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-02-28T00:41:30Z",
+      "side": 1,
+      "message": "sector_t?",
+      "range": {
+        "startLine": 318,
+        "startChar": 40,
+        "endLine": 318,
+        "endChar": 60
+      },
+      "revId": "c96441c12721fc05bff318c2d6a070bb16bb23ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6dc91e0_2e3e3577",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-02-28T00:41:30Z",
+      "side": 1,
+      "message": "Do we want these here?",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 102
+      },
+      "revId": "c96441c12721fc05bff318c2d6a070bb16bb23ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a0d74e5_37332825",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-02-28T00:41:30Z",
+      "side": 1,
+      "message": "else?",
+      "range": {
+        "startLine": 440,
+        "startChar": 16,
+        "endLine": 442,
+        "endChar": 34
+      },
+      "revId": "c96441c12721fc05bff318c2d6a070bb16bb23ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
