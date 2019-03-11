@@ -50,6 +50,7 @@
 #include <openssl/evp.h>
 #include <openssl/sha.h>
 #include <selinux/selinux.h>
+<<<<<<< HEAD   (ee9554 Merge "Don't unmount /storage for early native processes")
 
 #include <ctype.h>
 #include <errno.h>
@@ -71,15 +72,38 @@
 #include <time.h>
 #include <unistd.h>
 
+=======
+#include "cryptfs.h"
+#include "secontext.h"
+#define LOG_TAG "Cryptfs"
+#include "cutils/log.h"
+#include "cutils/properties.h"
+#include "cutils/android_reboot.h"
+#include "hardware_legacy/power.h"
+#include <logwrap/logwrap.h>
+#include "ScryptParameters.h"
+#include "VolumeManager.h"
+#include "VoldUtil.h"
+#include "Ext4Crypt.h"
+#include "f2fs_sparseblock.h"
+#include "EncryptInplace.h"
+#include "Process.h"
+#include "Keymaster.h"
+#include "android-base/properties.h"
+#include <bootloader_message/bootloader_message.h>
+>>>>>>> BRANCH (c03435 Snap for 5180536 from 2ab3b948d787852b2b34c4c7fe623c35ae214a)
 extern "C" {
 #include <crypto_scrypt.h>
 }
 
+<<<<<<< HEAD   (ee9554 Merge "Don't unmount /storage for early native processes")
 using android::base::ParseUint;
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
 using namespace std::chrono_literals;
 
+=======
+>>>>>>> BRANCH (c03435 Snap for 5180536 from 2ab3b948d787852b2b34c4c7fe623c35ae214a)
 #define UNUSED __attribute__((unused))
 
 #define DM_CRYPT_BUF_SIZE 4096
@@ -320,10 +344,6 @@ constexpr CryptoType default_crypto_type = CryptoType()
 
 constexpr CryptoType supported_crypto_types[] = {
     default_crypto_type,
-    CryptoType()
-        .set_property_name("adiantum")
-        .set_crypto_name("xchacha12,aes-adiantum-plain64")
-        .set_keysize(32),
     // Add new CryptoTypes here.  Order is not important.
 };
 
@@ -1069,6 +1089,7 @@ static std::string extra_params_as_string(const std::vector<std::string>& extra_
     return extra_params;
 }
 
+<<<<<<< HEAD   (ee9554 Merge "Don't unmount /storage for early native processes")
 /*
  * If the ro.crypto.fde_sector_size system property is set, append the
  * parameters to make dm-crypt use the specified crypto sector size and round
@@ -1102,6 +1123,8 @@ static int add_sector_size_param(std::vector<std::string>* extra_params_vec,
     return 0;
 }
 
+=======
+>>>>>>> BRANCH (c03435 Snap for 5180536 from 2ab3b948d787852b2b34c4c7fe623c35ae214a)
 static int create_crypto_blk_dev(struct crypt_mnt_ftr* crypt_ftr, const unsigned char* master_key,
                                  const char* real_blk_name, char* crypto_blk_name, const char* name,
                                  uint32_t flags) {
@@ -1147,10 +1170,13 @@ static int create_crypto_blk_dev(struct crypt_mnt_ftr* crypt_ftr, const unsigned
     if (flags & CREATE_CRYPTO_BLK_DEV_FLAGS_ALLOW_ENCRYPT_OVERRIDE) {
         extra_params_vec.emplace_back("allow_encrypt_override");
     }
+<<<<<<< HEAD   (ee9554 Merge "Don't unmount /storage for early native processes")
     if (add_sector_size_param(&extra_params_vec, crypt_ftr)) {
         SLOGE("Error processing dm-crypt sector size param\n");
         goto errout;
     }
+=======
+>>>>>>> BRANCH (c03435 Snap for 5180536 from 2ab3b948d787852b2b34c4c7fe623c35ae214a)
     load_count = load_crypto_mapping_table(crypt_ftr, master_key, real_blk_name, name, fd,
                                            extra_params_as_string(extra_params_vec).c_str());
     if (load_count < 0) {
@@ -2526,25 +2552,24 @@ int cryptfs_changepw(int crypt_type, const char* newpw) {
 static unsigned int persist_get_max_entries(int encrypted) {
     struct crypt_mnt_ftr crypt_ftr;
     unsigned int dsize;
+    unsigned int max_persistent_entries;
 
     /* If encrypted, use the values from the crypt_ftr, otherwise
      * use the values for the current spec.
      */
     if (encrypted) {
         if (get_crypt_ftr_and_key(&crypt_ftr)) {
-            /* Something is wrong, assume no space for entries */
-            return 0;
+            return -1;
         }
         dsize = crypt_ftr.persist_data_size;
     } else {
         dsize = CRYPT_PERSIST_DATA_SIZE;
     }
 
-    if (dsize > sizeof(struct crypt_persist_data)) {
-        return (dsize - sizeof(struct crypt_persist_data)) / sizeof(struct crypt_persist_entry);
-    } else {
-        return 0;
-    }
+    max_persistent_entries = (dsize - sizeof(struct crypt_persist_data)) /
+        sizeof(struct crypt_persist_entry);
+
+    return max_persistent_entries;
 }
 
 static int persist_get_key(const char* fieldname, char* value) {
