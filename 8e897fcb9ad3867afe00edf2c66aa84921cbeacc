@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0042cddd_4a88a8ad",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-03-20T21:29:13Z",
+      "side": 1,
+      "message": "Needs to be volatile?",
+      "range": {
+        "startLine": 228,
+        "startChar": 11,
+        "endLine": 228,
+        "endChar": 26
+      },
+      "revId": "8e897fcb9ad3867afe00edf2c66aa84921cbeacc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd000d6_d54e231f",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-03-20T21:29:13Z",
+      "side": 1,
+      "message": "call abortChanges? That way this inherits future enhancements to abortChanges",
+      "range": {
+        "startLine": 248,
+        "startChar": 16,
+        "endLine": 248,
+        "endChar": 30
+      },
+      "revId": "8e897fcb9ad3867afe00edf2c66aa84921cbeacc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
