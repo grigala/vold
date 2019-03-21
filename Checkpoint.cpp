@@ -185,9 +185,36 @@ Status cp_commitChanges() {
     return Status::ok();
 }
 
-Status cp_abortChanges() {
-    android_reboot(ANDROID_RB_RESTART2, 0, nullptr);
-    return Status::ok();
+void cp_abortChanges(const std::string& message, bool retry) {
+    if (cp_needsCheckpoint()) {
+        if (!retry) {
+            std::string oldContent, newContent;
+            int retry = 0;
+            struct stat st;
+            int result = stat(kMetadataCPFile.c_str(), &st);
+
+            // If the file doesn't exist, we aren't managing a checkpoint retry counter
+            if (result != 0) goto out;
+            if (!android::base::ReadFileToString(kMetadataCPFile, &oldContent)) {
+                PLOG(ERROR) << "Failed to read checkpoint file";
+                goto out;
+            }
+            std::string retryContent = oldContent.substr(0, oldContent.find_first_of(" "));
+
+            if (!android::base::ParseInt(retryContent, &retry)) {
+                PLOG(ERROR) << "Could not parse retry count";
+                goto out;
+            }
+            if (retry > 0) {
+                newContent = "0";
+                if (!android::base::WriteStringToFile(newContent, kMetadataCPFile))
+                    PLOG(ERROR) << "Could not write checkpoint file";
+                goto out;
+            }
+        }
+    out:
+        android_reboot(ANDROID_RB_RESTART2, 0, message.c_str());
+    }
 }
 
 bool cp_needsRollback() {
