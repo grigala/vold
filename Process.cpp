@@ -36,28 +36,39 @@
 #include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
+#include <android-base/unique_fd.h>
 
 #include "Process.h"
 
 using android::base::StringPrintf;
+using android::base::unique_fd;
 
 namespace android {
 namespace vold {
 
 static bool checkMaps(const std::string& path, const std::string& prefix) {
     bool found = false;
-    std::ifstream infile(path);
-    std::string line;
-    while (std::getline(infile, line)) {
-        std::string::size_type pos = line.find('/');
-        if (pos != std::string::npos) {
-            line = line.substr(pos);
-            if (android::base::StartsWith(line, prefix)) {
-                LOG(WARNING) << "Found map " << path << " referencing " << line;
+    unique_fd fd(TEMP_FAILURE_RETRY(open(path.c_str(), O_RDONLY | O_CLOEXEC)));
+
+    FILE* file = android::base::Fdopen(std::move(fd), "r");
+    if (file == nullptr) {
+        return false;
+    }
+
+    char* line = nullptr;
+    size_t len = 0;
+    while (getline(&line, &len, file) != -1) {
+        const char* pos = strchr(line, '/');
+        if (pos) {
+            if (android::base::StartsWith(pos, prefix)) {
+                LOG(WARNING) << "Found map " << path << " referencing " << pos;
                 found = true;
             }
         }
     }
+    free(line);
+    fclose(file);
+
     return found;
 }
 
