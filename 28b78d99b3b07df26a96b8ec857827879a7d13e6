@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52233fb1_0e15e9c1",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-03-26T23:56:22Z",
+      "side": 1,
+      "message": "10 minutes is not 1 hour ...",
+      "range": {
+        "startLine": 266,
+        "startChar": 31,
+        "endLine": 266,
+        "endChar": 49
+      },
+      "revId": "28b78d99b3b07df26a96b8ec857827879a7d13e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
