@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5833ac1f_e26dfc9b",
+        "filename": "Process.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-03-26T17:07:45Z",
+      "side": 1,
+      "message": "Would it be better to write this as:\n\n  FILE* file \u003d fopen(path.c_str(), \"re\");\n\nand delete line 51?",
+      "revId": "c8312468f087d77de6d87d2984c06590383a1e5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
