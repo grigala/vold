@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0233a8c8_286939f0",
+        "filename": "Process.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2019-03-26T20:19:58Z",
+      "side": 1,
+      "message": "ubber nit: variable scope (no action required unless respin for a more relevant reason)\n\nfor(size_t len \u003d 0; getline(\u0026buf, \u0026len, file.get()) !\u003d -1;) {",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "28af26ac478dcd81145c21b5911e863cb6d0abbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
