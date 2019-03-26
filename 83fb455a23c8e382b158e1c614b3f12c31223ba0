@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cee81f4_7338ff26",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1167663
+      },
+      "writtenOn": "2019-03-26T07:35:39Z",
+      "side": 1,
+      "message": "is it 10000000 ?",
+      "range": {
+        "startLine": 265,
+        "startChar": 36,
+        "endLine": 265,
+        "endChar": 40
+      },
+      "revId": "83fb455a23c8e382b158e1c614b3f12c31223ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
