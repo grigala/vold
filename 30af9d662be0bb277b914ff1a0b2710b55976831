@@ -22,6 +22,30 @@
       "revId": "30af9d662be0bb277b914ff1a0b2710b55976831",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5257efc_5956abc6",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-03-26T22:52:53Z",
+      "side": 1,
+      "message": "Also I\u0027m recalculating this every loop.\n\nFixing that in next one.",
+      "parentUuid": "3859df84_5d5ed5bc",
+      "range": {
+        "startLine": 306,
+        "startChar": 22,
+        "endLine": 306,
+        "endChar": 32
+      },
+      "revId": "30af9d662be0bb277b914ff1a0b2710b55976831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
