@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fccf94e2_81cc6592",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-03-26T21:35:54Z",
+      "side": 1,
+      "message": "I plan to adjust this part in a separate cl, since it looks like usleep is going away in favor of nanosleep, and we really don\u0027t need more than millisecond precision here anyways.",
+      "range": {
+        "startLine": 265,
+        "startChar": 18,
+        "endLine": 265,
+        "endChar": 52
+      },
+      "revId": "2e571fa0ea0690414afcbe388abe8c3a1fd7cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
