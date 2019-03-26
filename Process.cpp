@@ -46,18 +46,26 @@ namespace vold {
 
 static bool checkMaps(const std::string& path, const std::string& prefix) {
     bool found = false;
-    std::ifstream infile(path);
-    std::string line;
-    while (std::getline(infile, line)) {
-        std::string::size_type pos = line.find('/');
-        if (pos != std::string::npos) {
-            line = line.substr(pos);
-            if (android::base::StartsWith(line, prefix)) {
-                LOG(WARNING) << "Found map " << path << " referencing " << line;
+    FILE* file = fopen(path.c_str(), "re");
+
+    if (file == nullptr) {
+        return false;
+    }
+
+    char* line = nullptr;
+    size_t len = 0;
+    while (getline(&line, &len, file) != -1) {
+        const char* pos = strchr(line, '/');
+        if (pos) {
+            if (android::base::StartsWith(pos, prefix)) {
+                LOG(WARNING) << "Found map " << path << " referencing " << pos;
                 found = true;
             }
         }
     }
+    free(line);
+    fclose(file);
+
     return found;
 }
 
