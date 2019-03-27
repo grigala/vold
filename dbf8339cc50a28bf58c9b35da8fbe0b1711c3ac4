@@ -22,6 +22,30 @@
       "revId": "dbf8339cc50a28bf58c9b35da8fbe0b1711c3ac4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05a5836_4434eccb",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-03-27T02:34:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10b9b125_636e1717",
+      "range": {
+        "startLine": 276,
+        "startChar": 78,
+        "endLine": 276,
+        "endChar": 81
+      },
+      "revId": "dbf8339cc50a28bf58c9b35da8fbe0b1711c3ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
