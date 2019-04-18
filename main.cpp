@@ -235,8 +235,9 @@ static int process_config(VolumeManager* vm, bool* has_adoptable, bool* has_quot
             *has_reserved = true;
         }
 
-        /* Make sure logical partitions have an updated blk_device. */
-        if (entry.fs_mgr_flags.logical && !fs_mgr_update_logical_partition(&entry)) {
+        /* Make sure data partition have an updated blk_device. */
+        if (entry.mount_point == "/data" && entry.fs_mgr_flags.logical &&
+            !fs_mgr_update_logical_partition(&entry)) {
             PLOG(FATAL) << "could not find logical partition " << entry.blk_device;
         }
 
