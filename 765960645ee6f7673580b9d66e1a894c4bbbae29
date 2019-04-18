@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a85cbf3_a4271017",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-04-18T17:59:09Z",
+      "side": 1,
+      "message": "If product gets deleted, how do we avoid mounting it when it\u0027s still in the vendor fstab?",
+      "revId": "765960645ee6f7673580b9d66e1a894c4bbbae29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
