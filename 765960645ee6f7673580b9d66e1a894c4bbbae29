@@ -16,6 +16,24 @@
       "revId": "765960645ee6f7673580b9d66e1a894c4bbbae29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "518abd4c_cef0a03d",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-04-18T18:39:49Z",
+      "side": 1,
+      "message": "Okay, I see skip_mount.cfg now. It seems like ReadDefaultFstab should be always applying that unconditionally, rather than letting callers do it? Or failing that, it should be applied here in vold, as well.\n\nMy concern is that someday we could add another dynamic partition that vold mounts, and then this code would become stale.",
+      "parentUuid": "7a85cbf3_a4271017",
+      "revId": "765960645ee6f7673580b9d66e1a894c4bbbae29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
