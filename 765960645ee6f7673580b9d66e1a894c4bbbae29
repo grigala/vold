@@ -34,6 +34,24 @@
       "revId": "765960645ee6f7673580b9d66e1a894c4bbbae29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24dfeca3_60701e69",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1128729
+      },
+      "writtenOn": "2019-04-22T07:09:13Z",
+      "side": 1,
+      "message": "Good point. ReadDefaultFstab() should not return the skipped entries.\n\nLet me try to provide a new patch for that.",
+      "parentUuid": "518abd4c_cef0a03d",
+      "revId": "765960645ee6f7673580b9d66e1a894c4bbbae29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
