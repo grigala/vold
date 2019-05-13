@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9b046b0_4083ddb1",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-05-13T20:09:52Z",
+      "side": 1,
+      "message": "Nope, thanks.",
+      "parentUuid": "21d34daf_5ebae05d",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3c8d944_23cc0a94",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-13T15:02:11Z",
       "side": 1,
       "message": "Do we need this loop still?",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c048afdf_ba32e229",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-05-13T20:09:52Z",
+      "side": 1,
+      "message": "Will remove this in a separate commit.",
+      "parentUuid": "f3c8d944_23cc0a94",
       "range": {
         "startLine": 171,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c289a24a_65331054",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-05-13T20:09:52Z",
+      "side": 1,
+      "message": "Looks like this landed in kernel 3.1, so indeed, no need to keep the check now.",
+      "parentUuid": "a53b118b_79ee4d98",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 78
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b6a7bc7_b1e0d1eb",
         "filename": "cryptfs.cpp",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-13T15:02:11Z",
       "side": 1,
       "message": "Why is this necessary? Seems like if it is necessary it should be in libdm, and used everywhere?",
+      "range": {
+        "startLine": 1028,
+        "startChar": 4,
+        "endLine": 1028,
+        "endChar": 9
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b58a501_83310769",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-05-13T20:09:52Z",
+      "side": 1,
+      "message": "I don\u0027t know if it\u0027s still needed or not, the original bug would have only applied to vold (create dm-device on a just-unmounted-device). I\u0027m happy to remove it but I\u0027d like to do so as a separate commit, for easy revert if needed.",
+      "parentUuid": "5b6a7bc7_b1e0d1eb",
       "range": {
         "startLine": 1028,
         "startChar": 4,
