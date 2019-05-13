@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d34daf_5ebae05d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-05-13T15:02:11Z",
+      "side": 1,
+      "message": "Did you mean to change this?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c8d944_23cc0a94",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-05-13T15:02:11Z",
+      "side": 1,
+      "message": "Do we need this loop still?",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53b118b_79ee4d98",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-05-13T15:02:11Z",
+      "side": 1,
+      "message": "I wonder if we really still need this check?",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 78
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6a7bc7_b1e0d1eb",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-05-13T15:02:11Z",
+      "side": 1,
+      "message": "Why is this necessary? Seems like if it is necessary it should be in libdm, and used everywhere?",
+      "range": {
+        "startLine": 1028,
+        "startChar": 4,
+        "endLine": 1028,
+        "endChar": 9
+      },
+      "revId": "2c0361717d75e0f02c9fd7a1f6327f1d2d43ee2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
