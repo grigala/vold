@@ -16,6 +16,24 @@
       "revId": "3a7f95af094d820ba11943ad1a7eee23fecd09b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5343f0d2_bc355584",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-06-05T17:03:55Z",
+      "side": 0,
+      "message": "No, we haven\u0027t used subdirs since Android P -- we just find and load all Android.bp files in the tree.",
+      "parentUuid": "b9c6dd7d_89cfaced",
+      "revId": "3a7f95af094d820ba11943ad1a7eee23fecd09b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
