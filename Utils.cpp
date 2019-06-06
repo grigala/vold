@@ -25,6 +25,7 @@
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android-base/stringprintf.h>
+#include <android-base/unique_fd.h>
 #include <cutils/fs.h>
 #include <logwrap/logwrap.h>
 #include <private/android_filesystem_config.h>
@@ -735,6 +736,7 @@ bool IsRunningInEmulator() {
     return android::base::GetBoolProperty("ro.kernel.qemu", false);
 }
 
+<<<<<<< HEAD   (4d8b81 Merge changes from topic "userspace_adiantum_support_pie-gsi)
 // TODO(118708649): fix duplication with init/util.h
 status_t WaitForFile(const char* filename, std::chrono::nanoseconds timeout) {
     android::base::Timer t;
@@ -748,6 +750,24 @@ status_t WaitForFile(const char* filename, std::chrono::nanoseconds timeout) {
     }
     LOG(WARNING) << "wait for '" << filename << "' timed out and took " << t;
     return -1;
+=======
+bool FsyncDirectory(const std::string& dirname) {
+    android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(dirname.c_str(), O_RDONLY | O_CLOEXEC)));
+    if (fd == -1) {
+        PLOG(ERROR) << "Failed to open " << dirname;
+        return false;
+    }
+    if (fsync(fd) == -1) {
+        if (errno == EROFS || errno == EINVAL) {
+            PLOG(WARNING) << "Skip fsync " << dirname
+                          << " on a file system does not support synchronization";
+        } else {
+            PLOG(ERROR) << "Failed to fsync " << dirname;
+            return false;
+        }
+    }
+    return true;
+>>>>>>> BRANCH (1571f6 Snap for 5524043 from a736dde3f4625ffbc6487065c53545e76f7433)
 }
 
 }  // namespace vold

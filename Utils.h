@@ -126,7 +126,11 @@ bool Readlinkat(int dirfd, const std::string& path, std::string* result);
 /* Checks if Android is running in QEMU */
 bool IsRunningInEmulator();
 
+<<<<<<< HEAD   (4d8b81 Merge changes from topic "userspace_adiantum_support_pie-gsi)
 status_t WaitForFile(const char* filename, std::chrono::nanoseconds timeout);
+=======
+bool FsyncDirectory(const std::string& dirname);
+>>>>>>> BRANCH (1571f6 Snap for 5524043 from a736dde3f4625ffbc6487065c53545e76f7433)
 
 }  // namespace vold
 }  // namespace android
