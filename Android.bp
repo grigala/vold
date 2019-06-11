@@ -35,6 +35,7 @@ cc_defaults {
         "libfec_rs",
         "libfs_avb",
         "libfs_mgr",
+        "libfs_mgr_file_wait",
         "libscrypt_static",
         "libsquashfs_utils",
         "libvold_binder",
