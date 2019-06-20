@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c876a12_03f01ec7",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2019-06-20T22:43:36Z",
+      "side": 1,
+      "message": "Note that we explicitly release this  at line 2257, without waiting for scope end. This is deliberate and must be continued ....",
+      "revId": "242130f3f8180baef35649f350ca737d0b0c6ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
