@@ -1,0 +1,6 @@
+Build-Cop-Override+1: Ruslan Tkhakokhov <rthakohov@google.com>
+Submitted-by: Ruslan Tkhakokhov <rthakohov@google.com>
+Submitted-at: Fri, 21 Jun 2019 10:34:42 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/986897
+Project: platform/system/vold
+Branch: refs/heads/master
