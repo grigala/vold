@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccce9b2d_9908096a",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-06-21T20:06:35Z",
+      "side": 1,
+      "message": "Does this do the right thing? It returns the raw pointer, which is then thrown away. Do you want reset(nullptr) instead?",
+      "revId": "820b1c348453e11d8e05c3bfa15d566c1ccb3a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
