@@ -16,6 +16,24 @@
       "revId": "820b1c348453e11d8e05c3bfa15d566c1ccb3a74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b00e82_ceeff393",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-06-21T20:16:30Z",
+      "side": 1,
+      "message": "This is actually a call to WakeLock::release() which releases the wake lock, as opposed to unique_ptr::release(), which would be invoked by \"wakeLock.release()\".\n\nThis is confusing and potentially error-prone. reset(nullptr) is more readable. I\u0027ll change it.",
+      "parentUuid": "ccce9b2d_9908096a",
+      "revId": "820b1c348453e11d8e05c3bfa15d566c1ccb3a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
