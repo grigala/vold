@@ -53,7 +53,6 @@ cc_defaults {
         "libf2fs_sparseblock",
         "libfscrypt",
         "libhardware",
-        "libhardware_legacy",
         "libhidlbase",
         "libhwbinder",
         "libkeymaster4support",
@@ -63,6 +62,7 @@ cc_defaults {
         "libselinux",
         "libsysutils",
         "libutils",
+        "libwakelock",
     ],
 }
 
@@ -226,7 +226,6 @@ cc_binary {
         "android.hardware.keymaster@3.0",
         "android.hardware.keymaster@4.0",
         "libhardware",
-        "libhardware_legacy",
         "libhidlbase",
         "libhwbinder",
         "libkeymaster4support",
