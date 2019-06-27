@@ -1,0 +1,7 @@
+Code-Review+2: Paul Lawrence <paullawrence@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Tri Vo <trong@google.com>
+Submitted-at: Thu, 27 Jun 2019 01:59:06 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/987643
+Project: platform/system/vold
+Branch: refs/heads/master
