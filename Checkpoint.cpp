@@ -263,6 +263,14 @@ bool cp_needsRollback() {
 }
 
 bool cp_needsCheckpoint() {
+    // Make sure we only return true during boot. See b/138952436 for discussion
+    static bool called_once = false;
+    if (called_once) return isCheckpointing;
+
+    // Log to notify CTS - see b/137924328 for context
+    LOG(INFO) << "cp_needsCheckpoint called for first and only time";
+    called_once = true;
+
     bool ret;
     std::string content;
     sp<IBootControl> module = IBootControl::getService();
