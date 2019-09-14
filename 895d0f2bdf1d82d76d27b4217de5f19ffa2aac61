@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a399628d_66cb5b6e",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-09-14T05:27:46Z",
+      "side": 1,
+      "message": "Something\u0027s wrong here - we should change our clang format to be one of the standard ones, which separates out generic and Android headers.",
+      "revId": "895d0f2bdf1d82d76d27b4217de5f19ffa2aac61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
