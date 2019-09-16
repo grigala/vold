@@ -16,6 +16,24 @@
       "revId": "895d0f2bdf1d82d76d27b4217de5f19ffa2aac61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e2c4e4_3b90493d",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2019-09-16T19:04:23Z",
+      "side": 1,
+      "message": "Change to make vold use system-clang-format: https://android-review.googlesource.com/c/platform/system/vold/+/1122009",
+      "parentUuid": "a399628d_66cb5b6e",
+      "revId": "895d0f2bdf1d82d76d27b4217de5f19ffa2aac61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
