@@ -187,6 +187,10 @@ binder::Status checkArgumentHex(const std::string& hex) {
     std::lock_guard<std::mutex> lock(VolumeManager::Instance()->getCryptLock()); \
     ATRACE_CALL();
 
+#define ACQUIRE_APP_FUSE_LOCK                                                      \
+    std::lock_guard<std::mutex> lock(VolumeManager::Instance()->getAppFuseLock()); \
+    ATRACE_CALL();
+
 }  // namespace
 
 status_t VoldNativeService::start() {
@@ -531,14 +535,14 @@ binder::Status VoldNativeService::abortIdleMaint(
 binder::Status VoldNativeService::mountAppFuse(int32_t uid, int32_t mountId,
                                                android::base::unique_fd* _aidl_return) {
     ENFORCE_UID(AID_SYSTEM);
-    ACQUIRE_LOCK;
+    ACQUIRE_APP_FUSE_LOCK;
 
     return translate(VolumeManager::Instance()->mountAppFuse(uid, mountId, _aidl_return));
 }
 
 binder::Status VoldNativeService::unmountAppFuse(int32_t uid, int32_t mountId) {
     ENFORCE_UID(AID_SYSTEM);
-    ACQUIRE_LOCK;
+    ACQUIRE_APP_FUSE_LOCK;
 
     return translate(VolumeManager::Instance()->unmountAppFuse(uid, mountId));
 }
@@ -547,7 +551,7 @@ binder::Status VoldNativeService::openAppFuseFile(int32_t uid, int32_t mountId, 
                                                   int32_t flags,
                                                   android::base::unique_fd* _aidl_return) {
     ENFORCE_UID(AID_SYSTEM);
-    ACQUIRE_LOCK;
+    ACQUIRE_APP_FUSE_LOCK;
 
     int fd = VolumeManager::Instance()->openAppFuseFile(uid, mountId, fileId, flags);
     if (fd == -1) {

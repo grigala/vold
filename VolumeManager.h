@@ -50,6 +50,7 @@ class VolumeManager {
     // TODO: pipe all requests through VM to avoid exposing this lock
     std::mutex& getLock() { return mLock; }
     std::mutex& getCryptLock() { return mCryptLock; }
+    std::mutex& getAppFuseLock() { return mAppFuseLock; }
 
     void setListener(android::sp<android::os::IVoldListener> listener) { mListener = listener; }
     android::sp<android::os::IVoldListener> getListener() const { return mListener; }
@@ -143,6 +144,7 @@ class VolumeManager {
 
     std::mutex mLock;
     std::mutex mCryptLock;
+    std::mutex mAppFuseLock;
 
     android::sp<android::os::IVoldListener> mListener;
 
