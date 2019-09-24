@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa7184d1_382eccb9",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2019-09-24T23:32:52Z",
+      "side": 1,
+      "message": "FYI: compared to patch #6, I\u0027ve changed this property from \"ro.crypto.volume.policy_version\" to \"ro.crypto.volume.flags\" and defined it to contain \"+\" separated flags.  This allows it to contain \"v2+inlinecrypt\" later, without having to add a new property.  Let me know which approach you prefer.",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 235,
+        "endChar": 54
+      },
+      "revId": "4b2a5e97fa32675a97eacdbd6b8b7be990a59339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
