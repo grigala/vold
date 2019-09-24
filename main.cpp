@@ -51,6 +51,7 @@ struct selabel_handle* sehandle;
 
 using android::base::StringPrintf;
 using android::fs_mgr::ReadDefaultFstab;
+bool coldboot_done = false;
 
 int main(int argc, char** argv) {
     atrace_set_tracing_enabled(false);
@@ -137,6 +138,7 @@ int main(int argc, char** argv) {
     // also the cold boot is needed in case we have flash drive
     // connected before Vold launched
     coldboot("/sys/block");
+    coldboot_done = true;
 
     ATRACE_END();
 
