@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b006437_f7575407",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-10-04T20:31:21Z",
+      "side": 1,
+      "message": "I note that this code ignores unknown flags with a warning, while elsewhere code dies on unknown flags, why is that?",
+      "revId": "c33747ed7af5e9c56b41e81e2dde8c82340084d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e801ce_b310734d",
+        "filename": "KeyUtil.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-10-04T20:31:21Z",
+      "side": 1,
+      "message": "Let\u0027s change these, and all functions that take a ref and a policy_version, to take a PolicyKeyRef instead.",
+      "revId": "c33747ed7af5e9c56b41e81e2dde8c82340084d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
