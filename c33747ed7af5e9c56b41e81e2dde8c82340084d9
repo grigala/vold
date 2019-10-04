@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1bb90b1b_15d8f897",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2019-10-04T23:09:36Z",
+      "side": 1,
+      "message": "Changed it to return the error to read_or_create_volkey() (and thus to fscrypt_prepare_user_storage()).",
+      "parentUuid": "2b006437_f7575407",
+      "revId": "c33747ed7af5e9c56b41e81e2dde8c82340084d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35e801ce_b310734d",
         "filename": "KeyUtil.h",
         "patchSetId": 10
