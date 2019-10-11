@@ -101,6 +101,7 @@ static const unsigned int kMajorBlockExperimentalMax = 254;
 VolumeManager* VolumeManager::sInstance = NULL;
 
 VolumeManager* VolumeManager::Instance() {
+    LOG(DEBUG) << "----------------";
     if (!sInstance) sInstance = new VolumeManager();
     return sInstance;
 }
