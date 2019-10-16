@@ -34,6 +34,9 @@
 #include <sys/sysmacros.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <chrono>
+#include <condition_variable>
+#include <thread>
 
 using android::base::GetBoolProperty;
 using android::base::StringPrintf;
@@ -45,9 +48,12 @@ static const char* kFusePath = "/system/bin/sdcard";
 
 static const char* kAsecPath = "/mnt/secure/asec";
 
+#define FSCK_TIMEOUT 50
+
 PublicVolume::PublicVolume(dev_t device) : VolumeBase(Type::kPublic), mDevice(device), mFusePid(0) {
     setId(StringPrintf("public:%u,%u", major(device), minor(device)));
     mDevPath = StringPrintf("/dev/block/vold/%s", getId().c_str());
+    mFsckResult = 0;
 }
 
 PublicVolume::~PublicVolume() {}
@@ -95,19 +101,35 @@ status_t PublicVolume::doDestroy() {
 status_t PublicVolume::doMount() {
     readMetadata();
 
-    if (mFsType == "vfat" && vfat::IsSupported()) {
-        if (vfat::Check(mDevPath)) {
-            LOG(ERROR) << getId() << " failed filesystem check";
+    std::thread checkThread([this]() {
+        this->mFsckResult = 0;
+        if (mFsType == "exfat") {
+            this->mFsckResult = exfat::Check(this->mDevPath);
+        } else if (mFsType == "ext4") {
+            this->mFsckResult = ext4::Check(this->mDevPath, this->mRawPath);
+        } else if (mFsType == "f2fs") {
+            this->mFsckResult = f2fs::Check(this->mDevPath);
+        } else if (mFsType == "ntfs") {
+            this->mFsckResult = ntfs::Check(this->mDevPath);
+        } else if (mFsType == "vfat") {
+            this->mFsckResult = vfat::Check(this->mDevPath);
+        } else {
+            LOG(WARNING) << this->getId() << " unsupported filesystem check, skipping";
+        }
+        mFsckDoneCondition.notify_all();
+    });
+    checkThread.detach();
+    {
+        std::unique_lock<std::mutex> lck(mTimesLock);
+        if (mFsckDoneCondition.wait_for(lck, std::chrono::seconds(FSCK_TIMEOUT)) ==
+            std::cv_status::timeout) {
+            LOG(ERROR) << "fsckcheck wait timeout";
             return -EIO;
         }
-    } else if (mFsType == "exfat" && exfat::IsSupported()) {
-        if (exfat::Check(mDevPath)) {
-            LOG(ERROR) << getId() << " failed filesystem check";
+        if (mFsckResult) {
+            LOG(ERROR) << getId() << "failed filesystem check";
             return -EIO;
         }
-    } else {
-        LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
-        return -EIO;
     }
 
     // Use UUID as stable name, if available

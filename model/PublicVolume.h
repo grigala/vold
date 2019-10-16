@@ -75,6 +75,10 @@ class PublicVolume : public VolumeBase {
     /* User-visible filesystem label */
     std::string mFsLabel;
 
+    status_t mFsckResult;
+    std::mutex mTimesLock;
+    std::condition_variable mFsckDoneCondition;
+
     DISALLOW_COPY_AND_ASSIGN(PublicVolume);
 };
 
