@@ -34,6 +34,9 @@
 #include <sys/sysmacros.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <chrono>
+#include <condition_variable>
+#include <future>
 
 using android::base::GetBoolProperty;
 using android::base::StringPrintf;
@@ -44,6 +47,8 @@ namespace vold {
 static const char* kFusePath = "/system/bin/sdcard";
 
 static const char* kAsecPath = "/mnt/secure/asec";
+
+#define FSCK_TIMEOUT 50
 
 PublicVolume::PublicVolume(dev_t device) : VolumeBase(Type::kPublic), mDevice(device), mFusePid(0) {
     setId(StringPrintf("public:%u,%u", major(device), minor(device)));
@@ -95,18 +100,24 @@ status_t PublicVolume::doDestroy() {
 status_t PublicVolume::doMount() {
     readMetadata();
 
-    if (mFsType == "vfat" && vfat::IsSupported()) {
-        if (vfat::Check(mDevPath)) {
-            LOG(ERROR) << getId() << " failed filesystem check";
-            return -EIO;
+    std::future<status_t> checkFuture = std::async([this]() -> status_t {
+        status_t ret = 0;
+        if (mFsType == "exfat") {
+            ret = exfat::Check(this->mDevPath);
+        } else if (mFsType == "vfat") {
+            ret = vfat::Check(this->mDevPath);
+        } else {
+            LOG(WARNING) << this->getId() << " unsupported filesystem check, skipping";
         }
-    } else if (mFsType == "exfat" && exfat::IsSupported()) {
-        if (exfat::Check(mDevPath)) {
-            LOG(ERROR) << getId() << " failed filesystem check";
-            return -EIO;
-        }
-    } else {
-        LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
+        return ret;
+    });
+
+    if (checkFuture.wait_for(std::chrono::seconds(FSCK_TIMEOUT)) == std::future_status::timeout) {
+        LOG(ERROR) << "fsckcheck wait timeout";
+        return -EIO;
+    }
+    if (checkFuture.get()) {
+        LOG(ERROR) << getId() << "failed filesystem check";
         return -EIO;
     }
 
