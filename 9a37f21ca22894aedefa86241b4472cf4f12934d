@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f96c4da_11c808e1",
+        "filename": "fuzz/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1581378
+      },
+      "writtenOn": "2019-10-17T22:41:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc7978eb_4c7572a6",
+      "range": {
+        "startLine": 2,
+        "startChar": 25,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "9a37f21ca22894aedefa86241b4472cf4f12934d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f40e062f_d7ef41b4",
         "filename": "fuzz/libvold_fuzzer.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-17T22:25:02Z",
       "side": 1,
       "message": "Typically we don\u0027t care about functional correctness (if the results are what we expect) in a fuzz target. We should probably remove these lines.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 21
+      },
+      "revId": "9a37f21ca22894aedefa86241b4472cf4f12934d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e0547f_309bd06d",
+        "filename": "fuzz/libvold_fuzzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1581378
+      },
+      "writtenOn": "2019-10-17T22:41:12Z",
+      "side": 1,
+      "message": "Yes, understood. My initial idea was to do\n\nif (res !\u003d 0) {\n make-me-crash!\n}\n\nsince it would be a value-add if we can catch correctness bugs as well. But I guess it\u0027s outside the scope of this fuzzer.\n\nWill remove.",
+      "parentUuid": "f40e062f_d7ef41b4",
       "range": {
         "startLine": 337,
         "startChar": 0,
