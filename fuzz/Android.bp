@@ -1,0 +1,13 @@
+cc_fuzz {
+  name: "libvold_fuzzer", 
+  defaults: [
+      "vold_default_flags",
+      "vold_default_libs",
+  ],  
+  srcs: [
+    "libvold_fuzzer.cpp",
+  ],
+  static_libs: ["libvold"],
+  host_supported: false,
+  corpus: ["corpus/*"],
+}

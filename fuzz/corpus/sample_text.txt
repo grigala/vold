@@ -1,0 +1,1 @@
+Fuzzing is a testing technique that feeds auto-generated inputs to target code in an attempt to crash it. It's one of the most effective tools we have for finding bugs and security vulnerabilities. For more, see go/fuzzing-success and go/why-fuzz.
