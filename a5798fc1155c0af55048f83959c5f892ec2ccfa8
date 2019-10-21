@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16365a5d_6ef5d7dd",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1566802
+      },
+      "writtenOn": "2019-10-21T02:11:05Z",
+      "side": 1,
+      "message": "Why do we need \u0027volatile\u0027 here? Isn\u0027t it already protected by \u0027lock(isCheckpointingLock)\u0027?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 8
+      },
+      "revId": "a5798fc1155c0af55048f83959c5f892ec2ccfa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
