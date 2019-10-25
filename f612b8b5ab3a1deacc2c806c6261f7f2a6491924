@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a598e2d0_1698e347",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2019-10-25T21:34:04Z",
+      "side": 1,
+      "message": "Appending \":v1\" isn\u0027t strictly needed here, since the default is v1.",
+      "range": {
+        "startLine": 222,
+        "startChar": 87,
+        "endLine": 222,
+        "endChar": 95
+      },
+      "revId": "f612b8b5ab3a1deacc2c806c6261f7f2a6491924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
