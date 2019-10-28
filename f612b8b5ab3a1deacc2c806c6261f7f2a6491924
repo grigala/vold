@@ -22,6 +22,30 @@
       "revId": "f612b8b5ab3a1deacc2c806c6261f7f2a6491924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d04553c3_4f8c6365",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2019-10-28T20:06:17Z",
+      "side": 1,
+      "message": "I know, I just prefer to be explicit here.",
+      "parentUuid": "a598e2d0_1698e347",
+      "range": {
+        "startLine": 222,
+        "startChar": 87,
+        "endLine": 222,
+        "endChar": 95
+      },
+      "revId": "f612b8b5ab3a1deacc2c806c6261f7f2a6491924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
