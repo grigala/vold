@@ -17,7 +17,9 @@
 #ifndef ANDROID_VOLD_KEYSTORAGE_H
 #define ANDROID_VOLD_KEYSTORAGE_H
 
+#include <cutils/multiuser.h>
 #include "KeyBuffer.h"
+#include "Keymaster.h"
 
 #include <string>
 
@@ -37,6 +39,13 @@ class KeyAuthentication {
 
     const std::string token;
     const std::string secret;
+};
+
+enum class KeyType {
+    DE_SYS,
+    DE_USER,
+    CE_USER,
+    ME,
 };
 
 extern const KeyAuthentication kEmptyAuthentication;
@@ -68,6 +77,9 @@ bool retrieveKey(const std::string& dir, const KeyAuthentication& auth, KeyBuffe
 bool destroyKey(const std::string& dir);
 
 bool runSecdiscardSingle(const std::string& file);
+
+bool generateWrappedKey(userid_t user_id, KeyBuffer* key);
+bool getEphemeralWrappedKey(KeyBuffer& kmKey, KeyBuffer* key);
 }  // namespace vold
 }  // namespace android
 
