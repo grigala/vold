@@ -15,6 +15,8 @@
 #define FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR 1
 #define FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER 2
 
+#define FSCRYPT_KEY_FLAG_WRAPPED_KEY 0x1
+
 struct fscrypt_key_specifier {
     __u32 type;
     __u32 __reserved;
@@ -28,7 +30,8 @@ struct fscrypt_key_specifier {
 struct fscrypt_add_key_arg {
     struct fscrypt_key_specifier key_spec;
     __u32 raw_size;
-    __u32 __reserved[9];
+    __u32 __reserved[8];
+    __u32 flags;
     __u8 raw[];
 };
 
