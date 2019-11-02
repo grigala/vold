@@ -18,6 +18,7 @@
 
 #include "KeyStorage.h"
 #include "KeyUtil.h"
+#include "Keymaster.h"
 #include "Utils.h"
 #include "VoldUtil.h"
 
@@ -62,8 +63,10 @@
 
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
+using android::hardware::keymaster::V4_0::KeyFormat;
 using android::vold::kEmptyAuthentication;
 using android::vold::KeyBuffer;
+using android::vold::Keymaster;
 using android::vold::writeStringToFile;
 using namespace android::fscrypt;
 
@@ -213,6 +216,13 @@ static int get_data_file_policy_version(void) {
     return options.version;
 }
 
+// Check if wrapped keys are supported to be used with /data filesystem.
+static bool is_wrapped_key_supported(void) {
+    EncryptionOptions options;
+    get_data_file_encryption_options(&options);
+    return (options.flags & FSCRYPT_POLICY_FLAG_WRAPPED_KEY);
+}
+
 // Retrieve the options to use for encryption policies on adoptable storage.
 static bool get_volume_file_encryption_options(EncryptionOptions* options) {
     auto contents_mode =
@@ -225,8 +235,9 @@ static bool get_volume_file_encryption_options(EncryptionOptions* options) {
 }
 
 // Install a key for use by encrypted files on the /data filesystem.
-static bool install_data_key(const KeyBuffer& key, std::string* raw_ref) {
-    return android::vold::installKey(key, DATA_MNT_POINT, get_data_file_policy_version(), raw_ref);
+static bool install_data_key(const KeyBuffer& key, std::string* raw_ref, bool wrapped_key) {
+    return android::vold::installKey(key, DATA_MNT_POINT, get_data_file_policy_version(), raw_ref,
+                                     wrapped_key);
 }
 
 // Evict a key for use by encrypted files on the /data filesystem.
@@ -240,7 +251,15 @@ static bool read_and_install_user_ce_key(userid_t user_id,
     KeyBuffer ce_key;
     if (!read_and_fixate_user_ce_key(user_id, auth, &ce_key)) return false;
     std::string ce_raw_ref;
-    if (!install_data_key(ce_key, &ce_raw_ref)) return false;
+    if (is_wrapped_key_supported()) {
+        KeyBuffer ephemeral_wrapped_key;
+        if (!getEphemeralWrappedKey(ce_key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped ce key";
+            return false;
+        }
+        ce_key = std::move(ephemeral_wrapped_key);
+    }
+    if (!install_data_key(ce_key, &ce_raw_ref, is_wrapped_key_supported())) return false;
     s_ce_key_raw_refs[user_id] = ce_raw_ref;
     LOG(DEBUG) << "Installed ce key for user " << user_id;
     return true;
@@ -268,8 +287,13 @@ static bool destroy_dir(const std::string& dir) {
 // it creates keys in a fixed location.
 static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral) {
     KeyBuffer de_key, ce_key;
-    if (!android::vold::randomKey(&de_key)) return false;
-    if (!android::vold::randomKey(&ce_key)) return false;
+    if (is_wrapped_key_supported()) {
+        if (!generateWrappedKey(user_id, &de_key)) return false;
+        if (!generateWrappedKey(user_id, &ce_key)) return false;
+    } else {
+        if (!android::vold::randomKey(&de_key)) return false;
+        if (!android::vold::randomKey(&ce_key)) return false;
+    }
     if (create_ephemeral) {
         // If the key should be created as ephemeral, don't store it.
         s_ephemeral_users.insert(user_id);
@@ -288,11 +312,29 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
                                                kEmptyAuthentication, de_key))
             return false;
     }
+
+    if (is_wrapped_key_supported()) {
+        KeyBuffer ephemeral_wrapped_de_key;
+        KeyBuffer ephemeral_wrapped_ce_key;
+        /* Export and install the DE keys */
+        if (!getEphemeralWrappedKey(de_key, &ephemeral_wrapped_de_key)) {
+            LOG(ERROR) << "Failed to export de_key";
+            return false;
+        }
+        /* Export and install the CE keys */
+        if (!getEphemeralWrappedKey(ce_key, &ephemeral_wrapped_ce_key)) {
+            LOG(ERROR) << "Failed to export de_key";
+            return false;
+        }
+        de_key = std::move(ephemeral_wrapped_de_key);
+        ce_key = std::move(ephemeral_wrapped_ce_key);
+    }
+    /* Install the DE keys */
     std::string de_raw_ref;
-    if (!install_data_key(de_key, &de_raw_ref)) return false;
+    if (!install_data_key(de_key, &de_raw_ref, is_wrapped_key_supported())) return false;
     s_de_key_raw_refs[user_id] = de_raw_ref;
     std::string ce_raw_ref;
-    if (!install_data_key(ce_key, &ce_raw_ref)) return false;
+    if (!install_data_key(ce_key, &ce_raw_ref, is_wrapped_key_supported())) return false;
     s_ce_key_raw_refs[user_id] = ce_raw_ref;
     LOG(DEBUG) << "Created keys for user " << user_id;
     return true;
@@ -342,8 +384,16 @@ static bool load_all_de_keys() {
             auto key_path = de_dir + "/" + entry->d_name;
             KeyBuffer key;
             if (!android::vold::retrieveKey(key_path, kEmptyAuthentication, &key)) return false;
+            if (is_wrapped_key_supported()) {
+                KeyBuffer ephemeral_wrapped_key;
+                if (!getEphemeralWrappedKey(key, &ephemeral_wrapped_key)) {
+                    LOG(ERROR) << "Failed to export de_key in create_and_install_user_keys";
+                    return false;
+                }
+                key = std::move(ephemeral_wrapped_key);
+            }
             std::string raw_ref;
-            if (!install_data_key(key, &raw_ref)) return false;
+            if (!install_data_key(key, &raw_ref, is_wrapped_key_supported())) return false;
             s_de_key_raw_refs[user_id] = raw_ref;
             LOG(DEBUG) << "Installed de key for user " << user_id;
         }
@@ -366,7 +416,8 @@ bool fscrypt_initialize_systemwide_keys() {
 
     if (!android::vold::retrieveAndInstallKey(true, kEmptyAuthentication, device_key_path,
                                               device_key_temp, "", device_policy.options.version,
-                                              &device_policy.key_raw_ref))
+                                              &device_policy.key_raw_ref,
+                                              is_wrapped_key_supported()))
         return false;
 
     std::string options_string;
@@ -384,7 +435,7 @@ bool fscrypt_initialize_systemwide_keys() {
     KeyBuffer per_boot_key;
     if (!android::vold::randomKey(&per_boot_key)) return false;
     std::string per_boot_raw_ref;
-    if (!install_data_key(per_boot_key, &per_boot_raw_ref)) return false;
+    if (!install_data_key(per_boot_key, &per_boot_raw_ref, false)) return false;
     std::string per_boot_ref_filename = std::string("/data") + fscrypt_key_per_boot_ref;
     if (!android::vold::writeStringToFile(per_boot_raw_ref, per_boot_ref_filename)) return false;
     LOG(INFO) << "Wrote per boot key reference to:" << per_boot_ref_filename;
@@ -578,7 +629,7 @@ static bool read_or_create_volkey(const std::string& misc_path, const std::strin
 
     return android::vold::retrieveAndInstallKey(true, auth, key_path, key_path + "_tmp",
                                                 volume_uuid, policy->options.version,
-                                                &policy->key_raw_ref);
+                                                &policy->key_raw_ref, false);
 }
 
 static bool destroy_volkey(const std::string& misc_path, const std::string& volume_uuid) {
@@ -591,8 +642,9 @@ static bool fscrypt_handle_user_key_auth(userid_t user_id, int serial, const std
                                          const std::string& secret_hex,
                                          bool use_auth_to_retrieve_key,
                                          bool use_auth_to_store_key) {
-    LOG(DEBUG) << "fscrypt_add_user_key_auth " << user_id << " serial=" << serial
-               << " token_present=" << (token_hex != "!");
+    LOG(ERROR) << "fscrypt_handle_user_key_auth " << user_id << " serial=" << serial
+               << " token_present=" << (token_hex != "!")
+               << " secret_present=" << (secret_hex != "!");
     if (!fscrypt_is_native()) return true;
     if (s_ephemeral_users.count(user_id) != 0) return true;
     std::string token, secret;
@@ -600,19 +652,23 @@ static bool fscrypt_handle_user_key_auth(userid_t user_id, int serial, const std
     if (!parse_hex(secret_hex, &secret)) return false;
     auto auth =
         secret.empty() ? kEmptyAuthentication : android::vold::KeyAuthentication(token, secret);
+    if (secret.empty())
+        LOG(ERROR) << "secret empty";
+    else
+        LOG(ERROR) << "secret not empty";
     auto const directory_path = get_ce_key_directory_path(user_id);
     KeyBuffer ce_key;
     std::string ce_key_current_path = get_ce_key_current_path(directory_path);
     if (android::vold::retrieveKey(ce_key_current_path,
                                    use_auth_to_retrieve_key ? auth : kEmptyAuthentication,
                                    &ce_key)) {
-        LOG(DEBUG) << "Successfully retrieved key";
+        LOG(ERROR) << "Successfully retrieved key with auth";
     } else {
         // TODO: Remove this once Locksettingservice is fixed.
         // Currently it calls fscrypt_clear_user_key_auth with a secret when lockscreen is
         // changed from swipe to none or vice-versa
         if (android::vold::retrieveKey(ce_key_current_path, kEmptyAuthentication, &ce_key)) {
-            LOG(DEBUG) << "Successfully retrieved key";
+            LOG(ERROR) << "Successfully retrieved key with empty";
         }
     }
     auto const paths = get_ce_key_paths(directory_path);
@@ -620,15 +676,18 @@ static bool fscrypt_handle_user_key_auth(userid_t user_id, int serial, const std
     if (!get_ce_key_new_path(directory_path, paths, &ce_key_path)) return false;
     if (!android::vold::storeKeyAtomically(ce_key_path, user_key_temp,
                                            use_auth_to_store_key ? auth : kEmptyAuthentication,
-                                           ce_key))
+                                           ce_key)) {
+        LOG(ERROR) << "Store key failed";
         return false;
+    }
     if (!android::vold::FsyncDirectory(directory_path)) return false;
+    LOG(ERROR) << "handle auth success";
     return true;
 }
 
 bool fscrypt_add_user_key_auth(userid_t user_id, int serial, const std::string& token_hex,
                                const std::string& secret_hex) {
-    LOG(DEBUG) << "fscrypt_add_user_key_auth " << user_id << " serial=" << serial
+    LOG(ERROR) << "fscrypt_add_user_key_auth " << user_id << " serial=" << serial
                << " token_present=" << (token_hex != "!");
     return fscrypt_handle_user_key_auth(user_id, serial, token_hex, secret_hex,
                                         false /*use_auth_to_retreive_key*/,

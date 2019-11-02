@@ -33,6 +33,11 @@
 #include "Utils.h"
 #include "fscrypt_uapi.h"
 
+#define MAX_USER_ID 0xFFFFFFFF
+
+using android::hardware::keymaster::V4_0::KeyFormat;
+using android::vold::KeyType;
+
 namespace android {
 namespace vold {
 
@@ -203,7 +208,7 @@ static bool buildKeySpecifier(fscrypt_key_specifier* spec, const std::string& ra
 // Returns %true on success, %false on failure.  On success also sets *raw_ref
 // to the raw key reference for use in the encryption policy.
 bool installKey(const KeyBuffer& key, const std::string& mountpoint, int policy_version,
-                std::string* raw_ref) {
+                std::string* raw_ref, bool wrapped_key) {
     // Put the fscrypt_add_key_arg in an automatically-zeroing buffer, since we
     // have to copy the raw key into it.
     KeyBuffer arg_buf(sizeof(struct fscrypt_add_key_arg) + key.size(), 0);
@@ -230,6 +235,7 @@ bool installKey(const KeyBuffer& key, const std::string& mountpoint, int policy_
             // just need to set the specifier type to indicate that we're adding
             // this type of key.
             arg->key_spec.type = FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER;
+            if (wrapped_key) arg->flags |= FSCRYPT_KEY_FLAG_WRAPPED_KEY;
             break;
         default:
             LOG(ERROR) << "Invalid encryption policy version: " << policy_version;
@@ -327,8 +333,8 @@ bool evictKey(const std::string& mountpoint, const std::string& raw_ref, int pol
 
 bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_authentication,
                            const std::string& key_path, const std::string& tmp_path,
-                           const std::string& volume_uuid, int policy_version,
-                           std::string* key_ref) {
+                           const std::string& volume_uuid, int policy_version, std::string* key_ref,
+                           bool wrapped_key) {
     KeyBuffer key;
     if (pathExists(key_path)) {
         LOG(DEBUG) << "Key exists, using: " << key_path;
@@ -339,11 +345,23 @@ bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_a
             return false;
         }
         LOG(INFO) << "Creating new key in " << key_path;
-        if (!randomKey(&key)) return false;
+        if (wrapped_key) {
+            if (!generateWrappedKey(MAX_USER_ID, &key)) return false;
+        } else {
+            if (!randomKey(&key)) return false;
+        }
         if (!storeKeyAtomically(key_path, tmp_path, key_authentication, key)) return false;
     }
 
-    if (!installKey(key, BuildDataPath(volume_uuid), policy_version, key_ref)) {
+    if (wrapped_key) {
+        KeyBuffer ephemeral_wrapped_key;
+        if (!getEphemeralWrappedKey(key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to export key in retrieveAndInstallKey";
+            return false;
+        }
+        key = std::move(ephemeral_wrapped_key);
+    }
+    if (!installKey(key, BuildDataPath(volume_uuid), policy_version, key_ref, wrapped_key)) {
         LOG(ERROR) << "Failed to install key in " << key_path;
         return false;
     }
