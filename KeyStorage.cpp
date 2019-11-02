@@ -19,6 +19,7 @@
 #include "Checkpoint.h"
 #include "Keymaster.h"
 #include "ScryptParameters.h"
+#include "StorageKey.h"
 #include "Utils.h"
 
 #include <thread>
@@ -133,6 +134,34 @@ static bool generateKeymasterKey(Keymaster& keymaster, const KeyAuthentication& 
     // Generate rollback-resistant key if possible.
     return keymaster.generateKey(paramsWithRollback, key) ||
            keymaster.generateKey(paramBuilder, key);
+}
+
+bool generateWrappedKey(userid_t user_id, KeyBuffer* key) {
+    StorageKey sk;
+    if (!sk) return false;
+    std::string key_temp;
+    auto paramBuilder = km::AuthorizationSetBuilder()
+                                .AesEncryptionKey(AES_KEY_BYTES * 8)
+                                .GcmModeMinMacLen(GCM_MAC_BYTES * 8)
+                                .Authorization(km::TAG_USER_ID, user_id);
+    if (!sk.generateStorageKey(paramBuilder, &key_temp)) return false;
+    *key = KeyBuffer(key_temp.size());
+    memcpy(reinterpret_cast<void*>(key->data()), key_temp.c_str(), key->size());
+    return true;
+}
+
+bool getEphemeralWrappedKey(KeyBuffer& kmKey, KeyBuffer* key) {
+    std::string key_temp;
+    StorageKey sk;
+    if (!sk) return false;
+
+    auto ret = sk.exportStorageKey(kmKey, &key_temp);
+    if (ret == km::ErrorCode::OK) {
+        *key = KeyBuffer(key_temp.size());
+        memcpy(reinterpret_cast<void*>(key->data()), key_temp.c_str(), key->size());
+        return true;
+    }
+    return false;
 }
 
 static std::pair<km::AuthorizationSet, km::HardwareAuthToken> beginParams(
