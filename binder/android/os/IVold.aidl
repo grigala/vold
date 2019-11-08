@@ -35,7 +35,7 @@ interface IVold {
     void addAppIds(in @utf8InCpp String[] packageNames, in int[] appIds);
     void addSandboxIds(in int[] appIds, in @utf8InCpp String[] sandboxIds);
 
-    void onSecureKeyguardStateChanged(boolean isShowing);
+    oneway void onSecureKeyguardStateChanged(boolean isShowing);
 
     void partition(@utf8InCpp String diskId, int partitionType, int ratio);
     void forgetPartition(@utf8InCpp String partGuid, @utf8InCpp String fsUuid);
