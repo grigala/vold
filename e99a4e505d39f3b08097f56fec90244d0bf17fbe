@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77bc38c3_2dbf4123",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2019-11-20T12:52:49Z",
+      "side": 1,
+      "message": "nit: PLOG",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 11
+      },
+      "revId": "e99a4e505d39f3b08097f56fec90244d0bf17fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d5c5e5_ff7dea91",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2019-11-20T12:52:49Z",
+      "side": 1,
+      "message": "nit: PLOG",
+      "range": {
+        "startLine": 136,
+        "startChar": 16,
+        "endLine": 136,
+        "endChar": 19
+      },
+      "revId": "e99a4e505d39f3b08097f56fec90244d0bf17fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259bb78a_e3cfeea3",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2019-11-20T12:52:49Z",
+      "side": 1,
+      "message": "nit: does it need to be world-readable/writable/executable?",
+      "range": {
+        "startLine": 154,
+        "startChar": 30,
+        "endLine": 154,
+        "endChar": 34
+      },
+      "revId": "e99a4e505d39f3b08097f56fec90244d0bf17fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
