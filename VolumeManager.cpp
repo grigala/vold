@@ -719,10 +719,12 @@ int VolumeManager::destroyObb(const std::string& volId) {
 
 int VolumeManager::createStubVolume(const std::string& sourcePath, const std::string& mountPath,
                                     const std::string& fsType, const std::string& fsUuid,
-                                    const std::string& fsLabel, std::string* outVolId) {
+                                    const std::string& fsLabel, int32_t mountFlags,
+                                    std::string* outVolId) {
     int id = mNextStubVolumeId++;
+    // TODO(risan): Use visibilityType and isInternal to createStubVolume.
     auto vol = std::shared_ptr<android::vold::VolumeBase>(
-        new android::vold::StubVolume(id, sourcePath, mountPath, fsType, fsUuid, fsLabel));
+            new android::vold::StubVolume(id, sourcePath, mountPath, fsType, fsUuid, fsLabel));
     vol->create();
 
     mStubVolumes.push_back(vol);
