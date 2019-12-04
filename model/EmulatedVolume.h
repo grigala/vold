@@ -40,6 +40,7 @@ class EmulatedVolume : public VolumeBase {
     explicit EmulatedVolume(const std::string& rawPath);
     EmulatedVolume(const std::string& rawPath, dev_t device, const std::string& fsUuid);
     virtual ~EmulatedVolume();
+    void reset() override;
 
   protected:
     status_t doMount() override;
@@ -56,6 +57,8 @@ class EmulatedVolume : public VolumeBase {
 
     /* PID of FUSE wrapper */
     pid_t mFusePid;
+
+    bool mFakingUnmount;
 
     DISALLOW_COPY_AND_ASSIGN(EmulatedVolume);
 };

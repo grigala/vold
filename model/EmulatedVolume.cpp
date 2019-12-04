@@ -44,6 +44,7 @@ EmulatedVolume::EmulatedVolume(const std::string& rawPath)
     setId("emulated");
     mRawPath = rawPath;
     mLabel = "emulated";
+    mFakingUnmount = false;
 }
 
 EmulatedVolume::EmulatedVolume(const std::string& rawPath, dev_t device, const std::string& fsUuid)
@@ -51,9 +52,16 @@ EmulatedVolume::EmulatedVolume(const std::string& rawPath, dev_t device, const s
     setId(StringPrintf("emulated:%u,%u", major(device), minor(device)));
     mRawPath = rawPath;
     mLabel = fsUuid;
+    mFakingUnmount = false;
 }
 
 EmulatedVolume::~EmulatedVolume() {}
+
+void EmulatedVolume::reset() {
+    mFakingUnmount = getState() == State::kMounted;
+    destroy();
+    create();
+}
 
 status_t EmulatedVolume::doMount() {
     // We could have migrated storage to an adopted private volume, so always
@@ -70,6 +78,12 @@ status_t EmulatedVolume::doMount() {
 
     setInternalPath(mRawPath);
     setPath(StringPrintf("/storage/%s", label.c_str()));
+
+    if (mFakingUnmount) {
+        mFakingUnmount = false;
+        LOG(INFO) << getId() << " already mounted on " << getPath();
+        return OK;
+    }
 
     if (fs_prepare_dir(mFuseDefault.c_str(), 0700, AID_ROOT, AID_ROOT) ||
         fs_prepare_dir(mFuseRead.c_str(), 0700, AID_ROOT, AID_ROOT) ||
@@ -126,6 +140,10 @@ status_t EmulatedVolume::doMount() {
 }
 
 status_t EmulatedVolume::doUnmount() {
+    if (mFakingUnmount) {
+        return OK;
+    }
+
     // Unmount the storage before we kill the FUSE process. If we kill
     // the FUSE process first, most file system operations will return
     // ENOTCONN until the unmount completes. This is an exotic and unusual
