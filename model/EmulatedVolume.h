@@ -40,6 +40,7 @@ class EmulatedVolume : public VolumeBase {
     explicit EmulatedVolume(const std::string& rawPath);
     EmulatedVolume(const std::string& rawPath, dev_t device, const std::string& fsUuid);
     virtual ~EmulatedVolume();
+    void reset() override;
 
   protected:
     status_t doMount() override;
