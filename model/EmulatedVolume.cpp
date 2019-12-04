@@ -55,6 +55,15 @@ EmulatedVolume::EmulatedVolume(const std::string& rawPath, dev_t device, const s
 
 EmulatedVolume::~EmulatedVolume() {}
 
+void EmulatedVolume::reset() {
+    // Don't really unmount the volume, just notify the framework we are created
+    auto listener = getListener();
+    if (listener) {
+        listener->onVolumeCreated(getId(), static_cast<int32_t>(getType()), getDiskId(), getPartGuid());
+        listener->onVolumeDestroyed(getId());
+    }
+}
+
 status_t EmulatedVolume::doMount() {
     // We could have migrated storage to an adopted private volume, so always
     // call primary storage "emulated" to avoid media rescans.
