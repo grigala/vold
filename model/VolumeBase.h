@@ -103,6 +103,7 @@ class VolumeBase {
 
     status_t create();
     status_t destroy();
+    virtual void reset();
     status_t mount();
     status_t unmount();
     status_t format(const std::string& fsType);
