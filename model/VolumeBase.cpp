@@ -211,7 +211,18 @@ status_t VolumeBase::doDestroy() {
     return OK;
 }
 
+void VolumeBase::reset() {
+    destroy();
+    create();
+}
+
 status_t VolumeBase::mount() {
+    if (mState == State::kMounted) {
+        LOG(WARNING) << getId() << " is already mounted";
+        setState(State::kMounted);
+        return OK;
+    }
+
     if ((mState != State::kUnmounted) && (mState != State::kUnmountable)) {
         LOG(WARNING) << getId() << " mount requires state unmounted or unmountable";
         return -EBUSY;

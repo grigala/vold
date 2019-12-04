@@ -601,8 +601,7 @@ int VolumeManager::reset() {
     // Tear down all existing disks/volumes and start from a blank slate so
     // newly connected framework hears all events.
     if (mInternalEmulated != nullptr) {
-        mInternalEmulated->destroy();
-        mInternalEmulated->create();
+        mInternalEmulated->reset();
     }
     for (const auto& disk : mDisks) {
         disk->destroy();
