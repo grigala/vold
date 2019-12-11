@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Submitted-by: Nikita Ioffe <ioffe@google.com>
+Submitted-at: Wed, 11 Dec 2019 18:40:20 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1184201
+Project: platform/system/vold
+Branch: refs/heads/master
