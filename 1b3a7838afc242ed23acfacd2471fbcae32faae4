@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2871531_a437af70",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-07T00:09:29Z",
+      "side": 1,
+      "message": "Our lint tool won\u0027t let this through - it wants this to be \"retrieve\".",
+      "range": {
+        "startLine": 634,
+        "startChar": 48,
+        "endLine": 634,
+        "endChar": 72
+      },
+      "revId": "1b3a7838afc242ed23acfacd2471fbcae32faae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e6f603_c00e59ee",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-07T00:09:29Z",
+      "side": 1,
+      "message": "Our lint tool won\u0027t let this through - it wants this to be \"retrieve\".",
+      "range": {
+        "startLine": 643,
+        "startChar": 47,
+        "endLine": 643,
+        "endChar": 71
+      },
+      "revId": "1b3a7838afc242ed23acfacd2471fbcae32faae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
