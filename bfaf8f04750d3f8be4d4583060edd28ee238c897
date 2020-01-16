@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05ddbade_3ec2473d",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-01-16T23:18:36Z",
+      "side": 1,
+      "message": "Is this the same as an empty std::optional?  Might be better just to \"return {};\"\n\nThat way there\u0027d be no ambiguity.",
+      "range": {
+        "startLine": 554,
+        "startChar": 15,
+        "endLine": 554,
+        "endChar": 35
+      },
+      "revId": "bfaf8f04750d3f8be4d4583060edd28ee238c897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
