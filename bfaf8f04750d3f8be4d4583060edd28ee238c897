@@ -46,6 +46,30 @@
       "revId": "bfaf8f04750d3f8be4d4583060edd28ee238c897",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa93198_909422fe",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-17T23:19:41Z",
+      "side": 1,
+      "message": "Yep, these two are different; the other branch of the optional is an error.",
+      "parentUuid": "fc3fcd1b_689fcc29",
+      "range": {
+        "startLine": 554,
+        "startChar": 15,
+        "endLine": 554,
+        "endChar": 35
+      },
+      "revId": "bfaf8f04750d3f8be4d4583060edd28ee238c897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
