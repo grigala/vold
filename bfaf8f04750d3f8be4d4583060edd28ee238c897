@@ -22,6 +22,30 @@
       "revId": "bfaf8f04750d3f8be4d4583060edd28ee238c897",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3fcd1b_689fcc29",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-01-17T22:22:51Z",
+      "side": 1,
+      "message": "kEmptyAuthentication denotes an empty secret and token, this is not an error though. Typically when there is no user credential enrolled, CE keys are wrapped with keymaster.",
+      "parentUuid": "05ddbade_3ec2473d",
+      "range": {
+        "startLine": 554,
+        "startChar": 15,
+        "endLine": 554,
+        "endChar": 35
+      },
+      "revId": "bfaf8f04750d3f8be4d4583060edd28ee238c897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
