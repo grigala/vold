@@ -21,6 +21,8 @@
 
 #include <string>
 
+static const char* kRmPath = "/system/bin/rm";
+
 namespace android {
 namespace vold {
 
@@ -74,6 +76,16 @@ bool generateStorageKey(KeyBuffer* key);
 // Export storage key using storage key HAL. This exported key is added to fscrypt
 // using the FS IOCTL's.
 bool exportStorageKey(KeyBuffer& kmKey, KeyBuffer* key);
+
+bool createUserStorageAreaKey(const std::string& userKeyname, const std::string& userKeyPath);
+
+bool destroyUserStorageAreaKey(const std::string& userKeyname);
+
+bool createStorageAreaKey(const std::string& userKeyname, const std::string& userKeyPath,
+                          const std::string storageAreaKeyPath);
+
+bool retrieveStorageAreaKey(const std::string& userKeyname, const std::string& userKeyPath,
+                            const std::string storageAreaKeyPath, KeyBuffer* storageAreaKey);
 }  // namespace vold
 }  // namespace android
 

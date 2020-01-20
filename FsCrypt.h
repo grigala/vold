@@ -17,6 +17,10 @@
 #include <string>
 
 #include <cutils/multiuser.h>
+#include <fscrypt/fscrypt.h>
+#include "cryptfs.h"
+
+const std::string fscrypt_storage_area_base_path = std::string() + DATA_MNT_POINT + "/storage_area";
 
 bool fscrypt_initialize_systemwide_keys();
 
@@ -38,3 +42,15 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
 bool fscrypt_destroy_user_storage(const std::string& volume_uuid, userid_t user_id, int flags);
 
 bool fscrypt_destroy_volume_keys(const std::string& volume_uuid);
+
+bool fscrypt_create_storage_area(userid_t user_id, uid_t uid, const std::string& app_name,
+                                 const std::string& storage_area_name);
+
+bool fscrypt_open_storage_area(userid_t user_id, const std::string& app_name,
+                               const std::string& storage_area_name);
+
+bool fscrypt_close_storage_area(userid_t user_id, const std::string& app_name,
+                                const std::string& storage_area_name);
+
+bool fscrypt_destroy_storage_area(userid_t user_id, const std::string& app_name,
+                                  const std::string& storage_area_name);

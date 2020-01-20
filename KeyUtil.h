@@ -19,6 +19,7 @@
 
 #include "KeyBuffer.h"
 #include "KeyStorage.h"
+#include "Keymaster.h"
 
 #include <memory>
 #include <string>
@@ -26,7 +27,9 @@
 namespace android {
 namespace vold {
 
-bool randomKey(KeyBuffer* key);
+constexpr int FS_AES_256_XTS_KEY_SIZE = 64;
+
+bool randomKey(KeyBuffer* key, size_t size);
 
 bool isFsKeyringSupported(void);
 
