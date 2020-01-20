@@ -828,6 +828,36 @@ binder::Status VoldNativeService::destroySandboxForApp(const std::string& packag
     return ok();
 }
 
+binder::Status VoldNativeService::createStorageArea(int32_t userId, int32_t uid,
+                                                    const std::string& appName,
+                                                    const std::string& storageAreaName) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    return translateBool(fscrypt_create_storage_area(userId, uid, appName, storageAreaName));
+}
+binder::Status VoldNativeService::openStorageArea(int32_t userId, const std::string& appName,
+                                                  const std::string& storageAreaName) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    return translateBool(fscrypt_open_storage_area(userId, appName, storageAreaName));
+}
+binder::Status VoldNativeService::closeStorageArea(int32_t userId, const std::string& appName,
+                                                   const std::string& storageAreaName) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    return translateBool(fscrypt_close_storage_area(userId, appName, storageAreaName));
+}
+binder::Status VoldNativeService::destroyStorageArea(int32_t userId, const std::string& appName,
+                                                     const std::string& storageAreaName) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    return translateBool(fscrypt_destroy_storage_area(userId, appName, storageAreaName));
+}
+
 binder::Status VoldNativeService::startCheckpoint(int32_t retry) {
     ENFORCE_SYSTEM_OR_ROOT;
     ACQUIRE_LOCK;

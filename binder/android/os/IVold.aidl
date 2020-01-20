@@ -107,6 +107,15 @@ interface IVold {
     void destroySandboxForApp(in @utf8InCpp String packageName,
                               in @utf8InCpp String sandboxId, int userId);
 
+    void createStorageArea(int userId, int uid, in @utf8InCpp String appName,
+                           in @utf8InCpp String storageAreaName);
+    void openStorageArea(int userId, in @utf8InCpp String appName,
+                         in @utf8InCpp String storageAreaName);
+    void closeStorageArea(int userId, in @utf8InCpp String appName,
+                          in @utf8InCpp String storageAreaName);
+    void destroyStorageArea(int userId, in @utf8InCpp String appName,
+                            in @utf8InCpp String storageAreaName);
+
     void startCheckpoint(int retry);
     boolean needsCheckpoint();
     boolean needsRollback();

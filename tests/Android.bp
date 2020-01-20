@@ -8,6 +8,24 @@ cc_test {
     srcs: [
         "Utils_test.cpp",
         "cryptfs_test.cpp",
+        "KeyguardTests.cpp",
     ],
-    static_libs: ["libvold"],
+    shared_libs: [
+        "libbinder",
+        "android.hardware.keymaster@4.0",
+        "libchrome",
+        "libutils",
+        "libhidlbase",
+        "libkeymaster4support",
+        "libkeystore_aidl",
+        "libkeystore_binder",
+        "libkeystore_parcelables",
+        "libprotobuf-cpp-lite",
+    ],
+    static_libs: [
+        "libvold",
+        "libavb",
+        "libfs_mgr",
+        "libfs_avb",
+    ],
 }

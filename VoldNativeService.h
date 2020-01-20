@@ -130,6 +130,15 @@ class VoldNativeService : public BinderService<VoldNativeService>, public os::Bn
     binder::Status destroySandboxForApp(const std::string& packageName,
                                         const std::string& sandboxId, int32_t userId);
 
+    binder::Status createStorageArea(int32_t userId, int32_t uid, const std::string& appName,
+                                     const std::string& storageAreaName);
+    binder::Status openStorageArea(int32_t userId, const std::string& appName,
+                                   const std::string& storageAreaName);
+    binder::Status closeStorageArea(int32_t userId, const std::string& appName,
+                                    const std::string& storageAreaName);
+    binder::Status destroyStorageArea(int32_t userId, const std::string& appName,
+                                      const std::string& storageAreaName);
+
     binder::Status startCheckpoint(int32_t retry);
     binder::Status needsCheckpoint(bool* _aidl_return);
     binder::Status needsRollback(bool* _aidl_return);

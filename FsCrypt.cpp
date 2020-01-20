@@ -18,6 +18,7 @@
 
 #include "KeyStorage.h"
 #include "KeyUtil.h"
+#include "Keymaster.h"
 #include "Utils.h"
 #include "VoldUtil.h"
 
@@ -52,6 +53,8 @@
 #include <cutils/properties.h>
 
 #include <fscrypt/fscrypt.h>
+#include <keystore/keymaster_types.h>
+#include <keystore/keystore_client_impl.h>
 #include <keyutils.h>
 
 #include <android-base/file.h>
@@ -61,12 +64,18 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 
+#include <keystore/keystore_client.h>
+#include <keystore/keystore_client_impl.h>
+
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
+using android::hardware::keymaster::V4_0::KeyFormat;
 using android::vold::kEmptyAuthentication;
 using android::vold::KeyBuffer;
+using android::vold::Keymaster;
 using android::vold::writeStringToFile;
 using namespace android::fscrypt;
+using namespace keystore;
 
 namespace {
 
@@ -87,8 +96,9 @@ bool s_systemwide_keys_initialized = false;
 std::set<userid_t> s_ephemeral_users;
 
 // Map user ids to key references
-std::map<userid_t, std::string> s_de_key_raw_refs;
-std::map<userid_t, std::string> s_ce_key_raw_refs;
+std::map<std::string, std::string> s_de_key_raw_refs;
+std::map<std::string, std::string> s_ce_key_raw_refs;
+std::map<std::string, std::string> s_storage_area_key_raw_refs;
 
 }  // namespace
 
@@ -245,7 +255,7 @@ static bool evict_data_key(const std::string& raw_ref) {
 
 static bool read_and_install_user_ce_key(userid_t user_id,
                                          const android::vold::KeyAuthentication& auth) {
-    if (s_ce_key_raw_refs.count(user_id) != 0) return true;
+    if (s_ce_key_raw_refs.count(std::to_string(user_id)) != 0) return true;
     KeyBuffer ce_key;
     if (!read_and_fixate_user_ce_key(user_id, auth, &ce_key)) return false;
     std::string ce_raw_ref;
@@ -254,13 +264,13 @@ static bool read_and_install_user_ce_key(userid_t user_id,
     KeyBuffer ephemeral_wrapped_key;
     if (wrapped_key) {
         if (!exportStorageKey(ce_key, &ephemeral_wrapped_key)) {
-            LOG(ERROR) << "Failed to get ephemeral wrapped ce key";
+            LOG(ERROR) << "Failed to wrapped CE storage key";
             return false;
         }
     }
     if (!install_data_key(wrapped_key ? ephemeral_wrapped_key : ce_key, &ce_raw_ref, wrapped_key))
         return false;
-    s_ce_key_raw_refs[user_id] = ce_raw_ref;
+    s_ce_key_raw_refs[std::to_string(user_id)] = ce_raw_ref;
     LOG(DEBUG) << "Installed ce key for user " << user_id;
     return true;
 }
@@ -292,8 +302,10 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
         if (!generateStorageKey(&de_key)) return false;
         if (!generateStorageKey(&ce_key)) return false;
     } else {
-        if (!android::vold::randomKey(&de_key)) return false;
-        if (!android::vold::randomKey(&ce_key)) return false;
+        if (!android::vold::randomKey(&de_key, android::vold::FS_AES_256_XTS_KEY_SIZE))
+            return false;
+        if (!android::vold::randomKey(&ce_key, android::vold::FS_AES_256_XTS_KEY_SIZE))
+            return false;
     }
     if (create_ephemeral) {
         // If the key should be created as ephemeral, don't store it.
@@ -317,7 +329,6 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
     KeyBuffer ephemeral_wrapped_de_key;
     KeyBuffer ephemeral_wrapped_ce_key;
     if (wrapped_key) {
-        /* Export and install the DE keys */
         if (!exportStorageKey(de_key, &ephemeral_wrapped_de_key)) {
             LOG(ERROR) << "Failed to export de_key";
             return false;
@@ -333,21 +344,22 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
     if (!install_data_key(wrapped_key ? ephemeral_wrapped_de_key : de_key, &de_raw_ref,
                           wrapped_key))
         return false;
-    s_de_key_raw_refs[user_id] = de_raw_ref;
+    s_de_key_raw_refs[std::to_string(user_id)] = de_raw_ref;
     std::string ce_raw_ref;
     if (!install_data_key(wrapped_key ? ephemeral_wrapped_ce_key : ce_key, &ce_raw_ref,
                           wrapped_key))
         return false;
-    s_ce_key_raw_refs[user_id] = ce_raw_ref;
+    s_ce_key_raw_refs[std::to_string(user_id)] = ce_raw_ref;
+
     LOG(DEBUG) << "Created keys for user " << user_id;
     return true;
 }
 
-static bool lookup_key_ref(const std::map<userid_t, std::string>& key_map, userid_t user_id,
-                           std::string* raw_ref) {
-    auto refi = key_map.find(user_id);
+static bool lookup_key_ref(const std::map<std::string, std::string>& key_map,
+                           const std::string& key, std::string* raw_ref) {
+    auto refi = key_map.find(key);
     if (refi == key_map.end()) {
-        LOG(DEBUG) << "Cannot find key for " << user_id;
+        LOG(DEBUG) << "Cannot find key for " << key;
         return false;
     }
     *raw_ref = refi->second;
@@ -383,7 +395,7 @@ static bool load_all_de_keys() {
             continue;
         }
         userid_t user_id = std::stoi(entry->d_name);
-        if (s_de_key_raw_refs.count(user_id) == 0) {
+        if (s_de_key_raw_refs.count(std::to_string(user_id)) == 0) {
             auto key_path = de_dir + "/" + entry->d_name;
             KeyBuffer key;
             if (!android::vold::retrieveKey(key_path, kEmptyAuthentication, &key)) return false;
@@ -398,7 +410,7 @@ static bool load_all_de_keys() {
             std::string raw_ref;
             if (!install_data_key(wrapped_key ? ephemeral_wrapped_key : key, &raw_ref, wrapped_key))
                 return false;
-            s_de_key_raw_refs[user_id] = raw_ref;
+            s_de_key_raw_refs[std::to_string(user_id)] = raw_ref;
             LOG(DEBUG) << "Installed de key for user " << user_id;
         }
     }
@@ -440,7 +452,8 @@ bool fscrypt_initialize_systemwide_keys() {
     if (wrapped_key) {
         if (!generateStorageKey(&per_boot_key)) return false;
     } else {
-        if (!android::vold::randomKey(&per_boot_key)) return false;
+        if (!android::vold::randomKey(&per_boot_key, android::vold::FS_AES_256_XTS_KEY_SIZE))
+            return false;
     }
 
     KeyBuffer ephemeral_wrapped_key;
@@ -499,7 +512,7 @@ bool fscrypt_vold_create_user_key(userid_t user_id, int serial, bool ephemeral) 
         return true;
     }
     // FIXME test for existence of key that is not loaded yet
-    if (s_ce_key_raw_refs.count(user_id) != 0) {
+    if (s_ce_key_raw_refs.count(std::to_string(user_id)) != 0) {
         LOG(ERROR) << "Already exists, can't fscrypt_vold_create_user_key for " << user_id
                    << " serial " << serial;
         // FIXME should we fail the command?
@@ -536,11 +549,12 @@ static bool evict_ce_key(userid_t user_id) {
     bool success = true;
     std::string raw_ref;
     // If we haven't loaded the CE key, no need to evict it.
-    if (lookup_key_ref(s_ce_key_raw_refs, user_id, &raw_ref)) {
+    if (lookup_key_ref(s_ce_key_raw_refs, std::to_string(user_id), &raw_ref)) {
         success &= evict_data_key(raw_ref);
         drop_caches_if_needed();
     }
-    s_ce_key_raw_refs.erase(user_id);
+
+    s_ce_key_raw_refs.erase(std::to_string(user_id));
     return success;
 }
 
@@ -552,8 +566,9 @@ bool fscrypt_destroy_user_key(userid_t user_id) {
     bool success = true;
     std::string raw_ref;
     success &= evict_ce_key(user_id);
-    success &= lookup_key_ref(s_de_key_raw_refs, user_id, &raw_ref) && evict_data_key(raw_ref);
-    s_de_key_raw_refs.erase(user_id);
+    success &= lookup_key_ref(s_de_key_raw_refs, std::to_string(user_id), &raw_ref) &&
+               evict_data_key(raw_ref);
+    s_de_key_raw_refs.erase(std::to_string(user_id));
     auto it = s_ephemeral_users.find(user_id);
     if (it != s_ephemeral_users.end()) {
         s_ephemeral_users.erase(it);
@@ -735,7 +750,7 @@ bool fscrypt_unlock_user_key(userid_t user_id, int serial, const std::string& to
     LOG(DEBUG) << "fscrypt_unlock_user_key " << user_id << " serial=" << serial
                << " token_present=" << (token_hex != "!");
     if (fscrypt_is_native()) {
-        if (s_ce_key_raw_refs.count(user_id) != 0) {
+        if (s_ce_key_raw_refs.count(std::to_string(user_id)) != 0) {
             LOG(WARNING) << "Tried to unlock already-unlocked key for user " << user_id;
             return true;
         }
@@ -825,7 +840,8 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
         if (fscrypt_is_native()) {
             EncryptionPolicy de_policy;
             if (volume_uuid.empty()) {
-                if (!lookup_key_ref(s_de_key_raw_refs, user_id, &de_policy.key_raw_ref))
+                if (!lookup_key_ref(s_de_key_raw_refs, std::to_string(user_id),
+                                    &de_policy.key_raw_ref))
                     return false;
                 get_data_file_encryption_options(&de_policy.options);
                 if (!EnsurePolicy(de_policy, system_de_path)) return false;
@@ -857,7 +873,8 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
         if (fscrypt_is_native()) {
             EncryptionPolicy ce_policy;
             if (volume_uuid.empty()) {
-                if (!lookup_key_ref(s_ce_key_raw_refs, user_id, &ce_policy.key_raw_ref))
+                if (!lookup_key_ref(s_ce_key_raw_refs, std::to_string(user_id),
+                                    &ce_policy.key_raw_ref))
                     return false;
                 get_data_file_encryption_options(&ce_policy.options);
                 if (!EnsurePolicy(ce_policy, system_ce_path)) return false;
@@ -979,4 +996,102 @@ bool fscrypt_destroy_volume_keys(const std::string& volume_uuid) {
     res &= destroy_volume_keys("/data/misc_ce", volume_uuid);
     res &= destroy_volume_keys("/data/misc_de", volume_uuid);
     return res;
+}
+
+
+static bool initialize_user_storage_area(userid_t user_id) {
+    auto user_key_storage_area_path = android::vold::BuildUserKeyStorageAreaPath(user_id);
+    if (android::vold::pathExists(user_key_storage_area_path)) {
+        LOG(ERROR) << "paths exist";
+        // TODO: make sure the key is present
+        return true;
+    }
+    android::vold::recursiveDeleteDir(user_key_storage_area_path);
+    if (fs_mkdirs(user_key_storage_area_path.c_str(), 0700)) return false;
+    if (!prepare_dir(user_key_storage_area_path, 0700, AID_SYSTEM, AID_SYSTEM)) return false;
+    if (!android::vold::createUserStorageAreaKey(android::vold::BuildUserKeyStorageAreaName(user_id),
+                                                 user_key_storage_area_path))
+        return false;
+    return true;
+}
+
+static bool initialize_storage_area(userid_t user_id, uid_t uid, const std::string& app_name,
+                                    const std::string& storage_area_name) {
+    auto storage_area_key_path = android::vold::BuildStorageAreaKeyPath(user_id, app_name, storage_area_name);
+    auto storage_area_file_path = android::vold::BuildStorageAreaFilePath(user_id, app_name, storage_area_name);
+    if (android::vold::pathExists(storage_area_key_path) &&
+        android::vold::pathExists(storage_area_file_path)) {
+        LOG(ERROR) << "Storage area paths exists";
+        // TODO: make sure the key is present
+        return true;
+    }
+    android::vold::recursiveDeleteDir(storage_area_key_path);
+    android::vold::recursiveDeleteDir(storage_area_file_path);
+    if (fs_mkdirs(storage_area_key_path.c_str(), 0700)) return false;
+    if (!prepare_dir(storage_area_key_path, 0700, AID_SYSTEM, AID_SYSTEM)) return false;
+    if (!android::vold::createStorageAreaKey(android::vold::BuildUserKeyStorageAreaName(user_id),
+                                             android::vold::BuildUserKeyStorageAreaPath(user_id),
+                                             storage_area_key_path))
+        return false;
+
+    if (!prepare_dir(storage_area_file_path, 0700, uid, uid)) return false;
+
+    return true;
+}
+
+static bool open_storage_area(userid_t user_id, const std::string& app_name,
+                              const std::string& storage_area_name) {
+    KeyBuffer storage_area_key;
+    if (!retrieveStorageAreaKey(
+                android::vold::BuildUserKeyStorageAreaName(user_id), android::vold::BuildUserKeyStorageAreaPath(user_id),
+                android::vold::BuildStorageAreaKeyPath(user_id, app_name, storage_area_name), &storage_area_key))
+        return false;
+
+    EncryptionPolicy storage_area_policy;
+    get_data_file_encryption_options(&storage_area_policy.options);
+    if (!install_data_key(storage_area_key, &storage_area_policy.key_raw_ref, false)) return false;
+    auto storage_area_key_name = android::vold::BuildStorageAreaName(user_id, app_name, storage_area_name);
+    s_storage_area_key_raw_refs[storage_area_key_name] = storage_area_policy.key_raw_ref;
+    if (!EnsurePolicy(storage_area_policy,
+                      android::vold::BuildStorageAreaFilePath(user_id, app_name, storage_area_name)))
+        return false;
+    return true;
+}
+
+static bool close_storage_area(userid_t user_id, const std::string& app_name,
+                               const std::string& storage_area_name) {
+    auto storage_area_key_name = android::vold::BuildStorageAreaName(user_id, app_name, storage_area_name);
+    std::string raw_ref;
+    if (!lookup_key_ref(s_storage_area_key_raw_refs, storage_area_key_name, &raw_ref)) return false;
+    if (!evict_data_key(raw_ref)) return false;
+    return true;
+}
+
+bool fscrypt_create_storage_area(userid_t user_id, uid_t uid, const std::string& app_name,
+                                 const std::string& storage_area_name) {
+    if (!initialize_user_storage_area(user_id)) return false;
+    if (!initialize_storage_area(user_id, uid, app_name, storage_area_name)) return false;
+    if (!open_storage_area(user_id, app_name, storage_area_name)) return false;
+    if (!close_storage_area(user_id, app_name, storage_area_name)) return false;
+
+    return true;
+}
+
+bool fscrypt_open_storage_area(userid_t user_id, const std::string& app_name,
+                               const std::string& storage_area_name) {
+    return open_storage_area(user_id, app_name, storage_area_name);
+}
+
+bool fscrypt_close_storage_area(userid_t user_id, const std::string& app_name,
+                                const std::string& storage_area_name) {
+    return close_storage_area(user_id, app_name, storage_area_name);
+}
+
+bool fscrypt_destroy_storage_area(userid_t user_id, const std::string& app_name,
+                                  const std::string& storage_area_name) {
+    close_storage_area(user_id, app_name, storage_area_name);
+
+    // TODO: Call destroyKey to discard secdiscardable.
+	android::vold::recursiveDeleteDir(android::vold::BuildStorageAreaPath(user_id, app_name, storage_area_name));
+    return true;
 }

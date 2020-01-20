@@ -29,14 +29,16 @@
 #include <android-base/logging.h>
 #include <keyutils.h>
 
+#include "FsCrypt.h"
 #include "KeyStorage.h"
 #include "Utils.h"
 
+using android::hardware::keymaster::V4_0::KeyFormat;
 namespace android {
 namespace vold {
 
-bool randomKey(KeyBuffer* key) {
-    *key = KeyBuffer(FSCRYPT_MAX_KEY_SIZE);
+bool randomKey(KeyBuffer* key, size_t size) {
+    *key = KeyBuffer(size);
     if (ReadRandomBytes(key->size(), key->data()) != 0) {
         // TODO status_t plays badly with PLOG, fix it.
         LOG(ERROR) << "Random read failed";
@@ -340,7 +342,7 @@ bool retrieveAndInstallKey(bool create_if_absent, const KeyAuthentication& key_a
         if (wrapped_key) {
             if (!generateStorageKey(&key)) return false;
         } else {
-            if (!randomKey(&key)) return false;
+            if (!randomKey(&key, FS_AES_256_XTS_KEY_SIZE)) return false;
         }
         if (!storeKeyAtomically(key_path, tmp_path, key_authentication, key)) return false;
     }
@@ -371,7 +373,7 @@ bool retrieveKey(bool create_if_absent, const std::string& key_path, const std::
             return false;
         }
         LOG(INFO) << "Creating new key in " << key_path;
-        if (!randomKey(key)) return false;
+        if (!randomKey(key, FS_AES_256_XTS_KEY_SIZE)) return false;
         if (!storeKeyAtomically(key_path, tmp_path, kEmptyAuthentication, *key)) return false;
     }
     return true;

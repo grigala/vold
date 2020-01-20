@@ -749,6 +749,46 @@ std::string BuildDataUserDePath(const std::string& volumeUuid, userid_t userId) 
     return StringPrintf("%s/user_de/%u", data.c_str(), userId);
 }
 
+std::string BuildUserKeyStorageAreaPath(userid_t user_id) {
+    std::string volumeUuid;
+    std::string data(BuildDataPath(volumeUuid));
+    return StringPrintf("%s/storage_area/%d/key", data.c_str(), user_id);
+}
+
+std::string BuildUserKeyStorageAreaName(userid_t user_id) {
+    return StringPrintf("storage_area_kwk_%d", user_id);
+}
+
+std::string BuildStorageAreaName(userid_t user_id, const std::string& app_name,
+                                 const std::string& storage_area_name) {
+    return StringPrintf("storage_area_%d_%s_%s", user_id, app_name.c_str(),
+                        storage_area_name.c_str());
+}
+
+std::string BuildStorageAreaPath(userid_t user_id, const std::string& app_name,
+                                 const std::string& storage_area_name) {
+    std::string volumeUuid;
+    std::string data(BuildDataPath(volumeUuid));
+    return StringPrintf("%s/storage_area/%d/%s/%s", data.c_str(), user_id, app_name.c_str(),
+                        storage_area_name.c_str());
+}
+
+std::string BuildStorageAreaKeyPath(userid_t user_id, const std::string& app_name,
+                                    const std::string& storage_area_name) {
+    std::string volumeUuid;
+    std::string data(BuildDataPath(volumeUuid));
+    return StringPrintf("%s/storage_area/%d/%s/%s/key", data.c_str(), user_id, app_name.c_str(),
+                        storage_area_name.c_str());
+}
+
+std::string BuildStorageAreaFilePath(userid_t user_id, const std::string& app_name,
+                                     const std::string& storage_area_name) {
+    std::string volumeUuid;
+    std::string data(BuildDataPath(volumeUuid));
+    return StringPrintf("%s/storage_area/%d/%s/%s/files", data.c_str(), user_id, app_name.c_str(),
+                        storage_area_name.c_str());
+}
+
 dev_t GetDevice(const std::string& path) {
     struct stat sb;
     if (stat(path.c_str(), &sb)) {

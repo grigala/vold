@@ -126,6 +126,17 @@ std::string BuildDataMediaCePath(const std::string& volumeUuid, userid_t userid)
 std::string BuildDataUserCePath(const std::string& volumeUuid, userid_t userid);
 std::string BuildDataUserDePath(const std::string& volumeUuid, userid_t userid);
 
+std::string BuildUserKeyStorageAreaPath(userid_t user_id);
+std::string BuildUserKeyStorageAreaName(userid_t user_id);
+std::string BuildStorageAreaName(userid_t user_id, const std::string& app_name,
+                               const std::string& storage_area_name);
+std::string BuildStorageAreaPath(userid_t user_id, const std::string& app_name,
+                               const std::string& storage_area_name);
+std::string BuildStorageAreaKeyPath(userid_t user_id, const std::string& app_name,
+                                  const std::string& storage_area_name);
+std::string BuildStorageAreaFilePath(userid_t user_id, const std::string& app_name,
+                                   const std::string& storage_area_name);
+
 dev_t GetDevice(const std::string& path);
 
 status_t RestoreconRecursive(const std::string& path);
