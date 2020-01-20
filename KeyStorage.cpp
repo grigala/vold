@@ -17,6 +17,8 @@
 #include "KeyStorage.h"
 
 #include "Checkpoint.h"
+#include "FsCrypt.h"
+#include "KeyUtil.h"
 #include "Keymaster.h"
 #include "ScryptParameters.h"
 #include "Utils.h"
@@ -38,6 +40,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android-base/stringprintf.h>
 #include <android-base/unique_fd.h>
 
 #include <cutils/properties.h>
@@ -45,11 +48,18 @@
 #include <hardware/hw_auth_token.h>
 #include <keymasterV4_1/authorization_set.h>
 #include <keymasterV4_1/keymaster_utils.h>
+#include <keystore/keystore_client.h>
+#include <keystore/keystore_client_impl.h>
+#include <keystore/keystore_get.h>
+#include <keystore/keystore_hidl_support.h>
+#include <keystore_client.pb.h>
 
 extern "C" {
 
 #include "crypto_scrypt.h"
 }
+
+using android::base::StringPrintf;
 
 namespace android {
 namespace vold {
@@ -64,9 +74,9 @@ static constexpr size_t SECDISCARDABLE_BYTES = 1 << 14;
 static constexpr size_t STRETCHED_BYTES = 1 << 6;
 
 static constexpr uint32_t AUTH_TIMEOUT = 30;  // Seconds
+constexpr int EXT4_AES_256_XTS_KEY_SIZE = 64;
 
 static const char* kCurrentVersion = "1";
-static const char* kRmPath = "/system/bin/rm";
 static const char* kSecdiscardPath = "/system/bin/secdiscard";
 static const char* kStretch_none = "none";
 static const char* kStretch_nopassword = "nopassword";
@@ -623,6 +633,166 @@ bool destroyKey(const std::string& dir) {
     }
     success &= recursiveDeleteKey(dir);
     return success;
+}
+
+std::unique_ptr<keystore::KeystoreClient> CreateKeystoreInstance() {
+    return std::unique_ptr<keystore::KeystoreClient>(
+            static_cast<keystore::KeystoreClient*>(new keystore::KeystoreClientImpl));
+}
+
+static bool generateKeystoreKey(const std::string& name, const std::string& secdiscardable) {
+    std::unique_ptr<keystore::KeystoreClient> keystore = CreateKeystoreInstance();
+    keystore::AuthorizationSet hardwareCharacteristics;
+    keystore::AuthorizationSet softwareCharacteristics;
+
+    keystore::AuthorizationSetBuilder parameters;
+    parameters.AesEncryptionKey(AES_KEY_BYTES * 8).Authorization(keystore::TAG_NO_AUTH_REQUIRED);
+    parameters.Authorization(keystore::TAG_BLOCK_MODE, keystore::BlockMode::GCM);
+    parameters.Authorization(keystore::TAG_MIN_MAC_LENGTH, GCM_MAC_BYTES * 8);
+    parameters.Padding(keystore::PaddingMode::NONE);
+    parameters.Authorization(keystore::TAG_APPLICATION_ID, secdiscardable.data(),
+                             secdiscardable.size());
+
+    auto result = keystore->generateKey(name, parameters, 0 /*flags*/, &hardwareCharacteristics,
+                                        &softwareCharacteristics);
+    if (!result.isOk()) {
+        LOG(ERROR) << "generateKey failed in vold" << result;
+        return false;
+    }
+
+    return true;
+}
+
+static bool wrapWithKeystoreKey(const std::string& name, const std::string& data,
+                                const std::string& secdiscardable, std::string* wrappedKey) {
+    std::unique_ptr<keystore::KeystoreClient> keystore = CreateKeystoreInstance();
+    keystore::AuthorizationSetBuilder wrapParams;
+    wrapParams.Padding(keystore::PaddingMode::NONE);
+    wrapParams.Authorization(keystore::TAG_BLOCK_MODE, keystore::BlockMode::GCM);
+    wrapParams.Authorization(keystore::TAG_MAC_LENGTH, GCM_MAC_BYTES * 8);
+    wrapParams.Authorization(keystore::TAG_APPLICATION_ID, secdiscardable.data(),
+                             secdiscardable.size());
+    keystore::AuthorizationSet outputParams;
+
+    std::string rawWrappedKey;
+    if (!keystore->oneShotOperation(keystore::KeyPurpose::ENCRYPT, name, wrapParams, data,
+                                    std::string(), /* signature_to_verify */
+                                    &outputParams, &rawWrappedKey))
+        return false;
+
+    auto nonce = outputParams.GetTagValue(keystore::TAG_NONCE);
+    if (!nonce.isOk()) {
+        LOG(ERROR) << "Encrypt: Missing initialization vector.";
+        return false;
+    }
+    std::string nonceString = keystore::hidlVec2String(nonce.value());
+    keystore::EncryptedData protobuf;
+    protobuf.set_init_vector(nonceString);
+    protobuf.set_encrypted_data(rawWrappedKey);
+    if (!protobuf.SerializeToString(wrappedKey)) {
+        LOG(ERROR) << "Encrypt: Failed to serialize EncryptedData protobuf.";
+        return false;
+    }
+    return true;
+}
+
+static bool unwrapWithKeystoreKey(const std::string& name, const std::string& wrappedKey,
+                                  const std::string& secdiscardable, std::string* key) {
+    std::unique_ptr<keystore::KeystoreClient> keystore = CreateKeystoreInstance();
+
+    keystore::AuthorizationSetBuilder unwrapParams;
+    unwrapParams.Padding(keystore::PaddingMode::NONE);
+    unwrapParams.Authorization(keystore::TAG_BLOCK_MODE, keystore::BlockMode::GCM);
+    unwrapParams.Authorization(keystore::TAG_MAC_LENGTH, GCM_MAC_BYTES * 8);
+    unwrapParams.Authorization(keystore::TAG_APPLICATION_ID, secdiscardable.data(),
+                               secdiscardable.size());
+
+    keystore::EncryptedData protobuf;
+    if (!protobuf.ParseFromString(wrappedKey)) {
+        LOG(ERROR) << "Decrypt: Failed to parse EncryptedData protobuf.";
+        return false;
+    }
+    unwrapParams.Authorization(keystore::TAG_NONCE, protobuf.init_vector().data(),
+                               protobuf.init_vector().size());
+    keystore::AuthorizationSet outputParams;
+
+    return keystore->oneShotOperation(keystore::KeyPurpose::DECRYPT, name, unwrapParams,
+                                      protobuf.encrypted_data(),
+                                      std::string(), /* signature_to_verify */
+                                      &outputParams, key);
+}
+
+bool createUserStorageAreaKey(const std::string& userKeyname, const std::string& userKeyPath) {
+    KeyBuffer userKeyTemp;
+    if (!randomKey(&userKeyTemp, AES_KEY_BYTES * 8)) return false;
+    std::string userStorageAreaKey(userKeyTemp.data(), userKeyTemp.size());
+
+    std::string secdiscardableHash;
+    if (!createSecdiscardable(userKeyPath + "/" + kFn_secdiscardable, &secdiscardableHash))
+        return false;
+    if (!generateKeystoreKey(userKeyname, secdiscardableHash)) return false;
+    std::string wrappedUserStorageAreaKey;
+    if (!wrapWithKeystoreKey(userKeyname, userStorageAreaKey, secdiscardableHash,
+                             &wrappedUserStorageAreaKey))
+        return false;
+
+    if (!writeStringToFile(wrappedUserStorageAreaKey, userKeyPath + "/" + kFn_encrypted_key))
+        return false;
+    if (!FsyncDirectory(userKeyPath)) return false;
+    return true;
+}
+
+bool destroyUserStorageAreaKey(const std::string& userKeyname) {
+    std::unique_ptr<keystore::KeystoreClient> keystore = CreateKeystoreInstance();
+    auto status = keystore->deleteKey(userKeyname);
+    if (!status.isOk()) return false;
+    return false;
+}
+
+bool createStorageAreaKey(const std::string& userKeyname, const std::string& userKeyPath,
+                          const std::string storageAreaKeyPath) {
+    KeyBuffer storageAreaKey;
+    if (!randomKey(&storageAreaKey, android::vold::FS_AES_256_XTS_KEY_SIZE)) return false;
+
+    std::string wrappedUserStorageAreaKey;
+    if (!readFileToString(userKeyPath + "/" + kFn_encrypted_key, &wrappedUserStorageAreaKey))
+        return false;
+    std::string secdiscardableHash;
+    if (!readSecdiscardable(userKeyPath + "/" + kFn_secdiscardable, &secdiscardableHash))
+        return false;
+
+    std::string userStorageAreaKey;
+    if (!unwrapWithKeystoreKey(userKeyname, wrappedUserStorageAreaKey, secdiscardableHash,
+                               &userStorageAreaKey))
+        return false;
+
+    std::string wrappedStorageAreaKey;
+    if (!encryptWithoutKeymaster(userStorageAreaKey, storageAreaKey, &wrappedStorageAreaKey))
+        return false;
+    if (!writeStringToFile(wrappedStorageAreaKey, storageAreaKeyPath + "/" + kFn_encrypted_key))
+        return false;
+    if (!FsyncDirectory(storageAreaKeyPath)) return false;
+    return true;
+}
+
+bool retrieveStorageAreaKey(const std::string& userKeyname, const std::string& userKeyPath,
+                            const std::string storageAreaKeyPath, KeyBuffer* storageAreaKey) {
+    std::string wrappedUserStorageAreaKey;
+    if (!readFileToString(userKeyPath + "/" + kFn_encrypted_key, &wrappedUserStorageAreaKey))
+        return false;
+    std::string secdiscardableHash;
+    if (!readSecdiscardable(userKeyPath + "/" + kFn_secdiscardable, &secdiscardableHash))
+        return false;
+
+    std::string userStorageAreaKey;
+    if (!unwrapWithKeystoreKey(userKeyname, wrappedUserStorageAreaKey, secdiscardableHash,
+                               &userStorageAreaKey))
+        return false;
+
+    std::string wrappedStorageAreaKey;
+    if (!readFileToString(storageAreaKeyPath + "/" + kFn_encrypted_key, &wrappedStorageAreaKey))
+        return false;
+    return decryptWithoutKeymaster(userStorageAreaKey, wrappedStorageAreaKey, storageAreaKey);
 }
 
 }  // namespace vold
