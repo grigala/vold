@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f154b0bc_a1f354ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-01-24T23:29:41Z",
+      "side": 1,
+      "message": "That only tests v1 encryption policies with the session keyring.  Maybe test v2 encryption policies as well?",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "540c066a8be4675838d4fa0b157892a821d263bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec9546f_fb340108",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-01-24T23:29:41Z",
+      "side": 1,
+      "message": "Change this to \"encryption policies\"?",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "540c066a8be4675838d4fa0b157892a821d263bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606ef047_f1ab4018",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-01-24T23:29:41Z",
+      "side": 1,
+      "message": "Maybe call these simply \"s_de_policies\" and \"s_ce_policies\"?",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "540c066a8be4675838d4fa0b157892a821d263bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71785bd_b8f04817",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-01-24T23:29:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure this function really helps, since it\u0027s only called once.  There\u0027s actually just one options file, and two key ref files for the system DE and per_boot keys.  So it\u0027s not simply one set of files per policy.",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 30
+      },
+      "revId": "540c066a8be4675838d4fa0b157892a821d263bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
