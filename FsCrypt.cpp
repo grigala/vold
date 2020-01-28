@@ -210,6 +210,13 @@ static bool get_data_file_encryption_options(EncryptionOptions* options) {
     return true;
 }
 
+// Check if wrapped keys are supported to be used with /data filesystem.
+static bool is_wrapped_key_supported(void) {
+    EncryptionOptions options;
+    get_data_file_encryption_options(&options);
+    return options.use_hw_wrapped_key;
+}
+
 // Retrieve the options to use for encryption policies on adoptable storage.
 static bool get_volume_file_encryption_options(EncryptionOptions* options) {
     auto contents_mode =
@@ -232,8 +239,16 @@ static bool read_and_install_user_ce_key(userid_t user_id,
     if (!get_data_file_encryption_options(&options)) return false;
     KeyBuffer ce_key;
     if (!read_and_fixate_user_ce_key(user_id, auth, &ce_key)) return false;
-    EncryptionPolicy ce_policy;
-    if (!installKey(DATA_MNT_POINT, options, ce_key, &ce_policy)) return false;
+    auto wrapped_key = is_wrapped_key_supported();
+    KeyBuffer ephemeral_wrapped_key;
+    if (wrapped_key) {
+        if (!exportStorageKey(ce_key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped ce key";
+            return false;
+        }
+    }
+	EncryptionPolicy ce_policy;
+    if (!installKey(DATA_MNT_POINT, options, wrapped_key ? ephemeral_wrapped_key : ce_key, &ce_policy)) return false;
     s_ce_policies[user_id] = ce_policy;
     LOG(DEBUG) << "Installed ce key for user " << user_id;
     return true;
@@ -263,8 +278,14 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
     EncryptionOptions options;
     if (!get_data_file_encryption_options(&options)) return false;
     KeyBuffer de_key, ce_key;
-    if (!android::vold::randomKey(&de_key)) return false;
-    if (!android::vold::randomKey(&ce_key)) return false;
+    auto wrapped_key = is_wrapped_key_supported();
+    if (wrapped_key) {
+        if (!generateStorageKey(&de_key)) return false;
+        if (!generateStorageKey(&ce_key)) return false;
+    } else {
+        if (!android::vold::randomKey(&de_key)) return false;
+        if (!android::vold::randomKey(&ce_key)) return false;
+    }
     if (create_ephemeral) {
         // If the key should be created as ephemeral, don't store it.
         s_ephemeral_users.insert(user_id);
@@ -283,11 +304,25 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
                                                kEmptyAuthentication, de_key))
             return false;
     }
+    KeyBuffer ephemeral_wrapped_de_key;
+    KeyBuffer ephemeral_wrapped_ce_key;
+    if (wrapped_key) {
+        /* Export and install the DE keys */
+        if (!exportStorageKey(de_key, &ephemeral_wrapped_de_key)) {
+            LOG(ERROR) << "Failed to export de_key";
+            return false;
+        }
+        /* Export and install the CE keys */
+        if (!exportStorageKey(ce_key, &ephemeral_wrapped_ce_key)) {
+            LOG(ERROR) << "Failed to export de_key";
+            return false;
+        }
+    }
     EncryptionPolicy de_policy;
-    if (!installKey(DATA_MNT_POINT, options, de_key, &de_policy)) return false;
+    if (!installKey(DATA_MNT_POINT, options, wrapped_key ? ephemeral_wrapped_de_key : de_key, &de_policy)) return false;
     s_de_policies[user_id] = de_policy;
     EncryptionPolicy ce_policy;
-    if (!installKey(DATA_MNT_POINT, options, ce_key, &ce_policy)) return false;
+    if (!installKey(DATA_MNT_POINT, options, wrapped_key ? ephemeral_wrapped_ce_key : ce_key, &ce_policy)) return false;
     s_ce_policies[user_id] = ce_policy;
     LOG(DEBUG) << "Created keys for user " << user_id;
     return true;
@@ -339,8 +374,16 @@ static bool load_all_de_keys() {
             auto key_path = de_dir + "/" + entry->d_name;
             KeyBuffer de_key;
             if (!android::vold::retrieveKey(key_path, kEmptyAuthentication, &de_key)) return false;
+            KeyBuffer ephemeral_wrapped_key;
+            auto wrapped_key = is_wrapped_key_supported();
+            if (wrapped_key) {
+                if (!exportStorageKey(de_key, &ephemeral_wrapped_key)) {
+                    LOG(ERROR) << "Failed to export de_key in create_and_install_user_keys";
+                    return false;
+                }
+            }
             EncryptionPolicy de_policy;
-            if (!installKey(DATA_MNT_POINT, options, de_key, &de_policy)) return false;
+            if (!installKey(DATA_MNT_POINT, options, wrapped_key ? ephemeral_wrapped_key : de_key, &de_policy)) return false;
             s_de_policies[user_id] = de_policy;
             LOG(DEBUG) << "Installed de key for user " << user_id;
         }
@@ -360,13 +403,23 @@ bool fscrypt_initialize_systemwide_keys() {
     EncryptionOptions options;
     if (!get_data_file_encryption_options(&options)) return false;
 
+    auto wrapped_key = is_wrapped_key_supported();
     KeyBuffer device_key;
     if (!android::vold::retrieveKey(true, kEmptyAuthentication, device_key_path, device_key_temp,
-                                    &device_key))
+                                    wrapped_key, &device_key))
         return false;
 
+    KeyBuffer ephemeral_wrapped_device_key;
+    if (wrapped_key) {
+        if (!exportStorageKey(device_key, &ephemeral_wrapped_device_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped device key";
+            return false;
+        }
+    }
     EncryptionPolicy device_policy;
-    if (!android::vold::installKey(DATA_MNT_POINT, options, device_key, &device_policy))
+    if (!android::vold::installKey(DATA_MNT_POINT, options,
+                                   wrapped_key ? ephemeral_wrapped_device_key : device_key,
+                                   &device_policy))
         return false;
 
     std::string options_string;
@@ -382,9 +435,22 @@ bool fscrypt_initialize_systemwide_keys() {
     LOG(INFO) << "Wrote system DE key reference to:" << ref_filename;
 
     KeyBuffer per_boot_key;
-    if (!android::vold::randomKey(&per_boot_key)) return false;
+    if (wrapped_key) {
+        if (!generateStorageKey(&per_boot_key)) return false;
+    } else {
+        if (!android::vold::randomKey(&per_boot_key)) return false;
+    }
     EncryptionPolicy per_boot_policy;
-    if (!android::vold::installKey(DATA_MNT_POINT, options, per_boot_key, &per_boot_policy))
+    KeyBuffer ephemeral_wrapped_key;
+    if (wrapped_key) {
+        if (!exportStorageKey(per_boot_key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped per boot key";
+            return false;
+        }
+    }
+    if (!android::vold::installKey(DATA_MNT_POINT, options,
+                                   wrapped_key ? ephemeral_wrapped_key : per_boot_key,
+                                   &per_boot_policy))
         return false;
     std::string per_boot_ref_filename = std::string("/data") + fscrypt_key_per_boot_ref;
     if (!android::vold::writeStringToFile(per_boot_policy.key_raw_ref, per_boot_ref_filename))
@@ -592,7 +658,9 @@ static bool read_or_create_volkey(const std::string& misc_path, const std::strin
     EncryptionOptions options;
     if (!get_volume_file_encryption_options(&options)) return false;
     KeyBuffer key;
-    if (!android::vold::retrieveKey(true, auth, key_path, key_path + "_tmp", &key)) return false;
+    if (!android::vold::retrieveKey(true, auth, key_path, key_path + "_tmp", false /*wrapped_key*/,
+                                    &key))
+        return false;
     if (!android::vold::installKey(BuildDataPath(volume_uuid), options, key, policy)) return false;
     return true;
 }
