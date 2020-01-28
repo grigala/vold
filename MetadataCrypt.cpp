@@ -172,13 +172,20 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const FstabEntry* 
     }
     std::string hex_key(hex_key_buffer.data(), hex_key_buffer.size());
 
-    bool set_dun = set_dun = android::base::GetBoolProperty("ro.crypto.set_dun", false);
-    if (!set_dun && data_rec->fs_mgr_flags.checkpoint_blk) {
-        LOG(ERROR) << "Block checkpoints and metadata encryption require ro.crypto.set_dun option";
-        return false;
+    bool is_legacy;
+    if (!DmTargetDefaultKey::IsLegacy(&is_legacy)) return false;
+    bool set_dun = true;
+    if (is_legacy) {  // Non-legacy driver always sets DUN
+        set_dun = android::base::GetBoolProperty("ro.crypto.set_dun", false);
+        if (!set_dun && data_rec->fs_mgr_flags.checkpoint_blk) {
+            LOG(ERROR) << "Block checkpoints and metadata encryption require setdun option!";
+            return false;
+        }
     }
+
     DmTable table;
-    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, data_rec->blk_device, 0, set_dun);
+    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, data_rec->blk_device, 0,
+                                      is_legacy, set_dun);
 
     for (int i = 0;; i++) {
         if (dm.CreateDevice(dm_name, table)) {
