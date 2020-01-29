@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32cd718c_3e7352d4",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 0,
+      "message": "This line should still be present since we directly use the contents of this header, not just indirectly via fscrypt_uapi.h.",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ddf906_befe7959",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 0,
+      "message": "Unfortunately it doesn\u0027t make sense to pass an EncryptionOptions into this function; sadly I think just copying/pasting the body of this function in here and cutting out the irrelevant parts might be the best way forwards. The clean thing to do would be to have some sort of KeyType tagged union which was either an EncryptionOptions for FBE or something simpler for metadata encryption, but I don\u0027t think it\u0027s worth the effort compared to just copying eleven lines.",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

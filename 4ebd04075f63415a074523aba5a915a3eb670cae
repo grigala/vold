@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83882c30_bf129e36",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "If I did the refactor correctly, we should be able to remove all calls to this.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c95ad75_7ca24ca3",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Use options.use_hw_wrapped_key directly.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db5e3b0_457a8933",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Write a function which takes an EncryptionOptions and copies the KeyBuffer over if the key is not wrapped, and calls exportStorageKey if it is wrapped.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edeec729_735ce015",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Use options.use_hw_wrapped_key directly.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fb1926_9ddd3fe8",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "We should write a function that takes an EncryptionOptions and generates a key of the appropriate kind, and call that for both CE and DE here.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc27750_163cd792",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Write a function which takes an EncryptionOptions and copies the KeyBuffer over if the key is not wrapped, and calls exportStorageKey if it is wrapped.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f751ad99_4a9a7dea",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Use options.use_hw_wrapped_key directly.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dddf97c6_6326f6e7",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Write a function which takes an EncryptionOptions and copies the KeyBuffer over if the key is not wrapped, and calls exportStorageKey if it is wrapped.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a8bff3_4a050c53",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Use options.use_hw_wrapped_key directly.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be367baa_d80016dc",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Write a function which takes an EncryptionOptions and copies the KeyBuffer over if the key is not wrapped, and calls exportStorageKey if it is wrapped.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac656111_d86bcf20",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Write a function that takes an EncryptionOptions and generates a key of the appropriate kind.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42388a66_857c9344",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Write a function which takes an EncryptionOptions and copies the KeyBuffer over if the key is not wrapped, and calls exportStorageKey if it is wrapped.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3202e6ac_f78fd488",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Storage keys are AES-XTS keys, not GCM keys.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4eb1f4c_29c08165",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "This should move to the last group, just above KeyStorage.h, since it\u0027s a local header.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf648ed_82a92164",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "Pass in an EncyptionOptions rather than a wrapped key.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42fa4a2_a064da1b",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "AFAICT these parameters are always \"!\". Let\u0027s just not pass them in at all; if we need them later we can add them, nothing but vold is calling this code. YAGNI. Also, use nullptr not null.",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6cb539_3f10ef0e",
+        "filename": "Keymaster.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T22:13:04Z",
+      "side": 1,
+      "message": "capital K",
+      "range": {
+        "startLine": 105,
+        "startChar": 28,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
