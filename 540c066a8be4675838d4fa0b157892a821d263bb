@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "960a338d_c3f2dfec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-29T00:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f154b0bc_a1f354ec",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "540c066a8be4675838d4fa0b157892a821d263bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ec9546f_fb340108",
         "filename": "FsCrypt.cpp",
         "patchSetId": 2
