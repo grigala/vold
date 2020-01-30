@@ -68,6 +68,12 @@ bool retrieveKey(const std::string& dir, const KeyAuthentication& auth, KeyBuffe
 bool destroyKey(const std::string& dir);
 
 bool runSecdiscardSingle(const std::string& file);
+
+// Generate storage key using storage key HAL
+bool generateStorageKey(KeyBuffer* key);
+// Export storage key using storage key HAL. This exported key is added to fscrypt
+// using the FS IOCTL's.
+bool exportStorageKey(const KeyBuffer& kmKey, KeyBuffer* key);
 }  // namespace vold
 }  // namespace android
 
