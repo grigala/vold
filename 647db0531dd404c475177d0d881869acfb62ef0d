@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d456389_fda3c180",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Add a function to KeyStorage.h which takes an EncryptionOptions and uses the appropriate method to generate a key.",
+      "revId": "647db0531dd404c475177d0d881869acfb62ef0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "deb53ad2_e33693a5",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "32cd718c_3e7352d4",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23ddf906_befe7959",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0124a0ec_e0653039",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "23ddf906_befe7959",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
