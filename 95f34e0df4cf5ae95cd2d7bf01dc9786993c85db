@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80c0312a_b8ce0619",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-01-31T00:58:39Z",
+      "side": 1,
+      "message": "Writing \"metadata cipher\" would make this log message clearer.",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 28
+      },
+      "revId": "95f34e0df4cf5ae95cd2d7bf01dc9786993c85db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
