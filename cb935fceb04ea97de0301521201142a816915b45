@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b30bb502_c84b848b",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-01-31T00:54:48Z",
+      "side": 1,
+      "message": "Or equivalently:\n\n   !is_legacy || android::base::GetBoolProperty(\"ro.crypto.set_dun\", false)",
+      "range": {
+        "startLine": 172,
+        "startChar": 19,
+        "endLine": 172,
+        "endChar": 97
+      },
+      "revId": "cb935fceb04ea97de0301521201142a816915b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
