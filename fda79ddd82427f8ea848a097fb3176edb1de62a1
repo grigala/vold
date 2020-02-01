@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e7fb311c_5395bc28",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "32cd718c_3e7352d4",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23ddf906_befe7959",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 20
@@ -69,6 +87,24 @@
       "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdaa794c_7fd3fece",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 0,
+      "message": "Sure will make that change, for now i have this as non-wraped-key but once the kernel changes are ready will test it out and add the changes to support wrapped keys here as well.",
+      "parentUuid": "23ddf906_befe7959",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

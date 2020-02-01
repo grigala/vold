@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "41211338_ff206656",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83882c30_bf129e36",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c95ad75_7ca24ca3",
         "filename": "FsCrypt.cpp",
         "patchSetId": 20
@@ -63,6 +81,24 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c95ad75_7ca24ca3",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1858e7f0_0bc37d3f",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "2c95ad75_7ca24ca3",
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "12623fd3_2edb1e91",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db5e3b0_457a8933",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edeec729_735ce015",
         "filename": "FsCrypt.cpp",
         "patchSetId": 20
@@ -142,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "d95d08f0_8ee66046",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edeec729_735ce015",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7fb1926_9ddd3fe8",
         "filename": "FsCrypt.cpp",
         "patchSetId": 20
@@ -156,6 +228,24 @@
       "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f389dc57_b23aaaa4",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7fb1926_9ddd3fe8",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +275,24 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fc27750_163cd792",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64f2906_7eb9858c",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "4fc27750_163cd792",
@@ -229,6 +337,24 @@
     },
     {
       "key": {
+        "uuid": "f6ab5e8f_214953ea",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f751ad99_4a9a7dea",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dddf97c6_6326f6e7",
         "filename": "FsCrypt.cpp",
         "patchSetId": 20
@@ -255,6 +381,24 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dddf97c6_6326f6e7",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1efa600_078d1aa2",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "dddf97c6_6326f6e7",
@@ -299,6 +443,24 @@
     },
     {
       "key": {
+        "uuid": "bcf1ee06_14a090ea",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a8bff3_4a050c53",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be367baa_d80016dc",
         "filename": "FsCrypt.cpp",
         "patchSetId": 20
@@ -334,6 +496,24 @@
     },
     {
       "key": {
+        "uuid": "7f186d6a_7465e590",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be367baa_d80016dc",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac656111_d86bcf20",
         "filename": "FsCrypt.cpp",
         "patchSetId": 20
@@ -348,6 +528,24 @@
       "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d5fcb6_58da8a04",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac656111_d86bcf20",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -377,6 +575,24 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42388a66_857c9344",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44070f83_7c80a113",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "42388a66_857c9344",
@@ -421,6 +637,24 @@
     },
     {
       "key": {
+        "uuid": "6aaa202c_f705b80d",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "These are actually root keys with which the filename and data encryption keys are derived. So in theory these have to be either CMAC (NIST 800-108) or HMAC (for HKDF - but many HW might not support this yet). Unfortunately KM doesnt support CMAC, i can provide a key without any Mode, what is your suggestion ?",
+      "parentUuid": "3202e6ac_f78fd488",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4eb1f4c_29c08165",
         "filename": "KeyUtil.cpp",
         "patchSetId": 20
@@ -447,6 +681,24 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4eb1f4c_29c08165",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87a54997_27f22089",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "a4eb1f4c_29c08165",
@@ -491,6 +743,24 @@
     },
     {
       "key": {
+        "uuid": "544750c0_2138c6cd",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf648ed_82a92164",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b42fa4a2_a064da1b",
         "filename": "Keymaster.cpp",
         "patchSetId": 20
@@ -517,6 +787,24 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b42fa4a2_a064da1b",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d2c2ed0_3cf33f5a",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "b42fa4a2_a064da1b",
@@ -558,6 +846,30 @@
         "id": 1060907
       },
       "writtenOn": "2020-01-30T19:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6cb539_3f10ef0e",
+      "range": {
+        "startLine": 105,
+        "startChar": 28,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21339ebd_5e78284e",
+        "filename": "Keymaster.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-01T23:23:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "cb6cb539_3f10ef0e",
