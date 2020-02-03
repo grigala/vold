@@ -115,6 +115,30 @@
       "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1125b87c_fef3d0de",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-03T20:00:55Z",
+      "side": 1,
+      "message": "Is metadata encryption going to support wrapped keys too?  If so, we should find a way to share this code, e.g. using a bool argument.  If not, this should be renamed to something like retrieveMetadataKey() to make it less confusing.",
+      "parentUuid": "0cada089_4b685f2f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 84
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
