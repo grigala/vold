@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e10dfaf_2ecce54b",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-03T18:58:30Z",
+      "side": 1,
+      "message": "It\u0027s really confusing to have both \"install_key()\" and \"installKey()\", which have the same prototype but do different things.  Can you please rename one of them?",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb51bbba_9a53fd80",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-03T18:58:30Z",
+      "side": 1,
+      "message": "This would be easier to read as:\n\nbool generateStorageKey(const EncryptionOptions\u0026 options, KeyBuffer* key) {\n    if (options.use_hw_wrapped_key) {\n        return generateWrappedStorageKey(key);\n    }\n    return randomKey(key);\n}",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9840d9d1_6837bc6e",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-03T18:58:30Z",
+      "side": 1,
+      "message": "This really should go after the switch statement, since the switch statement is for initializing fscrypt_add_key_arg::key_spec.",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 87
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec23bbc_d9b1e637",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-03T18:58:30Z",
+      "side": 1,
+      "message": "What is this change for?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 84
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
