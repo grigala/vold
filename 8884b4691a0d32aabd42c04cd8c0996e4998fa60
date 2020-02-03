@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ce825ed_a79368a7",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-03T20:40:37Z",
+      "side": 1,
+      "message": "Can we just move this to installKey in KeyUtil.cpp, seems simpler ?",
+      "parentUuid": "5e10dfaf_2ecce54b",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb51bbba_9a53fd80",
         "filename": "KeyUtil.cpp",
         "patchSetId": 23
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8a71d91d_002742e7",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-03T20:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb51bbba_9a53fd80",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9840d9d1_6837bc6e",
         "filename": "KeyUtil.cpp",
         "patchSetId": 23
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-03T18:58:30Z",
       "side": 1,
       "message": "This really should go after the switch statement, since the switch statement is for initializing fscrypt_add_key_arg::key_spec.",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 87
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9df5ad_05163e69",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-03T20:40:37Z",
+      "side": 1,
+      "message": "This is really only for v2, then we need another check for version. I can change the comment if required, let me know.",
+      "parentUuid": "9840d9d1_6837bc6e",
       "range": {
         "startLine": 229,
         "startChar": 12,
@@ -130,6 +202,30 @@
       "side": 1,
       "message": "Is metadata encryption going to support wrapped keys too?  If so, we should find a way to share this code, e.g. using a bool argument.  If not, this should be renamed to something like retrieveMetadataKey() to make it less confusing.",
       "parentUuid": "0cada089_4b685f2f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 84
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c3dbb8_ac84a40d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-03T20:40:37Z",
+      "side": 1,
+      "message": "Yes I am working on a change to add wrappedkey changes for metadata encryption based on the v2 of dm-default-key. I can rename the function unless we want to re-use retrieveKey from KeyUtil.cpp.",
+      "parentUuid": "1125b87c_fef3d0de",
       "range": {
         "startLine": 108,
         "startChar": 0,
