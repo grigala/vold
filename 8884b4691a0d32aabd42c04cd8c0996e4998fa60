@@ -91,6 +91,30 @@
       "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cada089_4b685f2f",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-03T19:28:13Z",
+      "side": 1,
+      "message": "retrieveKey now takes an EncryptionOptions in order to know whether to use randomKey or generateStorageKey. But EncryptionOptions doesn\u0027t apply to keys that go to dm-default-key.",
+      "parentUuid": "3ec23bbc_d9b1e637",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 84
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
