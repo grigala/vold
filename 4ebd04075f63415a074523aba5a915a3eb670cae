@@ -655,6 +655,24 @@
     },
     {
       "key": {
+        "uuid": "1d6fa4aa_536bf229",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-03T18:19:16Z",
+      "side": 1,
+      "message": "Good point. So whatever algorithm we provide here, it won\u0027t really be accurate, since Keymaster doesn\u0027t have a setting for HKDF. Probably the least misleading choice would be HMAC with a 32-bit output, but it\u0027s not worth holding up this change for that when it doesn\u0027t make any difference. A comment about the issue might also be good. Thanks for catching it!",
+      "parentUuid": "6aaa202c_f705b80d",
+      "revId": "4ebd04075f63415a074523aba5a915a3eb670cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4eb1f4c_29c08165",
         "filename": "KeyUtil.cpp",
         "patchSetId": 20

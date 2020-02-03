@@ -105,6 +105,24 @@
       "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0f435d_2a2f368e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-03T18:19:16Z",
+      "side": 0,
+      "message": "Marking resolved for now.",
+      "parentUuid": "bdaa794c_7fd3fece",
+      "revId": "fda79ddd82427f8ea848a097fb3176edb1de62a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
