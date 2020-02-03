@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "78a0f1f1_88724b12",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-03T21:15:01Z",
+      "side": 1,
+      "message": "Not done yet.  This should go after the switch statement so that the wrappedkey_v0 option isn\u0027t silently ignored when used with a v1 policy, but rather the device fails to boot so the vendor knows to fix their fstab.",
+      "parentUuid": "99e9ce32_a6f8bc94",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 87
+      },
+      "revId": "8884b4691a0d32aabd42c04cd8c0996e4998fa60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ec23bbc_d9b1e637",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 23
