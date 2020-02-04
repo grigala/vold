@@ -106,7 +106,7 @@ static void commit_key(const std::string& dir) {
 }
 
 static bool retrieveMetadataKey(bool create_if_absent, const std::string& key_path,
-                                const std::string& tmp_path, KeyBuffer* key, bool keepOld) {
+                                const std::string& tmp_path, KeyBuffer* key, bool is_hw_wrapped, bool keepOld) {
     if (pathExists(key_path)) {
         LOG(DEBUG) << "Key exists, using: " << key_path;
         if (!retrieveKey(key_path, kEmptyAuthentication, key, keepOld)) return false;
@@ -116,7 +116,11 @@ static bool retrieveMetadataKey(bool create_if_absent, const std::string& key_pa
             return false;
         }
         LOG(INFO) << "Creating new key in " << key_path;
-        if (!randomKey(key)) return false;
+        if (!is_hw_wrapped) {
+            if (!randomKey(key)) return false;
+		} else {
+			if (!generateWrappedStorageKey(key)) return false;
+		}
         if (!storeKeyAtomically(key_path, tmp_path, kEmptyAuthentication, *key)) return false;
     }
     return true;
@@ -192,11 +196,28 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const FstabEntry* 
     bool is_legacy;
     if (!DmTargetDefaultKey::IsLegacy(&is_legacy)) return false;
 
-    auto cipher = lookup_cipher(data_rec->metadata_cipher, is_legacy);
+    auto parts = android::base::Split(entry->metadata_encryption, ":");
+    auto cipher = lookup_cipher(parts[0], is_legacy);
     if (cipher.empty()) return false;
 
+    bool is_hw_wrapped = false;
+    KeyBuffer ephemeral_wrapped_key;
+    if (parts.size() > 1) {
+        if (parts[1] == "wrappedkey_v0") {
+            if (!DmTargetDefaultKey::IsHwWrappedSupported()) return false;
+            if (!exportWrappedStorageKey(key, &ephemeral_wrapped_key)) {
+                LOG(ERROR) << "Failed to get ephemeral wrapped key";
+                return false;
+            }
+            is_hw_wrapped = true;
+        } else {
+            LOG(ERROR) << "Invalid flags provided to metadata_encryption: " << parts[1];
+            return false;
+        }
+    }
     KeyBuffer hex_key_buffer;
-    if (android::vold::StrToHex(key, hex_key_buffer) != android::OK) {
+    if (android::vold::StrToHex(is_hw_wrapped ? ephemeral_wrapped_key : key, hex_key_buffer) !=
+        android::OK) {
         LOG(ERROR) << "Failed to turn key to hex";
         return false;
     }
@@ -210,8 +231,8 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const FstabEntry* 
     }
 
     DmTable table;
-    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, data_rec->blk_device, 0,
-                                      is_legacy, set_dun);
+    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, is_hw_wrapped,
+                                      data_rec->blk_device, 0, is_legacy, set_dun);
 
     auto& dm = DeviceMapper::Instance();
     for (int i = 0;; i++) {
