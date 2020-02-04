@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c37d8f9e_9e599866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-04T23:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af9bacf_52ff20d6",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "dc8f79219a1e897ab36d7cf1154244492888207c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff56391e_9ba88b66",
         "filename": "KeyStorage.cpp",
         "patchSetId": 25
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-04T00:27:30Z",
       "side": 1,
       "message": "The key in key_temp isn\u0027t being zeroized after use.\n\nWould it be possible to make the Keymaster.cpp functions use KeyBuffer instead of std::string?  KeyBuffer is auto-zeroing.\n\nLikewise in exportWrappedStorageKey(); the key is stored in a std::string which is not zeroized.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "dc8f79219a1e897ab36d7cf1154244492888207c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33cdda6_3eaf45e6",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-04T23:17:40Z",
+      "side": 1,
+      "message": "key_temp here is a keymaster keyblob not the plaintext key. This is a big change can we do this separately and not part of this change ?",
+      "parentUuid": "ff56391e_9ba88b66",
       "range": {
         "startLine": 141,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "373d4a2d_f8c0d382",
+        "filename": "KeyStorage.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-04T23:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf8f1ac_71334b0c",
+      "range": {
+        "startLine": 74,
+        "startChar": 64,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "dc8f79219a1e897ab36d7cf1154244492888207c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7d6fd54_7ea88a38",
         "filename": "KeyUtil.cpp",
         "patchSetId": 25
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "33f599cc_9abd6cb1",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-04T23:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d6fd54_7ea88a38",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "dc8f79219a1e897ab36d7cf1154244492888207c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a387b5f7_2ce68bf4",
         "filename": "Keymaster.h",
         "patchSetId": 25
@@ -114,6 +210,30 @@
       "revId": "dc8f79219a1e897ab36d7cf1154244492888207c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ceb7282_8d1320d8",
+        "filename": "Keymaster.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-04T23:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a387b5f7_2ce68bf4",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "dc8f79219a1e897ab36d7cf1154244492888207c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
