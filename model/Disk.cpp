@@ -162,6 +162,10 @@ void Disk::listVolumes(VolumeBase::Type type, std::list<std::string>& list) cons
     }
 }
 
+void Disk::addStubVolume(std::shared_ptr<StubVolume> vol) {
+    mVolumes.push_back(vol);
+}
+
 status_t Disk::create() {
     CHECK(!mCreated);
     mCreated = true;
@@ -169,6 +173,10 @@ status_t Disk::create() {
     auto listener = VolumeManager::Instance()->getListener();
     if (listener) listener->onDiskCreated(getId(), mFlags);
 
+    if (mFlags | kStub) {
+        createStubVolume();
+        return OK;
+    }
     readMetadata();
     readPartitions();
     return OK;
@@ -230,6 +238,16 @@ void Disk::createPrivateVolume(dev_t device, const std::string& partGuid) {
     vol->setDiskId(getId());
     vol->setPartGuid(partGuid);
     vol->create();
+}
+
+void Disk::createStubVolume() {
+    auto listener = VolumeManager::Instance()->getListener();
+    if (listener) listener->onDiskMetadataChanged(getId(), mSize, mLabel, mSysPath);
+    if (listener) listener->onDiskScanned(getId());
+    for (auto vol : mVolumes) {
+        vol->setDiskId(getId());
+        vol->create();
+    }
 }
 
 void Disk::destroyAllVolumes() {
