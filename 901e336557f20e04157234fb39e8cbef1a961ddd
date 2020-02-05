@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7c90bc_f73b94d8",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-02-05T14:45:52Z",
+      "side": 1,
+      "message": "bug id?",
+      "range": {
+        "startLine": 719,
+        "startChar": 13,
+        "endLine": 719,
+        "endChar": 18
+      },
+      "revId": "901e336557f20e04157234fb39e8cbef1a961ddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1186d7_a5cf41f8",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-02-05T14:45:52Z",
+      "side": 1,
+      "message": "\u0026?",
+      "range": {
+        "startLine": 176,
+        "startChar": 15,
+        "endLine": 176,
+        "endChar": 16
+      },
+      "revId": "901e336557f20e04157234fb39e8cbef1a961ddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26de09d8_20b0a894",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-02-05T14:45:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we just add the volume when we create it and not expose an addStubVolume?",
+      "range": {
+        "startLine": 249,
+        "startChar": 8,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "901e336557f20e04157234fb39e8cbef1a961ddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
