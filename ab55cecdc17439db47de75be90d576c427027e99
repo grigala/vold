@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b9cb72f_8c90bf80",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "Missing permission check and perhaps locking (see, for example, lines 912-913)",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80c56e1_544ebca2",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "Missing permission check and perhaps locking (see, for example, lines 912-913)",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c95e20f_6d001705",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "IIUC, these strings are provided by an outside system component. There needs to be some sanity checks on these values by vold. This code can\u0027t just be passing through the inputs blindly and performing operations on these.",
+      "range": {
+        "startLine": 927,
+        "startChar": 30,
+        "endLine": 927,
+        "endChar": 66
+      },
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f7c8ae_67b35f6f",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "Missing permission check and perhaps locking (see, for example, lines 912-913)",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69f59fa_9f794cbe",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "IIUC, these strings are provided by an outside system component. There needs to be some sanity checks on these values by vold. This code can\u0027t just be passing through the inputs blindly and performing operations on these.",
+      "range": {
+        "startLine": 944,
+        "startChar": 35,
+        "endLine": 944,
+        "endChar": 46
+      },
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f20835c_d8499b4a",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "Missing permission check and perhaps locking (see, for example, lines 912-913)",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772a7579_76005b8f",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2020-02-05T21:09:34Z",
+      "side": 1,
+      "message": "IIUC, these strings are provided by an outside system component. There needs to be some sanity checks on these values by vold. This code can\u0027t just be passing through the inputs blindly and performing operations on these.",
+      "range": {
+        "startLine": 949,
+        "startChar": 37,
+        "endLine": 949,
+        "endChar": 73
+      },
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
