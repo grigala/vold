@@ -36,14 +36,18 @@
 namespace android {
 namespace vold {
 
-bool randomKey(KeyBuffer* key) {
-    *key = KeyBuffer(FSCRYPT_MAX_KEY_SIZE);
+bool randomKey(KeyBuffer* key, size_t size) {
+    *key = KeyBuffer(size);
     if (ReadRandomBytes(key->size(), key->data()) != 0) {
         // TODO status_t plays badly with PLOG, fix it.
         LOG(ERROR) << "Random read failed";
         return false;
     }
     return true;
+}
+
+bool randomKey(KeyBuffer* key) {
+    return randomKey(key, FSCRYPT_MAX_KEY_SIZE);
 }
 
 bool generateStorageKey(const EncryptionOptions& options, KeyBuffer* key) {
