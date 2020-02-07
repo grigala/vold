@@ -15,6 +15,7 @@
  */
 
 #include "MetadataCrypt.h"
+#include "FsCrypt.h"
 #include "KeyBuffer.h"
 
 #include <algorithm>
@@ -30,6 +31,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 #include <cutils/fs.h>
 #include <fs_mgr.h>
@@ -173,8 +175,8 @@ static bool get_number_of_sectors(const std::string& real_blkdev, uint64_t* nr_s
 }
 
 static bool create_crypto_blk_dev(const std::string& dm_name, const std::string& blk_device,
-                                  bool is_legacy, const std::string& cipher, bool set_dun,
-                                  const KeyBuffer& key, std::string* crypto_blkdev) {
+                                  bool is_legacy, bool set_dun, const KeyBuffer& key,
+								  const CryptoOptions& options, std::string* crypto_blkdev) {
     uint64_t nr_sec;
     if (!get_number_of_sectors(blk_device, &nr_sec)) return false;
 
@@ -189,8 +191,8 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     // sectors
     nr_sec &= ~7;
     DmTable table;
-    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, blk_device, 0, is_legacy,
-                                      set_dun);
+    table.Emplace<DmTargetDefaultKey>(0, nr_sec, options.cipher.get_kernel_name(), hex_key, options.use_hw_wrapped_key, blk_device,
+                                      0, is_legacy, set_dun);
 
     auto& dm = DeviceMapper::Instance();
     for (int i = 0;; i++) {
@@ -263,20 +265,50 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
         return false;
     }
 
-    auto cipher = lookup_cipher(data_rec->metadata_cipher, is_legacy);
-    if (cipher.get_kernel_name() == nullptr) {
-        LOG(ERROR) << "No metadata cipher named " << data_rec->metadata_cipher
+    auto parts = android::base::Split(data_rec->metadata_encryption, ":");
+    if (parts.size() < 1 || parts.size() > 2) {
+        LOG(ERROR) << "Invalid options_string " << data_rec->metadata_encryption;
+        return false;
+    }
+    std::string cipher_name = parts[0];
+    CryptoOptions options;
+    options.cipher = lookup_cipher(cipher_name, is_legacy);
+    if (options.cipher.get_kernel_name() == nullptr) {
+        LOG(ERROR) << "No metadata cipher named " << data_rec->metadata_encryption
                    << " found, is_legacy=" << is_legacy;
         return false;
     }
 
-    auto gen = needs_encrypt ? makeGen(cipher) : neverGen();
+    options.use_hw_wrapped_key = false;
+    if (parts.size() == 2) {
+        if (parts[1] == "wrappedkey_v0") {
+            bool wrapped_key_supported = false;
+            if (!DmTargetDefaultKey::IsHwWrappedSupported(&wrapped_key_supported) ||
+                !wrapped_key_supported)
+                return false;
+            options.use_hw_wrapped_key = true;
+        } else {
+            LOG(ERROR) << "Invalid flags provided " << parts[1];
+            return false;
+        }
+    }
+
+    auto gen = needs_encrypt ? makeGen(options) : neverGen();
     KeyBuffer key;
     if (!read_key(data_rec->metadata_key_dir, gen, &key)) return false;
 
+    KeyBuffer ephemeral_wrapped_key;
+    if (options.use_hw_wrapped_key) {
+        if (!exportWrappedStorageKey(key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped key";
+            return false;
+        }
+    }
+
     std::string crypto_blkdev;
     if (!create_crypto_blk_dev(kDmNameUserdata, data_rec->blk_device, is_legacy,
-                               cipher.get_kernel_name(), set_dun, key, &crypto_blkdev))
+                               set_dun, options.use_hw_wrapped_key ? ephemeral_wrapped_key : key,
+                               options, &crypto_blkdev))
         return false;
 
     // FIXME handle the corrupt case
@@ -311,15 +343,22 @@ static const CryptoType volume_cipher() {
 }
 
 const KeyGeneration defaultkey_volume_keygen() {
-    return makeGen(volume_cipher());
+    CryptoOptions options;
+
+	options.cipher = volume_cipher();
+    options.use_hw_wrapped_key = false;
+    return makeGen(options);
 }
 
 bool defaultkey_setup_ext_volume(const std::string& label, const std::string& blk_device,
                                  const KeyBuffer& key, std::string* out_crypto_blkdev) {
     LOG(DEBUG) << "defaultkey_setup_ext_volume: " << label << " " << blk_device;
 
-    return create_crypto_blk_dev(label, blk_device, false, volume_cipher().get_kernel_name(), true,
-                                 key, out_crypto_blkdev);
+    CryptoOptions options;
+
+	options.cipher = volume_cipher();
+    options.use_hw_wrapped_key = false;
+    return create_crypto_blk_dev(label, blk_device, false, true, key, options, out_crypto_blkdev);
 }
 
 }  // namespace vold

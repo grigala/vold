@@ -31,6 +31,11 @@ namespace vold {
 
 using namespace android::fscrypt;
 
+struct CryptoOptions {
+    struct CryptoType cipher;
+    bool use_hw_wrapped_key;
+};
+
 // Description of how to generate a key when needed.
 struct KeyGeneration {
     size_t keysize;
@@ -44,8 +49,8 @@ bool generateStorageKey(const KeyGeneration& gen, KeyBuffer* key);
 // Returns KeyGeneration suitable for key as described in EncryptionOptions
 const KeyGeneration makeGen(const EncryptionOptions& options);
 
-// Returns KeyGeneration suitable for key as described in CryptoType
-const KeyGeneration makeGen(const CryptoType& crypto);
+// Returns KeyGeneration suitable for key as described in CryptoOptions
+const KeyGeneration makeGen(const CryptoOptions& options);
 
 // Returns a key with allow_gen false so generateStorageKey returns false;
 // this is used to indicate to retrieveOrGenerateKey that a key should not

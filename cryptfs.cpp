@@ -73,6 +73,7 @@ using android::base::ParseUint;
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::vold::CryptoType;
+using android::vold::CryptoOptions;
 using android::vold::KeyBuffer;
 using android::vold::KeyGeneration;
 using namespace android::dm;
@@ -322,7 +323,11 @@ static const CryptoType& get_crypto_type() {
 }
 
 const KeyGeneration cryptfs_get_keygen() {
-    return makeGen(get_crypto_type());
+    CryptoOptions options;
+
+    options.cipher = get_crypto_type();
+    options.use_hw_wrapped_key = false;
+    return makeGen(options);
 }
 
 /* Should we use keymaster? */
