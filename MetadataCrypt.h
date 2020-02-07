@@ -19,6 +19,12 @@
 
 #include <string>
 
+struct MetadataEncryption {
+    std::string metadata_key_dir;
+    std::string cipher;
+    bool use_hw_wrapped_key;
+};
+
 bool fscrypt_mount_metadata_encrypted(const std::string& block_device,
                                       const std::string& mount_point, bool needs_encrypt);
 
