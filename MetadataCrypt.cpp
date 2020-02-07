@@ -279,5 +279,24 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     return true;
 }
 
+static const CryptoType volume_cipher() {
+    static auto cipher =
+            lookup_crypto_algorithm(supported_crypto_types, array_length(supported_crypto_types),
+                                    aes_256_xts, "ro.crypto.volume.metadata.cipher");
+    return cipher;
+}
+
+size_t defaultkey_volume_keysize() {
+    return volume_cipher().get_keysize();
+}
+
+bool defaultkey_setup_ext_volume(const std::string& label, const std::string& blk_device,
+                                 const KeyBuffer& key, std::string* out_crypto_blkdev) {
+    LOG(DEBUG) << "defaultkey_setup_ext_volume: " << label << " " << blk_device;
+
+    return create_crypto_blk_dev(label, blk_device, false, volume_cipher().get_crypto_name(), true,
+                                 key, out_crypto_blkdev);
+}
+
 }  // namespace vold
 }  // namespace android

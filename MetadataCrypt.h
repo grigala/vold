@@ -19,11 +19,19 @@
 
 #include <string>
 
+#include "KeyBuffer.h"
+
 namespace android {
 namespace vold {
 
 bool fscrypt_mount_metadata_encrypted(const std::string& block_device,
                                       const std::string& mount_point, bool needs_encrypt);
+
+size_t defaultkey_volume_keysize();
+
+bool defaultkey_setup_ext_volume(const std::string& label, const std::string& blk_device,
+                                 const android::vold::KeyBuffer& key,
+                                 std::string* out_crypto_blkdev);
 
 }  // namespace vold
 }  // namespace android
