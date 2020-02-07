@@ -30,6 +30,10 @@ namespace vold {
 
 using namespace android::fscrypt;
 
+// Generate a random key <size> bytes long
+bool randomKey(KeyBuffer* key, size_t size);
+
+// Generate a random key of size FSCRYPT_MAX_KEY_SIZE
 bool randomKey(KeyBuffer* key);
 
 bool isFsKeyringSupported(void);
