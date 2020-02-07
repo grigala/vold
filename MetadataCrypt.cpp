@@ -30,6 +30,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 #include <cutils/fs.h>
 #include <fs_mgr.h>
@@ -173,8 +174,8 @@ static bool get_number_of_sectors(const std::string& real_blkdev, uint64_t* nr_s
 }
 
 static bool create_crypto_blk_dev(const std::string& dm_name, const std::string& blk_device,
-                                  bool is_legacy, const std::string& cipher, bool set_dun,
-                                  const KeyBuffer& key, std::string* crypto_blkdev) {
+                                  bool is_legacy, bool set_dun, const KeyBuffer& key,
+                                  const CryptoOptions& options, std::string* crypto_blkdev) {
     uint64_t nr_sec;
     if (!get_number_of_sectors(blk_device, &nr_sec)) return false;
 
@@ -185,9 +186,13 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     }
     std::string hex_key(hex_key_buffer.data(), hex_key_buffer.size());
 
+    auto target = std::make_unique<DmTargetDefaultKey>(0, nr_sec, options.cipher.get_kernel_name(),
+                                                       hex_key, blk_device, 0, is_legacy, set_dun);
+
+    if (options.use_hw_wrapped_key) target->SetWrappedKeyV0();
+
     DmTable table;
-    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, blk_device, 0, is_legacy,
-                                      set_dun);
+    table.AddTarget(std::move(target));
 
     auto& dm = DeviceMapper::Instance();
     for (int i = 0;; i++) {
@@ -260,20 +265,50 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
         return false;
     }
 
-    auto cipher = lookup_cipher(data_rec->metadata_cipher, is_legacy);
-    if (cipher.get_kernel_name() == nullptr) {
-        LOG(ERROR) << "No metadata cipher named " << data_rec->metadata_cipher
+    auto parts = android::base::Split(data_rec->metadata_encryption, ":");
+    if (parts.size() < 1 || parts.size() > 2) {
+        LOG(ERROR) << "Invalid metadata_encryption option: " << data_rec->metadata_encryption;
+        return false;
+    }
+    std::string cipher_name = parts[0];
+    CryptoOptions options;
+    options.cipher = lookup_cipher(cipher_name, is_legacy);
+    if (options.cipher.get_kernel_name() == nullptr) {
+        LOG(ERROR) << "No metadata cipher named " << data_rec->metadata_encryption
                    << " found, is_legacy=" << is_legacy;
         return false;
     }
 
-    auto gen = needs_encrypt ? makeGen(cipher) : neverGen();
+    options.use_hw_wrapped_key = false;
+    if (parts.size() == 2) {
+        if (parts[1] == "wrappedkey_v0") {
+            bool wrapped_key_supported = false;
+            if (!DmTargetDefaultKey::IsHwWrappedSupported(&wrapped_key_supported) ||
+                !wrapped_key_supported)
+                return false;
+            options.use_hw_wrapped_key = true;
+        } else {
+            LOG(ERROR) << "Invalid metadata_encryuption flag: " << parts[1];
+            return false;
+        }
+    }
+
+    auto gen = needs_encrypt ? makeGen(options) : neverGen();
     KeyBuffer key;
     if (!read_key(data_rec->metadata_key_dir, gen, &key)) return false;
 
+    KeyBuffer ephemeral_wrapped_key;
+    if (options.use_hw_wrapped_key) {
+        if (!exportWrappedStorageKey(key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped key";
+            return false;
+        }
+    }
+
     std::string crypto_blkdev;
-    if (!create_crypto_blk_dev(kDmNameUserdata, data_rec->blk_device, is_legacy,
-                               cipher.get_kernel_name(), set_dun, key, &crypto_blkdev))
+    if (!create_crypto_blk_dev(kDmNameUserdata, data_rec->blk_device, is_legacy, set_dun,
+                               options.use_hw_wrapped_key ? ephemeral_wrapped_key : key, options,
+                               &crypto_blkdev))
         return false;
 
     // FIXME handle the corrupt case
