@@ -185,6 +185,9 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     }
     std::string hex_key(hex_key_buffer.data(), hex_key_buffer.size());
 
+    // TODO(paulcrowley): don't hardcode that DmTargetDefaultKey uses 4096-byte
+    // sectors
+    nr_sec &= ~7;
     DmTable table;
     table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, blk_device, 0, is_legacy,
                                       set_dun);
@@ -279,7 +282,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     // FIXME handle the corrupt case
     if (needs_encrypt) {
         uint64_t nr_sec;
-        if (!get_number_of_sectors(data_rec->blk_device, &nr_sec)) return false;
+        if (!get_number_of_sectors(crypto_blkdev, &nr_sec)) return false;
         LOG(INFO) << "Beginning inplace encryption, nr_sec: " << nr_sec;
         off64_t size_already_done = 0;
         auto rc = cryptfs_enable_inplace(crypto_blkdev.data(), blk_device.data(), nr_sec,
@@ -298,6 +301,25 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     LOG(DEBUG) << "Mounting metadata-encrypted filesystem:" << mount_point;
     mount_via_fs_mgr(data_rec->mount_point.c_str(), crypto_blkdev.c_str());
     return true;
+}
+
+static const CryptoType volume_cipher() {
+    static auto cipher =
+            lookup_crypto_algorithm(supported_crypto_types, array_length(supported_crypto_types),
+                                    aes_256_xts, "ro.crypto.volume.metadata.encryption");
+    return cipher;
+}
+
+const KeyGeneration defaultkey_volume_keygen() {
+    return makeGen(volume_cipher());
+}
+
+bool defaultkey_setup_ext_volume(const std::string& label, const std::string& blk_device,
+                                 const KeyBuffer& key, std::string* out_crypto_blkdev) {
+    LOG(DEBUG) << "defaultkey_setup_ext_volume: " << label << " " << blk_device;
+
+    return create_crypto_blk_dev(label, blk_device, false, volume_cipher().get_kernel_name(), true,
+                                 key, out_crypto_blkdev);
 }
 
 }  // namespace vold
