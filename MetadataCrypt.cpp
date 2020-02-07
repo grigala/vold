@@ -15,6 +15,7 @@
  */
 
 #include "MetadataCrypt.h"
+#include "FsCrypt.h"
 #include "KeyBuffer.h"
 
 #include <algorithm>
@@ -30,6 +31,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 #include <cutils/fs.h>
 #include <fs_mgr.h>
@@ -106,7 +108,8 @@ static void commit_key(const std::string& dir) {
 }
 
 static bool retrieveMetadataKey(bool create_if_absent, const std::string& key_path,
-                                const std::string& tmp_path, KeyBuffer* key, bool keepOld) {
+                                const std::string& tmp_path, const MetadataEncryption& options,
+                                KeyBuffer* key, bool keepOld) {
     if (pathExists(key_path)) {
         LOG(DEBUG) << "Key exists, using: " << key_path;
         if (!retrieveKey(key_path, kEmptyAuthentication, key, keepOld)) return false;
@@ -116,18 +119,18 @@ static bool retrieveMetadataKey(bool create_if_absent, const std::string& key_pa
             return false;
         }
         LOG(INFO) << "Creating new key in " << key_path;
-        if (!randomKey(key)) return false;
+        if (options.use_hw_wrapped_key) {
+            if (!generateWrappedStorageKey(key)) return false;
+        } else {
+            if (!randomKey(key)) return false;
+        }
         if (!storeKeyAtomically(key_path, tmp_path, kEmptyAuthentication, *key)) return false;
     }
     return true;
 }
 
-static bool read_key(const FstabEntry& data_rec, bool create_if_absent, KeyBuffer* key) {
-    if (data_rec.metadata_key_dir.empty()) {
-        LOG(ERROR) << "Failed to get metadata_key_dir";
-        return false;
-    }
-    std::string metadata_key_dir = data_rec.metadata_key_dir;
+static bool read_key(bool create_if_absent, const MetadataEncryption& options, KeyBuffer* key) {
+    std::string metadata_key_dir = options.metadata_key_dir;
     std::string sKey;
     auto dir = metadata_key_dir + "/key";
     LOG(DEBUG) << "metadata_key_dir/key: " << dir;
@@ -152,7 +155,8 @@ static bool read_key(const FstabEntry& data_rec, bool create_if_absent, KeyBuffe
             unlink(newKeyPath.c_str());
     }
     bool needs_cp = cp_needsCheckpoint();
-    if (!retrieveMetadataKey(create_if_absent, dir, temp, key, needs_cp)) return false;
+    if (!android::vold::retrieveMetadataKey(create_if_absent, dir, temp, options, key, needs_cp))
+        return false;
     if (needs_cp && pathExists(newKeyPath)) std::thread(commit_key, dir).detach();
     return true;
 }
@@ -168,32 +172,11 @@ static bool get_number_of_sectors(const std::string& real_blkdev, uint64_t* nr_s
     return true;
 }
 
-static std::string lookup_cipher(const std::string& cipher_name, bool is_legacy) {
-    if (is_legacy) {
-        if (cipher_name.empty() || cipher_name == "aes-256-xts") {
-            return "AES-256-XTS";
-        }
-    } else {
-        if (cipher_name.empty() || cipher_name == "aes-256-xts") {
-            return "aes-xts-plain64";
-        } else if (cipher_name == "adiantum") {
-            return "xchacha12,aes-adiantum-plain64";
-        }
-    }
-    LOG(ERROR) << "No metadata cipher named " << cipher_name << " found, is_legacy=" << is_legacy;
-    return "";
-}
-
 static bool create_crypto_blk_dev(const std::string& dm_name, const FstabEntry* data_rec,
-                                  const KeyBuffer& key, std::string* crypto_blkdev) {
+                                  const MetadataEncryption& options, const KeyBuffer& key,
+                                  bool is_legacy, std::string* crypto_blkdev) {
     uint64_t nr_sec;
     if (!get_number_of_sectors(data_rec->blk_device, &nr_sec)) return false;
-
-    bool is_legacy;
-    if (!DmTargetDefaultKey::IsLegacy(&is_legacy)) return false;
-
-    auto cipher = lookup_cipher(data_rec->metadata_cipher, is_legacy);
-    if (cipher.empty()) return false;
 
     KeyBuffer hex_key_buffer;
     if (android::vold::StrToHex(key, hex_key_buffer) != android::OK) {
@@ -210,7 +193,8 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const FstabEntry* 
     }
 
     DmTable table;
-    table.Emplace<DmTargetDefaultKey>(0, nr_sec, cipher, hex_key, data_rec->blk_device, 0,
+    table.Emplace<DmTargetDefaultKey>(0, nr_sec, options.cipher, hex_key,
+                                      options.use_hw_wrapped_key, data_rec->blk_device, 0,
                                       is_legacy, set_dun);
 
     auto& dm = DeviceMapper::Instance();
@@ -233,6 +217,47 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const FstabEntry* 
     return true;
 }
 
+static bool parse_metadata_encryption_options(const FstabEntry* data_rec, bool is_legacy,
+                                              MetadataEncryption* options) {
+    auto parts = android::base::Split(data_rec->metadata_encryption, ":");
+    if (parts.size() < 1 || parts.size() > 2) {
+        LOG(ERROR) << "Invalid options_string " << data_rec->metadata_encryption;
+        return false;
+    }
+    std::string cipher_name = parts[0];
+    if (is_legacy) {
+        if (cipher_name.empty() || cipher_name == "aes-256-xts") {
+            options->cipher = "AES-256-XTS";
+        }
+    } else {
+        if (cipher_name.empty() || cipher_name == "aes-256-xts") {
+            options->cipher = "aes-xts-plain64";
+        } else if (cipher_name == "adiantum") {
+            options->cipher = "xchacha12,aes-adiantum-plain64";
+        } else {
+            LOG(ERROR) << "No metadata cipher named " << cipher_name
+                       << " found, is_legacy=" << is_legacy;
+            return false;
+        }
+    }
+    if (parts.size() == 2) {
+        if (parts[1] == "wrappedkey_v0") {
+            options->use_hw_wrapped_key = true;
+        } else {
+            LOG(ERROR) << "Invalid flags provided " << parts[1];
+            return false;
+        }
+    }
+
+    if (data_rec->metadata_key_dir.empty()) {
+        LOG(ERROR) << "Failed to get metadata_key_dir";
+        return false;
+    }
+    options->metadata_key_dir = data_rec->metadata_key_dir;
+
+    return true;
+}
+
 bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::string& mount_point,
                                       bool needs_encrypt) {
     LOG(DEBUG) << "fscrypt_mount_metadata_encrypted: " << mount_point << " " << needs_encrypt;
@@ -252,11 +277,28 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
                    << data_rec->blk_device << " for " << mount_point;
         return false;
     }
+    bool is_legacy;
+    if (!DmTargetDefaultKey::IsLegacy(&is_legacy)) return false;
+
+    MetadataEncryption options;
+    if (!parse_metadata_encryption_options(data_rec, is_legacy, &options)) return false;
+
     KeyBuffer key;
-    if (!read_key(*data_rec, needs_encrypt, &key)) return false;
+    if (!read_key(needs_encrypt, options, &key)) return false;
+
+    KeyBuffer ephemeral_wrapped_key;
+    if (options.use_hw_wrapped_key) {
+        if (!exportWrappedStorageKey(key, &ephemeral_wrapped_key)) {
+            LOG(ERROR) << "Failed to get ephemeral wrapped key";
+            return false;
+        }
+    }
 
     std::string crypto_blkdev;
-    if (!create_crypto_blk_dev(kDmNameUserdata, data_rec, key, &crypto_blkdev)) return false;
+    if (!create_crypto_blk_dev(kDmNameUserdata, data_rec, options,
+                               options.use_hw_wrapped_key ? ephemeral_wrapped_key : key, is_legacy,
+                               &crypto_blkdev))
+        return false;
 
     // FIXME handle the corrupt case
     if (needs_encrypt) {
