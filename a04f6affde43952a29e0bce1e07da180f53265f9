@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b0f094e_203f9549",
+        "filename": "model/PrivateVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T22:08:38Z",
+      "side": 1,
+      "message": "This function returns a status_t, not a bool.",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "a04f6affde43952a29e0bce1e07da180f53265f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca7e3436_577e4548",
+        "filename": "model/PrivateVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T22:08:38Z",
+      "side": 1,
+      "message": "This function returns a status_t, not a bool.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "a04f6affde43952a29e0bce1e07da180f53265f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
