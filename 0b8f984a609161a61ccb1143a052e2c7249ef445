@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6724ef_2a8b1af1",
+        "filename": "CryptoType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T21:34:08Z",
+      "side": 1,
+      "message": "A one-line comment here might be helpful, e.g.:\n\n // Return the CryptoType named by the property, or the default type if unset.",
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb45d2f5_98c1b7c4",
+        "filename": "CryptoType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T21:34:08Z",
+      "side": 1,
+      "message": "A comment explaining what a CryptoType is would be useful to future readers.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa44c134_e6d66482",
+        "filename": "CryptoType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T21:34:08Z",
+      "side": 1,
+      "message": "All this property_name stuff really should be property_value, but that\u0027s in the original code too...  So if you want to leave it as-is for now that\u0027s okay.",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454c6b0d_e325c671",
+        "filename": "CryptoType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T21:34:08Z",
+      "side": 1,
+      "message": "It might be a good idea to call this \"aes_256_xts\", to be more specific.",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56865a92_bcf24dc4",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T21:34:08Z",
+      "side": 1,
+      "message": "It might be a good idea to call this \"aes_128_cbc\", to be more specific.",
+      "range": {
+        "startLine": 301,
+        "startChar": 21,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
