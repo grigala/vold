@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "594e3c35_23b26318",
+        "filename": "CryptoType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-11T22:38:16Z",
+      "side": 1,
+      "message": "There\u0027s a comment in the header.",
+      "parentUuid": "db6724ef_2a8b1af1",
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb45d2f5_98c1b7c4",
         "filename": "CryptoType.h",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af5ff66_9fffdf5f",
+        "filename": "CryptoType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-11T22:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb45d2f5_98c1b7c4",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "53c91c85_dd101720",
+        "filename": "CryptoType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-11T22:38:16Z",
+      "side": 1,
+      "message": "Probably something more like config_name and kernel_name would be appropriate. I\u0027ll leave that for a future refactor, along with changing the uint32_t\u0027s to size_t\u0027s.",
+      "parentUuid": "fa44c134_e6d66482",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "454c6b0d_e325c671",
         "filename": "CryptoType.h",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a93f1bc7_4bfea062",
+        "filename": "CryptoType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-11T22:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454c6b0d_e325c671",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56865a92_bcf24dc4",
         "filename": "cryptfs.cpp",
         "patchSetId": 1
@@ -108,6 +198,30 @@
       "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b058e6_9314063f",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-11T22:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56865a92_bcf24dc4",
+      "range": {
+        "startLine": 301,
+        "startChar": 21,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "0b8f984a609161a61ccb1143a052e2c7249ef445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
