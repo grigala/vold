@@ -74,6 +74,7 @@ using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::vold::CryptoType;
 using android::vold::KeyBuffer;
+using android::vold::KeyGeneration;
 using namespace android::dm;
 using namespace std::chrono_literals;
 
@@ -320,8 +321,8 @@ static const CryptoType& get_crypto_type() {
     return crypto_type;
 }
 
-size_t cryptfs_get_keysize() {
-    return get_crypto_type().get_keysize();
+const KeyGeneration cryptfs_get_keygen() {
+    return makeGen(get_crypto_type());
 }
 
 /* Should we use keymaster? */

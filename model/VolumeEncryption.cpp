@@ -62,9 +62,9 @@ static VolumeMethod volume_method() {
 bool generate_volume_key(android::vold::KeyBuffer* key) {
     switch (volume_method()) {
         case VolumeMethod::kDefaultKey:
-            return randomKey(key, defaultkey_volume_keysize());
+            return generateStorageKey(defaultkey_volume_keygen(), key);
         case VolumeMethod::kCrypt:
-            return randomKey(key, cryptfs_get_keysize());
+            return generateStorageKey(cryptfs_get_keygen(), key);
         default:
             return false;
     }
