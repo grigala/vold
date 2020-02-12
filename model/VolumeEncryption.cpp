@@ -52,8 +52,8 @@ static bool use_legacy_method() {
 }
 
 bool generate_volume_key(android::vold::KeyBuffer* key) {
-    return randomKey(key,
-                     use_legacy_method() ? cryptfs_get_keysize() : defaultkey_volume_keysize());
+    return generateStorageKey(
+            use_legacy_method() ? cryptfs_get_keygen() : defaultkey_volume_keygen(), key);
 }
 
 bool setup_ext_volume(const std::string& label, const std::string& blk_device,
