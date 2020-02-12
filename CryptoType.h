@@ -57,11 +57,13 @@ struct CryptoType {
 };
 
 // Use the named android property to look up a type from the table
-// If the property is not set, return the default.
+// If the property is not set or matches no table entry, return the default.
 const CryptoType& lookup_crypto_algorithm(const CryptoType table[], int table_len,
                                           const CryptoType& default_alg, const char* property);
 
 // Some useful types
+
+constexpr CryptoType invalid_crypto_type = CryptoType();
 
 constexpr CryptoType aes_256_xts = CryptoType()
                                            .set_config_name("aes-256-xts")
