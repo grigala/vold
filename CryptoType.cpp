@@ -28,14 +28,14 @@ const CryptoType& lookup_crypto_algorithm(const CryptoType table[], int table_le
                                           const CryptoType& default_alg, const char* property) {
     char paramstr[PROPERTY_VALUE_MAX];
 
-    property_get(property, paramstr, default_alg.get_property_name());
+    property_get(property, paramstr, default_alg.get_config_name());
     for (int i = 0; i < table_len; i++) {
-        if (strcmp(paramstr, table[i].get_property_name()) == 0) {
+        if (strcmp(paramstr, table[i].get_config_name()) == 0) {
             return table[i];
         }
     }
     LOG(ERROR) << "Invalid name (" << paramstr << ") for " << property << ".  Defaulting to "
-               << default_alg.get_property_name() << ".";
+               << default_alg.get_config_name() << ".";
     return default_alg;
 }
 
