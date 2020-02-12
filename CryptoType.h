@@ -16,15 +16,15 @@
 
 #pragma once
 
-#include <stdint.h>
+#include <stdlib.h>
 
 namespace android {
 namespace vold {
 
 // Struct representing an encryption algorithm supported by vold.
-// "property_name" represents the name we give the algorithm in
+// "config_name" represents the name we give the algorithm in
 // read-only properties and fstab files
-// "crypto_name" is the name we present to the Linux kernel
+// "kernel_name" is the name we present to the Linux kernel
 // "keysize" is the size of the key in bytes.
 struct CryptoType {
     // We should only be constructing CryptoTypes as part of
@@ -33,27 +33,27 @@ struct CryptoType {
     // do it all at compile time.  Add new CryptoTypes in
     // supported_crypto_types[] below.
     constexpr CryptoType() : CryptoType(nullptr, nullptr, 0xFFFFFFFF) {}
-    constexpr CryptoType set_keysize(uint32_t size) const {
-        return CryptoType(this->property_name, this->crypto_name, size);
+    constexpr CryptoType set_keysize(size_t size) const {
+        return CryptoType(this->config_name, this->kernel_name, size);
     }
-    constexpr CryptoType set_property_name(const char* property) const {
-        return CryptoType(property, this->crypto_name, this->keysize);
+    constexpr CryptoType set_config_name(const char* property) const {
+        return CryptoType(property, this->kernel_name, this->keysize);
     }
-    constexpr CryptoType set_crypto_name(const char* crypto) const {
-        return CryptoType(this->property_name, crypto, this->keysize);
+    constexpr CryptoType set_kernel_name(const char* crypto) const {
+        return CryptoType(this->config_name, crypto, this->keysize);
     }
 
-    constexpr const char* get_property_name() const { return property_name; }
-    constexpr const char* get_crypto_name() const { return crypto_name; }
-    constexpr uint32_t get_keysize() const { return keysize; }
+    constexpr const char* get_config_name() const { return config_name; }
+    constexpr const char* get_kernel_name() const { return kernel_name; }
+    constexpr size_t get_keysize() const { return keysize; }
 
   private:
-    const char* property_name;
-    const char* crypto_name;
-    uint32_t keysize;
+    const char* config_name;
+    const char* kernel_name;
+    size_t keysize;
 
-    constexpr CryptoType(const char* property, const char* crypto, uint32_t ksize)
-        : property_name(property), crypto_name(crypto), keysize(ksize) {}
+    constexpr CryptoType(const char* property, const char* crypto, size_t ksize)
+        : config_name(property), kernel_name(crypto), keysize(ksize) {}
 };
 
 // Use the named android property to look up a type from the table
@@ -64,13 +64,13 @@ const CryptoType& lookup_crypto_algorithm(const CryptoType table[], int table_le
 // Some useful types
 
 constexpr CryptoType aes_256_xts = CryptoType()
-                                           .set_property_name("aes-256-xts")
-                                           .set_crypto_name("aes-xts-plain64")
+                                           .set_config_name("aes-256-xts")
+                                           .set_kernel_name("aes-xts-plain64")
                                            .set_keysize(64);
 
 constexpr CryptoType adiantum = CryptoType()
-                                        .set_property_name("adiantum")
-                                        .set_crypto_name("xchacha12,aes-adiantum-plain64")
+                                        .set_config_name("adiantum")
+                                        .set_kernel_name("xchacha12,aes-adiantum-plain64")
                                         .set_keysize(32);
 
 // Support compile-time validation of a crypto type table
@@ -80,18 +80,18 @@ constexpr size_t array_length(T (&)[N]) {
     return N;
 }
 
-constexpr bool isValidCryptoType(uint32_t max_keylen, const CryptoType& crypto_type) {
-    return ((crypto_type.get_property_name() != nullptr) &&
-            (crypto_type.get_crypto_name() != nullptr) &&
+constexpr bool isValidCryptoType(size_t max_keylen, const CryptoType& crypto_type) {
+    return ((crypto_type.get_config_name() != nullptr) &&
+            (crypto_type.get_kernel_name() != nullptr) &&
             (crypto_type.get_keysize() <= max_keylen));
 }
 
 // Confirms that all supported_crypto_types have a small enough keysize and
-// had both set_property_name() and set_crypto_name() called.
+// had both set_config_name() and set_kernel_name() called.
 // Note in C++11 that constexpr functions can only have a single line.
 // So our code is a bit convoluted (using recursion instead of a loop),
 // but it's asserting at compile time that all of our key lengths are valid.
-constexpr bool validateSupportedCryptoTypes(uint32_t max_keylen, const CryptoType types[],
+constexpr bool validateSupportedCryptoTypes(size_t max_keylen, const CryptoType types[],
                                             size_t len) {
     return len == 0 || (isValidCryptoType(max_keylen, types[len - 1]) &&
                         validateSupportedCryptoTypes(max_keylen, types, len - 1));

@@ -299,8 +299,8 @@ static int master_key_saved = 0;
 static struct crypt_persist_data* persist_data = NULL;
 
 constexpr CryptoType aes_128_cbc = CryptoType()
-                                           .set_property_name("AES-128-CBC")
-                                           .set_crypto_name("aes-cbc-essiv:sha256")
+                                           .set_config_name("AES-128-CBC")
+                                           .set_kernel_name("aes-cbc-essiv:sha256")
                                            .set_keysize(16);
 
 constexpr CryptoType supported_crypto_types[] = {aes_128_cbc, android::vold::adiantum};
@@ -1823,7 +1823,7 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
                              std::string* out_crypto_blkdev) {
     auto crypto_type = get_crypto_type();
     if (key.size() != crypto_type.get_keysize()) {
-        SLOGE("Raw keysize %zu does not match crypt keysize %" PRIu32, key.size(),
+        SLOGE("Raw keysize %zu does not match crypt keysize %zu", key.size(),
               crypto_type.get_keysize());
         return -1;
     }
@@ -1837,7 +1837,7 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
     memset(&ext_crypt_ftr, 0, sizeof(ext_crypt_ftr));
     ext_crypt_ftr.fs_size = nr_sec;
     ext_crypt_ftr.keysize = crypto_type.get_keysize();
-    strlcpy((char*)ext_crypt_ftr.crypto_type_name, crypto_type.get_crypto_name(),
+    strlcpy((char*)ext_crypt_ftr.crypto_type_name, crypto_type.get_kernel_name(),
             MAX_CRYPTO_TYPE_NAME_LEN);
     uint32_t flags = 0;
     if (fscrypt_is_native() &&
@@ -2227,7 +2227,7 @@ int cryptfs_enable_internal(int crypt_type, const char* passwd, int no_ui) {
             crypt_ftr.flags |= CRYPT_INCONSISTENT_STATE;
         }
         crypt_ftr.crypt_type = crypt_type;
-        strlcpy((char*)crypt_ftr.crypto_type_name, get_crypto_type().get_crypto_name(),
+        strlcpy((char*)crypt_ftr.crypto_type_name, get_crypto_type().get_kernel_name(),
                 MAX_CRYPTO_TYPE_NAME_LEN);
 
         /* Make an encrypted master key */
