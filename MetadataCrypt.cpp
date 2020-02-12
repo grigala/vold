@@ -203,10 +203,10 @@ static std::string lookup_cipher(const std::string& cipher_name, bool is_legacy)
             return "AES-256-XTS";
         }
     } else {
-        if (cipher_name.empty()) return android::vold::aes_256_xts.get_crypto_name();
+        if (cipher_name.empty()) return android::vold::aes_256_xts.get_kernel_name();
         for (auto const& ctype : android::vold::supported_crypto_types) {
-            if (cipher_name == ctype.get_property_name()) {
-                return ctype.get_crypto_name();
+            if (cipher_name == ctype.get_config_name()) {
+                return ctype.get_kernel_name();
             }
         }
     }
@@ -294,7 +294,7 @@ bool defaultkey_setup_ext_volume(const std::string& label, const std::string& bl
                                  const KeyBuffer& key, std::string* out_crypto_blkdev) {
     LOG(DEBUG) << "defaultkey_setup_ext_volume: " << label << " " << blk_device;
 
-    return create_crypto_blk_dev(label, blk_device, false, volume_cipher().get_crypto_name(), true,
+    return create_crypto_blk_dev(label, blk_device, false, volume_cipher().get_kernel_name(), true,
                                  key, out_crypto_blkdev);
 }
 
