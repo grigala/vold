@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f8c5a53_5c1f1e4a",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-12T00:39:57Z",
+      "side": 1,
+      "message": "Why does this need the prefix now?",
+      "revId": "b79dc99e01e80a9bb4283b60a213252654be7e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b21b3567_a83c6542",
+        "filename": "MetadataCrypt.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-12T00:39:57Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be in the header, since it\u0027s only read in MetadataCrypt.cpp.",
+      "revId": "b79dc99e01e80a9bb4283b60a213252654be7e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
