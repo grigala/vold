@@ -20,6 +20,7 @@
 #include <string>
 
 #include "KeyBuffer.h"
+#include "KeyUtil.h"
 
 namespace android {
 namespace vold {
@@ -27,7 +28,7 @@ namespace vold {
 bool fscrypt_mount_metadata_encrypted(const std::string& block_device,
                                       const std::string& mount_point, bool needs_encrypt);
 
-size_t defaultkey_volume_keysize();
+const KeyGeneration defaultkey_volume_keygen();
 
 bool defaultkey_setup_ext_volume(const std::string& label, const std::string& blk_device,
                                  const android::vold::KeyBuffer& key,
