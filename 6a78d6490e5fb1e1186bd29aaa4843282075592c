@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3450ff69_2ce11935",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-13T00:32:15Z",
+      "side": 1,
+      "message": "Make this \u0027const KeyGeneration\u0027?",
+      "range": {
+        "startLine": 132,
+        "startChar": 58,
+        "endLine": 132,
+        "endChar": 71
+      },
+      "revId": "6a78d6490e5fb1e1186bd29aaa4843282075592c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
