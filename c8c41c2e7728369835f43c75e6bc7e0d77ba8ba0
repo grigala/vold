@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b3bcfef_f2f8810e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-14T17:44:55Z",
+      "side": 1,
+      "message": "Can we remove this?",
+      "revId": "c8c41c2e7728369835f43c75e6bc7e0d77ba8ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26a229f_a95347e0",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-14T17:44:55Z",
+      "side": 1,
+      "message": "Looks like tabs have crept in - run git clang-format aosp/master",
+      "revId": "c8c41c2e7728369835f43c75e6bc7e0d77ba8ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ebd5545_e720ee1f",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-14T17:44:55Z",
+      "side": 1,
+      "message": "This line looks long - run git clang-format aosp/master",
+      "revId": "c8c41c2e7728369835f43c75e6bc7e0d77ba8ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
