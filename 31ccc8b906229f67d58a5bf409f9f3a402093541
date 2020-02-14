@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99dd47ff_6db8e07a",
+        "filename": "0001-vold-Wrapped-key-support-for-metadata-encryption.patch",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-14T21:47:28Z",
+      "side": 1,
+      "message": "Remove this patch file.",
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0674634_08d18840",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-14T21:47:28Z",
+      "side": 1,
+      "message": "This has too many arguments.  Since wrappedkey_v0 is an optional parameter for dm-default-key, can you make this a method on DmTargetDefaultKey like target-\u003eWrappedKeyV0()?  See create_crypto_blk_dev() in cryptfs.cpp for how something similar is handled for dm-crypt.",
+      "range": {
+        "startLine": 194,
+        "startChar": 38,
+        "endLine": 194,
+        "endChar": 65
+      },
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9684e339_3b40bc8e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-14T21:47:28Z",
+      "side": 1,
+      "message": "Make this error message more specific, like \"Invalid metadata_encryption option: \"",
+      "range": {
+        "startLine": 270,
+        "startChar": 23,
+        "endLine": 270,
+        "endChar": 45
+      },
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042723b3_088990c9",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-14T21:47:28Z",
+      "side": 1,
+      "message": "Likewise here -- make this error message more specific.",
+      "range": {
+        "startLine": 291,
+        "startChar": 27,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
