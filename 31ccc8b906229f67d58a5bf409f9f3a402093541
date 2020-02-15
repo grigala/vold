@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "cc8dc3c1_78537795",
+        "filename": "KeyUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-15T17:04:11Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0674634_08d18840",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 7

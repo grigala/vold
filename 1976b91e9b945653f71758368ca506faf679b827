@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56024dec_bed54de3",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-15T17:04:11Z",
+      "side": 1,
+      "message": "This is pretty involved and self-contained, would be good to break it out into a function that took bool is_legacy, const std::string\u0026 options_string, CryptoOptions* options",
+      "revId": "1976b91e9b945653f71758368ca506faf679b827",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
