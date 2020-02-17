@@ -599,6 +599,7 @@ int VolumeManager::remountUid(uid_t uid, int32_t mountMode) {
 int VolumeManager::reset() {
     // Tear down all existing disks/volumes and start from a blank slate so
     // newly connected framework hears all events.
+    android::vold::sSleepOnUnmount = false;
     if (mInternalEmulated != nullptr) {
         mInternalEmulated->destroy();
         mInternalEmulated->create();
@@ -610,6 +611,7 @@ int VolumeManager::reset() {
     updateVirtualDisk();
     mAddedUsers.clear();
     mStartedUsers.clear();
+    android::vold::sSleepOnUnmount = true;
     return 0;
 }
 
