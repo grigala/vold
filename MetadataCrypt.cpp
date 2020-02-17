@@ -61,6 +61,7 @@ struct CryptoOptions {
     bool is_legacy = false;
     bool set_dun = false;
     bool use_hw_wrapped_key = false;
+    bool round_sectors = false;
 };
 
 static const std::string kDmNameUserdata = "userdata";
@@ -185,9 +186,13 @@ static bool get_number_of_sectors(const std::string& real_blkdev, uint64_t* nr_s
 
 static bool create_crypto_blk_dev(const std::string& dm_name, const std::string& blk_device,
                                   const KeyBuffer& key, const CryptoOptions& options,
-                                  std::string* crypto_blkdev) {
-    uint64_t nr_sec;
-    if (!get_number_of_sectors(blk_device, &nr_sec)) return false;
+                                  std::string* crypto_blkdev, uint64_t* nr_sec) {
+    if (!get_number_of_sectors(blk_device, nr_sec)) return false;
+    if (options.round_sectors) {
+        // TODO(paulcrowley): don't hardcode that DmTargetDefaultKey uses 4096-byte
+        // sectors
+        *nr_sec &= ~7;
+    }
 
     KeyBuffer module_key;
     if (options.use_hw_wrapped_key) {
@@ -206,7 +211,7 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     }
     std::string hex_key(hex_key_buffer.data(), hex_key_buffer.size());
 
-    auto target = std::make_unique<DmTargetDefaultKey>(0, nr_sec, options.cipher.get_kernel_name(),
+    auto target = std::make_unique<DmTargetDefaultKey>(0, *nr_sec, options.cipher.get_kernel_name(),
                                                        hex_key, blk_device, 0);
     if (options.is_legacy) target->SetIsLegacy();
     if (options.set_dun) target->SetSetDun();
@@ -260,17 +265,23 @@ static bool parse_options(const std::string& options_string, CryptoOptions* opti
 
     options->set_dun = true;
     if (parts.size() == 2) {
-        if (parts[1] == "wrappedkey_v0") {
-            bool wrapped_key_supported = false;
-            if (!DmTargetDefaultKey::IsHwWrappedSupported(&wrapped_key_supported)) return false;
-            if (!wrapped_key_supported) {
-                LOG(ERROR) << "wrappedkey_v0 set in metadata options but not supported by driver";
+        auto flags = android::base::Split(parts[1], "+");
+        for (const auto& flag : flags) {
+            if (flag == "wrappedkey_v0") {
+                bool wrapped_key_supported = false;
+                if (!DmTargetDefaultKey::IsHwWrappedSupported(&wrapped_key_supported)) return false;
+                if (!wrapped_key_supported) {
+                    LOG(ERROR)
+                            << "wrappedkey_v0 set in metadata options but not supported by driver";
+                    return false;
+                }
+                options->use_hw_wrapped_key = true;
+            } else if (flag == "round_sectors") {
+                options->round_sectors = true;
+            } else {
+                LOG(ERROR) << "Invalid metadata encryption flag: " << flag;
                 return false;
             }
-            options->use_hw_wrapped_key = true;
-        } else {
-            LOG(ERROR) << "Invalid metadata encryption flag: " << parts[1];
-            return false;
         }
     }
     return true;
@@ -323,13 +334,13 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     if (!read_key(data_rec->metadata_key_dir, gen, &key)) return false;
 
     std::string crypto_blkdev;
-    if (!create_crypto_blk_dev(kDmNameUserdata, data_rec->blk_device, key, options, &crypto_blkdev))
+    uint64_t nr_sec;
+    if (!create_crypto_blk_dev(kDmNameUserdata, data_rec->blk_device, key, options, &crypto_blkdev,
+                               &nr_sec))
         return false;
 
     // FIXME handle the corrupt case
     if (needs_encrypt) {
-        uint64_t nr_sec;
-        if (!get_number_of_sectors(data_rec->blk_device, &nr_sec)) return false;
         LOG(INFO) << "Beginning inplace encryption, nr_sec: " << nr_sec;
         off64_t size_already_done = 0;
         auto rc = cryptfs_enable_inplace(crypto_blkdev.data(), blk_device.data(), nr_sec,
@@ -368,7 +379,8 @@ bool defaultkey_setup_ext_volume(const std::string& label, const std::string& bl
 
     CryptoOptions options;
     if (!get_volume_options(&options)) return false;
-    return create_crypto_blk_dev(label, blk_device, key, options, out_crypto_blkdev);
+    uint64_t nr_sec;
+    return create_crypto_blk_dev(label, blk_device, key, options, out_crypto_blkdev, &nr_sec);
 }
 
 }  // namespace vold
