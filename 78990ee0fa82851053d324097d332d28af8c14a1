@@ -22,6 +22,30 @@
       "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d246c82_0936a132",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-18T20:15:55Z",
+      "side": 1,
+      "message": "Yep, the default side of things is handled in lookup_cipher called by parse_options, that way it\u0027s in common between this and fstab handling:\n\nif (cipher_name.empty()) return supported_crypto_types[0]",
+      "parentUuid": "2958fdaa_0896eaff",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 34
+      },
+      "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
