@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2958fdaa_0896eaff",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T20:10:58Z",
+      "side": 1,
+      "message": "Is it intentional that there is no default value (\"aes-256-xts\")?",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 34
+      },
+      "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
