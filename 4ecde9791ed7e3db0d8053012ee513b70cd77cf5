@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac00537a_5a5330e5",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T21:28:40Z",
+      "side": 1,
+      "message": "This is a logically separate change from aes-256-heh \u003d\u003e aes-256-cts.  Shouldn\u0027t this apply to the fileencryption fstab option too, so it\u0027s kept consistent with ro.crypto.volume.options?\n\nAlso, this default will only affect the case where ro.crypto.volume.options isn\u0027t given at all.  If someone specifies ro.crypto.volume.options\u003daes-256-xts, the default will still be v1.  Perhaps the default policy version should be set in libfscrypt when parsing the flags?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 40
+      },
+      "revId": "4ecde9791ed7e3db0d8053012ee513b70cd77cf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
