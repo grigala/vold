@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24667130_1141f610",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T19:56:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this function be \u0027static\u0027?",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "3e1d534cdf5260ecf4baf9e3131f916e8eb03e18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83b8ec3_d11d25b3",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T19:56:07Z",
+      "side": 1,
+      "message": "If is_legacy is default false, it would make more sense for set_dun to be default true.",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "3e1d534cdf5260ecf4baf9e3131f916e8eb03e18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7125807_b486f804",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T19:56:07Z",
+      "side": 1,
+      "message": "There should be a comment above supported_crypto_types that says the first entry is the default.  Otherwise someone could reorder the entries and miss that it changes the behavior.",
+      "range": {
+        "startLine": 222,
+        "startChar": 36,
+        "endLine": 222,
+        "endChar": 62
+      },
+      "revId": "3e1d534cdf5260ecf4baf9e3131f916e8eb03e18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4beb4e2_31f7da0d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T19:56:07Z",
+      "side": 1,
+      "message": "It would be more logical if this comment was in parse_options() above the line that sets options.set_dun \u003d true.",
+      "range": {
+        "startLine": 273,
+        "startChar": 8,
+        "endLine": 273,
+        "endChar": 44
+      },
+      "revId": "3e1d534cdf5260ecf4baf9e3131f916e8eb03e18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
