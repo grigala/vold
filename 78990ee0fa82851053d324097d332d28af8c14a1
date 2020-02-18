@@ -46,6 +46,30 @@
       "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55d2baba_886e41cb",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T20:18:46Z",
+      "side": 1,
+      "message": "But before it gets to there, parse_options() will see parts.size() \u003d\u003d 0 and return false:\n\n    auto parts \u003d android::base::Split(options_string, \":\");\t\n    if (parts.size() \u003c 1 || parts.size() \u003e 2) {\n        LOG(ERROR) \u003c\u003c \"Invalid metadata encryption option: \" \u003c\u003c options_string;\n        return false;\n    }",
+      "parentUuid": "6d246c82_0936a132",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 34
+      },
+      "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
