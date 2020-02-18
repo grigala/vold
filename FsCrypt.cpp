@@ -226,12 +226,21 @@ static bool install_storage_key(const std::string& mountpoint, const EncryptionO
 
 // Retrieve the options to use for encryption policies on adoptable storage.
 static bool get_volume_file_encryption_options(EncryptionOptions* options) {
+    constexpr uint64_t pre_gki_level = 29;
+    auto first_api_level =
+            android::base::GetUintProperty<uint64_t>("ro.product.first_api_level", 0);
+    bool is_gki = first_api_level > pre_gki_level;
+
     auto contents_mode =
             android::base::GetProperty("ro.crypto.volume.contents_mode", "aes-256-xts");
-    auto filenames_mode =
-            android::base::GetProperty("ro.crypto.volume.filenames_mode", "aes-256-heh");
-    auto options_string = android::base::GetProperty("ro.crypto.volume.options",
-                                                     contents_mode + ":" + filenames_mode + ":v1");
+    // HEH as default was always a mistake. Make CTS the default for devices
+    // launching on versions above Android 10.
+    auto filenames_mode = android::base::GetProperty("ro.crypto.volume.filenames_mode",
+                                                     is_gki ? "aes-256-cts" : "aes-256-heh");
+    // Default to v2 fscrypt keys after Android 10, since they are required in CDD
+    auto version = is_gki ? "v2" : "v1";
+    auto options_string = android::base::GetProperty(
+            "ro.crypto.volume.options", contents_mode + ":" + filenames_mode + ":" + version);
     if (!ParseOptions(options_string, options)) {
         LOG(ERROR) << "Unable to parse volume encryption options: " << options_string;
         return false;
