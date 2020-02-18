@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60da7c22_d6c177f6",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-18T21:25:03Z",
+      "side": 1,
+      "message": "This looks fine, though it\u0027s not easy to tell whether the user_id is actually being passed by reference.  It seems to be calling:\n\n    AuthorizationSetBuilder\u0026 Authorization(TagType ttag, ValueType\u0026\u0026... value) {\n        push_back(ttag, std::forward\u003cValueType\u003e(value)...);\n        return *this;\n    }\n\nin ./hardware/interfaces/keymaster/4.0/support/include/keymasterV4_0/authorization_set.h.\n\nApparently that means it\u0027s passed by reference iff the argument is an \u0027lvalue\u0027, which it is?\n\nAnyway, this will work either way.",
+      "revId": "d281de75ad4c8c5ab0c5b3ac12de0c26e7ba8fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
