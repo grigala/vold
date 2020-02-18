@@ -34,6 +34,24 @@
       "revId": "d281de75ad4c8c5ab0c5b3ac12de0c26e7ba8fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18673901_e976fe09",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-18T21:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da14783c_5970c916",
+      "revId": "d281de75ad4c8c5ab0c5b3ac12de0c26e7ba8fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
