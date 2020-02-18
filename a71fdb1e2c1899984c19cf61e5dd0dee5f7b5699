@@ -22,6 +22,30 @@
       "revId": "a71fdb1e2c1899984c19cf61e5dd0dee5f7b5699",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5f1874_264824ef",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-18T21:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e9e76c_6f0219f6",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 13
+      },
+      "revId": "a71fdb1e2c1899984c19cf61e5dd0dee5f7b5699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
