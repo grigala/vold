@@ -70,6 +70,30 @@
       "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7198e4d6_55248f25",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-02-18T20:39:35Z",
+      "side": 1,
+      "message": "Nope, parts.size() \u003d\u003d 1 and it returns true.",
+      "parentUuid": "55d2baba_886e41cb",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 34
+      },
+      "revId": "78990ee0fa82851053d324097d332d28af8c14a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
