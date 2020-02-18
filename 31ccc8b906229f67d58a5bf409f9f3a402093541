@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "72c0ec28_47c0ed20",
+        "filename": "0001-vold-Wrapped-key-support-for-metadata-encryption.patch",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-18T21:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99dd47ff_6db8e07a",
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc8dc3c1_78537795",
         "filename": "KeyUtil.h",
         "patchSetId": 7
@@ -166,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "e97cb19e_4c939a47",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-18T21:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9684e339_3b40bc8e",
+      "range": {
+        "startLine": 270,
+        "startChar": 23,
+        "endLine": 270,
+        "endChar": 45
+      },
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "042723b3_088990c9",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 7
@@ -198,6 +240,30 @@
         "id": 1060907
       },
       "writtenOn": "2020-02-15T18:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "042723b3_088990c9",
+      "range": {
+        "startLine": 291,
+        "startChar": 27,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "31ccc8b906229f67d58a5bf409f9f3a402093541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b3a9124_efec9a3e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1494277
+      },
+      "writtenOn": "2020-02-18T21:59:47Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "042723b3_088990c9",
