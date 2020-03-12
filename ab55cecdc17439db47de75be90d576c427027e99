@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5fa007e6_895ce15e",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-12T20:34:00Z",
+      "side": 1,
+      "message": "libincfs manages all the locking by itself. Permission check is probably a good idea though",
+      "parentUuid": "3b9cb72f_8c90bf80",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a80c56e1_544ebca2",
         "filename": "VoldNativeService.cpp",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "82b62ca6_50871fe6",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-12T20:34:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a80c56e1_544ebca2",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c95e20f_6d001705",
         "filename": "VoldNativeService.cpp",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2020-02-05T21:09:34Z",
       "side": 1,
       "message": "IIUC, these strings are provided by an outside system component. There needs to be some sanity checks on these values by vold. This code can\u0027t just be passing through the inputs blindly and performing operations on these.",
+      "range": {
+        "startLine": 927,
+        "startChar": 30,
+        "endLine": 927,
+        "endChar": 66
+      },
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97970fb9_131d7be3",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-12T20:34:00Z",
+      "side": 1,
+      "message": "\u003eoutside system component\nwhy doesn\u0027t vold trust the system? I understand that having a sanity check is a good idea, but curious about how complex that check is supposed to be. E.g. we\u0027re planning to mount stuff in /data/incremental directory, but that\u0027s configurable through a system property. That property is used in the system_server, and even if checking here vold would use exactly the same one.\n\nfor the bindMount() call it\u0027s even more complicated, as we\u0027re going to bind-mount stuff into obb directories, and potentially even into some ../tmp ones to enable the developer scenarios.",
+      "parentUuid": "8c95e20f_6d001705",
       "range": {
         "startLine": 927,
         "startChar": 30,
@@ -99,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "9ad3b6a8_8b895098",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-12T20:34:00Z",
+      "side": 1,
+      "message": "vold doesn\u0027t own any of these mounts - as it is now implemented, it\u0027s the system_server who keeps track of the ownership per apps - and it has to, as it has the full incremental service implementation. moving the ownership tracking into vold would duplicate the work and the RAM overhead",
+      "parentUuid": "d69f59fa_9f794cbe",
+      "range": {
+        "startLine": 944,
+        "startChar": 35,
+        "endLine": 944,
+        "endChar": 46
+      },
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f20835c_d8499b4a",
         "filename": "VoldNativeService.cpp",
         "patchSetId": 2
@@ -113,6 +197,24 @@
       "revId": "ab55cecdc17439db47de75be90d576c427027e99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b3b9ec_ac53c2e5",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-12T20:34:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f20835c_d8499b4a",
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +238,30 @@
       "revId": "ab55cecdc17439db47de75be90d576c427027e99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f434269_579fe06d",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-12T20:34:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "772a7579_76005b8f",
+      "range": {
+        "startLine": 949,
+        "startChar": 37,
+        "endLine": 949,
+        "endChar": 73
+      },
+      "revId": "ab55cecdc17439db47de75be90d576c427027e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
