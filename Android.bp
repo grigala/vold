@@ -196,6 +196,7 @@ cc_binary {
 
     required: [
         "mke2fs",
+        "readraw",
         "vold_prepare_subdirs",
         "wait_for_keymaster",
     ],
@@ -252,6 +253,17 @@ cc_binary {
     srcs: [
         "FileDeviceUtils.cpp",
         "secdiscard.cpp",
+    ],
+    shared_libs: ["libbase"],
+}
+
+cc_binary {
+    name: "readraw",
+    defaults: ["vold_default_flags"],
+
+    srcs: [
+        "FileDeviceUtils.cpp",
+        "readraw.cpp",
     ],
     shared_libs: ["libbase"],
 }
