@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37659f4b_5030cd57",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-03-23T17:23:16Z",
+      "side": 1,
+      "message": "An sepolicy update will be needed to allow vendor_init to set this property.",
+      "range": {
+        "startLine": 292,
+        "startChar": 12,
+        "endLine": 292,
+        "endChar": 71
+      },
+      "revId": "e7d50887360acff4e1cf03a6eb234e1d0fdd7bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
