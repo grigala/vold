@@ -16,6 +16,47 @@
       "revId": "d05bcc8070ca387e68435017b51c545b868114b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368d53cc_1dbea419",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-03-24T23:04:20Z",
+      "side": 1,
+      "message": "Agreed, since vold is a very powerful security domain, please add permission and argument enforcement immediately after entering the Binder boundary.\n\nFor example, please use macros like CHECK_ARGUMENT_PATH() to validate that any incoming paths aren\u0027t playing shady tricks like \"../\".",
+      "parentUuid": "2a480687_3e2cd9fe",
+      "revId": "d05bcc8070ca387e68435017b51c545b868114b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcb4ada_5feb7555",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-03-24T23:04:20Z",
+      "side": 1,
+      "message": "Allowing any possible path to be passed into this library makes me nervous.  Could you perform an argument validation check here to confirm that paths are under top-level locations that you expect?\n\nI\u0027d strongly prefer to see argument validation occur immediately after entering the Binder call to make it easy to verify security properties.",
+      "range": {
+        "startLine": 960,
+        "startChar": 21,
+        "endLine": 960,
+        "endChar": 36
+      },
+      "revId": "d05bcc8070ca387e68435017b51c545b868114b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
