@@ -45,6 +45,7 @@
 
 using android::base::StringPrintf;
 using std::endl;
+using namespace std::literals;
 
 namespace android {
 namespace vold {
@@ -126,7 +127,10 @@ binder::Status checkArgumentPath(const std::string& path) {
         return exception(binder::Status::EX_ILLEGAL_ARGUMENT,
                          StringPrintf("Path %s is relative", path.c_str()));
     }
-    if ((path + '/').find("/../") != std::string::npos) {
+    static constexpr const auto kParentDir = "/.."sv;
+    const auto parentDirPos = path.find(kParentDir);
+    if (parentDirPos != path.npos && (parentDirPos == path.size() - kParentDir.size() ||
+                                      path[parentDirPos + kParentDir.size()] == '/')) {
         return exception(binder::Status::EX_ILLEGAL_ARGUMENT,
                          StringPrintf("Path %s is shady", path.c_str()));
     }
@@ -928,6 +932,8 @@ binder::Status VoldNativeService::resetCheckpoint() {
 }
 
 binder::Status VoldNativeService::incFsEnabled(bool* _aidl_return) {
+    ENFORCE_SYSTEM_OR_ROOT;
+
     *_aidl_return = IncFs_IsEnabled();
     return ok();
 }
@@ -935,6 +941,10 @@ binder::Status VoldNativeService::incFsEnabled(bool* _aidl_return) {
 binder::Status VoldNativeService::mountIncFs(
         const std::string& backingPath, const std::string& targetDir, int32_t flags,
         ::android::os::incremental::IncrementalFileSystemControlParcel* _aidl_return) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    CHECK_ARGUMENT_PATH(backingPath);
+    CHECK_ARGUMENT_PATH(targetDir);
+
     auto result = IncFs_Mount(backingPath.c_str(), targetDir.c_str(),
                               {.flags = IncFsMountFlags(flags),
                                .defaultReadTimeoutMs = INCFS_DEFAULT_READ_TIMEOUT_MS,
@@ -952,11 +962,18 @@ binder::Status VoldNativeService::mountIncFs(
 }
 
 binder::Status VoldNativeService::unmountIncFs(const std::string& dir) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    CHECK_ARGUMENT_PATH(dir);
+
     return translate(IncFs_Unmount(dir.c_str()));
 }
 
 binder::Status VoldNativeService::bindMount(const std::string& sourceDir,
                                             const std::string& targetDir) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    CHECK_ARGUMENT_PATH(sourceDir);
+    CHECK_ARGUMENT_PATH(targetDir);
+
     return translate(IncFs_BindMount(sourceDir.c_str(), targetDir.c_str()));
 }
 
