@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb2142a_8da406c0",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-03-25T02:23:25Z",
+      "side": 1,
+      "message": "Same feedback; could you add tests or leave as-is?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 85
+      },
+      "revId": "67153a6d88879985ca9b2bdffe7a1325a28045f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
