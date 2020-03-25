@@ -22,6 +22,30 @@
       "revId": "67153a6d88879985ca9b2bdffe7a1325a28045f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b519cc27_e1330edb",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-03-25T05:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb2142a_8da406c0",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 85
+      },
+      "revId": "67153a6d88879985ca9b2bdffe7a1325a28045f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
