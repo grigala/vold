@@ -29,7 +29,7 @@
 #include "VoldNativeServiceValidation.h"
 #include "VoldUtil.h"
 #include "VolumeManager.h"
-#include "cryptfs.h"
+#include "cryptfs_internal.h"
 
 #include "incfs_ndk.h"
 

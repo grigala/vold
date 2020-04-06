@@ -16,7 +16,7 @@
 
 #define LOG_TAG "Cryptfs"
 
-#include "cryptfs.h"
+#include "cryptfs_internal.h"
 
 #include "Checkpoint.h"
 #include "CryptoType.h"
