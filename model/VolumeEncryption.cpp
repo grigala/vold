@@ -24,7 +24,7 @@
 #include "KeyBuffer.h"
 #include "KeyUtil.h"
 #include "MetadataCrypt.h"
-#include "cryptfs.h"
+#include "cryptfs_internal.h"
 
 namespace android {
 namespace vold {
