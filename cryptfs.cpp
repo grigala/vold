@@ -22,7 +22,7 @@
 #include "CryptoType.h"
 #include "EncryptInplace.h"
 #include "FsCrypt.h"
-#include "Keymaster.h"
+#include "Keymaster_cryptfs.h"
 #include "Process.h"
 #include "ScryptParameters.h"
 #include "Utils.h"

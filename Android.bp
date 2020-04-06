@@ -121,6 +121,7 @@ cc_library_static {
         "KeyStorage.cpp",
         "KeyUtil.cpp",
         "Keymaster.cpp",
+        "Keymaster_cryptfs.cpp",
         "Loop.cpp",
         "MetadataCrypt.cpp",
         "MoveStorage.cpp",
