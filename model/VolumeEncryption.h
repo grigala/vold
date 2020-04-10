@@ -18,15 +18,16 @@
 
 #include <string>
 
-#include "KeyBuffer.h"
+#include <vold_keymaster/KeyBuffer.h>
 
 namespace android {
 namespace vold {
 
-bool generate_volume_key(android::vold::KeyBuffer* key);
+bool generate_volume_key(android::vold_keymaster::KeyBuffer* key);
 
 bool setup_ext_volume(const std::string& label, const std::string& blk_device,
-                      const android::vold::KeyBuffer& key, std::string* out_crypto_blkdev);
+                      const android::vold_keymaster::KeyBuffer& key,
+                      std::string* out_crypto_blkdev);
 
 }  // namespace vold
 }  // namespace android

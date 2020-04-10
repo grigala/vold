@@ -17,13 +17,14 @@
 #ifndef ANDROID_VOLD_KEYUTIL_H
 #define ANDROID_VOLD_KEYUTIL_H
 
-#include "KeyBuffer.h"
 #include "KeyStorage.h"
 
 #include <fscrypt/fscrypt.h>
 
 #include <memory>
 #include <string>
+
+#include <vold_keymaster/KeyBuffer.h>
 
 namespace android {
 namespace vold {
@@ -36,7 +37,7 @@ struct KeyGeneration {
 };
 
 // Generate a key as specified in KeyGeneration
-bool generateStorageKey(const KeyGeneration& gen, KeyBuffer* key);
+bool generateStorageKey(const KeyGeneration& gen, android::vold_keymaster::KeyBuffer* key);
 
 // Returns a key with allow_gen false so generateStorageKey returns false;
 // this is used to indicate to retrieveOrGenerateKey that a key should not
@@ -62,7 +63,8 @@ bool isFsKeyringSupported(void);
 // Returns %true on success, %false on failure.  On success also sets *policy
 // to the EncryptionPolicy used to refer to this key.
 bool installKey(const std::string& mountpoint, const android::fscrypt::EncryptionOptions& options,
-                const KeyBuffer& key, android::fscrypt::EncryptionPolicy* policy);
+                const android::vold_keymaster::KeyBuffer& key,
+                android::fscrypt::EncryptionPolicy* policy);
 
 // Evict a file-based encryption key from the kernel.
 //
@@ -74,7 +76,7 @@ bool evictKey(const std::string& mountpoint, const android::fscrypt::EncryptionP
 
 bool retrieveOrGenerateKey(const std::string& key_path, const std::string& tmp_path,
                            const KeyAuthentication& key_authentication, const KeyGeneration& gen,
-                           KeyBuffer* key, bool keepOld = true);
+                           android::vold_keymaster::KeyBuffer* key, bool keepOld = true);
 
 // Re-installs a file-based encryption key of fscrypt-provisioning type from the
 // global session keyring back into fs keyring of the mountpoint.

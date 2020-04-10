@@ -17,7 +17,6 @@
 #include "KeyStorage.h"
 
 #include "Checkpoint.h"
-#include "Keymaster.h"
 #include "ScryptParameters.h"
 #include "Utils.h"
 
@@ -46,10 +45,16 @@
 #include <keymasterV4_1/authorization_set.h>
 #include <keymasterV4_1/keymaster_utils.h>
 
-extern "C" {
+#include <vold_keymaster/Keymaster.h>
 
+extern "C" {
 #include "crypto_scrypt.h"
 }
+
+using android::vold_keymaster::KeyBuffer;
+using android::vold_keymaster::Keymaster;
+using android::vold_keymaster::KeymasterOperation;
+namespace km = android::vold_keymaster::km;
 
 namespace android {
 namespace vold {

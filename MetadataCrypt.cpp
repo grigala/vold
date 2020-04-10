@@ -15,7 +15,6 @@
  */
 
 #include "MetadataCrypt.h"
-#include "KeyBuffer.h"
 
 #include <algorithm>
 #include <string>
@@ -35,13 +34,14 @@
 #include <cutils/fs.h>
 #include <fs_mgr.h>
 #include <libdm/dm.h>
+#include <vold_keymaster/KeyBuffer.h>
+#include <vold_keymaster/Keymaster.h>
 
 #include "Checkpoint.h"
 #include "CryptoType.h"
 #include "EncryptInplace.h"
 #include "KeyStorage.h"
 #include "KeyUtil.h"
-#include "Keymaster.h"
 #include "Utils.h"
 #include "VoldUtil.h"
 
@@ -53,7 +53,8 @@ namespace vold {
 using android::fs_mgr::FstabEntry;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::fscrypt::GetFirstApiLevel;
-using android::vold::KeyBuffer;
+using android::vold_keymaster::KeyBuffer;
+using android::vold_keymaster::Keymaster;
 using namespace android::dm;
 
 // Parsed from metadata options
@@ -90,7 +91,7 @@ const KeyGeneration makeGen(const CryptoOptions& options) {
 static bool mount_via_fs_mgr(const char* mount_point, const char* blk_device) {
     // We're about to mount data not verified by verified boot.  Tell Keymaster instances that early
     // boot has ended.
-    ::android::vold::Keymaster::earlyBootEnded();
+    Keymaster::earlyBootEnded();
 
     // fs_mgr_do_mount runs fsck. Use setexeccon to run trusted
     // partitions in the fsck domain.

@@ -65,6 +65,7 @@ cc_defaults {
         "libselinux",
         "libsysutils",
         "libutils",
+        "libvold_keymaster",
     ],
 }
 
@@ -117,10 +118,8 @@ cc_library_static {
         "FileDeviceUtils.cpp",
         "FsCrypt.cpp",
         "IdleMaint.cpp",
-        "KeyBuffer.cpp",
         "KeyStorage.cpp",
         "KeyUtil.cpp",
-        "Keymaster.cpp",
         "Keymaster_cryptfs.cpp",
         "Loop.cpp",
         "MetadataCrypt.cpp",
@@ -229,12 +228,10 @@ cc_binary {
 
     srcs: [
         "wait_for_keymaster.cpp",
-        "Keymaster.cpp",
     ],
     shared_libs: [
         "libbase",
         "libbinder",
-
         "android.hardware.keymaster@3.0",
         "android.hardware.keymaster@4.0",
         "android.hardware.keymaster@4.1",
@@ -243,6 +240,7 @@ cc_binary {
         "libhidlbase",
         "libkeymaster4support",
         "libkeymaster4_1support",
+        "libvold_keymaster",
     ],
 }
 
@@ -268,6 +266,7 @@ cc_binary {
         "liblogwrap",
         "libselinux",
         "libutils",
+        "libvold_keymaster",
     ],
     static_libs: [
         "libvold_binder",
