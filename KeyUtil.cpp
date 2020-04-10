@@ -38,6 +38,7 @@ namespace vold {
 
 using android::fscrypt::EncryptionOptions;
 using android::fscrypt::EncryptionPolicy;
+using android::vold_keymaster::KeyBuffer;
 
 const KeyGeneration neverGen() {
     return KeyGeneration{0, false, false};

@@ -44,6 +44,7 @@
 using android::base::ReadFileToString;
 using android::base::StringPrintf;
 using android::base::WriteStringToFile;
+using android::vold_keymaster::KeyBuffer;
 
 namespace android {
 namespace vold {

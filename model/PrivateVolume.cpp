@@ -38,6 +38,7 @@
 #include <sys/wait.h>
 
 using android::base::StringPrintf;
+using android::vold_keymaster::KeyBuffer;
 
 namespace android {
 namespace vold {

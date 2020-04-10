@@ -16,7 +16,7 @@
 
 #include <android-base/logging.h>
 
-#include "Keymaster.h"
+#include "vold_keymaster/Keymaster.h"
 
 int main(int argc, char** argv) {
     setenv("ANDROID_LOG_TAGS", "*:v", 1);
@@ -27,7 +27,7 @@ int main(int argc, char** argv) {
         android::base::InitLogging(argv, &android::base::StderrLogger);
     }
     LOG(INFO) << "Waiting for Keymaster device";
-    android::vold::Keymaster keymaster;
+    android::vold_keymaster::Keymaster keymaster;
     LOG(INFO) << "Keymaster device ready";
     return 0;
 }

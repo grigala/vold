@@ -75,8 +75,8 @@ using android::base::ParseUint;
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::vold::CryptoType;
-using android::vold::KeyBuffer;
 using android::vold::KeyGeneration;
+using android::vold_keymaster::KeyBuffer;
 using namespace android::dm;
 using namespace std::chrono_literals;
 

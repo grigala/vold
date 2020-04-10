@@ -62,12 +62,14 @@
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::vold::BuildDataPath;
+using android::vold::exportWrappedStorageKey;
+using android::vold::installKey;
 using android::vold::kEmptyAuthentication;
-using android::vold::KeyBuffer;
 using android::vold::KeyGeneration;
 using android::vold::retrieveKey;
 using android::vold::retrieveOrGenerateKey;
 using android::vold::writeStringToFile;
+using android::vold_keymaster::KeyBuffer;
 using namespace android::fscrypt;
 
 namespace {

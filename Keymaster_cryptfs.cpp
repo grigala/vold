@@ -20,9 +20,9 @@
 #include <keymasterV4_1/authorization_set.h>
 #include <keymasterV4_1/keymaster_utils.h>
 
-#include "Keymaster.h"
+#include <vold_keymaster/Keymaster.h>
 
-using namespace ::android::vold;
+using namespace ::android::vold_keymaster;
 
 int keymaster_compatibility_cryptfs_scrypt() {
     Keymaster dev;

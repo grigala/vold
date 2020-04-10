@@ -17,7 +17,7 @@
 #ifndef ANDROID_VOLD_KEYSTORAGE_H
 #define ANDROID_VOLD_KEYSTORAGE_H
 
-#include "KeyBuffer.h"
+#include "vold_keymaster/KeyBuffer.h"
 
 #include <string>
 
@@ -51,18 +51,20 @@ bool readSecdiscardable(const std::string& path, std::string* hash);
 // in such a way that it can only be retrieved via Keymaster and
 // can be securely deleted.
 // It's safe to move/rename the directory after creation.
-bool storeKey(const std::string& dir, const KeyAuthentication& auth, const KeyBuffer& key);
+bool storeKey(const std::string& dir, const KeyAuthentication& auth,
+              const android::vold_keymaster::KeyBuffer& key);
 
 // Create a directory at the named path, and store "key" in it as storeKey
 // This version creates the key in "tmp_path" then atomically renames "tmp_path"
 // to "key_path" thereby ensuring that the key is either stored entirely or
 // not at all.
 bool storeKeyAtomically(const std::string& key_path, const std::string& tmp_path,
-                        const KeyAuthentication& auth, const KeyBuffer& key);
+                        const KeyAuthentication& auth,
+                        const android::vold_keymaster::KeyBuffer& key);
 
 // Retrieve the key from the named directory.
-bool retrieveKey(const std::string& dir, const KeyAuthentication& auth, KeyBuffer* key,
-                 bool keepOld = false);
+bool retrieveKey(const std::string& dir, const KeyAuthentication& auth,
+                 android::vold_keymaster::KeyBuffer* key, bool keepOld = false);
 
 // Securely destroy the key stored in the named directory and delete the directory.
 bool destroyKey(const std::string& dir);
@@ -70,9 +72,10 @@ bool destroyKey(const std::string& dir);
 bool runSecdiscardSingle(const std::string& file);
 
 // Generate wrapped storage key using keymaster. Uses STORAGE_KEY tag in keymaster.
-bool generateWrappedStorageKey(KeyBuffer* key);
+bool generateWrappedStorageKey(android::vold_keymaster::KeyBuffer* key);
 // Export the per-boot boot wrapped storage key using keymaster.
-bool exportWrappedStorageKey(const KeyBuffer& kmKey, KeyBuffer* key);
+bool exportWrappedStorageKey(const android::vold_keymaster::KeyBuffer& kmKey,
+                             android::vold_keymaster::KeyBuffer* key);
 }  // namespace vold
 }  // namespace android
 

@@ -17,7 +17,7 @@
 #ifndef ANDROID_VOLD_UTILS_H
 #define ANDROID_VOLD_UTILS_H
 
-#include "KeyBuffer.h"
+#include "vold_keymaster/KeyBuffer.h"
 
 #include <android-base/macros.h>
 #include <cutils/multiuser.h>
@@ -97,7 +97,8 @@ status_t HexToStr(const std::string& hex, std::string& str);
 /* Converts raw bytes to hex string */
 status_t StrToHex(const std::string& str, std::string& hex);
 /* Converts raw key bytes to hex string */
-status_t StrToHex(const KeyBuffer& str, KeyBuffer& hex);
+status_t StrToHex(const android::vold_keymaster::KeyBuffer& str,
+                  android::vold_keymaster::KeyBuffer& hex);
 /* Normalize given hex string into consistent format */
 status_t NormalizeHex(const std::string& in, std::string& out);
 

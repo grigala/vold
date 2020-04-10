@@ -56,6 +56,7 @@
 using namespace std::chrono_literals;
 using android::base::ReadFileToString;
 using android::base::StringPrintf;
+using android::vold_keymaster::KeyBuffer;
 
 namespace android {
 namespace vold {

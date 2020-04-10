@@ -21,10 +21,12 @@
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 
-#include "KeyBuffer.h"
 #include "KeyUtil.h"
 #include "MetadataCrypt.h"
 #include "cryptfs_internal.h"
+#include "vold_keymaster/KeyBuffer.h"
+
+using android::vold_keymaster::KeyBuffer;
 
 namespace android {
 namespace vold {
@@ -59,7 +61,7 @@ static VolumeMethod volume_method() {
     return method;
 }
 
-bool generate_volume_key(android::vold::KeyBuffer* key) {
+bool generate_volume_key(KeyBuffer* key) {
     KeyGeneration gen;
     switch (volume_method()) {
         case VolumeMethod::kFailed:
@@ -76,8 +78,8 @@ bool generate_volume_key(android::vold::KeyBuffer* key) {
     return true;
 }
 
-bool setup_ext_volume(const std::string& label, const std::string& blk_device,
-                      const android::vold::KeyBuffer& key, std::string* out_crypto_blkdev) {
+bool setup_ext_volume(const std::string& label, const std::string& blk_device, const KeyBuffer& key,
+                      std::string* out_crypto_blkdev) {
     switch (volume_method()) {
         case VolumeMethod::kFailed:
             LOG(ERROR) << "Volume encryption setup failed";
