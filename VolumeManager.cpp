@@ -78,6 +78,7 @@ using android::vold::BindMount;
 using android::vold::CreateDir;
 using android::vold::DeleteDirContents;
 using android::vold::DeleteDirContentsAndDir;
+using android::vold::IsFilesystemSupported;
 using android::vold::IsVirtioBlkDevice;
 using android::vold::Symlink;
 using android::vold::Unlink;
@@ -364,7 +365,13 @@ int VolumeManager::linkPrimary(userid_t userId) {
     std::string source(mPrimary->getPath());
     if (mPrimary->isEmulated()) {
         source = StringPrintf("%s/%d", source.c_str(), userId);
-        fs_prepare_dir(source.c_str(), 0755, AID_ROOT, AID_ROOT);
+        if (!IsFilesystemSupported("sdcardfs")) {
+            // This is a hack to support booting AOSP master without the sdcardfs
+            // kernel driver. Should not make it into *any* release!
+            fs_prepare_dir(source.c_str(), 0777, AID_ROOT, AID_ROOT);
+        } else {
+            fs_prepare_dir(source.c_str(), 0755, AID_ROOT, AID_ROOT);
+        }
     }
 
     std::string target(StringPrintf("/mnt/user/%d/primary", userId));
@@ -389,7 +396,14 @@ int VolumeManager::onUserStarted(userid_t userId) {
     // before actually starting the user, so we're okay if Zygote
     // already created this directory.
     std::string path(StringPrintf("%s/%d", kPathUserMount, userId));
-    fs_prepare_dir(path.c_str(), 0755, AID_ROOT, AID_ROOT);
+
+    if (!IsFilesystemSupported("sdcardfs")) {
+        // This is a hack to support booting AOSP master without the sdcardfs
+        // kernel driver. Should not make it into *any* release!
+        fs_prepare_dir(path.c_str(), 0777, AID_ROOT, AID_ROOT);
+    } else {
+        fs_prepare_dir(path.c_str(), 0755, AID_ROOT, AID_ROOT);
+    }
 
     mStartedUsers.insert(userId);
     if (mPrimary) {
