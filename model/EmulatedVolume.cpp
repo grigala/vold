@@ -71,10 +71,42 @@ status_t EmulatedVolume::doMount() {
     setInternalPath(mRawPath);
     setPath(StringPrintf("/storage/%s", label.c_str()));
 
-    if (fs_prepare_dir(mFuseDefault.c_str(), 0700, AID_ROOT, AID_ROOT) ||
-        fs_prepare_dir(mFuseRead.c_str(), 0700, AID_ROOT, AID_ROOT) ||
-        fs_prepare_dir(mFuseWrite.c_str(), 0700, AID_ROOT, AID_ROOT) ||
-        fs_prepare_dir(mFuseFull.c_str(), 0700, AID_ROOT, AID_ROOT)) {
+    if (!IsFilesystemSupported("sdcardfs")) {
+        // This is a hack to support booting AOSP master without the sdcardfs
+        // kernel driver. Should not make it into *any* release!
+        if (fs_prepare_dir(mFuseDefault.c_str(), 0777, AID_ROOT, AID_ROOT) ||
+            fs_prepare_dir(mFuseRead.c_str(), 0777, AID_ROOT, AID_ROOT) ||
+            fs_prepare_dir(mFuseWrite.c_str(), 0777, AID_ROOT, AID_ROOT) ||
+            fs_prepare_dir(mFuseFull.c_str(), 0777, AID_ROOT, AID_ROOT)) {
+            PLOG(ERROR) << getId() << " failed to create mount points";
+            return -errno;
+        }
+
+        chmod(mRawPath.c_str(), 0777);
+
+        // Just bind mount to the lower filesystem
+        LOG(INFO) << "Bind mounting " << mRawPath << " on " << mFuseDefault;
+        auto status = BindMount(mRawPath, mFuseDefault);
+        if (status != OK) return status;
+
+        LOG(INFO) << "Bind mounting " << mRawPath << " on " << mFuseRead;
+        status = BindMount(mRawPath, mFuseRead);
+        if (status != OK) return status;
+
+        LOG(INFO) << "Bind mounting " << mRawPath << " on " << mFuseWrite;
+        status = BindMount(mRawPath, mFuseWrite);
+        if (status != OK) return status;
+
+        LOG(INFO) << "Bind mounting " << mRawPath << " on " << mFuseFull;
+        status = BindMount(mRawPath, mFuseFull);
+        return status;
+        return OK;
+    }
+
+    if (fs_prepare_dir(mFuseDefault.c_str(), 0770, AID_ROOT, AID_ROOT) ||
+        fs_prepare_dir(mFuseRead.c_str(), 0770, AID_ROOT, AID_ROOT) ||
+        fs_prepare_dir(mFuseWrite.c_str(), 0770, AID_ROOT, AID_ROOT) ||
+        fs_prepare_dir(mFuseFull.c_str(), 0770, AID_ROOT, AID_ROOT)) {
         PLOG(ERROR) << getId() << " failed to create mount points";
         return -errno;
     }
