@@ -62,6 +62,7 @@
 using android::base::StringPrintf;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::vold::BuildDataPath;
+using android::vold::IsFilesystemSupported;
 using android::vold::kEmptyAuthentication;
 using android::vold::KeyBuffer;
 using android::vold::KeyGeneration;
@@ -820,7 +821,13 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
             if (!prepare_dir(misc_ce_path, 01771, AID_SYSTEM, AID_MISC)) return false;
             if (!prepare_dir(vendor_ce_path, 0771, AID_ROOT, AID_ROOT)) return false;
         }
-        if (!prepare_dir(media_ce_path, 0770, AID_MEDIA_RW, AID_MEDIA_RW)) return false;
+        if (!IsFilesystemSupported("sdcardfs")) {
+            // TERRIBLE HACK TO SUPPORT AOSP MASTER WITHOUT SDCARDFS: DO NOT SHIP
+            LOG(ERROR) << "MACO set " << media_ce_path << " to 777.";
+            if (!prepare_dir(media_ce_path, 0777, AID_MEDIA_RW, AID_MEDIA_RW)) return false;
+        } else {
+            if (!prepare_dir(media_ce_path, 0770, AID_MEDIA_RW, AID_MEDIA_RW)) return false;
+        }
         if (!prepare_dir(user_ce_path, 0771, AID_SYSTEM, AID_SYSTEM)) return false;
 
         if (fscrypt_is_native()) {
