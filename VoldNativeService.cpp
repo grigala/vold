@@ -874,11 +874,12 @@ binder::Status VoldNativeService::mountIncFs(
         return translate(-1);
     }
     using unique_fd = ::android::base::unique_fd;
-    _aidl_return->cmd.emplace(unique_fd(dup(IncFs_GetControlFd(control, CMD))));
-    _aidl_return->pendingReads.emplace(unique_fd(dup(IncFs_GetControlFd(control, PENDING_READS))));
+    _aidl_return->cmd.emplace(unique_fd(fcntl(IncFs_GetControlFd(control, CMD), F_DUPFD_CLOEXEC)));
+    _aidl_return->pendingReads.emplace(
+            unique_fd(fcntl(IncFs_GetControlFd(control, PENDING_READS), F_DUPFD_CLOEXEC)));
     auto logsFd = IncFs_GetControlFd(control, LOGS);
     if (logsFd >= 0) {
-        _aidl_return->log.emplace(unique_fd(dup(logsFd)));
+        _aidl_return->log.emplace(unique_fd(fcntl(logsFd, F_DUPFD_CLOEXEC)));
     }
     IncFs_DeleteControl(control);
     return Ok();
