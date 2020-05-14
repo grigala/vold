@@ -66,6 +66,18 @@
 
 using android::base::StringPrintf;
 using android::base::unique_fd;
+<<<<<<< HEAD   (ca19a8 Merge "Snap for 5622519 from 59295fbb94e3a75c3341419aadbc66c)
+=======
+using android::vold::BindMount;
+using android::vold::CreateDir;
+using android::vold::DeleteDirContents;
+using android::vold::DeleteDirContentsAndDir;
+using android::vold::IsVirtioBlkDevice;
+using android::vold::Symlink;
+using android::vold::Unlink;
+using android::vold::UnmountTree;
+using android::vold::VoldNativeService;
+>>>>>>> CHANGE (c46ff5 Expand virtio_block check to other virtual devices)
 
 static const char* kPathUserMount = "/mnt/user";
 static const char* kPathVirtualDisk = "/data/misc/vold/virtual_disk";
@@ -76,8 +88,6 @@ static const char* kPropVirtualDisk = "persist.sys.virtual_disk";
 static const unsigned int kSizeVirtualDisk = 536870912;
 
 static const unsigned int kMajorBlockMmc = 179;
-static const unsigned int kMajorBlockExperimentalMin = 240;
-static const unsigned int kMajorBlockExperimentalMax = 254;
 
 VolumeManager *VolumeManager::sInstance = NULL;
 
@@ -192,6 +202,7 @@ void VolumeManager::handleBlockEvent(NetlinkEvent *evt) {
     dev_t device = makedev(major, minor);
 
     switch (evt->getAction()) {
+<<<<<<< HEAD   (ca19a8 Merge "Snap for 5622519 from 59295fbb94e3a75c3341419aadbc66c)
     case NetlinkEvent::Action::kAdd: {
         for (const auto& source : mDiskSources) {
             if (source->matches(eventPath)) {
@@ -206,6 +217,25 @@ void VolumeManager::handleBlockEvent(NetlinkEvent *evt) {
                     flags |= android::vold::Disk::Flags::kSd;
                 } else {
                     flags |= android::vold::Disk::Flags::kUsb;
+=======
+        case NetlinkEvent::Action::kAdd: {
+            for (const auto& source : mDiskSources) {
+                if (source->matches(eventPath)) {
+                    // For now, assume that MMC and virtio-blk (the latter is
+                    // specific to virtual platforms; see Utils.cpp for details)
+                    // devices are SD, and that everything else is USB
+                    int flags = source->getFlags();
+                    if (major == kMajorBlockMmc || IsVirtioBlkDevice(major)) {
+                        flags |= android::vold::Disk::Flags::kSd;
+                    } else {
+                        flags |= android::vold::Disk::Flags::kUsb;
+                    }
+
+                    auto disk =
+                        new android::vold::Disk(eventPath, device, source->getNickname(), flags);
+                    handleDiskAdded(std::shared_ptr<android::vold::Disk>(disk));
+                    break;
+>>>>>>> CHANGE (c46ff5 Expand virtio_block check to other virtual devices)
                 }
 
                 auto disk = new android::vold::Disk(eventPath, device,
