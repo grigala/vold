@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20fc33ee_30767212",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-05-15T17:16:59Z",
+      "side": 1,
+      "message": "This should just be \"static unsigned int kMajorBlockVirtioBlk \u003d GetMajorBlockVirtioBlk()\". C++11 guarantees that it will be initialized exactly once in a thread-safe way, lazily when needed.",
+      "revId": "d8de2a97e72190234d66d9380b58c4cd7096ed29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
