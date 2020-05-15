@@ -16,6 +16,24 @@
       "revId": "d8de2a97e72190234d66d9380b58c4cd7096ed29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3933194_0fad1f3b",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-15T18:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fc33ee_30767212",
+      "revId": "d8de2a97e72190234d66d9380b58c4cd7096ed29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
