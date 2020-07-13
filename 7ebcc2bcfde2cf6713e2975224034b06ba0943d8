@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75c1538f_9087f29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358804
+      },
+      "writtenOn": "2020-07-13T05:10:12Z",
+      "side": 1,
+      "message": "Hi Zimuzo, would you be able to grant Owner approval for this?\nThanks!",
+      "revId": "7ebcc2bcfde2cf6713e2975224034b06ba0943d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
