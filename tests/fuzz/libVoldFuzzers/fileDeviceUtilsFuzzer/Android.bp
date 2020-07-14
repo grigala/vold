@@ -1,0 +1,15 @@
+cc_fuzz {
+    name: "voldFileDeviceUtilsFuzzer",
+    defaults: [
+        "vold_default_flags",
+        "vold_default_libs",
+    ],
+    srcs: [
+      "fileDeviceUtilsFuzzer.cpp",
+    ],
+    include_dirs: [
+        "system/vold/",
+        "system/vold/model",
+    ],
+    static_libs: ["libvold"],
+}

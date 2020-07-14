@@ -1,0 +1,16 @@
+cc_fuzz {
+    name: "voldKeyUtilFuzzer",
+    defaults: [
+        "vold_default_flags",
+        "vold_default_libs",
+    ],
+    srcs: [
+      "keyUtilFuzzer.cpp",
+    ],
+    include_dirs: [
+        "system/vold/",
+        "system/vold/model",
+    ],
+    static_libs: ["libvold"],
+    cflags: ["-fexceptions"],
+}

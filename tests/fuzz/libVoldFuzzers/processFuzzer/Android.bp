@@ -1,0 +1,15 @@
+cc_fuzz {
+    name: "voldProcessFuzzer",
+    defaults: [
+        "vold_default_flags",
+        "vold_default_libs",
+    ],
+    srcs: [
+      "processFuzzer.cpp",
+    ],
+    include_dirs: [
+        "system/vold/",
+        "system/vold/model",
+    ],
+    static_libs: ["libvold"],
+}

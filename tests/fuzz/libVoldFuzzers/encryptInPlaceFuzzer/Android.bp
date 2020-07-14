@@ -1,0 +1,15 @@
+cc_fuzz {
+    name: "voldEncryptInPlaceFuzzer",
+    defaults: [
+        "vold_default_flags",
+        "vold_default_libs",
+    ],
+    srcs: [
+      "encryptInPlaceFuzzer.cpp",
+    ],
+    include_dirs: [
+        "system/vold/",
+        "system/vold/model",
+    ],
+    static_libs: ["libvold"],
+}
