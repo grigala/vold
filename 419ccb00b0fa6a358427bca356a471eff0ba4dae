@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b290bd7c_1e4f8478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214664
+      },
+      "writtenOn": "2020-07-14T07:23:14Z",
+      "side": 1,
+      "message": "hi Paul,\n\nCan we start NetlinkManager first so that its thread name is no longer in binder pattern?\nThanks!",
+      "revId": "419ccb00b0fa6a358427bca356a471eff0ba4dae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
