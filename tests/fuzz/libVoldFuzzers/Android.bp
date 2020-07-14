@@ -1,0 +1,127 @@
+cc_defaults {
+    name: "voldFuzzer_defaults",
+    defaults: [
+        "vold_default_flags",
+        "vold_default_libs",
+    ],
+    include_dirs: [
+        "system/vold/",
+        "system/vold/model",
+    ],
+    static_libs: ["libvold"],
+}
+cc_fuzz {
+    name: "voldBenchmarkFuzzer",
+    srcs: ["benchmarkFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldCheckEncryptionFuzzer",
+    srcs: ["checkEncryptionFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldCryptfsFuzzer1",
+    srcs: ["cryptfs/voldCryptfsFuzzer1.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldCryptfsFuzzer2",
+    srcs: ["cryptfs/voldCryptfsFuzzer2.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldCryptfsFuzzer3",
+    srcs: ["cryptfs/voldCryptfsFuzzer3.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldDiskFuzzer",
+    srcs: ["diskFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldEncryptInPlaceFuzzer",
+    srcs: ["encryptInPlaceFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldFileDeviceUtilsFuzzer",
+    srcs: ["fileDeviceUtilsFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldFscryptFuzzer",
+    srcs: ["fscryptFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldKeyStorageFuzzer1",
+    srcs: ["keyStorageFuzzer/keyStorageFuzzer1.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldKeyStorageFuzzer2",
+    srcs: ["keyStorageFuzzer/keyStorageFuzzer2.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldKeyUtilFuzzer",
+    srcs: ["keyUtilFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldLoopFuzzer",
+    srcs: ["loopFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldMetadataCryptFuzzer1",
+    srcs: ["metadataCryptFuzzer/metadataCryptFuzzer1.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldMetadataCryptFuzzer2",
+    srcs: ["metadataCryptFuzzer/metadataCryptFuzzer2.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldNetlinkManagerFuzzer",
+    srcs: ["netlinkManagerFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldProcessFuzzer",
+    srcs: ["processFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldScryptParametersFuzzer",
+    srcs: ["scryptParametersFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldAppFuseVolumeManagerFuzzer",
+    srcs: ["volumeManagerFuzzers/appFuseVolumeManagerFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldBaseVolumeManagerFuzzer",
+    srcs: ["volumeManagerFuzzers/baseVolumeManagerFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldObbVolumeManagerFuzzer",
+    srcs: ["volumeManagerFuzzers/obbVolumeManagerFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldStubVolumeManagerFuzzer",
+    srcs: ["volumeManagerFuzzers/stubVolumeManagerFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}
+cc_fuzz {
+    name: "voldUserVolumeManagerFuzzer",
+    srcs: ["volumeManagerFuzzers/userVolumeManagerFuzzer.cpp"],
+    defaults: ["voldFuzzer_defaults"],
+}

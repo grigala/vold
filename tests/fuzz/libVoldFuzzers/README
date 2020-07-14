@@ -1,0 +1,7 @@
+TODOs for all of these fuzz targets:
+
+1) Actually create devices and files to interact with; there is likely some funkiness going on there based on some code comments
+2) Integrate actual enums into the fuzzing process; right now several have some hardcoded as there wasn't a large coverage difference between them
+3) Do some sort of state fuzzing / state management to find those types of bugs
+4) handleBlockEvent can't cast so will have to create one; not seeing it in the immediate source so skipping for now (Part of Volume Manager)
+5) Various //TODO comments left in code to signify priority if one of them is to be taken care of in the near future
