@@ -113,6 +113,13 @@ int main(int argc, char** argv) {
 
     android::hardware::configureRpcThreadpool(1, false /* callerWillJoin */);
 
+    ATRACE_BEGIN("NetlinkManager::start");
+    if (nm->start()) {
+        PLOG(ERROR) << "Unable to start NetlinkManager";
+        exit(1);
+    }
+    ATRACE_END();
+
     ATRACE_BEGIN("VoldNativeService::start");
     if (android::vold::VoldNativeService::start() != android::OK) {
         LOG(ERROR) << "Unable to start VoldNativeService";
@@ -121,13 +128,6 @@ int main(int argc, char** argv) {
     ATRACE_END();
 
     LOG(DEBUG) << "VoldNativeService::start() completed OK";
-
-    ATRACE_BEGIN("NetlinkManager::start");
-    if (nm->start()) {
-        PLOG(ERROR) << "Unable to start NetlinkManager";
-        exit(1);
-    }
-    ATRACE_END();
 
     // This call should go after listeners are started to avoid
     // a deadlock between vold and init (see b/34278978 for details)
