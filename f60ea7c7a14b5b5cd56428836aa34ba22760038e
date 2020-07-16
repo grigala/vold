@@ -50,6 +50,23 @@
       "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c865429b_770badd1",
+        "filename": "tests/fuzz/libVoldFuzzers/cryptfs/voldCryptfsFuzzer1/voldCryptfsFuzzer1.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-07-16T21:11:28Z",
+      "side": 1,
+      "message": "Like Paul said, there needs to be a description of what is being fuzzed and why.\n\nIt takes a lot of effort to review each individual fuzzer, and it will take a lot of effort to maintain them.  Is the goal to fuzz vold\u0027s Binder interface, and if so do all these fuzzers actually achieve that goal?  A lot of them seem to be fuzzing internal implementation details.\n\nJust randomly taking a look at this one:\n\nThis is fuzzing the label, real_blkdev, and key parameters to cryptfs_setup_ext_volume().\n\nHowever, cryptfs_setup_ext_volume() can\u0027t be called directly over Binder.  Instead it\u0027s only called internally as part of vold setting up a PrivateVolume.  And in that case label is fixed to StringPrintf(\"private:%d,%d\", major, minor) and real_blkdev is fixed to StringPrintf(\"/dev/block/vold/private:%d,%d\", major, minor).\n\nSo what you are trying to accomplish by fuzzing those parameters?  (And I wonder how likely this fuzzer would be to actually generate a valid block device?)\n\nFuzzing the key could make sense, since vold reads it from disk (though vold generated it originally and wrote it to a directory that only it has permission to write to).  However, this code actually leaves the key uninitialized.\n\nAlso, if this fuzzer ever actually does manage to call cryptfs_setup_ext_volume() with valid parameters, wouldn\u0027t it need to clean up by deleting the new device-mapper volume that was created?  Is it okay if these fuzzers leave the device in a weird state?  Or do these fuzzers not run as root and therefore not actually have permission to do the things they appear to be testing?",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
