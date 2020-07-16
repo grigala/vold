@@ -16,6 +16,23 @@
       "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b24cde_46cf18f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-07-16T15:29:45Z",
+      "side": 1,
+      "message": "This is an awful lot of new code, please can you raise a bug that explains what is being fuzzed? Thanks!",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
