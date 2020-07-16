@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e21fc614_f471737b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2020-07-16T14:49:59Z",
+      "side": 1,
+      "message": "Hello Tim, thank you for your cool patch. Here follow a few personal nits.\n\nThere is a lot of redundancy among your Android.bp files.\nWhat if you define a single\n\n```\ncc_defaults {\n    name: \"voldFuzzer_defaults\",\n    defaults: [\n        \"vold_default_flags\",\n        \"vold_default_libs\",\n    ],\n    include_dirs: [\n    \t\"system/vold/\",\n    \t\"system/vold/model\",\n    ],\n    static_libs: [\"libvold\"],\n}\n```\n\nand use it as\n\n```\ncc_fuzz {\n    name: \"voldBenchmarkFuzzer\",\n    srcs: [\"benchmarkFuzzer.cpp\"],\n    defaults: [\"voldFuzzer_defaults\"],\n}\n```\n\n?\nThis looks more neat to me.\nStill for the sake of simplification, maybe having so many Android.bps is not necessary. Maybe you can squash them into one Android.bp for each subfolder in tests/fuzz/libVoldFuzzers/, or in an extreme case just a global tests/fuzz/libVoldFuzzers/Android.bp containing all your 23 fuzzers. IMHO 23 targets is an affordable number for a single Android.bp, that in this case would result in ~150 lines.\n\nLastly, that\u0027s a deep hierarchy of folders, some of them containing just a single fuzzer target. I would surely collapse them by _at least_ one level.\n\nThat\u0027s all for now, a ~2k lines patch is hard to digest in a single session :)\n\nThanks again for your contribution.",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
