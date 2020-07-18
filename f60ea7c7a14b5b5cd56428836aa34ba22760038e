@@ -53,6 +53,42 @@
     },
     {
       "key": {
+        "uuid": "5feaa468_d293f071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1728946
+      },
+      "writtenOn": "2020-07-18T00:14:45Z",
+      "side": 1,
+      "message": "Done - Combined into one .bp file and everything shifted 1 level: happy to do more as needed",
+      "parentUuid": "e21fc614_f471737b",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27080bfc_3d9a81d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1728946
+      },
+      "writtenOn": "2020-07-18T00:14:45Z",
+      "side": 1,
+      "message": "Hi Paul,\n\nI am unable to raise a bug as far as I can tell; @hamzeh might be able to? \n\nI can leave a comment here if that suffices\n\n\nEDIT: After talking with Hamzeh please see my response to Eric\u0027s comment (Should be up in the next few hours)",
+      "parentUuid": "57b24cde_46cf18f4",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c865429b_770badd1",
         "filename": "tests/fuzz/libVoldFuzzers/cryptfs/voldCryptfsFuzzer1/voldCryptfsFuzzer1.cpp",
         "patchSetId": 1
@@ -64,6 +100,24 @@
       "writtenOn": "2020-07-16T21:11:28Z",
       "side": 1,
       "message": "Like Paul said, there needs to be a description of what is being fuzzed and why.\n\nIt takes a lot of effort to review each individual fuzzer, and it will take a lot of effort to maintain them.  Is the goal to fuzz vold\u0027s Binder interface, and if so do all these fuzzers actually achieve that goal?  A lot of them seem to be fuzzing internal implementation details.\n\nJust randomly taking a look at this one:\n\nThis is fuzzing the label, real_blkdev, and key parameters to cryptfs_setup_ext_volume().\n\nHowever, cryptfs_setup_ext_volume() can\u0027t be called directly over Binder.  Instead it\u0027s only called internally as part of vold setting up a PrivateVolume.  And in that case label is fixed to StringPrintf(\"private:%d,%d\", major, minor) and real_blkdev is fixed to StringPrintf(\"/dev/block/vold/private:%d,%d\", major, minor).\n\nSo what you are trying to accomplish by fuzzing those parameters?  (And I wonder how likely this fuzzer would be to actually generate a valid block device?)\n\nFuzzing the key could make sense, since vold reads it from disk (though vold generated it originally and wrote it to a directory that only it has permission to write to).  However, this code actually leaves the key uninitialized.\n\nAlso, if this fuzzer ever actually does manage to call cryptfs_setup_ext_volume() with valid parameters, wouldn\u0027t it need to clean up by deleting the new device-mapper volume that was created?  Is it okay if these fuzzers leave the device in a weird state?  Or do these fuzzers not run as root and therefore not actually have permission to do the things they appear to be testing?",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc89d4cf_519e043e",
+        "filename": "tests/fuzz/libVoldFuzzers/cryptfs/voldCryptfsFuzzer1/voldCryptfsFuzzer1.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1728946
+      },
+      "writtenOn": "2020-07-18T00:14:45Z",
+      "side": 1,
+      "message": "Apologies for the wall of text, but I think some context will help: \n\nOur objectives were to write baseline fuzzers (Timeboxed) to look for straightforward bugs (buffer/stack overflows, integer overflows, etc.) in a list of important Android libraries. Vold is important as it\u0027s part of TCB. \n\nTherefore, I started with the calls reachable from binder, and realized there wasn\u0027t a lot of additional effort (IE: automating stub generation) to get the other libfuzzer stubs written for libvold. Once we had the base fuzzers written, we were to give some ideas on how to improve them to reach more interesting places in the libraries. Ideally this would help raise the Mitigator\u0027s bar for Android and increase the cost of exploiting Android devices. \n\nSide note: While I think this is overall a good strategy for AOSP as a whole, libfuzzer is not the ideal fuzzer for all libraries, and there are some things a libvold specific fuzzer would target that libfuzzer targets poorly, however that is a conversation for another time. I still think these fuzzers provide value to Android and will continue to do so.\n\n\u003eHowever, cryptfs_setup_ext_volume() can\u0027t be called directly over Binder.\nIt is practically guaranteed that some of these are fuzzing internal implementations of said library: as I said above since I had automated a decent chunk of this process, I went ahead and did all of the libvold specific classes (From the build file) that looked interesting. Since I did/do not know what is changing in libvold, my reasoning was largely \"This will only take X additional hours, and if these are exposed they\u0027d likely prefer having some sort of coverage instead of no coverage\". As far as I am concerned, cherry picking what\u0027s important now is fine with me, though I would recommend including them even if they\u0027re labeled as \"unmaintained\". \n\n\u003eHowever, this code actually leaves the key uninitialized.\nI did not know I was improperly initializing the key; if you could point me to how to do that properly I would love to fix it (As I\u0027m sure the other places I create a key are also wrong). \n\n\u003eIs it okay if these fuzzers leave the device in a weird state?  \nPart of the way I like to fuzz is to create weird state or \"chaos\" that the ecosystem doesn\u0027t typically deal with: This is usually where edge cases occur and interesting bugs (Not only vulnerabilities) fall out. \n\n\u003ewouldn\u0027t it need to clean up by deleting the new device-mapper volume that was created?\nAs I mention in the README / some of the TODOs: there should be some device clean up / management that runs every now and then, however there was not enough time in this first round of developement, as we were timeboxed. But it shouldn\u0027t run everytime to keep the chaos level high\n\n\u003eOr do these fuzzers not run as root and therefore not actually have permission to do the things they appear to be testing?\nI ran these as root as I was trying to get my device to be in weird states\n\nHope this helps :)!",
+      "parentUuid": "c865429b_770badd1",
       "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
