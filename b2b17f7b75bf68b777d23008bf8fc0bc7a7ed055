@@ -16,6 +16,23 @@
       "revId": "b2b17f7b75bf68b777d23008bf8fc0bc7a7ed055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bdae11e_4c7b4be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-07-21T18:03:42Z",
+      "side": 1,
+      "message": "Not accepting this; it doesn\u0027t seem to add value.",
+      "revId": "b2b17f7b75bf68b777d23008bf8fc0bc7a7ed055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
