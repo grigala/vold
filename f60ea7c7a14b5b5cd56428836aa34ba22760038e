@@ -121,6 +121,24 @@
       "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9faffc9_622d7226",
+        "filename": "tests/fuzz/libVoldFuzzers/cryptfs/voldCryptfsFuzzer1/voldCryptfsFuzzer1.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-07-21T16:38:20Z",
+      "side": 1,
+      "message": "I think there\u0027s some misunderstanding here.  On an Android device, vold is a binary, not a library.\n\nThe reason there is a \"libvold\" target in Android.bp is so that some unit tests can be built and run.\n\nvold runs continually and provides a binder API to system_server.  So isn\u0027t that what should be fuzzed?  Note that system_server is highly privileged already; I\u0027m not sure how much we actually care about the system_server \u003d\u003e vold boundary.  Can you elaborate on the goal here?\n\n\u003e As far as I am concerned, cherry picking what\u0027s important now is fine with me, though I would recommend including them even if they\u0027re labeled as \"unmaintained\". \n\nThere\u0027s no such thing as truly unmaintained code.  There is a cost to everything.\n\n\u003e I did not know I was improperly initializing the key; if you could point me to how to do that properly I would love to fix it (As I\u0027m sure the other places I create a key are also wrong). \n\nKeyBuffer is basically an alias for std::vector\u003cchar\u003e.  So KeyBuffer(keyLength) creates an array of keyLength uninitialized chars.\n\n\u003e \u003e Is it okay if these fuzzers leave the device in a weird state?  \n\u003e Part of the way I like to fuzz is to create weird state or \"chaos\" that the ecosystem doesn\u0027t typically deal with: This is usually where edge cases occur and interesting bugs (Not only vulnerabilities) fall out.\n\nI\u0027m not sure this is as interesting as you think, given that only system_server and root processes can talk to vold.  Also most of the state of the system is held in system_server; vold mostly just does what it\u0027s told.  E.g. if vold is asked to lock a user\u0027s encryption key, it just does it; it doesn\u0027t know whether it\u0027s the right time to do it or not.  It could be the current user\u0027s key, for example.  So it might be tough to treat system_server as entirely untrusted...  Do you have something in mind here?\n\n\u003e As I mention in the README / some of the TODOs: there should be some device clean up / management that runs every now and then, however there was not enough time in this first round of developement, as we were timeboxed. But it shouldn\u0027t run everytime to keep the chaos level high\n\nThis change was just posted for review; are you saying you don\u0027t have time to address any issues in it?  We may not be able to make much progress on this change then.",
+      "parentUuid": "fc89d4cf_519e043e",
+      "revId": "f60ea7c7a14b5b5cd56428836aa34ba22760038e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
