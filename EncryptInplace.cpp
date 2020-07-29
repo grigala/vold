@@ -203,33 +203,53 @@ static int encrypt_groups(struct encryptGroupsData* data) {
         offset = (u64)info.block_size * first_block;
 
         data->count = 0;
-
-        for (block = 0; block < block_count; block++) {
-            int used = (aux_info.bg_desc[i].bg_flags & EXT4_BG_BLOCK_UNINIT)
-                           ? 0
-                           : bitmap_get_bit(block_bitmap, block);
-            update_progress(data, used);
-            if (used) {
+        if (ext4_bg_has_super_block(i)) {
+            for (block = 0; block < block_count; block++) {
+                update_progress(data, 1);
                 if (data->count == 0) {
                     data->offset = offset;
                 }
                 data->count++;
-            } else {
-                if (flush_outstanding_data(data)) {
-                    goto errout;
+                offset += info.block_size;
+
+                /* Write data if we are aligned or buffer size reached */
+                if (offset % (info.block_size * BLOCKS_AT_A_TIME) == 0 ||
+                    data->count == BLOCKS_AT_A_TIME) {
+                    if (flush_outstanding_data(data)) {
+                        goto errout;
+                    }
                 }
             }
+        } else {
+            for (block = 0; block < block_count; block++) {
+                int used = (aux_info.bg_desc[i].bg_flags & EXT4_BG_BLOCK_UNINIT)
+                            ? 0
+                            : bitmap_get_bit(block_bitmap, block);
 
-            offset += info.block_size;
+                update_progress(data, used);
+                if (used) {
+                    if (data->count == 0) {
+                        data->offset = offset;
+                    }
+                    data->count++;
+                } else {
+                    if (flush_outstanding_data(data)) {
+                        goto errout;
+                    }
+                }
 
-            /* Write data if we are aligned or buffer size reached */
-            if (offset % (info.block_size * BLOCKS_AT_A_TIME) == 0 ||
-                data->count == BLOCKS_AT_A_TIME) {
-                if (flush_outstanding_data(data)) {
-                    goto errout;
+                offset += info.block_size;
+
+                /* Write data if we are aligned or buffer size reached */
+                if (offset % (info.block_size * BLOCKS_AT_A_TIME) == 0 ||
+                    data->count == BLOCKS_AT_A_TIME) {
+                    if (flush_outstanding_data(data)) {
+                        goto errout;
+                    }
                 }
             }
         }
+
         if (flush_outstanding_data(data)) {
             goto errout;
         }
