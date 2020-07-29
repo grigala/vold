@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "691b8e14_4f314169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-07-29T13:40:35Z",
+      "side": 1,
+      "message": "There\u0027s a merge conflict with some other branches: https://android-build.googleplex.com/builds/pending/P15940089/cf_x86_phone-userdebug/latest/view/logs/build_error.log\n\nYou can make the equivalent change in git_master and add a \u0027Merged-In: \u003cchangeId\u003e\u0027tag to the cl commit message here: https://g3doc.corp.google.com/company/teams/android-build-team/automerger.md?cl\u003dhead#using-merged-in",
+      "revId": "3c671fe78b6680001bad92ff634d1af710236e4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
