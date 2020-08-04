@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "8b105d17_2d8f25f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-08-04T18:36:44Z",
+      "side": 1,
+      "message": "I\u0027ve proposed reverting the system/core patch: https://android-review.googlesource.com/c/platform/system/core/+/1387869",
+      "parentUuid": "685ec4c2_64810a0c",
+      "revId": "81abc24e5551d5ecef99dcbc5aebe77e7bf4fc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad185b92_ae9d77f7",
         "filename": "EncryptInplace.cpp",
         "patchSetId": 1
