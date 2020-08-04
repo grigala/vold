@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae0d2400_faf5633c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-08-04T18:01:02Z",
+      "side": 1,
+      "message": "This commit message is difficult to understand.  How about:\n\n    EncryptInPlace: ensure that backup superblocks get encrypted\n      \n    Block groups with EXT4_BG_BLOCK_UNINIT still have backup superblocks\n    (and backup block group descriptors).  Fix EncryptInPlace to encrypt\n    these backup superblocks rather than leave them unencrypted.\n    \n    Previously leaving the backup superblocks unencrypted didn\u0027t cause any\n    problems, but due to system/core commit 72abd7b246f7 (\"Try to recover \n    corrupted ext4 /data with backup superblock\") it is causing problems.",
+      "revId": "81abc24e5551d5ecef99dcbc5aebe77e7bf4fc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b196d6f_a815fab8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-08-04T18:01:02Z",
+      "side": 1,
+      "message": "Someone else ran into this bug too.  Can you add:\n\n    Bug: 161871210",
+      "revId": "81abc24e5551d5ecef99dcbc5aebe77e7bf4fc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685ec4c2_64810a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-08-04T18:01:02Z",
+      "side": 1,
+      "message": "I agree that we should fix EncryptInPlace like this patch does (so please address my comments!). However, I\u0027m concerned that there may be already-launched devices with unencrypted backup superblocks, due to this bug existing for a long time.  This patch only fixes the bug on new or factory-reset devices.  So I\u0027m thinking we still need to revert https://android-review.googlesource.com/c/platform/system/core/+/1318221 (\"Try to recover corrupted ext4 /data with backup superblock\") as well.  Mediatek, what do you think?",
+      "revId": "81abc24e5551d5ecef99dcbc5aebe77e7bf4fc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad185b92_ae9d77f7",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-08-04T18:01:02Z",
+      "side": 1,
+      "message": "This is encrypting the entire 128 MiB block group whenever a backup superblock is present.  There can be a lot of block groups that contain a backup superblock, so this change might make it take a long time to encrypt an otherwise empty filesystem.  How about just encrypting the backup superblock, including the backup block group descriptors?  I.e. if EXT4_BG_BLOCK_UNINIT is set, consider each block to be in-use if its index is less than \u00271 + aux_info.bg_desc_blocks\u0027.",
+      "revId": "81abc24e5551d5ecef99dcbc5aebe77e7bf4fc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5282edef_98e807fa",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-08-04T18:01:02Z",
+      "side": 1,
+      "message": "Can we avoid duplicating all this code?  I think all that\u0027s really needed is:\n\n            int used;\n\n            if (aux_info.bg_desc[i].bg_flags \u0026 EXT4_BG_BLOCK_UNINIT) {\n                // In block groups with an uninitialized block bitmap, we only\n                // need to encrypt the backup superblock (if one is present).\n                used \u003d (ext4_bg_has_super_block(i) \u0026\u0026\n                        block \u003c 1 + aux_info.bg_desc_blocks);\n            } else {\n                used \u003d bitmap_get_bit(block_bitmap, block);\n            }",
+      "revId": "81abc24e5551d5ecef99dcbc5aebe77e7bf4fc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
