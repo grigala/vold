@@ -16,6 +16,23 @@
       "revId": "4ac43f0e163572d68313411ef734f364fb253f3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b8746c7_a802b25c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-08-12T16:47:20Z",
+      "side": 1,
+      "message": "Just noticed that this change and aosp/1382502 have the same Change-Id. Please don\u0027t do this in future - although they are closely related and part of the same topic, they are different changes and should have different Change-Ids. Thanks!",
+      "revId": "4ac43f0e163572d68313411ef734f364fb253f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
