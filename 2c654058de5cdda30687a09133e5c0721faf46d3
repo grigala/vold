@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf0bf61c_a9e0d55a",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2020-08-13T07:00:17Z",
+      "side": 1,
+      "message": "can you actually have this check the return code and fail if it fails? My concern is someone might add another flag in the future without reading this comment, and doesn\u0027t realize it won\u0027t get error checked. Then you could add the FS_CASEFOLD_FL based on sdcardfs support (which we already check in other places in vold?)",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
