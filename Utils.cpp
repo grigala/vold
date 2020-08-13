@@ -115,7 +115,7 @@ status_t DestroyDeviceNode(const std::string& path) {
     }
 }
 
-status_t PrepareDir(const std::string& path, mode_t mode, uid_t uid, gid_t gid) {
+status_t PrepareDir(const std::string& path, mode_t mode, uid_t uid, gid_t gid, int attrs) {
     std::lock_guard<std::mutex> lock(kSecurityLock);
     const char* cpath = path.c_str();
 
@@ -132,6 +132,11 @@ status_t PrepareDir(const std::string& path, mode_t mode, uid_t uid, gid_t gid) 
         setfscreatecon(nullptr);
         freecon(secontext);
     }
+
+    // This will fail if the attr we Are setting is not supported.
+    // Currently this is what we want for casefolding, so no need
+    // to check the error code.
+    if (attrs) UpdateAttrs(path, attrs);
 
     if (res == 0) {
         return OK;
