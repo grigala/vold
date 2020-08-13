@@ -22,6 +22,30 @@
       "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee00ada_200d5fd0",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2020-08-13T23:41:43Z",
+      "side": 1,
+      "message": "Ok. I can switch it to check the properties as well.",
+      "parentUuid": "bf0bf61c_a9e0d55a",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
