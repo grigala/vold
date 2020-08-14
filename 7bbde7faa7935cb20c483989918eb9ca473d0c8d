@@ -22,6 +22,30 @@
       "revId": "7bbde7faa7935cb20c483989918eb9ca473d0c8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e7aa1a_d4de4b94",
+        "filename": "Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2020-08-14T07:13:51Z",
+      "side": 1,
+      "message": "Adjusted to only update the attrs if they need to be changed.",
+      "parentUuid": "2329ab2b_b356be04",
+      "range": {
+        "startLine": 158,
+        "startChar": 21,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "7bbde7faa7935cb20c483989918eb9ca473d0c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
