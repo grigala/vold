@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d0c5185_4ec0983c",
+        "filename": "Utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2020-08-17T07:55:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this works correctly if you request for two attributes to be set; eg if the filesystem already has \u0027FS_FOO_FL\u0027, and I call this with \u0027FS_CASEFOLD_FL|FS_FOO_FL\u0027, it won\u0027t do anything. Either call it \u0027UpdateAttr()\u0027 to make it explicitly deal with only one attribute, or call it \u0027UpdateAttrs()\u0027 but deal with it correctly.\n\nAlso, it doesn\u0027t clear attributes - I guess that\u0027s also not needed, but perhaps better to call it SetAttr() / SetAttrs() then?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 32
+      },
+      "revId": "d2c8d9a4e3dc0f39660bca0be81770f23de6c889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
