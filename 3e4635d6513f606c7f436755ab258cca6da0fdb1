@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a1da6b_5be9548e",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-08-18T10:24:32Z",
+      "side": 1,
+      "message": "Where is this closed? Can we use unique_fd instead?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "3e4635d6513f606c7f436755ab258cca6da0fdb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
