@@ -1,0 +1,14 @@
+cc_binary {
+    name: "inodeop_bench",
+    shared_libs: [],
+    static_libs: [],
+    srcs: ["inodeop_bench.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+        "-Wno-missing-field-initializers",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+    ],
+}
