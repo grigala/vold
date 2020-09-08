@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fdbb4ac6_6b990630",
+        "filename": "bench/inodeop_bench/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T16:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b0f2632_b344102e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96c1fd11_2b242290",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -214,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "893f1711_c85a3187",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T16:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d256178d_d82c99ed",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d09f9a38_ab514859",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -258,6 +306,30 @@
       "revId": "c3e6faf693af076434053788b0b42f51f01452da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f718593f_519fe50a",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T16:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88af5803_d4571d90",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 21
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -320,6 +392,30 @@
       "side": 1,
       "message": "If someone is running a test and Ctrl-C to interrupt, the cleanup code will not be called. Would that cause filename collisions on disk on the next run?",
       "parentUuid": "30a42fab_980ec827",
+      "range": {
+        "startLine": 144,
+        "startChar": 59,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb3e4c6_44095c7a",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T16:19:05Z",
+      "side": 1,
+      "message": "Yes, that would happen. But using something like the current time does not solve the fact that we are dirtying the filesystem (main issue).\n\nA better approach might be to define workloads as classes and have separate setup, workload and cleanup functions (as suggested by balsini@) and somehow enforce the cleanup function call. Maybe we should address this issue in a future patch, when we have a better idea of all the workloads we want to support and can define better interfaces for these functions.",
+      "parentUuid": "f7eaa709_2c821a23",
       "range": {
         "startLine": 144,
         "startChar": 59,
@@ -402,6 +498,30 @@
     },
     {
       "key": {
+        "uuid": "c4a67466_a3ca6a72",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T16:19:05Z",
+      "side": 1,
+      "message": "Since this is a benchmark, I would prefer not to depend on Android specific libraries unless they are really required. This way we can run this easily on bare Linux as well. Is this okay with you?",
+      "parentUuid": "df87ad75_8a14a7d5",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59836c09_473b4031",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -446,6 +566,30 @@
       "revId": "c3e6faf693af076434053788b0b42f51f01452da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d0be1f_3cb1f6b0",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T16:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "107b022e_4b957217",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 51
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
