@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "f7eaa709_2c821a23",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T15:44:42Z",
+      "side": 1,
+      "message": "If someone is running a test and Ctrl-C to interrupt, the cleanup code will not be called. Would that cause filename collisions on disk on the next run?",
+      "parentUuid": "30a42fab_980ec827",
+      "range": {
+        "startLine": 144,
+        "startChar": 59,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77065478_895d1459",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
