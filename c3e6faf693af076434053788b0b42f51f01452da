@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4b0f2632_b344102e",
+        "filename": "bench/inodeop_bench/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T11:12:07Z",
+      "side": 1,
+      "message": "nit: Add license to file (not moral license :)",
+      "parentUuid": "cc898636_b2f4b740",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96c1fd11_2b242290",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -89,6 +113,52 @@
         "startChar": 60,
         "endLine": 35,
         "endChar": 81
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6519b1a_164a95b7",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T11:12:07Z",
+      "side": 1,
+      "message": "Feel free to ignore, since this is just benchmarking code, but:\n\nAs a general design thought: It seems a bit odd to have the vector\u003cResults\u003e as a member of Timer and then pass a Timer pointer around.\n\nMaybe instead of Timer#store_result, you can have clearer `void Timer#start` and `Result Timer#stop` methods \n\nAnd the result collation in Timer#report_results can be independent of the timer",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce7599a_0ac7a21a",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T11:12:07Z",
+      "side": 1,
+      "message": "Can we add readdir?",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 46
       },
       "revId": "c3e6faf693af076434053788b0b42f51f01452da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -143,6 +213,29 @@
     },
     {
       "key": {
+        "uuid": "cbb950df_4f296498",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T11:12:07Z",
+      "side": 1,
+      "message": "Can use something like current time to avoid multiple test run interruptions?",
+      "range": {
+        "startLine": 144,
+        "startChar": 59,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77065478_895d1459",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -183,6 +276,29 @@
         "startChar": 67,
         "endLine": 145,
         "endChar": 68
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df87ad75_8a14a7d5",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T11:12:07Z",
+      "side": 1,
+      "message": "nit: unique_fd and others",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 14
       },
       "revId": "c3e6faf693af076434053788b0b42f51f01452da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
