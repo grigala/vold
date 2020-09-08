@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b329b5_17e724bf",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T16:00:59Z",
+      "side": 1,
+      "message": "nit: Is this used?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "43cd4bcadf349389a0b76af85ad95e00dea39daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743100cb_018c82f8",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-09-08T16:00:59Z",
+      "side": 1,
+      "message": "super nit: can you have this case in the order in getopt?",
+      "range": {
+        "startLine": 385,
+        "startChar": 12,
+        "endLine": 387,
+        "endChar": 22
+      },
+      "revId": "43cd4bcadf349389a0b76af85ad95e00dea39daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
