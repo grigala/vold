@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cc898636_b2f4b740",
+        "filename": "bench/inodeop_bench/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T10:34:06Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "10447244_bf356694",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96c1fd11_2b242290",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-08T08:00:47Z",
       "side": 1,
       "message": "high_resolution_clock might be pointing at the realtime clock, thus adjusted with the wall clock, leading to some non-linearities in the time measurement.\nI would go for steady_clock everywhere just to make sure this doesn\u0027t happen.",
+      "range": {
+        "startLine": 35,
+        "startChar": 60,
+        "endLine": 35,
+        "endChar": 81
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ac1cf3_b9f258ca",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T10:34:06Z",
+      "side": 1,
+      "message": "I see, I had no idea this could happen. Thanks!",
+      "parentUuid": "96c1fd11_2b242290",
       "range": {
         "startLine": 35,
         "startChar": 60,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "88af5803_d4571d90",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T10:34:06Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "d09f9a38_ab514859",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 21
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77065478_895d1459",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "148d24eb_5bcb1238",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T10:34:06Z",
+      "side": 1,
+      "message": "\u003e nit: O_EXCL might also be helpful: used together with O_CREAT returns an error if opening an existing file.\nAgreed, it is definitely useful to avoid overriding existing files in case of typos.\n\n\u003e Can this happen in the case of a previous benchmark that has been interrupted before the cleanup?\nYes, if the benchmark crashes or receives a kill signal it skips the cleanup phase. To handle the second case, we could register handlers for kill signals and do the cleanup there as well.",
+      "parentUuid": "77065478_895d1459",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 68
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59836c09_473b4031",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2020-09-08T08:00:47Z",
       "side": 1,
       "message": "nit: abort the benchmark in case of failure?",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 51
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107b022e_4b957217",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T10:34:06Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "59836c09_473b4031",
       "range": {
         "startLine": 226,
         "startChar": 4,
