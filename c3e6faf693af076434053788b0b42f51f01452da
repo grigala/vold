@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "cd7b1dfe_8b381f92",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T13:43:55Z",
+      "side": 1,
+      "message": "What I wanted to achieve is to collect and report metrics (only execution time currently) without having to pollute the workload functions with non-workload code. Since we are doing some setup and cleanup inside the workload functions, we can\u0027t do that by wrapping workload functions calls, so I am using this class to specify internally the area to benchmark.\nThe name `Timer` doesn\u0027t really reflect this, maybe something like `MetricsCollector` or simply `Collector` is better (and `Metric`, or something along these lines, instead of `Result`).\n\nAs you suggested, generally it\u0027s better to use two different entities (`Collector` and `Reporter`) but given our limited scope I think we would just make our lives harder for no real benefit.\n\nDo you think changing the name is enough or would you still proceed with the \"split approach\"?",
+      "parentUuid": "a6519b1a_164a95b7",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ce7599a_0ac7a21a",
         "filename": "bench/inodeop_bench/inodeop_bench.cpp",
         "patchSetId": 1
@@ -154,6 +178,30 @@
       "writtenOn": "2020-09-08T11:12:07Z",
       "side": 1,
       "message": "Can we add readdir?",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d256178d_d82c99ed",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T13:43:55Z",
+      "side": 1,
+      "message": "Sure!",
+      "parentUuid": "3ce7599a_0ac7a21a",
       "range": {
         "startLine": 72,
         "startChar": 39,
@@ -224,6 +272,30 @@
       "writtenOn": "2020-09-08T11:12:07Z",
       "side": 1,
       "message": "Can use something like current time to avoid multiple test run interruptions?",
+      "range": {
+        "startLine": 144,
+        "startChar": 59,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "c3e6faf693af076434053788b0b42f51f01452da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a42fab_980ec827",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-08T13:43:55Z",
+      "side": 1,
+      "message": "What do you mean by interruptions?",
+      "parentUuid": "cbb950df_4f296498",
       "range": {
         "startLine": 144,
         "startChar": 59,
