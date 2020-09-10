@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d25eb9f_a6bebbd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "\"is added\" \u003d\u003e \"has been added\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53a2e01_c733dc53",
+        "filename": "secdiscard.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "Wrong commit ID.  It\u0027s actually 9af846486d78.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e353829_7b04ffa2",
+        "filename": "secdiscard.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "A comment here would help:\n\n    secRange.len \u003d -1; // until end of file",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44080db9_6f98b8aa",
+        "filename": "secdiscard.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "\"Otherwiese\" \u003d\u003e \"Otherwise\"",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c157a18f_e3330bbe",
+        "filename": "secdiscard.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "Adding `!\u003d 0` here would improve readability, since otherwise at first glance it can look like the return value is a bool.",
+      "range": {
+        "startLine": 116,
+        "startChar": 55,
+        "endLine": 116,
+        "endChar": 57
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d044a94_fc69c87a",
+        "filename": "secdiscard.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "F2FS_IOC_SET_TRIM_FILE returns EOPNOTSUPP if the block device supports neither discard nor secure discard.  Perhaps we should fall back to just flags\u003dF2FS_TRIM_FILE_ZEROOUT in that case?  I think that would still be preferable to doing the zeroout by writing directly to the block device from userspace, which is error-prone.",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8d6fde_cf7f3b42",
+        "filename": "secdiscard.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-10T21:25:45Z",
+      "side": 1,
+      "message": "Use PLOG() instead of LOG(), and errno will be shown automatically.\n\nAlso, the path should be added:\n\n   PLOG(WARNING) \u003c\u003c \"F2FS_IOC_SEC_TRIM_FILE failed on \" \u003c\u003c target;",
+      "range": {
+        "startLine": 118,
+        "startChar": 16,
+        "endLine": 118,
+        "endChar": 85
+      },
+      "revId": "7e0c0c2c94a853f5db6c337857c1977b3570b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
