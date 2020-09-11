@@ -22,6 +22,23 @@
       "revId": "7e832ff9bd9bf7666aaaeb344cdffa266396fcf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca18cfe0_253f9799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-09-11T21:25:41Z",
+      "side": 1,
+      "message": "Looks good except for \"eecdiscard\" \u003d\u003e \"secdiscard\" at the very beginning.\n\nAt a high level, we really should have more comments in secdiscard.cpp that explain the rationale for the data wiping methods that we try and the order in which we try them --- including for the existing methods, not just this new one.  And also how wiping the wrapped FBE keys is more of a \"defense in depth\" thing, as the Keymaster keys needed to decrypt them use rollback resistance, which in theory makes secdiscard unnecessary.  I can try to add something later.",
+      "revId": "7e832ff9bd9bf7666aaaeb344cdffa266396fcf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
