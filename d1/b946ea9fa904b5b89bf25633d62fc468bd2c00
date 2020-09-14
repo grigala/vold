@@ -1,0 +1,9 @@
+Code-Review+2: Eric Biggers <ebiggers@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Daeho Jeong <daehojeong@google.com>
+Submitted-at: Mon, 14 Sep 2020 23:50:15 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1420895
+Project: platform/system/vold
+Branch: refs/heads/master
