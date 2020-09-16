@@ -1,0 +1,10 @@
+Autosubmit+1: Eric Biggers <ebiggers@google.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 16 Sep 2020 01:24:14 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1427711
+Project: platform/system/vold
+Branch: refs/heads/master
