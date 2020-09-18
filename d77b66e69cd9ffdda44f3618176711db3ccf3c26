@@ -46,6 +46,30 @@
       "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a08808a_1188578a",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2020-09-18T13:05:15Z",
+      "side": 1,
+      "message": "Hm... I remember we discussed this already.\nI think being create_files() an initialization function, it should suddenly return in case of failure, then cleanup the created files and make the whole test fail. WDYT?",
+      "parentUuid": "cf66dfd6_18b98033",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 11
+      },
+      "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
