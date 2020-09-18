@@ -70,6 +70,23 @@
       "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812f901e_f4a27666",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2020-09-18T13:52:14Z",
+      "side": 1,
+      "message": "What if we call delete_files() in case of !ret?",
+      "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
