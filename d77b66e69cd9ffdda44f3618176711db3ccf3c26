@@ -22,6 +22,30 @@
       "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf66dfd6_18b98033",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2020-09-18T12:22:39Z",
+      "side": 1,
+      "message": "I wanted to avoid the if because these calls fail only when inodeop_bench receives a bad input which is not an interesting case and should happen rarely (and in that case we still short-circuit all the calls except for the creates).\nAvoiding the if has the advantage of \"doing less workload unrelated stuff\" during the benchmark, but I am probably overthinking/overengineering it. If you think that the `if (!ret) break;` conveys better what is happening I don\u0027t mind switching to it.",
+      "parentUuid": "d68ddf2c_0d829723",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 11
+      },
+      "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
