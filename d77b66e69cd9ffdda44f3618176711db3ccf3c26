@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d68ddf2c_0d829723",
+        "filename": "bench/inodeop_bench/inodeop_bench.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2020-09-18T12:04:15Z",
+      "side": 1,
+      "message": "Does it make sense to `if (!ret) break;`?\nSame for most of the changes here.",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 11
+      },
+      "revId": "d77b66e69cd9ffdda44f3618176711db3ccf3c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
