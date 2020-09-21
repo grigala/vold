@@ -1,0 +1,51 @@
+syntax = "proto2";
+
+package inodeop_bench;
+
+message Operations {
+  repeated Operation operations = 1;
+}
+
+message Operation {
+  optional bool do_setup = 1 [default = true];
+  optional bool do_cleanup = 2 [default = true];
+  optional int32 repeat = 3 [default = 1];
+
+  extensions 1000 to max;
+}
+
+message Open {
+  extend Operation {
+    optional Open extension = 1001;
+  }
+  optional string filename = 1;
+}
+
+message Close {
+  extend Operation {
+    optional Close extension = 1002;
+  }
+  optional string filename = 1;
+}
+
+message Delete {
+  extend Operation {
+    optional Delete extension = 1003;
+  }
+  optional string filename = 1;
+}
+
+message Move {
+  extend Operation {
+    optional Move extension = 1004;
+  }
+  optional string old_filename = 1;
+  optional string new_filename = 2;
+}
+
+message Readdir {
+  extend Operation {
+    optional Readdir extension = 1005;
+  }
+  optional string dir = 1;
+}

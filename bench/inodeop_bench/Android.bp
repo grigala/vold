@@ -13,7 +13,38 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+python_library_host {
+    name: "inodeop_proto_py",
+    srcs: ["inodeop.proto"],
+    proto: {
+        include_dirs: [
+            "external/protobuf/src",
+        ],
+        canonical_path_from_root: false,
+    },
+}
+
+python_binary_host {
+	name: "proto_text_to_bin",
+	srcs: ["proto_text_to_bin.py"],
+	libs: ["inodeop_proto_py"],
+}
+
+cc_library_static {
+	name: "inodeop_proto_cpp",
+	srcs: ["inodeop.proto"],
+	proto: {
+		// TODO: use lite type when the python translator is ready.
+		type: "full",
+		canonical_path_from_root: false,
+		export_proto_headers: true,
+	},
+}
+
 cc_binary {
     name: "inodeop_bench",
     srcs: ["inodeop_bench.cpp"],
+    static_libs: ["inodeop_proto_cpp",],
+    // TODO: use libprotobuf-cpp-lite and statically link when the python translator is ready.
+    shared_libs: ["libprotobuf-cpp-full", "liblog"],
 }
