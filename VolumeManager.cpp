@@ -581,26 +581,14 @@ bool forkAndRemountChild(uid_t uid, pid_t pid, int nsFd, const char* name, void*
     std::string userSource;
     std::string storageSource;
     pid_t child;
-    // Need to fix these paths to account for when sdcardfs is gone
     switch (mountMode) {
         case VoldNativeService::REMOUNT_MODE_NONE:
-            return true;
         case VoldNativeService::REMOUNT_MODE_DEFAULT:
-            storageSource = "/mnt/runtime/default";
-            break;
-        case VoldNativeService::REMOUNT_MODE_READ:
-            storageSource = "/mnt/runtime/read";
-            break;
-        case VoldNativeService::REMOUNT_MODE_WRITE:
-        case VoldNativeService::REMOUNT_MODE_LEGACY:
-        case VoldNativeService::REMOUNT_MODE_INSTALLER:
-            storageSource = "/mnt/runtime/write";
-            break;
-        case VoldNativeService::REMOUNT_MODE_FULL:
-            storageSource = "/mnt/runtime/full";
-            break;
         case VoldNativeService::REMOUNT_MODE_PASS_THROUGH:
             return true;
+        case VoldNativeService::REMOUNT_MODE_INSTALLER:
+            storageSource = StringPrintf("/mnt/pass_through/%d", multiuser_get_user_id(uid));
+            break;
         default:
             PLOG(ERROR) << "Unknown mode " << std::to_string(mountMode);
             return false;
