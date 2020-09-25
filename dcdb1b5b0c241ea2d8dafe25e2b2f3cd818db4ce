@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d864a7f_8b3151e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-09-25T09:17:39Z",
+      "side": 1,
+      "message": "This needs some work to diagnose/fix the breakages, but WDYT?",
+      "revId": "dcdb1b5b0c241ea2d8dafe25e2b2f3cd818db4ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
