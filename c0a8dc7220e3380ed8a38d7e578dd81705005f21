@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e4bc274_a9e7773c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2020-10-02T11:58:41Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/system/vold/+/1441937",
+      "revId": "c0a8dc7220e3380ed8a38d7e578dd81705005f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
