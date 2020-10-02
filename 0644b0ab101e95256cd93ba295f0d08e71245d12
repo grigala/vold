@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2df7af4_bc76080c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-10-02T12:41:38Z",
+      "side": 1,
+      "message": "Martijn - can I get your owner\u0027s vote?",
+      "revId": "0644b0ab101e95256cd93ba295f0d08e71245d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
