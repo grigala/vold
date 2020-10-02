@@ -16,6 +16,23 @@
       "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cca3d9fd_791427d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1138248
+      },
+      "writtenOn": "2020-10-02T12:07:10Z",
+      "side": 1,
+      "message": "I haven\u0027t seen -p as documented option in the exfatprogs man page and that\u0027s why I chose to use -y in https://android-review.googlesource.com/c/platform/system/vold/+/1446595.\n\nIn fairness, I hadn\u0027t seen your submission and maybe I wouldn\u0027t have submitted it I had seen it, but the code in exfatprogs for -y and -p is slightly different and not an alias like in relan so I\u0027ve requested the creators an explanation.",
+      "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
