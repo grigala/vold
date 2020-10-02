@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5537ec8_0b27a9e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-10-02T13:51:22Z",
+      "side": 1,
+      "message": "The test failures I was having are now resolved, with a small sepolicy change.\nThe latest failure seems to be unrelated - b/169582219.",
+      "revId": "be3db7b7aeb10adf51b34a681d73d5c5bbd59623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
