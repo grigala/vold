@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Jeffrey Vander Stoep <jeffv@google.com>
+Code-Review+1: Martijn Coenen <maco@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Alan Stokes <alanstokes@google.com>
+Submitted-at: Mon, 05 Oct 2020 08:23:05 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1437215
+Project: platform/system/vold
+Branch: refs/heads/master
