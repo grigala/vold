@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d302ac8_2ae50bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-07T17:50:27Z",
+      "side": 1,
+      "message": "Hi, \nThis is the implimentation of go/dsu-metadata-encryption-key#heading\u003dh.m6137sd4iq8e\n",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
