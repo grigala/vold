@@ -35,6 +35,7 @@
 #include <cutils/fs.h>
 #include <fs_mgr.h>
 #include <libdm/dm.h>
+#include <libgsi/libgsi.h>
 
 #include "Checkpoint.h"
 #include "CryptoType.h"
@@ -364,6 +365,35 @@ bool defaultkey_setup_ext_volume(const std::string& label, const std::string& bl
     if (!get_volume_options(&options)) return false;
     uint64_t nr_sec;
     return create_crypto_blk_dev(label, blk_device, key, options, out_crypto_blkdev, &nr_sec);
+}
+
+bool destroy_dsu_metadata_key(const std::string& dsu_slot) {
+    LOG(DEBUG) << "destroy_dsu_metadata_key: " << dsu_slot;
+
+    const auto dsu_metadata_key_dir = android::gsi::GetDsuMetadataKeyDir(dsu_slot);
+    if (access(dsu_metadata_key_dir.c_str(), F_OK) < 0) {
+        LOG(INFO) << "DSU metadata_key_dir is empty: " << dsu_metadata_key_dir;
+        return true;
+    }
+    LOG(DEBUG) << "DSU metadata_key_dir: " << dsu_metadata_key_dir;
+
+    // Ensure that the DSU key directory is different from the host OS'.
+    // Under normal circumstances, this should never happen, but handle it just in case.
+    if (auto data_rec = GetEntryForMountPoint(&fstab_default, "/data")) {
+        if (dsu_metadata_key_dir == data_rec->metadata_key_dir) {
+            LOG(ERROR) << "DSU metadata_key_dir is same as host OS: " << dsu_metadata_key_dir;
+            return false;
+        }
+    }
+    if (!android::vold::destroyKey(dsu_metadata_key_dir + "/key")) {
+        LOG(ERROR) << "Failed to destroyKey(): " << dsu_metadata_key_dir + "/key";
+        return false;
+    }
+    if (rmdir(dsu_metadata_key_dir.c_str()) < 0) {
+        PLOG(ERROR) << "Failed to rmdir(): " << dsu_metadata_key_dir;
+        return false;
+    }
+    return true;
 }
 
 }  // namespace vold
