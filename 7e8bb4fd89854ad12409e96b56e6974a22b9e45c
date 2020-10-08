@@ -16,6 +16,57 @@
       "message": "Hi, \nThis is the implimentation of go/dsu-metadata-encryption-key#heading\u003dh.m6137sd4iq8e\n",
       "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7f7698_b2abddb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2020-10-08T09:23:19Z",
+      "side": 1,
+      "message": "This ",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea75df8_4962a049",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2020-10-08T09:23:19Z",
+      "side": 1,
+      "message": "Perhaps access(...) !\u003d 0 ?",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc9d33a_63b19028",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2020-10-08T09:23:19Z",
+      "side": 1,
+      "message": "This depends on the prerequisite that the dsu_metadata_key_dir to be an empty directory after android::vold::destroyKey returns successfully. I am a little worried this may make the destroy_dsu_metadata_key fails easily.",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
