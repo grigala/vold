@@ -67,6 +67,24 @@
       "message": "This depends on the prerequisite that the dsu_metadata_key_dir to be an empty directory after android::vold::destroyKey returns successfully. I am a little worried this may make the destroy_dsu_metadata_key fails easily.",
       "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822294b7_8e4afec6",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-08T09:54:35Z",
+      "side": 1,
+      "message": "I had the same concern too. but I doubled check the code of android::vold::destroyKey() and it should clear the directory if it returns successfully. I think it is legit error if the control flow reaches here and the key directory is still non empty.",
+      "parentUuid": "0bc9d33a_63b19028",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
