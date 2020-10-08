@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88f160db_a9170da0",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-08T21:39:18Z",
+      "side": 1,
+      "message": "missing or inaccessible, not empty.",
+      "range": {
+        "startLine": 375,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 51
+      },
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc9d33a_63b19028",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 1
@@ -83,6 +106,24 @@
       "side": 1,
       "message": "I had the same concern too. but I doubled check the code of android::vold::destroyKey() and it should clear the directory if it returns successfully. I think it is legit error if the control flow reaches here and the key directory is still non empty.",
       "parentUuid": "0bc9d33a_63b19028",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04dd9092_7c80942e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-08T21:39:18Z",
+      "side": 1,
+      "message": "destroyKey() deletes the directory that is passed to it, but here that\u0027s a subdirectory of dsu_metadata_key_dir.  So, rmdir() is okay only if dsu_metadata_key_dir will never have anything else in it.\n\nBut this does raise the question of what is the difference between dsu_metadata_key_dir and $dsu_metadata_key_dir/$key.  Either \"dsu_metadata_key_dir\" should be called something else, or there is an unnecessary level in the directory structure.",
+      "parentUuid": "822294b7_8e4afec6",
       "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
