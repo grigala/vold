@@ -180,6 +180,24 @@
       "parentUuid": "b30629a9_e206b144",
       "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4b4cc5_c1b76457",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-09T18:55:23Z",
+      "side": 1,
+      "message": "Okay, I didn\u0027t see that read_key() in MetadataCrypt.cpp already uses $metadata_key_dir/key.  It\u0027s a bit weird, but I guess you should do the same here for consistency.\n\nA recursive delete would be more future-proof, but rmdir() works for now.",
+      "parentUuid": "9ca3a870_7d1a7346",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
