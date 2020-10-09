@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9964ebf_492b54ea",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-09T09:11:45Z",
+      "side": 1,
+      "message": "SG, I should replace this with the pathExists() helper (http://cs/android/system/vold/KeyStorage.cpp?l\u003d479\u0026rcl\u003d9d8f299225d378c8ebce1971a04eaa6b7522574b)",
+      "parentUuid": "dea75df8_4962a049",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88f160db_a9170da0",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 1
@@ -142,6 +160,24 @@
       "side": 1,
       "message": "I assume the extra level is for future proofing. If anything else is ever added, this code will need to change.",
       "parentUuid": "04dd9092_7c80942e",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca3a870_7d1a7346",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-09T09:11:45Z",
+      "side": 1,
+      "message": "\u003e But this does raise the question of what is the difference between dsu_metadata_key_dir and $dsu_metadata_key_dir/$key. \n\nSeems like the extra layer of indirection is to impliment some kind of atomicity.\n\n`dsu_metadata_key_dir` is the actual value being specified in the fstab (i.e. /metadata/vold/metadata_encryption), and \"dsu_metadata_key_dir/key\" is the internal structure created by android::vold::read_key(). \n\nThe \"/key\" suffix is appended by the read_key(metadata_key_dir) function. And it is possible that there is a temporary dir \"dsu_metadata_key_dir/tmp\", too. (http://cs/android/system/vold/MetadataCrypt.cpp?l\u003d153\u0026rcl\u003d9d8f299225d378c8ebce1971a04eaa6b7522574b)\n\nIdeally I shouldn\u0027t rely on the hard coded path \"dsu_metadata_key_dir/key\", but android::vold::destroyKey() requires the path passed to it to be the exact path to the key file (it doesn\u0027t search recursively), so...\n\n\u003e So, rmdir() is okay only if dsu_metadata_key_dir will never have anything else in it.\n\n\u003e If anything else is ever added, this code will need to change.\n\nHow about I just do `destroyKey(dsu_metadata_key_dir/key)` and `destroyKey(dsu_metadata_key_dir/tmp)`, and then call nftw() to remove the entire \"dsu_metadata_key_dir\" tree, and LOG a warning if it is non-empty?",
+      "parentUuid": "b30629a9_e206b144",
       "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
