@@ -126,6 +126,24 @@
       "parentUuid": "822294b7_8e4afec6",
       "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30629a9_e206b144",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-09T00:34:40Z",
+      "side": 1,
+      "message": "I assume the extra level is for future proofing. If anything else is ever added, this code will need to change.",
+      "parentUuid": "04dd9092_7c80942e",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
