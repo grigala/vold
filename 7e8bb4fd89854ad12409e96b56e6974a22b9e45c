@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1be7b8_ff820f99",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-12T09:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9964ebf_492b54ea",
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f160db_a9170da0",
@@ -83,6 +101,30 @@
       "writtenOn": "2020-10-08T21:39:18Z",
       "side": 1,
       "message": "missing or inaccessible, not empty.",
+      "range": {
+        "startLine": 375,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 51
+      },
+      "revId": "7e8bb4fd89854ad12409e96b56e6974a22b9e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c50547_aa8360c3",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-12T09:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f160db_a9170da0",
       "range": {
         "startLine": 375,
         "startChar": 46,
