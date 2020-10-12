@@ -93,6 +93,30 @@
       },
       "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde80512_613eee74",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-12T18:53:26Z",
+      "side": 1,
+      "message": "I copied TABLE_LOAD_RETRIES from cryptfs.cpp - if you think it\u0027s no longer needed I\u0027m very happy to see it go.",
+      "parentUuid": "358c67fa_83758e02",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 39
+      },
+      "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
