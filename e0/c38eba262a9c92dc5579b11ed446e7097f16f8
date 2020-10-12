@@ -1,0 +1,8 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Submitted-by: Martijn Coenen <maco@google.com>
+Submitted-at: Mon, 12 Oct 2020 18:07:37 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1456266
+Project: platform/system/vold
+Branch: refs/heads/master
