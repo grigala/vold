@@ -141,6 +141,30 @@
       },
       "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9c1aec_32ec5152",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-12T19:11:06Z",
+      "side": 1,
+      "message": "Thanks for digging into the history - what you say sounds right to me.",
+      "parentUuid": "b8daa060_b3bf8118",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 39
+      },
+      "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
