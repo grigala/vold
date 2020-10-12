@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a8e9d2_3761666a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-12T14:48:09Z",
+      "side": 1,
+      "message": "+2 but probably best to wait for Eric anyway - he spotted many issues I missed last time around...",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c443bbf7_373b2e09",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-12T14:48:09Z",
+      "side": 1,
+      "message": "Adding this to b/139378601",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfa6278_a466a041",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-12T14:48:09Z",
+      "side": 1,
+      "message": "Seems odd to use 0, -1 here when we\u0027re using true, false in the enclosing function?",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
