@@ -117,6 +117,30 @@
       },
       "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8daa060_b3bf8118",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-12T19:08:26Z",
+      "side": 1,
+      "message": "I\u0027m skeptical that it\u0027s needed.  It was added 8 years ago for b/7220345 on the premise that it was needed to work around a kernel bug where umount() didn\u0027t work correctly.  But no one ever did the analysis to confirm that this was actually the problem, and in any case I expect that the real problem got fixed years ago...",
+      "parentUuid": "cde80512_613eee74",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 39
+      },
+      "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
