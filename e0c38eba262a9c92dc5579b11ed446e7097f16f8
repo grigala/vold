@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "551814e5_96bb7b1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2020-10-12T18:26:15Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m using that bug kind of as a tracking bug; there are many issues that cause AdoptableHostTest to break on cuttlefish, this was just one of them.",
+      "parentUuid": "e06748bf_a5d2fe36",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15008ae7_5d67272f",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-12T18:17:07Z",
       "side": 1,
       "message": "This retry loop will make the wait be for up to 50 seconds rather than 5; is that intentional?  Is this retry loop still needed?",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 39
+      },
+      "revId": "e0c38eba262a9c92dc5579b11ed446e7097f16f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358c67fa_83758e02",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2020-10-12T18:26:15Z",
+      "side": 1,
+      "message": "I don\u0027t know why the retry loop was added initially; presumably CreateDevice() could fail in some cases, and a retry would make it succeed? The previous call to CreateDevice() didn\u0027t include waiting for the filename, so presumably the ioctl itself failed in those cases, and that code path wouldn\u0027t wait for 5 seconds with this new CL (the 5 second wait is only waiting for the file to appear).\n\nI\u0027m ok to remove it in a follow-up CL, but would like to defer that decision to Paul, since he added the retry logic.",
+      "parentUuid": "15008ae7_5d67272f",
       "range": {
         "startLine": 222,
         "startChar": 12,
