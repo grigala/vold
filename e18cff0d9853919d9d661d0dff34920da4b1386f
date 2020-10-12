@@ -50,6 +50,23 @@
       "message": "Seems odd to use 0, -1 here when we\u0027re using true, false in the enclosing function?",
       "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88b57dc_6e2a3eb5",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-12T18:06:17Z",
+      "side": 1,
+      "message": "How about using DeleteDirContentsAndDir() from Utils.cpp instead of adding yet another \"recursive delete\" implementation?",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
