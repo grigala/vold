@@ -94,6 +94,30 @@
       },
       "revId": "1090b37060b00ba56d6520d27790752de1d52afa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965b5991_206cbc29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-12T15:18:52Z",
+      "side": 1,
+      "message": "Great, thanks :)",
+      "parentUuid": "50d0a4e3_3792c2fa",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "1090b37060b00ba56d6520d27790752de1d52afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
