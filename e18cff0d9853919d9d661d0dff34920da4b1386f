@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a097f86_41cf526d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-13T07:43:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c443bbf7_373b2e09",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcfa6278_a466a041",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fb21f5_0741435c",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-13T07:43:22Z",
+      "side": 1,
+      "message": "The function signature of the callback requires a `int` type return value.\n\n0 means success; not 0 means failure (and abort nftw()). I choose -1 here because this is the linux convention, and remove() returns 0/-1 on success/failure.\n\nAnyway, I\u0027ll be changing this piece of code to use DeleteDirContentsAndDir()...",
+      "parentUuid": "dcfa6278_a466a041",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88b57dc_6e2a3eb5",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-10-12T18:06:17Z",
       "side": 1,
       "message": "How about using DeleteDirContentsAndDir() from Utils.cpp instead of adding yet another \"recursive delete\" implementation?",
+      "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff3ad16_6f8057a4",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-10-13T07:43:22Z",
+      "side": 1,
+      "message": "Done, thanks for pointing that out!\n\nI didn\u0027t realize there is this utility to call before.",
+      "parentUuid": "a88b57dc_6e2a3eb5",
       "revId": "e18cff0d9853919d9d661d0dff34920da4b1386f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
