@@ -16,6 +16,24 @@
       "message": "Missing SOB, at a glance. :) ",
       "revId": "019d5163cc5de0070db177e7fbd8f303abec6179",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b21314_cff77e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-16T00:04:17Z",
+      "side": 1,
+      "message": "Signed-off-by isn\u0027t required for Android-specific projects.",
+      "parentUuid": "058f76f8_b6ee24ac",
+      "revId": "019d5163cc5de0070db177e7fbd8f303abec6179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
