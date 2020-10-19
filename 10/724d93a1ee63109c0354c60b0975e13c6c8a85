@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Jeff Sharkey <jsharkey@google.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Eric Biggers <ebiggers@google.com>
+Submitted-at: Mon, 19 Oct 2020 16:05:15 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1462709
+Project: platform/system/vold
+Branch: refs/heads/master
