@@ -30,6 +30,8 @@
 
 #define CRYPT_FOOTER_OFFSET 0x4000
 
+#define CRYPT_SECTOR_SIZE 512
+
 /* Return values for cryptfs_crypto_complete */
 #define CRYPTO_COMPLETE_NOT_ENCRYPTED 1
 #define CRYPTO_COMPLETE_ENCRYPTED 0

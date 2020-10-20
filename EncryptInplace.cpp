@@ -20,139 +20,183 @@
 #include <ext4_utils/ext4_utils.h>
 #include <f2fs_sparseblock.h>
 #include <fcntl.h>
-#include <inttypes.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <sys/stat.h>
-#include <sys/types.h>
 #include <time.h>
 
 #include <algorithm>
+#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <android-base/unique_fd.h>
 
-// FIXME horrible cut-and-paste code
-static inline int unix_read(int fd, void* buff, int len) {
-    return TEMP_FAILURE_RETRY(read(fd, buff, len));
-}
+// aligned 32K writes tends to make flash happy.
+// SD card association recommends it.
+constexpr size_t kIOBufferSize = 32768;
 
-static inline int unix_write(int fd, const void* buff, int len) {
-    return TEMP_FAILURE_RETRY(write(fd, buff, len));
-}
+// Avoid spamming the logs.  Print the "Encrypting blocks" log message once
+// every 10000 blocks (which is usually every 40 MB or so), and once at the end.
+constexpr int kLogInterval = 10000;
 
-#define CRYPT_SECTORS_PER_BUFSIZE (CRYPT_INPLACE_BUFSIZE / CRYPT_SECTOR_SIZE)
+struct EncryptInplaceState {
+    std::string real_blkdev;
+    std::string crypto_blkdev;
+    android::base::unique_fd realfd;
+    android::base::unique_fd cryptofd;
 
-/* aligned 32K writes tends to make flash happy.
- * SD card association recommends it.
- */
-#define BLOCKS_AT_A_TIME 8
-
-struct encryptGroupsData {
-    int realfd;
-    int cryptofd;
-    off64_t one_pct, cur_pct, new_pct;
-    off64_t blocks_already_done;
-    off64_t used_blocks_already_done, tot_used_blocks;
-    const char* real_blkdev;
-    const char* crypto_blkdev;
-    int count;
-    off64_t offset;
-    char* buffer;
     time_t time_started;
     int remaining_time;
     bool set_progress_properties;
+
+    std::string fs_type;
+    uint64_t blocks_done;
+    uint64_t blocks_to_encrypt;
+    int block_size;
+    uint64_t one_pct;
+    int cur_pct;
+
+    std::vector<uint8_t> io_buffer;
+    uint64_t pending_offset;
+    size_t blocks_pending;
+    size_t bytes_pending;
 };
 
-static void update_progress(struct encryptGroupsData* data, int is_used) {
-    data->blocks_already_done++;
+enum EncryptInplaceError {
+    kSuccess,
+    kFailed,
+    kFilesystemNotFound,
+};
 
-    if (is_used) {
-        data->used_blocks_already_done++;
-    }
-    if (data->tot_used_blocks) {
-        data->new_pct = data->used_blocks_already_done / data->one_pct;
-    } else {
-        data->new_pct = data->blocks_already_done / data->one_pct;
-    }
+static uint64_t round_up(uint64_t val, size_t amount) {
+    if (val % amount) val += amount - (val % amount);
+    return val;
+}
 
-    if (!data->set_progress_properties) return;
+static std::string describe_filesystem(const EncryptInplaceState& state) {
+    if (state.fs_type.empty())
+        return "full block device " + state.real_blkdev;
+    else
+        return state.fs_type + " filesystem on " + state.real_blkdev;
+}
 
-    if (data->new_pct > data->cur_pct) {
+// Finishes initializing the EncryptInplaceState, now that the filesystem
+// details are known.
+static void init_fs_state(EncryptInplaceState* state, const std::string& fs_type,
+                          uint64_t blocks_to_encrypt, uint64_t total_blocks, int block_size) {
+    state->fs_type = fs_type;
+    state->blocks_done = 0;
+    state->blocks_to_encrypt = blocks_to_encrypt;
+    state->block_size = block_size;
+    state->one_pct = std::max<uint64_t>(blocks_to_encrypt / 100, 1);
+    state->cur_pct = 0;
+
+    // Allocate the I/O buffer.  kIOBufferSize should always be a multiple of
+    // the filesystem block size, but round it up just in case.
+    state->io_buffer.resize(round_up(kIOBufferSize, block_size));
+    state->pending_offset = 0;
+    state->blocks_pending = 0;
+    state->bytes_pending = 0;
+
+    LOG(INFO) << "Encrypting " << describe_filesystem(*state) << " in-place via "
+              << state->crypto_blkdev;
+    LOG(INFO) << blocks_to_encrypt << " blocks (" << (blocks_to_encrypt * block_size) / 1000000
+              << " MB) of " << total_blocks << " blocks are in-use";
+}
+
+static void update_progress(EncryptInplaceState* state, size_t blocks, bool done) {
+    uint64_t blocks_next_msg = round_up(state->blocks_done + 1, kLogInterval);
+    state->blocks_done += blocks;
+
+    if (done && state->blocks_done % kLogInterval != 0) blocks_next_msg = state->blocks_done;
+
+    if (state->blocks_done >= blocks_next_msg)
+        LOG(DEBUG) << "Encrypted " << blocks_next_msg << " of " << state->blocks_to_encrypt
+                   << " blocks";
+
+    if (!state->set_progress_properties) return;
+
+    int new_pct = done ? 100 : std::min<int>(99, state->blocks_done / state->one_pct);
+    if (new_pct > state->cur_pct) {
         char buf[8];
-        data->cur_pct = data->new_pct;
-        snprintf(buf, sizeof(buf), "%" PRId64, data->cur_pct);
+        state->cur_pct = new_pct;
+        snprintf(buf, sizeof(buf), "%d", new_pct);
         android::base::SetProperty("vold.encrypt_progress", buf);
     }
 
-    if (data->cur_pct >= 5) {
+    if (state->cur_pct >= 5) {
         struct timespec time_now;
         if (clock_gettime(CLOCK_MONOTONIC, &time_now)) {
-            LOG(WARNING) << "Error getting time";
+            PLOG(WARNING) << "Error getting time while updating encryption progress";
         } else {
-            double elapsed_time = difftime(time_now.tv_sec, data->time_started);
-            off64_t remaining_blocks = data->tot_used_blocks - data->used_blocks_already_done;
-            int remaining_time =
-                (int)(elapsed_time * remaining_blocks / data->used_blocks_already_done);
+            double elapsed_time = difftime(time_now.tv_sec, state->time_started);
+
+            uint64_t remaining_blocks = 0;
+            if (state->blocks_done < state->blocks_to_encrypt)
+                remaining_blocks = state->blocks_to_encrypt - state->blocks_done;
+
+            int remaining_time = 0;
+            if (state->blocks_done != 0)
+                remaining_time = (int)(elapsed_time * remaining_blocks / state->blocks_done);
 
             // Change time only if not yet set, lower, or a lot higher for
             // best user experience
-            if (data->remaining_time == -1 || remaining_time < data->remaining_time ||
-                remaining_time > data->remaining_time + 60) {
+            if (state->remaining_time == -1 || remaining_time < state->remaining_time ||
+                remaining_time > state->remaining_time + 60) {
                 char buf[8];
                 snprintf(buf, sizeof(buf), "%d", remaining_time);
                 android::base::SetProperty("vold.encrypt_time_remaining", buf);
-                data->remaining_time = remaining_time;
+                state->remaining_time = remaining_time;
             }
         }
     }
 }
 
-static void log_progress(struct encryptGroupsData const* data, bool completed) {
-    // Precondition - if completed data = 0 else data != 0
+static bool flush_pending_data(EncryptInplaceState* state) {
+    if (state->bytes_pending == 0) return true;
 
-    // Track progress so we can skip logging blocks
-    static off64_t offset = -1;
-
-    // Need to close existing 'Encrypting from' log?
-    if (completed || (offset != -1 && data->offset != offset)) {
-        LOG(INFO) << "Encrypted to sector " << offset / info.block_size * CRYPT_SECTOR_SIZE;
-        offset = -1;
+    if (pread64(state->realfd, &state->io_buffer[0], state->bytes_pending, state->pending_offset) !=
+        (ssize_t)state->bytes_pending) {
+        PLOG(ERROR) << "Error reading real_blkdev " << state->real_blkdev << " for inplace encrypt";
+        return false;
     }
 
-    // Need to start new 'Encrypting from' log?
-    if (!completed && offset != data->offset) {
-        LOG(INFO) << "Encrypting from sector " << data->offset / info.block_size * CRYPT_SECTOR_SIZE;
+    if (pwrite64(state->cryptofd, &state->io_buffer[0], state->bytes_pending,
+                 state->pending_offset) != (ssize_t)state->bytes_pending) {
+        PLOG(ERROR) << "Error writing crypto_blkdev " << state->crypto_blkdev
+                    << " for inplace encrypt";
+        return false;
     }
 
-    // Update offset
-    if (!completed) {
-        offset = data->offset + (off64_t)data->count * info.block_size;
-    }
+    update_progress(state, state->blocks_pending, false);
+
+    state->bytes_pending = 0;
+    state->blocks_pending = 0;
+    return true;
 }
 
-static int flush_outstanding_data(struct encryptGroupsData* data) {
-    if (data->count == 0) {
-        return 0;
+static bool process_used_block(EncryptInplaceState* state, uint64_t offset) {
+    // Flush if the amount of pending data has reached the I/O buffer size, if
+    // there's a gap between the pending blocks and the next block (due to
+    // block(s) not being used by the filesystem and thus not needing
+    // encryption), or if the next block will be aligned to the I/O buffer size.
+    if (state->bytes_pending == state->io_buffer.size() ||
+        offset != state->pending_offset + state->bytes_pending ||
+        offset % state->io_buffer.size() == 0) {
+        if (!flush_pending_data(state)) return false;
+        state->pending_offset = offset;
     }
+    state->bytes_pending += state->block_size;
+    state->blocks_pending++;
+    return true;
+}
 
-    LOG(DEBUG) << "Copying " << data->count << " blocks at offset " << data->offset;
-
-    if (pread64(data->realfd, data->buffer, info.block_size * data->count, data->offset) <= 0) {
-        LOG(ERROR) << "Error reading real_blkdev " << data->real_blkdev << " for inplace encrypt";
-        return -1;
+// Reads the block bitmap for block group |group| into |buf|.
+static bool read_ext4_block_bitmap(EncryptInplaceState* state, uint32_t group, uint8_t* buf) {
+    uint64_t offset = (uint64_t)aux_info.bg_desc[group].bg_block_bitmap * info.block_size;
+    if (pread64(state->realfd, buf, info.block_size, offset) != (ssize_t)info.block_size) {
+        PLOG(ERROR) << "Failed to read block bitmap for block group " << group;
+        return false;
     }
-
-    if (pwrite64(data->cryptofd, data->buffer, info.block_size * data->count, data->offset) <= 0) {
-        LOG(ERROR) << "Error writing crypto_blkdev " << data->crypto_blkdev
-                   << " for inplace encrypt";
-        return -1;
-    } else {
-        log_progress(data, false);
-    }
-
-    data->count = 0;
-    return 0;
+    return true;
 }
 
 static uint64_t first_block_in_group(uint32_t group) {
@@ -171,388 +215,131 @@ static uint32_t num_base_meta_blocks_in_group(uint64_t group) {
     return 1 + aux_info.bg_desc_blocks;
 }
 
-static int encrypt_groups(struct encryptGroupsData* data) {
-    unsigned int i;
-    u8* block_bitmap = 0;
-    unsigned int block;
-    off64_t ret;
-    int rc = -1;
+static EncryptInplaceError encrypt_inplace_ext4(EncryptInplaceState* state) {
+    if (setjmp(setjmp_env))  // NOLINT
+        return kFilesystemNotFound;
 
-    data->buffer = (char*)malloc(info.block_size * BLOCKS_AT_A_TIME);
-    if (!data->buffer) {
-        LOG(ERROR) << "Failed to allocate crypto buffer";
-        goto errout;
-    }
+    if (read_ext(state->realfd, 0) != 0) return kFilesystemNotFound;
 
-    block_bitmap = (u8*)malloc(info.block_size);
-    if (!block_bitmap) {
-        LOG(ERROR) << "failed to allocate block bitmap";
-        goto errout;
-    }
+    LOG(DEBUG) << "ext4 filesystem has " << aux_info.groups << " block groups";
 
-    for (i = 0; i < aux_info.groups; ++i) {
-        LOG(INFO) << "Encrypting group " << i;
-
-        u32 block_count = num_blocks_in_group(i);
-
-        off64_t offset = (u64)info.block_size * aux_info.bg_desc[i].bg_block_bitmap;
-
-        ret = pread64(data->realfd, block_bitmap, info.block_size, offset);
-        if (ret != (int)info.block_size) {
-            LOG(ERROR) << "failed to read all of block group bitmap " << i;
-            goto errout;
-        }
-
-        offset = (u64)info.block_size * first_block_in_group(i);
-
-        data->count = 0;
-
-        for (block = 0; block < block_count; block++) {
-            int used;
-
-            if (aux_info.bg_desc[i].bg_flags & EXT4_BG_BLOCK_UNINIT)
-                used = (block < num_base_meta_blocks_in_group(i));
-            else
-                used = bitmap_get_bit(block_bitmap, block);
-
-            update_progress(data, used);
-            if (used) {
-                if (data->count == 0) {
-                    data->offset = offset;
-                }
-                data->count++;
-            } else {
-                if (flush_outstanding_data(data)) {
-                    goto errout;
-                }
-            }
-
-            offset += info.block_size;
-
-            /* Write data if we are aligned or buffer size reached */
-            if (offset % (info.block_size * BLOCKS_AT_A_TIME) == 0 ||
-                data->count == BLOCKS_AT_A_TIME) {
-                if (flush_outstanding_data(data)) {
-                    goto errout;
-                }
-            }
-        }
-        if (flush_outstanding_data(data)) {
-            goto errout;
-        }
-    }
-
-    rc = 0;
-
-errout:
-    log_progress(0, true);
-    free(data->buffer);
-    free(block_bitmap);
-    return rc;
-}
-
-static int cryptfs_enable_inplace_ext4(const char* crypto_blkdev, const char* real_blkdev,
-                                       off64_t size, bool set_progress_properties) {
-    u32 i;
-    struct encryptGroupsData data;
-    int rc;  // Can't initialize without causing warning -Wclobbered
-    int retries = RETRY_MOUNT_ATTEMPTS;
-    struct timespec time_started = {0};
-
-    memset(&data, 0, sizeof(data));
-    data.real_blkdev = real_blkdev;
-    data.crypto_blkdev = crypto_blkdev;
-    data.set_progress_properties = set_progress_properties;
-
-    LOG(DEBUG) << "Opening" << real_blkdev;
-    if ((data.realfd = open(real_blkdev, O_RDWR | O_CLOEXEC)) < 0) {
-        PLOG(ERROR) << "Error opening real_blkdev " << real_blkdev << " for inplace encrypt";
-        rc = -1;
-        goto errout;
-    }
-
-    LOG(DEBUG) << "Opening" << crypto_blkdev;
-    if ((data.cryptofd = open(crypto_blkdev, O_WRONLY | O_CLOEXEC)) < 0) {
-        PLOG(ERROR) << "Error opening crypto_blkdev " << crypto_blkdev << " for inplace encrypt";
-        rc = -1;
-        goto errout;
-    }
-
-    if (setjmp(setjmp_env)) {  // NOLINT
-        LOG(ERROR) << "Reading ext4 extent caused an exception";
-        rc = -1;
-        goto errout;
-    }
-
-    if (read_ext(data.realfd, 0) != 0) {
-        LOG(ERROR) << "Failed to read ext4 extent";
-        rc = -1;
-        goto errout;
-    }
-
-    data.blocks_already_done = 0;
-
-    LOG(INFO) << "Encrypting ext4 filesystem in place...";
-
-    data.tot_used_blocks = 0;
-    for (i = 0; i < aux_info.groups; ++i) {
-        if (aux_info.bg_desc[i].bg_flags & EXT4_BG_BLOCK_UNINIT)
-            data.tot_used_blocks += num_base_meta_blocks_in_group(i);
+    uint64_t blocks_to_encrypt = 0;
+    for (uint32_t group = 0; group < aux_info.groups; group++) {
+        if (aux_info.bg_desc[group].bg_flags & EXT4_BG_BLOCK_UNINIT)
+            blocks_to_encrypt += num_base_meta_blocks_in_group(group);
         else
-            data.tot_used_blocks +=
-                    (num_blocks_in_group(i) - aux_info.bg_desc[i].bg_free_blocks_count);
+            blocks_to_encrypt +=
+                    (num_blocks_in_group(group) - aux_info.bg_desc[group].bg_free_blocks_count);
     }
 
-    data.one_pct = data.tot_used_blocks / 100;
-    data.cur_pct = 0;
+    init_fs_state(state, "ext4", blocks_to_encrypt, aux_info.len_blocks, info.block_size);
 
-    if (clock_gettime(CLOCK_MONOTONIC, &time_started)) {
-        LOG(WARNING) << "Error getting time at start";
-        // Note - continue anyway - we'll run with 0
+    // Encrypt each block group.
+    std::vector<uint8_t> block_bitmap(info.block_size);
+    for (uint32_t group = 0; group < aux_info.groups; group++) {
+        if (!read_ext4_block_bitmap(state, group, &block_bitmap[0])) return kFailed;
+
+        uint64_t offset = first_block_in_group(group) * info.block_size;
+        bool uninit = (aux_info.bg_desc[group].bg_flags & EXT4_BG_BLOCK_UNINIT);
+        uint32_t block_count =
+                uninit ? num_base_meta_blocks_in_group(group) : num_blocks_in_group(group);
+
+        // Encrypt each used block in the block group.
+        for (uint32_t block = 0; block < block_count; block++) {
+            if (uninit || bitmap_get_bit(&block_bitmap[0], block))
+                process_used_block(state, offset);
+            offset += info.block_size;
+        }
     }
-    data.time_started = time_started.tv_sec;
-    data.remaining_time = -1;
-
-    rc = encrypt_groups(&data);
-    if (rc) {
-        LOG(ERROR) << "Error encrypting groups";
-        goto errout;
-    }
-
-    rc = 0;
-
-errout:
-    close(data.realfd);
-    close(data.cryptofd);
-
-    return rc;
+    return kSuccess;
 }
 
-static void log_progress_f2fs(u64 block, bool completed) {
-    // Precondition - if completed data = 0 else data != 0
-
-    // Track progress so we can skip logging blocks
-    static u64 last_block = (u64)-1;
-
-    // Need to close existing 'Encrypting from' log?
-    if (completed || (last_block != (u64)-1 && block != last_block + 1)) {
-        LOG(INFO) << "Encrypted to block " << last_block;
-        last_block = -1;
-    }
-
-    // Need to start new 'Encrypting from' log?
-    if (!completed && (last_block == (u64)-1 || block != last_block + 1)) {
-        LOG(INFO) << "Encrypting from block " << block;
-    }
-
-    // Update offset
-    if (!completed) {
-        last_block = block;
-    }
-}
-
-static int encrypt_one_block_f2fs(u64 pos, void* data) {
-    struct encryptGroupsData* priv_dat = (struct encryptGroupsData*)data;
-
-    priv_dat->blocks_already_done = pos - 1;
-    update_progress(priv_dat, 1);
-
-    off64_t offset = pos * CRYPT_INPLACE_BUFSIZE;
-
-    if (pread64(priv_dat->realfd, priv_dat->buffer, CRYPT_INPLACE_BUFSIZE, offset) <= 0) {
-        LOG(ERROR) << "Error reading real_blkdev " << priv_dat->crypto_blkdev
-                   << " for f2fs inplace encrypt";
-        return -1;
-    }
-
-    if (pwrite64(priv_dat->cryptofd, priv_dat->buffer, CRYPT_INPLACE_BUFSIZE, offset) <= 0) {
-        LOG(ERROR) << "Error writing crypto_blkdev " << priv_dat->crypto_blkdev
-                   << " for f2fs inplace encrypt";
-        return -1;
-    } else {
-        log_progress_f2fs(pos, false);
-    }
-
+static int encrypt_f2fs_block(uint64_t pos, void* _state) {
+    EncryptInplaceState* state = (EncryptInplaceState*)_state;
+    if (!process_used_block(state, pos * state->block_size)) return -1;
     return 0;
 }
 
-static int cryptfs_enable_inplace_f2fs(const char* crypto_blkdev, const char* real_blkdev,
-                                       off64_t size, bool set_progress_properties) {
-    struct encryptGroupsData data;
-    struct f2fs_info* f2fs_info = NULL;
-    int rc = ENABLE_INPLACE_ERR_OTHER;
+static EncryptInplaceError encrypt_inplace_f2fs(EncryptInplaceState* state) {
+    std::unique_ptr<struct f2fs_info, void (*)(struct f2fs_info*)> fs_info(
+            generate_f2fs_info(state->realfd), free_f2fs_info);
+    if (!fs_info) return kFilesystemNotFound;
+
+    init_fs_state(state, "f2fs", get_num_blocks_used(fs_info.get()), fs_info->total_blocks,
+                  fs_info->block_size);
+    if (run_on_used_blocks(0, fs_info.get(), encrypt_f2fs_block, state) != 0) return kFailed;
+    return kSuccess;
+}
+
+static bool do_encrypt_inplace(EncryptInplaceState* state, uint64_t nr_sec) {
+    EncryptInplaceError rc;
+
+    rc = encrypt_inplace_ext4(state);
+    if (rc != kFilesystemNotFound) return rc == kSuccess;
+
+    rc = encrypt_inplace_f2fs(state);
+    if (rc != kFilesystemNotFound) return rc == kSuccess;
+
+    LOG(WARNING) << "No recognized filesystem found on " << state->real_blkdev
+                 << ".  Falling back to encrypting the full block device.";
+    init_fs_state(state, "", nr_sec, nr_sec, 512);
+    for (uint64_t i = 0; i < nr_sec; i++) {
+        if (!process_used_block(state, i * 512)) return false;
+    }
+    return true;
+}
+
+// Encrypts |real_blkdev| in-place by reading the data from |real_blkdev| and
+// writing it to |crypto_blkdev|, which should be a dm-crypt or dm-default-key
+// device backed by |real_blkdev|.  The size to encrypt is |nr_sec| 512-byte
+// sectors; however, if a filesystem is detected, then its size will be used
+// instead, and only the in-use blocks of the filesystem will be encrypted.
+bool encrypt_inplace(const std::string& crypto_blkdev, const std::string& real_blkdev,
+                     uint64_t nr_sec, bool set_progress_properties) {
     struct timespec time_started = {0};
 
-    memset(&data, 0, sizeof(data));
-    data.real_blkdev = real_blkdev;
-    data.crypto_blkdev = crypto_blkdev;
-    data.set_progress_properties = set_progress_properties;
-    data.realfd = -1;
-    data.cryptofd = -1;
-    if ((data.realfd = open64(real_blkdev, O_RDWR | O_CLOEXEC)) < 0) {
-        PLOG(ERROR) << "Error opening real_blkdev " << real_blkdev << " for f2fs inplace encrypt";
-        goto errout;
-    }
-    if ((data.cryptofd = open64(crypto_blkdev, O_WRONLY | O_CLOEXEC)) < 0) {
-        PLOG(ERROR) << "Error opening crypto_blkdev " << crypto_blkdev
-                    << " for f2fs inplace encrypt";
-        goto errout;
+    LOG(DEBUG) << "encrypt_inplace(" << crypto_blkdev << ", " << real_blkdev << ", " << nr_sec
+               << ", " << (set_progress_properties ? "true" : "false") << ")";
+
+    EncryptInplaceState state;
+    state.real_blkdev = real_blkdev;
+    state.crypto_blkdev = crypto_blkdev;
+
+    state.realfd.reset(open64(real_blkdev.c_str(), O_RDONLY | O_CLOEXEC));
+    if (state.realfd < 0) {
+        PLOG(ERROR) << "Error opening real_blkdev " << real_blkdev << " for inplace encrypt";
+        return false;
     }
 
-    f2fs_info = generate_f2fs_info(data.realfd);
-    if (!f2fs_info) goto errout;
+    state.cryptofd.reset(open64(crypto_blkdev.c_str(), O_WRONLY | O_CLOEXEC));
+    if (state.cryptofd < 0) {
+        PLOG(ERROR) << "Error opening crypto_blkdev " << crypto_blkdev << " for inplace encrypt";
+        return false;
+    }
 
-    data.blocks_already_done = 0;
-
-    data.tot_used_blocks = get_num_blocks_used(f2fs_info);
-
-    data.one_pct = data.tot_used_blocks / 100;
-    data.cur_pct = 0;
     if (clock_gettime(CLOCK_MONOTONIC, &time_started)) {
-        LOG(WARNING) << "Error getting time at start";
+        PLOG(WARNING) << "Error getting time at start of in-place encryption";
         // Note - continue anyway - we'll run with 0
     }
-    data.time_started = time_started.tv_sec;
-    data.remaining_time = -1;
+    state.time_started = time_started.tv_sec;
+    state.remaining_time = -1;
+    state.set_progress_properties = set_progress_properties;
 
+    bool success = do_encrypt_inplace(&state, nr_sec);
 
-    data.buffer = (char*)malloc(f2fs_info->block_size);
-    if (!data.buffer) {
-        LOG(ERROR) << "Failed to allocate crypto buffer";
-        goto errout;
+    if (success) success &= flush_pending_data(&state);
+
+    if (!success) {
+        LOG(ERROR) << "In-place encryption of " << describe_filesystem(state) << " failed";
+        return false;
     }
-
-    data.count = 0;
-
-    /* Currently, this either runs to completion, or hits a nonrecoverable error */
-    rc = run_on_used_blocks(data.blocks_already_done, f2fs_info, &encrypt_one_block_f2fs, &data);
-
-    if (rc) {
-        LOG(ERROR) << "Error in running over f2fs blocks";
-        rc = ENABLE_INPLACE_ERR_OTHER;
-        goto errout;
+    if (state.blocks_done != state.blocks_to_encrypt) {
+        LOG(WARNING) << "blocks_to_encrypt (" << state.blocks_to_encrypt
+                     << ") was incorrect; we actually encrypted " << state.blocks_done
+                     << " blocks.  Encryption progress was inaccurate";
     }
-
-    rc = 0;
-
-errout:
-    if (rc) LOG(ERROR) << "Failed to encrypt f2fs filesystem on " << real_blkdev;
-
-    log_progress_f2fs(0, true);
-    free_f2fs_info(f2fs_info);
-    free(data.buffer);
-    close(data.realfd);
-    close(data.cryptofd);
-
-    return rc;
-}
-
-static int cryptfs_enable_inplace_full(const char* crypto_blkdev, const char* real_blkdev,
-                                       off64_t size, bool set_progress_properties) {
-    int realfd, cryptofd;
-    char* buf[CRYPT_INPLACE_BUFSIZE];
-    int rc = ENABLE_INPLACE_ERR_OTHER;
-    off64_t numblocks, i, remainder;
-    off64_t one_pct, cur_pct, new_pct;
-
-    if ((realfd = open(real_blkdev, O_RDONLY | O_CLOEXEC)) < 0) {
-        PLOG(ERROR) << "Error opening real_blkdev " << real_blkdev << " for inplace encrypt";
-        return ENABLE_INPLACE_ERR_OTHER;
-    }
-
-    if ((cryptofd = open(crypto_blkdev, O_WRONLY | O_CLOEXEC)) < 0) {
-        PLOG(ERROR) << "Error opening crypto_blkdev " << crypto_blkdev << " for inplace encrypt";
-        close(realfd);
-        return ENABLE_INPLACE_ERR_OTHER;
-    }
-
-    /* This is pretty much a simple loop of reading 4K, and writing 4K.
-     * The size passed in is the number of 512 byte sectors in the filesystem.
-     * So compute the number of whole 4K blocks we should read/write,
-     * and the remainder.
-     */
-    numblocks = size / CRYPT_SECTORS_PER_BUFSIZE;
-    remainder = size % CRYPT_SECTORS_PER_BUFSIZE;
-
-    LOG(ERROR) << "Encrypting filesystem in place...";
-
-    one_pct = numblocks / 100;
-    cur_pct = 0;
-    /* process the majority of the filesystem in blocks */
-    for (i = 0; i < numblocks; i++) {
-        new_pct = i / one_pct;
-        if (set_progress_properties && new_pct > cur_pct) {
-            char property_buf[8];
-
-            cur_pct = new_pct;
-            snprintf(property_buf, sizeof(property_buf), "%" PRId64, cur_pct);
-            android::base::SetProperty("vold.encrypt_progress", property_buf);
-        }
-        if (unix_read(realfd, buf, CRYPT_INPLACE_BUFSIZE) <= 0) {
-            PLOG(ERROR) << "Error reading real_blkdev " << real_blkdev << " for inplace encrypt";
-            goto errout;
-        }
-        if (unix_write(cryptofd, buf, CRYPT_INPLACE_BUFSIZE) <= 0) {
-            PLOG(ERROR) << "Error writing crypto_blkdev " << crypto_blkdev << " for inplace encrypt";
-            goto errout;
-        } else {
-            LOG(DEBUG) << "Encrypted " << CRYPT_SECTORS_PER_BUFSIZE << " block at "
-                       << i * CRYPT_SECTORS_PER_BUFSIZE;
-        }
-    }
-
-    /* Do any remaining sectors */
-    for (i = 0; i < remainder; i++) {
-        if (unix_read(realfd, buf, CRYPT_SECTOR_SIZE) <= 0) {
-            LOG(ERROR) << "Error reading final sectors from real_blkdev " << real_blkdev
-                       << " for inplace encrypt";
-            goto errout;
-        }
-        if (unix_write(cryptofd, buf, CRYPT_SECTOR_SIZE) <= 0) {
-            LOG(ERROR) << "Error writing final sectors to crypto_blkdev " << crypto_blkdev
-                       << " for inplace encrypt";
-            goto errout;
-        } else {
-            LOG(INFO) << "Encrypted 1 block at next location";
-        }
-    }
-
-    rc = 0;
-
-errout:
-    close(realfd);
-    close(cryptofd);
-
-    return rc;
-}
-
-/* returns on of the ENABLE_INPLACE_* return codes */
-int cryptfs_enable_inplace(const char* crypto_blkdev, const char* real_blkdev, off64_t size,
-                           bool set_progress_properties) {
-    int rc_ext4, rc_f2fs, rc_full;
-    LOG(DEBUG) << "cryptfs_enable_inplace(" << crypto_blkdev << ", " << real_blkdev << ", " << size
-               << ", " << set_progress_properties << ")";
-
-    /* TODO: identify filesystem type.
-     * As is, cryptfs_enable_inplace_ext4 will fail on an f2fs partition, and
-     * then we will drop down to cryptfs_enable_inplace_f2fs.
-     * */
-    if ((rc_ext4 = cryptfs_enable_inplace_ext4(crypto_blkdev, real_blkdev, size,
-                                               set_progress_properties)) == 0) {
-        LOG(DEBUG) << "cryptfs_enable_inplace_ext4 success";
-        return 0;
-    }
-    LOG(DEBUG) << "cryptfs_enable_inplace_ext4()=" << rc_ext4;
-
-    if ((rc_f2fs = cryptfs_enable_inplace_f2fs(crypto_blkdev, real_blkdev, size,
-                                               set_progress_properties)) == 0) {
-        LOG(DEBUG) << "cryptfs_enable_inplace_f2fs success";
-        return 0;
-    }
-    LOG(DEBUG) << "cryptfs_enable_inplace_f2fs()=" << rc_f2fs;
-
-    rc_full =
-            cryptfs_enable_inplace_full(crypto_blkdev, real_blkdev, size, set_progress_properties);
-    LOG(DEBUG) << "cryptfs_enable_inplace_full()=" << rc_full;
-    return rc_full;
+    // Make sure vold.encrypt_progress gets set to 100.
+    update_progress(&state, 0, true);
+    LOG(INFO) << "Successfully encrypted " << describe_filesystem(state);
+    return true;
 }
