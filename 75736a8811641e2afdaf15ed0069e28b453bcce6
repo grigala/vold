@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec77411_d223b768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-20T16:20:01Z",
+      "side": 1,
+      "message": "Looks good to me, but I\u0027ll wait for Paul to approve too.",
+      "revId": "75736a8811641e2afdaf15ed0069e28b453bcce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
