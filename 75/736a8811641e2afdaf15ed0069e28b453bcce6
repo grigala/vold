@@ -1,0 +1,11 @@
+Code-Review+1: Eric Biggers <ebiggers@google.com>
+Code-Review+2: Paul Crowley <paulcrowley@google.com>
+Code-Review+1: Vaibhav Agrawal <vagrawa@qualcomm.corp-partner.google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Eric Biggers <ebiggers@google.com>
+Submitted-at: Tue, 20 Oct 2020 23:17:20 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1426109
+Project: platform/system/vold
+Branch: refs/heads/master
