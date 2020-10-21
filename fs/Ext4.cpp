@@ -60,6 +60,29 @@ bool IsSupported() {
            IsFilesystemSupported("ext4");
 }
 
+
+status_t Check(const std::string& source) {
+    /*
+     * Some system images do not have e2fsck for licensing reasons
+     * (e.g. recent SDK system images). Detect these and skip the check.
+     */
+    if (access(kFsckPath, X_OK)) {
+        LOG(DEBUG) << "Not running " << kFsckPath << " on " << source.c_str()
+                   << " (executable not in system image)";
+    } else {
+        LOG(DEBUG) << "Running " << kFsckPath << " on " << source.c_str();
+
+        std::vector<std::string> cmd;
+        cmd.push_back(kFsckPath);
+        cmd.push_back("-y");
+        cmd.push_back(source.c_str());
+
+        return ForkExecvp(cmd, nullptr, sFsckUntrustedContext);
+    }
+
+    return 0;
+}
+
 status_t Check(const std::string& source, const std::string& target) {
     // The following is shamelessly borrowed from fs_mgr.c, so it should be
     // kept in sync with any changes over there.

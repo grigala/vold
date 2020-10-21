@@ -27,6 +27,7 @@ namespace ext4 {
 
 bool IsSupported();
 
+status_t Check(const std::string& source);
 status_t Check(const std::string& source, const std::string& target);
 status_t Mount(const std::string& source, const std::string& target, bool ro, bool remount,
                bool executable);
