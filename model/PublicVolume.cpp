@@ -19,6 +19,7 @@
 #include "VolumeManager.h"
 #include "fs/Exfat.h"
 #include "fs/Vfat.h"
+#include "fs/Ext4.h"
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
@@ -105,6 +106,15 @@ status_t PublicVolume::doMount() {
             LOG(ERROR) << getId() << " failed filesystem check";
             return -EIO;
         }
+    } else if ((mFsType == "ext3" || mFsType == "ext4") && ext4::IsSupported()) {
+        int res;
+        res = ext4::Check(mDevPath);
+        if (res == 0 || res == 1) {
+            LOG(DEBUG) << getId() << " passed filesystem check";
+        } else {
+            PLOG(ERROR) << getId() << " failed filesystem check";
+            return -EIO;
+        }
     } else {
         LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
         return -EIO;
@@ -146,6 +156,12 @@ status_t PublicVolume::doMount() {
             PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
             return -EIO;
         }
+    } else if (mFsType == "ext3" || mFsType == "ext4") {
+        if (ext4::Mount(mDevPath, mRawPath, false, false, false)) {
+            PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
+            return -EIO;
+        }
+        RestoreconRecursiveForce(mRawPath);
     }
 
     if (getMountFlags() & MountFlags::kPrimary) {

@@ -774,6 +774,22 @@ status_t RestoreconRecursive(const std::string& path) {
     return OK;
 }
 
+status_t RestoreconRecursiveForce(const std::string& path){
+    LOG(DEBUG) << "Starting FORCE restorecon of " << path;
+
+    static const char* kRestoreconPath = "/system/bin/restorecon";
+    std::vector<std::string> cmd;
+    cmd.push_back(kRestoreconPath);
+    cmd.push_back("-RF");
+    cmd.push_back(path);
+
+    pid_t pid = ForkExecvpAsync(cmd);
+    if (pid == -1) return -1;
+
+    LOG(DEBUG) << "Finished FORCE restorecon of " << path;
+    return OK;
+}
+
 bool Readlinkat(int dirfd, const std::string& path, std::string* result) {
     // Shamelessly borrowed from android::base::Readlink()
     result->clear();

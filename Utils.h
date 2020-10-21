@@ -130,6 +130,8 @@ dev_t GetDevice(const std::string& path);
 
 status_t RestoreconRecursive(const std::string& path);
 
+status_t RestoreconRecursiveForce(const std::string& path);
+
 // TODO: promote to android::base
 bool Readlinkat(int dirfd, const std::string& path, std::string* result);
 
