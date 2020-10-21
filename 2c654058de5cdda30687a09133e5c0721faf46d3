@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "bf0bf61c_a9e0d55a",
         "filename": "Utils.cpp",
@@ -20,10 +21,10 @@
         "endChar": 31
       },
       "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "5ee00ada_200d5fd0",
         "filename": "Utils.cpp",
@@ -44,10 +45,10 @@
         "endChar": 31
       },
       "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4241c165_b9f9cb04",
         "filename": "Utils.cpp",
@@ -68,8 +69,31 @@
         "endChar": 31
       },
       "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f924efc_77e4e881",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2020-10-21T21:52:35Z",
+      "side": 1,
+      "message": "Should be there now though.",
+      "parentUuid": "4241c165_b9f9cb04",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "2c654058de5cdda30687a09133e5c0721faf46d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
