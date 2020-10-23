@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b141ae0f_80852dc8",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-23T18:32:20Z",
+      "side": 1,
+      "message": "This is incorrect because the FS_IOC_GETFLAGS and FS_IOC_SETFLAGS ioctls take a pointer to an \u0027int\u0027, not an \u0027unsigned long\u0027.",
+      "range": {
+        "startLine": 420,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 24
+      },
+      "revId": "cc874804dd4d19686668bab08532565c90f3368d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
