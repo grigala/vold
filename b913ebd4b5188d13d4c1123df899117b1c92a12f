@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "827895e5_6b35e08a",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2020-10-29T20:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22123f2_307dd2c6",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "b913ebd4b5188d13d4c1123df899117b1c92a12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ea7a84_87905c8f",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "These fields were stored on-disk in the crypt_ftr, so we at least need to keep a reserved field here to preserve the offset of later fields -- being careful to take into account that struct crypt_ftr doesn\u0027t have __attribute__((packed)).  However, since these fields already had a meaning, they might not always be zeroed as might be expected and relied on for reserved fields.  So unless we\u0027re sure, it\u0027s easier and safer to just keep these fields defined and mark them as no longer used.\n\nKeep in mind also my main goal for this change is to clean up the encrypt-in-place code, which is shared by both metadata encryption and FDE.  Cleaning up FDE-specific stuff like this is not as important since the FDE code will be removed eventually.",
       "parentUuid": "b4ea7a84_87905c8f",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 70
+      },
+      "revId": "b913ebd4b5188d13d4c1123df899117b1c92a12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f806c4_e89387f9",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2020-10-29T20:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc149f4a_d8708e88",
       "range": {
         "startLine": 196,
         "startChar": 0,
