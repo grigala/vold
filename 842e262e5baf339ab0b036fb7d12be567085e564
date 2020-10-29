@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9187d6_dfff287d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-29T21:11:47Z",
+      "side": 1,
+      "message": "Actually this is sufficiently worrying that I\u0027m inclined to remove the default values from keepOld here and in retrieveOrGenerateKey and just make sure it is right everywhere.",
+      "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
