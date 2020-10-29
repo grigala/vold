@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7696869_a74014b4",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2020-10-29T16:18:24Z",
+      "side": 1,
+      "message": "so why keep it?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "b913ebd4b5188d13d4c1123df899117b1c92a12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ea7a84_87905c8f",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2020-10-29T16:18:24Z",
+      "side": 1,
+      "message": "why keep them?",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 70
+      },
+      "revId": "b913ebd4b5188d13d4c1123df899117b1c92a12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
