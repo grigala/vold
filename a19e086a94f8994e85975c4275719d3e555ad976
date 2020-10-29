@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78436baa_2ff2dabf",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-29T19:42:10Z",
+      "side": 1,
+      "message": "I suppose that\u0027s the way to go, given that this is C++ after all...  Changed it to `class InPlaceEncrypter`.",
+      "parentUuid": "a40d663d_9a513226",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "a19e086a94f8994e85975c4275719d3e555ad976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "253f115f_90c948eb",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-29T15:55:08Z",
       "side": 1,
       "message": "Really this might be better as two separate functions, update_progress and done_progress (don\u0027t really like second name)",
+      "range": {
+        "startLine": 105,
+        "startChar": 76,
+        "endLine": 105,
+        "endChar": 80
+      },
+      "revId": "a19e086a94f8994e85975c4275719d3e555ad976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5ab908_299856fd",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-29T19:42:10Z",
+      "side": 1,
+      "message": "I don\u0027t think that would be better, since they\u0027d both still need to share most of the logic, so they would end up calling a single function anyway.",
+      "parentUuid": "253f115f_90c948eb",
       "range": {
         "startLine": 105,
         "startChar": 76,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe752d8_ab9ddc56",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-29T19:42:10Z",
+      "side": 1,
+      "message": "No, that\u0027s not the same.  `kLogInterval * (state-\u003eblocks_done / kLogInterval + 1)` would be correct, but I think the round_up() way is easier to understand.  A log message already got printed for blocks_done if one was due, so the next message will be due at the *next* block rounded up to kLogInterval.  Added a comment to this effect.",
+      "parentUuid": "39b069af_5e6d6117",
+      "range": {
+        "startLine": 106,
+        "startChar": 31,
+        "endLine": 106,
+        "endChar": 39
+      },
+      "revId": "a19e086a94f8994e85975c4275719d3e555ad976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8fd96dc_76581a56",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-10-29T15:55:08Z",
       "side": 1,
       "message": "It\u0027s not really flushing, is it? encrypting more like?",
+      "range": {
+        "startLine": 153,
+        "startChar": 12,
+        "endLine": 153,
+        "endChar": 17
+      },
+      "revId": "a19e086a94f8994e85975c4275719d3e555ad976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa90e37c_67e8aac9",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-29T19:42:10Z",
+      "side": 1,
+      "message": "Renamed it to EncryptPendingData().\n\nNote, however, that we aren\u0027t opening the dm-crypt block device with O_DIRECT, either before or after my changes.  So this doesn\u0027t truly encrypt the data either, but rather just copy it into the kernel\u0027s page cache.  The kernel then writes back the dirty pages in the background.\n\nI wonder if it\u0027s intentional that O_DIRECT isn\u0027t being used?",
+      "parentUuid": "d8fd96dc_76581a56",
       "range": {
         "startLine": 153,
         "startChar": 12,
