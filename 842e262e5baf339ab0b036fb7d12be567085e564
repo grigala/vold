@@ -16,6 +16,24 @@
       "message": "Actually this is sufficiently worrying that I\u0027m inclined to remove the default values from keepOld here and in retrieveOrGenerateKey and just make sure it is right everywhere.",
       "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffb3094_0a69eaf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-29T22:40:40Z",
+      "side": 1,
+      "message": "Keep in mind that to use keepOld\u003dtrue correctly, the caller needs to handle committing the upgraded key later, and also deleting any leftover upgraded keys.  Only MetadataCrypt.cpp does this, in commit_key() and read_key().  So any other use of keepOld\u003dtrue is wrong.  And only the metadata encryption key (for internal storage) needs it, since the purpose of keepOld is for checkpointing, and the metadata key is the only key stored in a place that isn\u0027t already part of the checkpoint -- /metadata instead of /data.\n\nI\u0027m fine with either way (generally, I don\u0027t like default parameters very much...), but false does seem to make sense as a default parameter in this case.  What do you think?",
+      "parentUuid": "ab9187d6_dfff287d",
+      "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
