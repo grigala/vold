@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cf705e_33992130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2020-10-29T16:15:26Z",
+      "side": 1,
+      "message": "Thanks for getting rid of this stunningly sucky code",
+      "revId": "2375ba45eed4b639b0e2b535a80cdd26f052a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
