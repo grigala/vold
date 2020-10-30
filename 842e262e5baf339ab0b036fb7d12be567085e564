@@ -70,6 +70,24 @@
       "parentUuid": "a21790e6_0e8ce739",
       "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e824f325_aed221c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2020-10-30T20:54:45Z",
+      "side": 1,
+      "message": "I\u0027d prefer removing the default to force people to consider how that particular key needs to deal with rollback. Setting it false when it should be true bricks the device on rollback.",
+      "parentUuid": "7b12a39c_57dc2395",
+      "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
