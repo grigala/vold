@@ -34,6 +34,24 @@
       "parentUuid": "ab9187d6_dfff287d",
       "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21790e6_0e8ce739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-30T01:55:01Z",
+      "side": 1,
+      "message": "Yes approve. I can\u0027t believe this ever went in with a default value of true.",
+      "parentUuid": "3ffb3094_0a69eaf0",
+      "revId": "842e262e5baf339ab0b036fb7d12be567085e564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
