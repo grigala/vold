@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7c8073_c12dc08b",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-10-30T01:42:46Z",
+      "side": 1,
+      "message": "Why the parenthesis?",
+      "range": {
+        "startLine": 293,
+        "startChar": 27,
+        "endLine": 293,
+        "endChar": 61
+      },
+      "revId": "6880e8b12eb591b2f24f9057a126c349f76039ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
