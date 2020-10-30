@@ -22,6 +22,30 @@
       },
       "revId": "6880e8b12eb591b2f24f9057a126c349f76039ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c60276_a7f87a76",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-30T17:32:38Z",
+      "side": 1,
+      "message": "Removed (though this line gets changed by a later commit in the topic anyway).",
+      "parentUuid": "4d7c8073_c12dc08b",
+      "range": {
+        "startLine": 293,
+        "startChar": 27,
+        "endLine": 293,
+        "endChar": 61
+      },
+      "revId": "6880e8b12eb591b2f24f9057a126c349f76039ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
