@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "535d9e66_5fd034f1",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "That\u0027s not the same.  `return (val + amount - 1) \u0026 ~(amount - 1)` would work if `amount` is a power of 2, but that\u0027s not always the case here.",
+      "parentUuid": "715aa052_948eaf6d",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07fe6cbf_b050bec5",
         "filename": "EncryptInplace.cpp",
         "patchSetId": 6
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-03T20:26:27Z",
       "side": 1,
       "message": "Tracking both seems slightly messy. Remove this, track pending_block_ and convert from blocks to bytes in EncryptPendingData?",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff29625_cc151761",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "Done.  I used \"first_pending_block_\" instead of \"pending_block_\"  Also, ProcessUsedBlock() had to be updated.",
+      "parentUuid": "07fe6cbf_b050bec5",
       "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +128,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "723741dd_195d9f38",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "Updated the comment to explain this.",
+      "parentUuid": "a856622c_44babad9",
+      "range": {
+        "startLine": 135,
+        "startChar": 15,
+        "endLine": 135,
+        "endChar": 48
+      },
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6af8bf7e_aba31f9e",
@@ -105,6 +165,24 @@
       "writtenOn": "2020-11-03T20:26:27Z",
       "side": 1,
       "message": "This is slightly odd wrt rounding; better to just do blocks_done_ * 100 / blocks_to_encrypt and abolish one_pct_ I think.",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b23c016_a714d190",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af8bf7e_aba31f9e",
       "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -126,6 +204,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0db44fd_0ad34f37",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f47c5df_52c02abe",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47745a9_c28666e0",
@@ -143,6 +239,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06a9698_742c12bb",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47745a9_c28666e0",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e6d418_e81fd390",
@@ -156,6 +270,24 @@
       "writtenOn": "2020-11-03T20:26:27Z",
       "side": 1,
       "message": "This can go in cryptfs.cpp",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0743d0da_6282bf37",
+        "filename": "cryptfs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-03T22:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e6d418_e81fd390",
       "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
