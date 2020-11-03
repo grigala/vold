@@ -16,6 +16,148 @@
       "message": "paulcrowley@, are you planning to +2 this?",
       "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a083626c_c2c94383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "This is so vastly superior to the code it replaces, thank you. Various comments but none are mandatory; in many cases it looks like you were very reasonably trying to minimize the delta with the old code.",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715aa052_948eaf6d",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "return (val + amount -1 ) % amount",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fe6cbf_b050bec5",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "Tracking both seems slightly messy. Remove this, track pending_block_ and convert from blocks to bytes in EncryptPendingData?",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a856622c_44babad9",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "I\u0027m totally confused by this!",
+      "range": {
+        "startLine": 135,
+        "startChar": 15,
+        "endLine": 135,
+        "endChar": 48
+      },
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af8bf7e_aba31f9e",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "This is slightly odd wrt rounding; better to just do blocks_done_ * 100 / blocks_to_encrypt and abolish one_pct_ I think.",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f47c5df_52c02abe",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep all four of these together at the start.",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47745a9_c28666e0",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep all four of these together at the start.",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e6d418_e81fd390",
+        "filename": "cryptfs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-03T20:26:27Z",
+      "side": 1,
+      "message": "This can go in cryptfs.cpp",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
