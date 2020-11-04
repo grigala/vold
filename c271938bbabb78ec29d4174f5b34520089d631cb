@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdade3f1_a656e9af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-11-04T15:33:39Z",
+      "side": 1,
+      "message": "Thank you for writing this CL, but unfortunately complex filesystems (such as ext4) cannot be mounted directly from untrusted media, due to the potential security vulnerabilities in these complex filesystems.\n\nThe only safe way to mount these complex filesystems is when they\u0027ve been wrapped in an encryption layer (such as offered by Adoptable Storage) to ensure that a malicious actor cannot tamper with the contents.\n\nYou can find more details here:\n\nhttps://source.android.com/devices/storage/adoptable",
+      "revId": "c271938bbabb78ec29d4174f5b34520089d631cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
