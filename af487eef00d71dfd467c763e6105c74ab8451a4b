@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16956b4f_ba987802",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-11-04T14:26:49Z",
+      "side": 1,
+      "message": "Apologies, you are right. You can do \n\n((val + amount - 1) / amount) * amount\n\nor\n\nval + amount - (((val + amount -1) % amount) + 1)\n\nbut that\u0027s counterintuitive enough that what you have is good.",
+      "parentUuid": "535d9e66_5fd034f1",
+      "revId": "af487eef00d71dfd467c763e6105c74ab8451a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07fe6cbf_b050bec5",
