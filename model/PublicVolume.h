@@ -50,6 +50,8 @@ class PublicVolume : public VolumeBase {
     status_t doFormat(const std::string& fsType) override;
 
     status_t readMetadata();
+    status_t readMetadataWithoutNotify();
+    void metaDataNotification();
     status_t initAsecStage();
 
   private:

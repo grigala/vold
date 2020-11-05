@@ -65,6 +65,17 @@ status_t PublicVolume::readMetadata() {
     return res;
 }
 
+// add for fix duplicate UUID partitions. The uuid may be changed in later, so we delay to notify the metadata.
+status_t PublicVolume::readMetadataWithoutNotify() {
+    status_t res = ReadMetadataUntrusted(mDevPath, &mFsType, &mFsUuid, &mFsLabel);
+    return res;
+}
+
+void PublicVolume::metaDataNotification() {
+    auto listener = getListener();
+    if (listener) listener->onVolumeMetadataChanged(getId(), mFsType, mFsUuid, mFsLabel);
+}
+
 status_t PublicVolume::initAsecStage() {
     std::string legacyPath(mRawPath + "/android_secure");
     std::string securePath(mRawPath + "/.android_secure");
@@ -98,7 +109,7 @@ status_t PublicVolume::doDestroy() {
 
 status_t PublicVolume::doMount() {
     bool isVisible = getMountFlags() & MountFlags::kVisible;
-    readMetadata();
+    readMetadataWithoutNotify();
 
     if (mFsType == "vfat" && vfat::IsSupported()) {
         if (vfat::Check(mDevPath)) {
@@ -121,6 +132,30 @@ status_t PublicVolume::doMount() {
         stableName = mFsUuid;
     }
 
+    LOG(INFO) << "stableName = " << stableName << ", mFsType = " << mFsType;
+
+    dev_t check = -1;
+    const std::string prefix("xyzabcdefg");
+    LOG(DEBUG) << "Node duplication check.";
+    for (int idx = 0; (idx < 8) && (check != 0); ++idx) {
+        std::string tempName = stableName;
+        if (idx > 0) {
+            tempName = prefix[idx - 1] + tempName;
+        }
+
+        std::string tempPath = StringPrintf("/mnt/media_rw/%s", tempName.c_str());
+        check = GetDevice(tempPath);
+        if(check != 0) {
+            LOG(ERROR) << "rawpath : " << tempPath << "  already exists.";
+        } else if (idx > 0) {
+            stableName = tempName;
+            mFsUuid = tempName;
+            setId(tempName);
+            LOG(DEBUG) << "Change uuid to " << stableName;
+        }
+    }
+
+    metaDataNotification();
     mRawPath = StringPrintf("/mnt/media_rw/%s", stableName.c_str());
 
     mSdcardFsDefault = StringPrintf("/mnt/runtime/default/%s", stableName.c_str());
