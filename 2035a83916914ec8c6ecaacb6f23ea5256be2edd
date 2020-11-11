@@ -50,6 +50,23 @@
       "message": "bump?",
       "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da86ced0_f57a8906",
+        "filename": "fs/Exfat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-11T18:05:37Z",
+      "side": 1,
+      "message": "What did \u0027-a\u0027 do?  And what versions of fsck.exfat support -p?  Is a fallback needed in case -p isn\u0027t supported, or can it be assumed that -p is always supported?",
+      "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
