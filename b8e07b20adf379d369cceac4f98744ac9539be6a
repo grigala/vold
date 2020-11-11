@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b006c3d_e04ea813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1090594
+      },
+      "writtenOn": "2020-11-11T18:46:16Z",
+      "side": 1,
+      "message": "I\u0027m fine with -y too, if that\u0027s what you\u0027d prefer me to do.",
+      "revId": "b8e07b20adf379d369cceac4f98744ac9539be6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
