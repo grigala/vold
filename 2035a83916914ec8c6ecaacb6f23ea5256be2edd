@@ -85,6 +85,24 @@
       "parentUuid": "da86ced0_f57a8906",
       "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b97020_dc196330",
+        "filename": "fs/Exfat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-11-11T18:42:07Z",
+      "side": 1,
+      "message": "Well, I was mainly wondering *when* -p was added.  Apparently there are multiple implementations of fsck.exfat.  It looks like in \"relan/exfat\", -a and -p were added at the same time, whereas \"exfatprogs\" only supports -p, not -a.  So, replacing -a with -p seems like an improvement.\n\nHowever, isn\u0027t -y what we actually want here?  In fsck programs, the purpose of -p (preen) is enable \"safe\" automatic fixes only, and leave any \"unsafe\" fixes for the system administrator.  But on an Android device there is no \"system administrator\" to manually fix the filesystem.  So I believe we want -y (yes) to do all automatic fixes.  Take a look at `fs/Ext4.cpp` for example; vold is already passing -y to e2fsck there.",
+      "parentUuid": "becb32ea_c3d50cac",
+      "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
