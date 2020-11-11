@@ -67,6 +67,24 @@
       "message": "What did \u0027-a\u0027 do?  And what versions of fsck.exfat support -p?  Is a fallback needed in case -p isn\u0027t supported, or can it be assumed that -p is always supported?",
       "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becb32ea_c3d50cac",
+        "filename": "fs/Exfat.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1090594
+      },
+      "writtenOn": "2020-11-11T18:11:36Z",
+      "side": 1,
+      "message": "According to `man fsck.exfat` relan/exfat does same thing for both `-a` and `-p`:\n       -a     Automatically repair the file system. No user intervention required.\n       -p     Same as -a for compatibility with other *fsck.\n\nAnd for exfatprogs, `-p` is `repair-auto` which seems to be a perfect candidate.",
+      "parentUuid": "da86ced0_f57a8906",
+      "revId": "2035a83916914ec8c6ecaacb6f23ea5256be2edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
