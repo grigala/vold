@@ -1,0 +1,11 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Verified+1: Łukasz Patron <priv.luk@gmail.com>
+Code-Review+1: Łukasz Patron <priv.luk@gmail.com>
+Code-Review+2: Eric Biggers <ebiggers@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Eric Biggers <ebiggers@google.com>
+Submitted-at: Thu, 12 Nov 2020 17:33:14 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/vold/+/1441937
+Project: platform/system/vold
+Branch: refs/heads/master
