@@ -16,6 +16,24 @@
       "message": "If the storage media has an invalid/corrupt partition table, the correct fix would be in external/gptfdisk/.  It might be helpful if you also provide steps to recreate the corrupted partition table.",
       "revId": "59451c5908b225835b532e42a6a4a16da15e610c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24815bc9_e2bd21f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241863
+      },
+      "writtenOn": "2020-11-12T18:59:09Z",
+      "side": 1,
+      "message": "Jeff - are the steps in https://buganizer.corp.google.com/issues/160433451#comment1 not enough detail for recreating the corrupt partition table?",
+      "parentUuid": "c5ac8aa2_31b30293",
+      "revId": "59451c5908b225835b532e42a6a4a16da15e610c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
