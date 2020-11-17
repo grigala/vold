@@ -34,6 +34,24 @@
       "parentUuid": "c5ac8aa2_31b30293",
       "revId": "59451c5908b225835b532e42a6a4a16da15e610c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27df6ea1_dd037747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2020-11-17T06:38:08Z",
+      "side": 1,
+      "message": "[Reproduce steps]\n1.      Prepare a normal usb disk. This disk can be mounted ok on both PC and TV.  It has one partition. The partition’s filesystem is fat32.\n2.      Plug this usb disk into TV.\n3.      Execute below cmd to write disk.\ndd if\u003d/dev/zero of\u003d/dev/block/sda bs\u003d1M count\u003d10\n\n4.      Unplug/Plug this usb disk into TV. TV can’t mount it. It is expected behavior. Because the filesystem is corrupt.\n5.      Plug the usb disk into PC. PC can\u0027t mount it and pop the format message box.\n6.      After format on PC, it can mount ok on PC.\n7.      Plug the usb disk into TV again. It still can’t mount ok on TV. It is not expected behavior.\n\n[Error Message]\n06-19 22:16:14.921  2166  2178 V vold    : /system/bin/sgdisk\n06-19 22:16:14.921  2166  2178 V vold    :     --android-dump\n06-19 22:16:14.922  2166  2178 V vold    :     /dev/block/vold/disk:8,0\n06-19 22:16:14.962  2166  2178 V vold    : DISK mbr\n06-19 22:16:14.962  2166  2178 V vold    :\n06-19 22:16:14.962  2166  2178 V vold    : PART 1 6e\n06-19 22:16:14.962  2166  2178 V vold    :\n06-19 22:16:14.962  2166  2178 V vold    : PART 4 0\n06-19 22:16:14.962  2166  2178 V vold    :",
+      "parentUuid": "24815bc9_e2bd21f1",
+      "revId": "59451c5908b225835b532e42a6a4a16da15e610c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
