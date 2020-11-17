@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e47d17_73d0cf07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-11-17T13:34:33Z",
+      "side": 1,
+      "message": "Why pass the call through vold? The call should go through Keystore (Keystore2, actually). Of course, Keystore2 isn\u0027t running by default yet, so this may be necessary as a temporary measure.\n\nPlease talk to jdanis about when Keystore2 will be able to handle this, and if that isn\u0027t soon enough for your purposes., we can move forward with this CL, but file a bug to track the removal when Keystore2 is available.",
+      "revId": "eed957f6a411acafd7f60b514874930e4d674ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
