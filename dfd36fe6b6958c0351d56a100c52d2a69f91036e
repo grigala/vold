@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7643ba73_b5600a28",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2020-11-19T14:36:03Z",
+      "side": 0,
+      "message": "Sure it\u0027s safe to remove this?",
+      "range": {
+        "startLine": 1602,
+        "startChar": 0,
+        "endLine": 1602,
+        "endChar": 27
+      },
+      "revId": "dfd36fe6b6958c0351d56a100c52d2a69f91036e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
