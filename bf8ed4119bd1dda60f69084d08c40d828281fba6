@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbd7f2e_77cd814a",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-12-01T16:00:55Z",
+      "side": 1,
+      "message": "Do we actually need this function?\nThe check below could be in setupAppDir (based on the flags)\nAnd VoldNativeService::ensureAppDirCreated could just call setupAppDir with the right flags.",
+      "range": {
+        "startLine": 987,
+        "startChar": 19,
+        "endLine": 987,
+        "endChar": 38
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc825e60_d25d9323",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-12-01T16:00:55Z",
+      "side": 1,
+      "message": "Could you be more specific?\n\n(Nit: Space after //)",
+      "range": {
+        "startLine": 989,
+        "startChar": 19,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3053cd5_226003fd",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-12-01T16:00:55Z",
+      "side": 1,
+      "message": "Can we avoid potentially calling access twice?",
+      "range": {
+        "startLine": 1046,
+        "startChar": 28,
+        "endLine": 1046,
+        "endChar": 34
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3b7743_b2f3d90a",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-12-01T16:00:55Z",
+      "side": 1,
+      "message": "Why is this safe, for data \u0026 obb directories?\nWhat if the directory exists but the settings on it are wrong? PrepareAppDirFromRoot seems to do quite a lot of things.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 8,
+        "endLine": 1047,
+        "endChar": 18
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a350b8_852731c6",
+        "filename": "VolumeManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-12-01T16:00:55Z",
+      "side": 1,
+      "message": "Comment please.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
