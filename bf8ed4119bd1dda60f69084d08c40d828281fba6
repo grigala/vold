@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b868a6_1fc3865f",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2020-12-01T18:34:04Z",
+      "side": 1,
+      "message": "I\u0027m ok with this too, but it\u0027s just following existing pattern like fixupAppDir().\n\nhttps://source.corp.google.com/android/system/vold/VolumeManager.cpp;l\u003d999?q\u003dfixupAppDir\u0026sq\u003dpackage:android",
+      "parentUuid": "ebbd7f2e_77cd814a",
+      "range": {
+        "startLine": 987,
+        "startChar": 19,
+        "endLine": 987,
+        "endChar": 38
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc825e60_d25d9323",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-01T16:00:55Z",
       "side": 1,
       "message": "Could you be more specific?\n\n(Nit: Space after //)",
+      "range": {
+        "startLine": 989,
+        "startChar": 19,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca09f2ca_2415e316",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2020-12-01T18:34:04Z",
+      "side": 1,
+      "message": "It\u0027s copying from existing fixupAppDir() code.",
+      "parentUuid": "bc825e60_d25d9323",
       "range": {
         "startLine": 989,
         "startChar": 19,
