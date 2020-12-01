@@ -984,7 +984,16 @@ int VolumeManager::unmountAll() {
     return 0;
 }
 
-int VolumeManager::setupAppDir(const std::string& path, int32_t appUid, bool fixupExistingOnly) {
+int VolumeManager::ensureAppDirCreated(const std::string& path, int32_t appUid) {
+    if (IsSdcardfsUsed()) {
+        //sdcardfs magically does this for us
+        return OK;
+    }
+    return setupAppDir(path, appUid, false /* fixupExistingOnly */, true /* skipIfDirExists */);
+}
+
+int VolumeManager::setupAppDir(const std::string& path, int32_t appUid, bool fixupExistingOnly,
+        bool skipIfDirExists) {
     // Only offer to create directories for paths managed by vold
     if (!StartsWith(path, "/storage/")) {
         LOG(ERROR) << "Failed to find mounted volume for " << path;
@@ -1031,6 +1040,10 @@ int VolumeManager::setupAppDir(const std::string& path, int32_t appUid, bool fix
 
     if (fixupExistingOnly && (access(lowerPath.c_str(), F_OK) != 0)) {
         // Nothing to fixup
+        return OK;
+    }
+
+    if (skipIfDirExists && (access(lowerPath.c_str(), F_OK) == 0)) {
         return OK;
     }
 
