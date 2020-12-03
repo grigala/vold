@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90d1b53_910181f0",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2020-12-03T15:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3053cd5_226003fd",
+      "range": {
+        "startLine": 1046,
+        "startChar": 28,
+        "endLine": 1046,
+        "endChar": 34
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b3b7743_b2f3d90a",
@@ -141,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f877fd_c44375b8",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2020-12-03T15:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b3b7743_b2f3d90a",
+      "range": {
+        "startLine": 1047,
+        "startChar": 8,
+        "endLine": 1047,
+        "endChar": 18
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a350b8_852731c6",
@@ -154,6 +202,30 @@
       "writtenOn": "2020-12-01T16:00:55Z",
       "side": 1,
       "message": "Comment please.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "bf8ed4119bd1dda60f69084d08c40d828281fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80971400_e592dac3",
+        "filename": "VolumeManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2020-12-03T15:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a350b8_852731c6",
       "range": {
         "startLine": 186,
         "startChar": 8,
