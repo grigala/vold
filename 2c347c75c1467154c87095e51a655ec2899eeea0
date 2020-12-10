@@ -16,6 +16,24 @@
       "message": "That\u0027s slightly terrifying.",
       "revId": "2c347c75c1467154c87095e51a655ec2899eeea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba3a0de_3ce3fe3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2020-12-10T12:50:27Z",
+      "side": 1,
+      "message": "you\u0027re now officially a vold maintainer. It will be fun :-D",
+      "parentUuid": "9efe95b3_5f66e291",
+      "revId": "2c347c75c1467154c87095e51a655ec2899eeea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
