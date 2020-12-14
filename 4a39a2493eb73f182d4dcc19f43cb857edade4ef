@@ -34,6 +34,24 @@
       "parentUuid": "0ae299ed_1eeef3da",
       "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e59e7a_92a8df25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2020-12-14T07:10:11Z",
+      "side": 1,
+      "message": "Hi Eric,\n\nIf we don\u0027t change the UUID value, we would meet below exception.\n\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: FATAL EXCEPTION: bg\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: Process: com.android.providers.media.module, PID: 1718\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: java.lang.IllegalArgumentException: Volume x30fa-17ef not found\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider.query(MediaProvider.java:2148)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider.queryForSingleItem(MediaProvider.java:5861)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider.queryForDataFile(MediaProvider.java:5830)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider.queryForDataFile(MediaProvider.java:5822)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:547)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider.access$800(MediaProvider.java:222)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider$3.lambda$onInsert$0(MediaProvider.java:611)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.MediaProvider$3.lambda$onInsert$0$MediaProvider$3(Unknown Source:0)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat com.android.providers.media.-$$Lambda$MediaProvider$3$OA4Hj-5lam3D4oprnbu7ZpL-f_E.run(Unknown Source:10)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat android.os.Handler.handleCallback(Handler.java:938)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat android.os.Handler.dispatchMessage(Handler.java:99)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat android.os.Looper.loop(Looper.java:223)\n[Mon Dec 14 14:35:53 2020] 12-13 21:07:40.108  1718  4121 E AndroidRuntime: \tat android.os.HandlerThread.run(HandlerThread.java:67)\n\nAnd Vold can\u0027t unmount usb normally because it uses UUID to combine path.\n\nif (mFuseMounted) {\n        // Use UUID as stable name, if available\n        std::string stableName \u003d getId();\n        if (!mFsUuid.empty()) {\n            stableName \u003d mFsUuid;\n        }\n        if (UnmountUserFuse(getMountUserId(), getInternalPath(), stableName) !\u003d OK) {\n            PLOG(INFO) \u003c\u003c \"UnmountUserFuse failed on public fuse volume\";\n            return -errno;\n        }\n        mFuseMounted \u003d false;\n    }\n\nThis is just a our temporary solution.\nCould you have a good solution to fix this issue?\nThanks.",
+      "parentUuid": "7fd081ce_f8322649",
+      "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
