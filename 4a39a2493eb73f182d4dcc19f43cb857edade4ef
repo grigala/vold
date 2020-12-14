@@ -52,6 +52,24 @@
       "parentUuid": "7fd081ce_f8322649",
       "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2d612d_f19e57cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-12-14T19:16:14Z",
+      "side": 1,
+      "message": "I\u0027d think the right solution would be to make the mountpoint directories not be named simply \"$UUID\".  After all, the point of this change is that the UUIDs aren\u0027t actually unique.  So the directories could be named ${UUID}, ${UUID}_1, ${UUID}_2, etc. where a sequence number gets added in the case of duplicate UUIDs.\n\nNow, I\u0027m not familiar with this code, so it\u0027s possible that there\u0027s some reason why it wouldn\u0027t work and the mountpoint directories really need to just be named like \"UUID\" and we really do need to change the UUIDs.  For example maybe there is some code somewhere that parses the directory name as a UUID, and that would break if the directory name was like ${UUID}_1.  But if that\u0027s the case, what/where is it?",
+      "parentUuid": "65e59e7a_92a8df25",
+      "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
