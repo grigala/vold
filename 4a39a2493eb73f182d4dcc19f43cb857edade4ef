@@ -70,6 +70,23 @@
       "parentUuid": "65e59e7a_92a8df25",
       "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4305cd97_092d877d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2020-12-14T20:27:11Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to introduce any special behavior that attempts to make non-unique UUIDs into some unique value.\n\nInstead, I think the device should alert the user that the storage device they\u0027ve inserted is \"corrupted\", and offer for them to format it.  (We\u0027d effectively be saying that a second device with a non-unique UUID is corrupted.)\n\nMost of that UI flow should already exist when we scan a disk which has no partitions, so the work here may simply be to \"ignore\" partitions whose UUIDs are already being actively used elsewhere, and if there are zero \"usable\" partitions once we\u0027re finished scanning a disk the rest of that existing UI flow works naturally.\n\nOnly marking this CL as CR-1 since there is a path forward here, but that the current approach in this CL needs more work to adjust to the suggestions above.",
+      "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
