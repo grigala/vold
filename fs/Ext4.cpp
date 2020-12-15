@@ -158,7 +158,8 @@ status_t Resize(const std::string& source, unsigned long numSectors) {
     return ForkExecvp(cmd);
 }
 
-status_t Format(const std::string& source, unsigned long numSectors, const std::string& target) {
+status_t Format(const std::string& source, unsigned long numSectors, const std::string& target,
+                bool needs_encrypt) {
     std::vector<std::string> cmd;
     cmd.push_back(kMkfsPath);
 
@@ -184,7 +185,7 @@ status_t Format(const std::string& source, unsigned long numSectors, const std::
     if (android::base::GetBoolProperty("vold.has_quota", false)) {
         options += ",quota";
     }
-    if (fscrypt_is_native()) {
+    if (fscrypt_is_native() || needs_encrypt) {
         options += ",encrypt";
     }
     if (needs_casefold) {

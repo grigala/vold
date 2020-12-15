@@ -70,7 +70,8 @@ status_t Mount(const std::string& source, const std::string& target) {
     return res;
 }
 
-status_t Format(const std::string& source) {
+status_t Format(const std::string& source, unsigned long numSectors, const std::string& target,
+                bool needs_encrypt) {
     std::vector<std::string> cmd;
     cmd.push_back(kMkfsPath);
 
@@ -81,7 +82,7 @@ status_t Format(const std::string& source) {
         cmd.push_back("-O");
         cmd.push_back("quota");
     }
-    if (fscrypt_is_native()) {
+    if (fscrypt_is_native() || needs_encrypt) {
         cmd.push_back("-O");
         cmd.push_back("encrypt");
     }

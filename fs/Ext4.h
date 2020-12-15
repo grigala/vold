@@ -30,7 +30,8 @@ bool IsSupported();
 status_t Check(const std::string& source, const std::string& target);
 status_t Mount(const std::string& source, const std::string& target, bool ro, bool remount,
                bool executable);
-status_t Format(const std::string& source, unsigned long numSectors, const std::string& target);
+status_t Format(const std::string& source, unsigned long numSectors, const std::string& target,
+                bool needs_encrypt = false);
 status_t Resize(const std::string& source, unsigned long numSectors);
 
 }  // namespace ext4
