@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5ef67f_11b819b2",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-12-16T00:22:34Z",
+      "side": 1,
+      "message": "Is it necessary to use a system property for this?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 71
+      },
+      "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
