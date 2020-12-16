@@ -22,6 +22,30 @@
       },
       "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c3e708_4feeef1c",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-16T01:23:33Z",
+      "side": 1,
+      "message": "I tried to pass it over fstab entry, but fs_mgr is hard to pass it to vdc.",
+      "parentUuid": "2a5ef67f_11b819b2",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 71
+      },
+      "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
