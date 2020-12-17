@@ -46,6 +46,30 @@
       },
       "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bbc03b_e8cc6e88",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-17T06:41:55Z",
+      "side": 1,
+      "message": "Eric, do you think we can pass it via parameter or something similar?",
+      "parentUuid": "84c3e708_4feeef1c",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 71
+      },
+      "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
