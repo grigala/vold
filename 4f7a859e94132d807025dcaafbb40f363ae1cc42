@@ -70,6 +70,30 @@
       },
       "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7a7532_1a33b0fa",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-12-17T19:30:14Z",
+      "side": 1,
+      "message": "System properties are basically global variables everywhere.  If there is an alternative, like passing a value to the call made over the vold binder interface, in general that would be better.\n\nAnyway, more importantly it\u0027s hard to understand if this change makes sense architecturally.  It would require taking a closer look to really understand what is going on.  It looks like this change isn\u0027t really about \"bypass EncryptInPlace\", but really about making vold start formatting the userdata filesystem?",
+      "parentUuid": "a3bbc03b_e8cc6e88",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 71
+      },
+      "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
