@@ -94,6 +94,30 @@
       },
       "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e397a4_41858a38",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-17T21:51:08Z",
+      "side": 1,
+      "message": "Try to pass \"wiped\" from fs_mgr to vold in new patch series w/ description change. (I didn\u0027t test it tho, hope to get a sense before spending the time for this work.)",
+      "parentUuid": "1c7a7532_1a33b0fa",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 71
+      },
+      "revId": "4f7a859e94132d807025dcaafbb40f363ae1cc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
