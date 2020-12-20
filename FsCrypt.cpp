@@ -100,6 +100,9 @@ std::set<userid_t> s_ephemeral_users;
 std::map<userid_t, EncryptionPolicy> s_de_policies;
 std::map<userid_t, EncryptionPolicy> s_ce_policies;
 
+// Cache CE keys
+std::map<userid_t, KeyBuffer> s_ce_keys;
+
 }  // namespace
 
 // Returns KeyGeneration suitable for key as described in EncryptionOptions
@@ -297,6 +300,7 @@ static bool read_and_install_user_ce_key(userid_t user_id,
     if (!read_and_fixate_user_ce_key(user_id, auth, &ce_key)) return false;
     EncryptionPolicy ce_policy;
     if (!install_storage_key(DATA_MNT_POINT, options, ce_key, &ce_policy)) return false;
+    s_ce_keys[user_id] = ce_key;
     s_ce_policies[user_id] = ce_policy;
     LOG(DEBUG) << "Installed ce key for user " << user_id;
     return true;
@@ -328,6 +332,7 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
     KeyBuffer de_key, ce_key;
     if (!generateStorageKey(makeGen(options), &de_key)) return false;
     if (!generateStorageKey(makeGen(options), &ce_key)) return false;
+    s_ce_keys[user_id] = ce_key;
     if (create_ephemeral) {
         // If the key should be created as ephemeral, don't store it.
         s_ephemeral_users.insert(user_id);
@@ -543,6 +548,7 @@ static void drop_caches_if_needed() {
 }
 
 static bool evict_ce_key(userid_t user_id) {
+    s_ce_keys.erase(user_id);
     bool success = true;
     EncryptionPolicy policy;
     // If we haven't loaded the CE key, no need to evict it.
@@ -696,9 +702,15 @@ static bool fscrypt_rewrap_user_key(userid_t user_id, int serial,
     } else if (retrieveKey(ce_key_current_path, kEmptyAuthentication, &ce_key)) {
         LOG(DEBUG) << "Successfully retrieved key with empty auth";
     } else {
-        LOG(ERROR) << "Failed to retrieve key for user " << user_id;
-        return false;
+        LOG(DEBUG) << "get CE key form cache for user " << user_id;
+        auto it = s_ce_keys.find(user_id);
+        if (it == s_ce_keys.end()) {
+            LOG(ERROR) << "Key not loaded into memory, can't change for user " << user_id;
+            return false;
+        }
+        ce_key = it->second;
     }
+
     auto const paths = get_ce_key_paths(directory_path);
     std::string ce_key_path;
     if (!get_ce_key_new_path(directory_path, paths, &ce_key_path)) return false;
