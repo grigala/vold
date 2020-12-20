@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4459e961_f4d2d63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-20T22:43:30Z",
+      "side": 1,
+      "message": "We won\u0027t re-introduce in-memory storage of CE keys, which we worked hard to remove and which must stay removed for certain features to work.",
+      "revId": "52420692c044b62010fdf8365b7db807885386f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
