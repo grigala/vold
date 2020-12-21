@@ -16,6 +16,24 @@
       "message": "We won\u0027t re-introduce in-memory storage of CE keys, which we worked hard to remove and which must stay removed for certain features to work.",
       "revId": "52420692c044b62010fdf8365b7db807885386f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "199bb938_f3df7fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1810483
+      },
+      "writtenOn": "2020-12-21T02:47:01Z",
+      "side": 1,
+      "message": "If we do not cache CE keys in vold, how to get CE keys from keymaster to rewrap user keys?\nThe cached CE keys is only used to rewrap user key in a SP migration. There is no other case where the CE keys is used.",
+      "parentUuid": "4459e961_f4d2d63a",
+      "revId": "52420692c044b62010fdf8365b7db807885386f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
