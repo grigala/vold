@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff4b79c_47f62eeb",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-22T19:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16e9e5f8_ac353852",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 16
+      },
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c31a333_be7f0b0f",
@@ -54,6 +78,24 @@
       "writtenOn": "2020-12-22T18:42:06Z",
       "side": 1,
       "message": "I see that error is initialized to true but I think an explicit else clause with an explicit log message saying that fs_type is unknown would be better here.",
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44b4f4f_de2201b0",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-22T19:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c31a333_be7f0b0f",
       "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8b2efe_7f393661",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-22T19:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73493c0d_2e7a732f",
+      "range": {
+        "startLine": 268,
+        "startChar": 16,
+        "endLine": 268,
+        "endChar": 21
+      },
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3d6d20_1ea4e326",
@@ -94,6 +160,24 @@
       "writtenOn": "2020-12-22T18:42:06Z",
       "side": 1,
       "message": "Check the status of ParseBool explicitly, following the example of ParseInt below.",
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0065fc57_46473fcc",
+        "filename": "vdc.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-22T19:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3d6d20_1ea4e326",
       "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
