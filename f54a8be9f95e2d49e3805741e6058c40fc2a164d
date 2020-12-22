@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1804f0e9_091a2a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T18:42:06Z",
+      "side": 1,
+      "message": "Thanks again for taking this on!",
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e9e5f8_ac353852",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T18:42:06Z",
+      "side": 1,
+      "message": "Instead of silently casting on assignment, I\u0027d prefer to explicitly make this a status_t",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 16
+      },
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c31a333_be7f0b0f",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T18:42:06Z",
+      "side": 1,
+      "message": "I see that error is initialized to true but I think an explicit else clause with an explicit log message saying that fs_type is unknown would be better here.",
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73493c0d_2e7a732f",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T18:42:06Z",
+      "side": 1,
+      "message": "Prefer explicitness here: error !\u003d 0",
+      "range": {
+        "startLine": 268,
+        "startChar": 16,
+        "endLine": 268,
+        "endChar": 21
+      },
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3d6d20_1ea4e326",
+        "filename": "vdc.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T18:42:06Z",
+      "side": 1,
+      "message": "Check the status of ParseBool explicitly, following the example of ParseInt below.",
+      "revId": "f54a8be9f95e2d49e3805741e6058c40fc2a164d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
