@@ -16,6 +16,24 @@
       "message": "The definition of ParseBool I can find doesn\u0027t have this second argument.\n\nhttps://source.corp.google.com/android/system/libbase/include/android-base/parsebool.h\n\nI think you just want to do\n\n    auto shouldFormat \u003d android::base::ParseBool(args[4]);\n    if (shouldFormat \u003d\u003d android::base::ParseBoolResult::kError) exit(EINVAL);\n    checkStatus(args, vold-\u003eencryptFstab(args[2], args[3],\n                                         shouldFormat \u003d\u003d android::base::ParseBoolResult::kTrue,\n                                         args[5]));",
       "revId": "c793a02fa6bb94fba36baec1683a4bd27fd5e324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5935ff91_ef5c9a26",
+        "filename": "vdc.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-22T19:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff48a975_9d53ccef",
+      "revId": "c793a02fa6bb94fba36baec1683a4bd27fd5e324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
