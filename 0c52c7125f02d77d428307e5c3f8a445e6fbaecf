@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc3d05a_d9019c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2020-12-22T23:03:07Z",
+      "side": 1,
+      "message": "Just a minor comment, but looks good to me although I\u0027m not very familiar with the code here.",
+      "revId": "0c52c7125f02d77d428307e5c3f8a445e6fbaecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88859af2_9cc32cbf",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2020-12-22T23:03:07Z",
+      "side": 1,
+      "message": "Maybe this deserves a comment that should_format is only respected if needs_encrypt is true.",
+      "revId": "0c52c7125f02d77d428307e5c3f8a445e6fbaecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
