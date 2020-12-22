@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3cad64_f79a7fd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T00:33:26Z",
+      "side": 1,
+      "message": "Thanks for getting into this problem - it\u0027s bothered me for a while that we don\u0027t do things this way!",
+      "revId": "70f808162eecaef17a2ef5bbbc46ba3784d663a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f9e2c4_7fcb6a6e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T00:33:26Z",
+      "side": 1,
+      "message": "bool?",
+      "range": {
+        "startLine": 207,
+        "startChar": 64,
+        "endLine": 207,
+        "endChar": 77
+      },
+      "revId": "70f808162eecaef17a2ef5bbbc46ba3784d663a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c213adf9_f9b3eee6",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T00:33:26Z",
+      "side": 1,
+      "message": "This should be a boolean. Also let\u0027s call it something like format or shouldFormat.",
+      "range": {
+        "startLine": 91,
+        "startChar": 99,
+        "endLine": 91,
+        "endChar": 104
+      },
+      "revId": "70f808162eecaef17a2ef5bbbc46ba3784d663a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc01d4f_b84ba16f",
+        "filename": "fs/Ext4.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T00:33:26Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this - a filesystem that isn\u0027t using real fscrypt won\u0027t need the encrypt flag.",
+      "revId": "70f808162eecaef17a2ef5bbbc46ba3784d663a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7405f8bc_c52206f4",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T00:33:26Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this - a filesystem that isn\u0027t using real fscrypt won\u0027t need the encrypt flag.",
+      "revId": "70f808162eecaef17a2ef5bbbc46ba3784d663a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e19039_33dbb9e2",
+        "filename": "vdc.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2020-12-22T00:33:26Z",
+      "side": 1,
+      "message": "use android::base::ParseBool here",
+      "range": {
+        "startLine": 111,
+        "startChar": 63,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "70f808162eecaef17a2ef5bbbc46ba3784d663a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
