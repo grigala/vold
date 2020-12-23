@@ -33,6 +33,24 @@
       "message": "Maybe this deserves a comment that should_format is only respected if needs_encrypt is true.",
       "revId": "0c52c7125f02d77d428307e5c3f8a445e6fbaecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d56e83b_22ea70fd",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-12-23T17:03:56Z",
+      "side": 1,
+      "message": "Not sure how much important to add that comment, since the below code change says it clearly. :P",
+      "parentUuid": "88859af2_9cc32cbf",
+      "revId": "0c52c7125f02d77d428307e5c3f8a445e6fbaecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
