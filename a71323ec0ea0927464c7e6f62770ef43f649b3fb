@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c8a47c_a71c2389",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2020-12-24T07:11:29Z",
+      "side": 1,
+      "message": "missed the setgid bit (02000) here the first time I submitted this patch",
+      "range": {
+        "startLine": 871,
+        "startChar": 40,
+        "endLine": 871,
+        "endChar": 45
+      },
+      "revId": "a71323ec0ea0927464c7e6f62770ef43f649b3fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
