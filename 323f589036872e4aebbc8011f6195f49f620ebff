@@ -16,6 +16,23 @@
       "message": "This is the cherry-pick for master. Could you check if this is correctly needed?",
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0559a9b5_965605e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-01-05T20:00:27Z",
+      "side": 1,
+      "message": "Thank you! This is needed to deal with visibility settings of ARC volumes shared with Chrome OS.",
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
