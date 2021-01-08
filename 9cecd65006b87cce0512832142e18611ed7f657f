@@ -22,6 +22,30 @@
       },
       "revId": "9cecd65006b87cce0512832142e18611ed7f657f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2b25c7_89b1f9af",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2021-01-08T10:02:43Z",
+      "side": 0,
+      "message": "I don\u0027t know how sdcardfs works.\nBut apparently, data and obb dirs are not automatically created when zygote needs it (bind mount it).",
+      "parentUuid": "86e08746_2130e8cb",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 46
+      },
+      "revId": "9cecd65006b87cce0512832142e18611ed7f657f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
