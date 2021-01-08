@@ -46,6 +46,30 @@
       },
       "revId": "9cecd65006b87cce0512832142e18611ed7f657f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4fc5cb_28418f06",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-01-08T11:56:28Z",
+      "side": 0,
+      "message": "This is the comment you copy-pasted in https://r.android.com/1515332, right?\n\nWhat exactly breaks when we skip this on sdcardfs?",
+      "parentUuid": "5b2b25c7_89b1f9af",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 46
+      },
+      "revId": "9cecd65006b87cce0512832142e18611ed7f657f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
