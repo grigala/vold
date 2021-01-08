@@ -70,6 +70,30 @@
       },
       "revId": "9cecd65006b87cce0512832142e18611ed7f657f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555c2a45_1a2523fc",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-08T12:26:09Z",
+      "side": 0,
+      "message": "Sorry, I got confused with fixupAppDirs, which sdcardfs does for us. I see that you added this recently.",
+      "parentUuid": "1e4fc5cb_28418f06",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 46
+      },
+      "revId": "9cecd65006b87cce0512832142e18611ed7f657f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
