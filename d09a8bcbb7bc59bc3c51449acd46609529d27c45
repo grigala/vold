@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44e931c_2196edf3",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-11T11:29:36Z",
+      "side": 1,
+      "message": "Is it fine mentioning arc in vanilla android? Wondering if a more generic name reflecting stub volume would be better?",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 11
+      },
+      "revId": "d09a8bcbb7bc59bc3c51449acd46609529d27c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcd18fe_bb0dfcaf",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-11T11:29:36Z",
+      "side": 1,
+      "message": "nit: remove tabs, ditto below",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 3
+      },
+      "revId": "d09a8bcbb7bc59bc3c51449acd46609529d27c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
