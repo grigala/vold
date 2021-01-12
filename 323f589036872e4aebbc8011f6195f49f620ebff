@@ -33,6 +33,29 @@
       "message": "Thank you! This is needed to deal with visibility settings of ARC volumes shared with Chrome OS.",
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d1f098_9bc8ec7f",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-12T13:52:08Z",
+      "side": 1,
+      "message": "I vaguely recall Jeff had some comments about adding kVisible flag to a disk? (Do I recall incorrectly?)\n\nIn any case, is it possible to only have this visibility property on the volume directly from arc?",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
