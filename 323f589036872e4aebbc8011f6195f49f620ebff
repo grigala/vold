@@ -56,6 +56,30 @@
       },
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1f29e6_8c8aba20",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-13T12:46:51Z",
+      "side": 1,
+      "message": "Hmm, now you mention it, I vaguely remember there was a similar discussion to that. I could not remember if it happened before or after we introduced disk to StubVolume (before, StubVolume was diskless).\n\nThe only reason that this flag is added is so that we can pass it to VolumeInfo in frameworks: https://android-review.googlesource.com/c/platform/frameworks/base/+/1536320/1/services/core/java/com/android/server/StorageManagerService.java\nThere, we need visibility information from DiskInfo just because onVolumeCreated binder API that is called from vold does not propagate enough information:\nhttps://android.googlesource.com/platform/system/vold/+/refs/heads/master/model/VolumeBase.cpp#189\n\nI think this can be solved by extending that binder function (onVolumeCreated) to also pass mFlags from vold\u0027s VolumeBase, which contains information about volume visibility: https://android.googlesource.com/platform/system/vold/+/refs/heads/master/model/VolumeBase.h#67\n\nWill this approach work for you?",
+      "parentUuid": "96d1f098_9bc8ec7f",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
