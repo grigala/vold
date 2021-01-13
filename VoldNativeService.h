@@ -64,7 +64,7 @@ class VoldNativeService : public BinderService<VoldNativeService>, public os::Bn
                                const android::sp<android::os::IVoldTaskListener>& listener);
 
     binder::Status remountUid(int32_t uid, int32_t remountMode);
-    binder::Status remountAppStorageDirs(int uid, int pid,
+    binder::Status remountAppStorageDirs(int uid, int pid, bool showVisibility,
                                const std::vector<std::string>& packageNames);
 
     binder::Status ensureAppDirsCreated(const std::vector<std::string>& paths, int32_t appUid);
