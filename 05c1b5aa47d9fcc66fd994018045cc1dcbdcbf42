@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51efcb5a_b7907f73",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-01-13T16:48:41Z",
+      "side": 1,
+      "message": "Why don\u0027t we return false if any of these fail?",
+      "range": {
+        "startLine": 743,
+        "startChar": 12,
+        "endLine": 743,
+        "endChar": 33
+      },
+      "revId": "05c1b5aa47d9fcc66fd994018045cc1dcbdcbf42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8ec244_fbd937cb",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-01-13T16:48:41Z",
+      "side": 1,
+      "message": "Unmount\n\nMight also be worth mentioning the unmounts have to be in reverse order.",
+      "range": {
+        "startLine": 748,
+        "startChar": 7,
+        "endLine": 748,
+        "endChar": 12
+      },
+      "revId": "05c1b5aa47d9fcc66fd994018045cc1dcbdcbf42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfc80c9_3cb10054",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-01-13T16:48:41Z",
+      "side": 1,
+      "message": "This needs a better name, that makes it clear what it does. doUnmount?\n\nBut it would be clearer (and avoid having to change all the call sites simultaneously) to just add a new unmountAppStorageDirs here.\nIt can then call into common implementation code with a flag if that\u0027s what you want.",
+      "range": {
+        "startLine": 56,
+        "startChar": 57,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "05c1b5aa47d9fcc66fd994018045cc1dcbdcbf42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
