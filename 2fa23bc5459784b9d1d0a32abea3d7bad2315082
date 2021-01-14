@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21568f68_6faa70e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-14T13:57:54Z",
+      "side": 1,
+      "message": "This is the alternative for https://android-review.googlesource.com/c/platform/system/vold/+/1536564",
+      "revId": "2fa23bc5459784b9d1d0a32abea3d7bad2315082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
