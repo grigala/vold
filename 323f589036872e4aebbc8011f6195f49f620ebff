@@ -145,6 +145,30 @@
       },
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2e0f4e_e10e3588",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-14T19:23:00Z",
+      "side": 1,
+      "message": "Regarding your last question:\n\nIt is probably not a redundancy, but there are two types of volumes with different flags passing direction.\n1. In other volumes (not stub), the VolumeInfo is first created in the *framework* side with the correct mount flags (https://android.googlesource.com/platform/frameworks/base/+/refs/heads/master/services/core/java/com/android/server/StorageManagerService.java#1508) and then the information is passed to vold (https://android.googlesource.com/platform/frameworks/base/+/refs/heads/master/services/core/java/com/android/server/StorageManagerService.java#2244) who did a lot of things, before calling StorageManagerService again. The MountFlags is needed by vold to understand the visibility etc, so this duplication is not redundant.\n2. In StubVolume, by design, information flows from ChromeOS directly to vold first. Here, the volume is created, mount flags is inferred from ChromeOS by *vold*, and then the mount flags is passed in the other direction, i.e., from vold to frameworks. Before the passing, frameworks has no prior knowledge of the mount flags and vold is the one who first know the true mountflags. Hence, there is also no redundancy.\nIn both cases, as explained, there is no redundancy.\n\nI understand that the mountflags passing can be hard to follow, and actually I also thought about kStubVisible vs kStubInvisible but somehow dismissed the idea since it does not look semantically clean. Having kStubVisible vs kStubInvisible also means that we encode the visibility information in the disk - I feel that using Disk flag will be semantically cleaner if we go to this direction.\n\nHow about similar to the alternative approach that extend the onVolumeCreated with mountFlags, but this time we explicitly name the additional field \"stubVolumeMountFlags\" to avoid confusion? In that way, it is clear that we are not rewriting existing mountFlags that happen in other volume type.",
+      "parentUuid": "dfcc0aed_3799fbc6",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
