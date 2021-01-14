@@ -121,6 +121,30 @@
       },
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcc0aed_3799fbc6",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-14T14:57:01Z",
+      "side": 1,
+      "message": "Thinking about this a bit more, here are my thoughts:\n\n1. What makes me uncomfortable with the approach in this cl is that kVisible is specifying a disk property that is typically \u0027assumed\u0027, i.e all disks are treated as visible and the StorageManagerService decides what volumes to mount assuming all disks are visible. Adding this flag to just StubVolumes seems somewhat counterintuitive, since to be consistent it should be added to all disks by that argument.\n\n2. The alternative approach seems consistent but there\u0027s some level of duplicating since VolumeInfo already has a |visible| flag and adding a new flag to onVolumeCreated to say visible seems a bit weird as well and can be conflicting if both flags say different things\n\n\nMaybe we should just have kStubVisible vs kStubInvisible? (so the current approach but with a more specific name)\n\nBut I\u0027m also wondering who calls createStubVolume and why can\u0027t the caller just directly pass in the visible mount flag for the volume?",
+      "parentUuid": "6ff6a7df_9536fcfb",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
