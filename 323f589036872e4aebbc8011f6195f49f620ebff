@@ -169,6 +169,30 @@
       },
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd69b2f_c5ce8d51",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-15T03:29:46Z",
+      "side": 1,
+      "message": "I have updated my CLs in https://android-review.googlesource.com/q/topic:%22volinfo%22+(status:open%20OR%20status:merged) to reflect my previous comment.\n\nNow I think about it, kStubVisible vs kStubInvisible will restrict the visibility settings to just stub volume, while a disk flag will be less explicit that the visibility settings belong to Stub Volume. I am fine with that.\n\nWhich one do you prefer?",
+      "parentUuid": "0b2e0f4e_e10e3588",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
