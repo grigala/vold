@@ -193,6 +193,30 @@
       },
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348edca8_74d49e9a",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-15T06:45:22Z",
+      "side": 1,
+      "message": "Oh, I think I misunderstood your suggestion. Yes, changing the flag to kStubVisible/Invisible sounds like a good option (I thought you were refering to disk type_. I have updated this and the framework side CL accordingly (the one in the same topic). PTAL for this CL. I have removed you from reviewer list of the alternative CLs.",
+      "parentUuid": "6bd69b2f_c5ce8d51",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
