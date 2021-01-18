@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa72564_570ffe9a",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-18T12:47:38Z",
+      "side": 1,
+      "message": "Ack. Explained in chat (please feel free to reopen if I misunderstood).",
+      "parentUuid": "4a249489_b11237c5",
+      "range": {
+        "startLine": 1151,
+        "startChar": 4,
+        "endLine": 1151,
+        "endChar": 59
+      },
+      "revId": "e6458f826bb02b74ea08cd12d749e52e1f36fb01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66173efd_36005e7a",
