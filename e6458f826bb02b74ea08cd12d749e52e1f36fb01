@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "e6458f826bb02b74ea08cd12d749e52e1f36fb01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc7619b_7a273691",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-18T11:45:53Z",
+      "side": 1,
+      "message": "This looks much better to me. But I\u0027m still trying to understand if you can add the mountFlag on the StubVolume here directly?\n\nSo if you add a new parameter to createStubVolume(..., volMountFlags) and pass the MOUNT_FLAGS_VISIBLE directly from ChromeOs and here call\n\nstubVol-\u003esetMountFlags(volMountFlags)\n\nDoes this work?",
+      "range": {
+        "startLine": 1151,
+        "startChar": 4,
+        "endLine": 1151,
+        "endChar": 59
+      },
+      "revId": "e6458f826bb02b74ea08cd12d749e52e1f36fb01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66173efd_36005e7a",
+        "filename": "model/Disk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-18T11:45:53Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "e6458f826bb02b74ea08cd12d749e52e1f36fb01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
