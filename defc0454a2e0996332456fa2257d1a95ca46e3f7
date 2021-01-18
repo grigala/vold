@@ -33,6 +33,23 @@
       "message": "PTAL",
       "revId": "defc0454a2e0996332456fa2257d1a95ca46e3f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2761c575_70b1f66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-18T12:48:11Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "defc0454a2e0996332456fa2257d1a95ca46e3f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

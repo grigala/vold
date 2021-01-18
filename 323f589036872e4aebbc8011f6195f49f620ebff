@@ -217,6 +217,30 @@
       },
       "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f9da16_a74e8f03",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-18T12:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "348edca8_74d49e9a",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "323f589036872e4aebbc8011f6195f49f620ebff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
