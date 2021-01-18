@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7cf28aa_5853c9c3",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-18T12:06:53Z",
+      "side": 1,
+      "message": "The StubVolume structure in vold does not hold the visibility information, the purpose of the flag passing here is not so that it will eventually flow to the vold\u0027s StubVolume, but so that it flows to the framework\u0027s DiskInfo. And it is because the visibility in framework is inferred from information on the disk\u0027s flag: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/master/services/core/java/com/android/server/StorageManagerService.java#1524\n\nBy setting the disk flag here, we allow the flag to flow through to the DiskInfo in framework side which happens in the other CL: https://android-review.googlesource.com/c/platform/frameworks/base/+/1536320\nMeanwhile, if we set this visibility info in StubVolume structure, in the end we still need to set this flag in the Disk so that it is visible in DiskInfo and flow through the normal visibility decision code in framework side (https://android.googlesource.com/platform/frameworks/base/+/refs/heads/master/services/core/java/com/android/server/StorageManagerService.java#1524)",
+      "parentUuid": "cdc7619b_7a273691",
+      "range": {
+        "startLine": 1151,
+        "startChar": 4,
+        "endLine": 1151,
+        "endChar": 59
+      },
+      "revId": "e6458f826bb02b74ea08cd12d749e52e1f36fb01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66173efd_36005e7a",
         "filename": "model/Disk.h",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-18T11:45:53Z",
       "side": 1,
       "message": "nit: a",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "e6458f826bb02b74ea08cd12d749e52e1f36fb01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b4c1f8_e626c83f",
+        "filename": "model/Disk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1256579
+      },
+      "writtenOn": "2021-01-18T12:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66173efd_36005e7a",
       "range": {
         "startLine": 59,
         "startChar": 30,
