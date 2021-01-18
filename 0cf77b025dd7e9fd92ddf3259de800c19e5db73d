@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c281e6ab_367a2e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456881
+      },
+      "writtenOn": "2021-01-18T18:06:09Z",
+      "side": 1,
+      "message": "Just noticed that I\u0027ve linked to a wrong bug in a reason for the revert. The correct one is b/177829766",
+      "revId": "0cf77b025dd7e9fd92ddf3259de800c19e5db73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
