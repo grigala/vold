@@ -22,6 +22,30 @@
       },
       "revId": "f6da79cf5dc432aec0f36929395ef60d44c1ea58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bf9d54_1e1ff997",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2021-01-19T12:09:29Z",
+      "side": 1,
+      "message": "Target dir is /.../Android/obb/pkgName, all dirs (including parent dirs) will be created by setupAppDir, which is the purpose of setupAppDir().\n\nIn setupAppDir(), it will translate the path from parameters to the lowerfs path, which is the same as the \"source path\".\n\nHence, once target dir creates Android/, source dir should have Android/ as well.",
+      "parentUuid": "d8434d9e_10c42aa9",
+      "range": {
+        "startLine": 817,
+        "startChar": 66,
+        "endLine": 817,
+        "endChar": 73
+      },
+      "revId": "f6da79cf5dc432aec0f36929395ef60d44c1ea58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
