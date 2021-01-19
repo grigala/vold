@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8434d9e_10c42aa9",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-01-19T11:58:03Z",
+      "side": 1,
+      "message": "We\u0027re creating Android/ in the target dir, and then creating the subdirectory in the source dir.\nDoes that work?",
+      "range": {
+        "startLine": 817,
+        "startChar": 66,
+        "endLine": 817,
+        "endChar": 73
+      },
+      "revId": "f6da79cf5dc432aec0f36929395ef60d44c1ea58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
