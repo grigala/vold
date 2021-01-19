@@ -82,6 +82,12 @@ static const char* kFn_secdiscardable = "secdiscardable";
 static const char* kFn_stretching = "stretching";
 static const char* kFn_version = "version";
 
+namespace {
+// Binding seed mixed into all key storage keys. Saved as a pointer to avoid
+// complex global destructors.
+std::vector<uint8_t>* storage_binding_seed = nullptr;
+}  // namespace
+
 static bool checkSize(const std::string& kind, size_t actual, size_t expected) {
     if (actual != expected) {
         LOG(ERROR) << "Wrong number of bytes in " << kind << ", expected " << expected << " got "
@@ -456,6 +462,9 @@ static bool generateAppId(const KeyAuthentication& auth, const std::string& stre
     std::string stretched;
     if (!stretchSecret(stretching, auth.secret, salt, &stretched)) return false;
     *appId = secdiscardable_hash + stretched;
+    if (storage_binding_seed != nullptr) {
+        appId->append(storage_binding_seed->begin(), storage_binding_seed->end());
+    }
     return true;
 }
 
@@ -713,6 +722,15 @@ bool destroyKey(const std::string& dir) {
     }
     success &= recursiveDeleteKey(dir);
     return success;
+}
+
+bool setKeyStorageBindingSeed(const std::vector<uint8_t>& seed) {
+    if (storage_binding_seed != nullptr) {
+        LOG(ERROR) << "key storage binding seed already set";
+        return false;
+    }
+    storage_binding_seed = new std::vector<uint8_t>(seed);
+    return true;
 }
 
 }  // namespace vold

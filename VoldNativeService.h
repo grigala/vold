@@ -60,6 +60,7 @@ class VoldNativeService : public BinderService<VoldNativeService>, public os::Bn
     binder::Status benchmark(const std::string& volId,
                              const android::sp<android::os::IVoldTaskListener>& listener);
 
+    binder::Status setStorageBindingSeed(const std::vector<uint8_t>& seed);
     binder::Status moveStorage(const std::string& fromVolId, const std::string& toVolId,
                                const android::sp<android::os::IVoldTaskListener>& listener);
 
