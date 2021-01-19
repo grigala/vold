@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa3fd6f_1e31a71b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-19T15:42:18Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m likely not the right person to review this; perhaps someone who helped integrate the HAL?",
+      "revId": "e1e494519ed08bd9864691b3779bbdfd12465202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
