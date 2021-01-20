@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7f6620_41434720",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-01-20T10:30:29Z",
+      "side": 0,
+      "message": "I kinda preferred the visible/invisible name, you can leave the new comments to explain what visibility really means (and external dir allowed depends on the new mount flag no?)",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "a8ebbe77a03efe1be9e921c3978aafc297c0e6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
