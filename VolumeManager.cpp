@@ -1141,10 +1141,10 @@ int VolumeManager::createStubVolume(const std::string& sourcePath, const std::st
     int32_t passedFlags = 0;
     passedFlags |= (flags & android::vold::Disk::Flags::kUsb);
     passedFlags |= (flags & android::vold::Disk::Flags::kSd);
-    if (flags & android::vold::Disk::Flags::kStubVisible) {
-        passedFlags |= (flags & android::vold::Disk::Flags::kStubVisible);
+    if (flags & android::vold::Disk::Flags::kStubExternalDirAllowed) {
+        passedFlags |= (flags & android::vold::Disk::Flags::kStubExternalDirAllowed);
     } else {
-        passedFlags |= (flags & android::vold::Disk::Flags::kStubInvisible);
+        passedFlags |= (flags & android::vold::Disk::Flags::kStubNoExternalDir);
     }
     // StubDisk doesn't have device node corresponds to it. So, a fake device
     // number is used.

@@ -157,6 +157,7 @@ interface IVold {
 
     const int MOUNT_FLAG_PRIMARY = 1;
     const int MOUNT_FLAG_VISIBLE = 2;
+    const int MOUNT_FLAG_EXTERNAL_DIR_ALLOWED = 4;
 
     const int PARTITION_TYPE_PUBLIC = 0;
     const int PARTITION_TYPE_PRIVATE = 1;
