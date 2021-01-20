@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1e8bb1_5fcdc489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520081
+      },
+      "writtenOn": "2021-01-20T16:03:09Z",
+      "side": 1,
+      "message": "Thanks Martijn - as discussed, I\u0027ll loop back ASAP with an answer on relanding.",
+      "revId": "b276e80aec54c139587bbc510f503ced9414cf0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
