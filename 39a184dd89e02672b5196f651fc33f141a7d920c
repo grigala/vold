@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d75d6e_2c56c114",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-20T00:32:28Z",
+      "side": 1,
+      "message": "Was this tested with the thing that is going to call this?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd16268_2d7a2a31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-20T00:32:28Z",
+      "side": 1,
+      "message": "Add a bug number.",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "90ce0ae1_6c21e5f6",
@@ -14,6 +54,46 @@
       "writtenOn": "2021-01-20T00:16:23Z",
       "side": 1,
       "message": "It might be worth mentioning that some devices (auto) are often setup and used with \"guest\" accounts, that don\u0027t have PIN protection.",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc0f289_5dc38a49",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-20T00:32:28Z",
+      "side": 1,
+      "message": "This is missing ENFORCE_SYSTEM_OR_ROOT and ACQUIRE_CRYPT_LOCK.",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1467684_572d9826",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-20T00:32:28Z",
+      "side": 1,
+      "message": "Since this new API is encryption-related, grouping it with the other encryption-related APIs would be helpful.  Just after destroyUserKey() might be a good place.\n\nLikewise in VoldNativeService.h and VoldNativeService.cpp.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 49
+      },
       "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
