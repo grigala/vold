@@ -59,6 +59,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a289c13_ef0d0533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-20T01:05:36Z",
+      "side": 1,
+      "message": "AOSP changes can refer to internal bug numbers.",
+      "parentUuid": "aa249e48_179a5aa6",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "90ce0ae1_6c21e5f6",
