@@ -51,6 +51,23 @@
       "message": "jaegeuk@ since this looks like it\u0027s close to F2FS, are you happy with this design?  I can gladly OWNERS+1 once we have his confirmation.",
       "revId": "8f0d45441c05e0c598ffd74a913b670495ca97e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711dcbf1_778584ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2021-01-20T19:36:43Z",
+      "side": 1,
+      "message": "Per talk with Yifin, no functional change along with HAL. I\u0027m okay.",
+      "revId": "8f0d45441c05e0c598ffd74a913b670495ca97e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
