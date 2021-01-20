@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ce0ae1_6c21e5f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1595133
+      },
+      "writtenOn": "2021-01-20T00:16:23Z",
+      "side": 1,
+      "message": "It might be worth mentioning that some devices (auto) are often setup and used with \"guest\" accounts, that don\u0027t have PIN protection.",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
