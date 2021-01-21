@@ -201,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba41769_3cdc9582",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-01-21T22:45:21Z",
+      "side": 1,
+      "message": "Additional check added. I share your concern with catching misconfigurations being superior to silent \"not actually working\" behavior.\n\n\u003e did you also consider passing the seed on vold\u0027s command line so that a separate method to set it isn\u0027t needed\n\nThat was actually my original design. However, command lines tend to be logged and we don\u0027t want to advertise the seed\n\npaulcrowley@google.com suggested passing the seed via a separate utility. This solves the command line problem and also makes platform abstraction simpler -- the car \"seed setter\" utility can be completely different from some other platform\u0027s \"seed setter\". Vold has no knowledge of the seed\u0027s provenance, keeping it platform agnostic.",
+      "parentUuid": "9a77fba5_71e4fc7a",
+      "range": {
+        "startLine": 727,
+        "startChar": 5,
+        "endLine": 727,
+        "endChar": 29
+      },
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fc0f289_5dc38a49",
@@ -250,6 +274,24 @@
       "side": 1,
       "message": "Generally the crypt lock is sufficient for all the storage encryption related stuff, but you should take a look at the call graph to make sure.",
       "parentUuid": "d303a2f0_92401bc5",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1936c53a_ff0ca541",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-01-21T22:45:21Z",
+      "side": 1,
+      "message": "Added a lock. It was simple enough, and I couldn\u0027t convince myself that it was safe otherwise. Even it if _is_ safe as-is, it feels to fragile to leave global state unprotected.",
+      "parentUuid": "cd673573_5d51318e",
       "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
