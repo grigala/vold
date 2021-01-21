@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a77fba5_71e4fc7a",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-21T00:50:02Z",
+      "side": 1,
+      "message": "I think an additional check would be a good idea, as long as the callers of this remember to check for errors and treat any errors as a fatal error.  The binding seed is supposed to apply to all key storage keys, even the one used to wrap the metadata encryption key which is the first key to be used.  If this method is being called too late, we want to be able to detect and fix it, so that the feature isn\u0027t silently not working as intended.\n\nBTW, did you also consider passing the seed on vold\u0027s command line so that a separate method to set it isn\u0027t needed?  Is the issue that the seed doesn\u0027t become available until after vold has already started?",
+      "parentUuid": "24d0349e_2c2d1556",
+      "range": {
+        "startLine": 727,
+        "startChar": 5,
+        "endLine": 727,
+        "endChar": 29
+      },
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fc0f289_5dc38a49",
         "filename": "VoldNativeService.cpp",
         "patchSetId": 2
@@ -208,6 +232,24 @@
       "side": 1,
       "message": "Doh! Thanks for catching.\n\nShould there be a more fine-grained lock around the seed value in KeyStorage.cpp? Is the crypt lock here sufficient? I\u0027m not well-versed in the threading in vold.",
       "parentUuid": "7fc0f289_5dc38a49",
+      "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd673573_5d51318e",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-21T00:50:02Z",
+      "side": 1,
+      "message": "Generally the crypt lock is sufficient for all the storage encryption related stuff, but you should take a look at the call graph to make sure.",
+      "parentUuid": "d303a2f0_92401bc5",
       "revId": "39a184dd89e02672b5196f651fc33f141a7d920c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
