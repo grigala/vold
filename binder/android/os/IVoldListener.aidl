@@ -17,21 +17,21 @@
 package android.os;
 
 /** {@hide} */
-oneway interface IVoldListener {
-    void onDiskCreated(@utf8InCpp String diskId, int flags);
-    void onDiskScanned(@utf8InCpp String diskId);
-    void onDiskMetadataChanged(@utf8InCpp String diskId,
+interface IVoldListener {
+    oneway void onDiskCreated(@utf8InCpp String diskId, int flags);
+    oneway void onDiskScanned(@utf8InCpp String diskId);
+    oneway void onDiskMetadataChanged(@utf8InCpp String diskId,
             long sizeBytes, @utf8InCpp String label, @utf8InCpp String sysPath);
-    void onDiskDestroyed(@utf8InCpp String diskId);
+    oneway void onDiskDestroyed(@utf8InCpp String diskId);
 
-    void onVolumeCreated(@utf8InCpp String volId,
+    oneway void onVolumeCreated(@utf8InCpp String volId,
             int type, @utf8InCpp String diskId, @utf8InCpp String partGuid, int userId);
-    void onVolumeStateChanged(@utf8InCpp String volId, int state);
-    void onVolumeMetadataChanged(@utf8InCpp String volId,
+    oneway void onVolumeStateChanged(@utf8InCpp String volId, int state);
+    oneway void onVolumeMetadataChanged(@utf8InCpp String volId,
             @utf8InCpp String fsType, @utf8InCpp String fsUuid, @utf8InCpp String fsLabel);
-    void onVolumePathChanged(@utf8InCpp String volId,
+    oneway void onVolumePathChanged(@utf8InCpp String volId,
             @utf8InCpp String path);
-    void onVolumeInternalPathChanged(@utf8InCpp String volId,
+    oneway void onVolumeInternalPathChanged(@utf8InCpp String volId,
             @utf8InCpp String internalPath);
     void onVolumeDestroyed(@utf8InCpp String volId);
 }
