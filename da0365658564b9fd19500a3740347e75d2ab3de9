@@ -70,6 +70,24 @@
       "parentUuid": "740ff521_cd7ebe13",
       "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeb60e8_974a4963",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-25T20:21:48Z",
+      "side": 1,
+      "message": "Well the downside of the current approach is that it\u0027s easier to get wrong -- see PS4 where the code was setting the seed but not updating the state enum, so the seed wasn\u0027t actually used.\n\nNot a huge deal as long as it\u0027s done right though.",
+      "parentUuid": "f6312c15_2931b5d8",
+      "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
