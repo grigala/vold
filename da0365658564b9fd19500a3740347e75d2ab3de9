@@ -34,6 +34,24 @@
       "parentUuid": "9e6ba17d_50ed13ba",
       "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740ff521_cd7ebe13",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-25T19:37:46Z",
+      "side": 1,
+      "message": "It looks correct now, but I wonder if there\u0027s a simpler way to implement this.  Maybe:\n\n    // Optional storage binding info for ensuring key encryption keys include a               \n    // platform-provided seed in their derivation.                                   \n    struct StorageBindingInfo {                                                      \n        // Binding seed mixed into all key storage keys.  Empty by default.                            \n        std::vector\u003cuint8_t\u003e seed;                                                   \n                                                                                 \n        bool keys_derived;                                                           \n                                                                                     \n        std::mutex guard;                                                            \n    };\n\ngenerateAppId() would do:\n\n    const std::lock_guard\u003cstd::mutex\u003e scope_lock(storage_binding_info.guard);                                \n    appId-\u003eappend(storage_binding_info.seed.begin(), storage_binding_info.seed.end());                                                                          \n    storage_binding_info.keys_derived \u003d true;                        \n\nsetKeyStorageBindingSeed() would do:\n\n    const std::lock_guard\u003cstd::mutex\u003e scope_lock(storage_binding_info.guard);    \n    if (storage_binding_info.keys_derived) {                                     \n        LOG(ERROR) \u003c\u003c \"key storage already in use without binding\";              \n        return false;                                                            \n    }                                                                            \n    if (!storage_binding_info.seed.empty()) {                                    \n        LOG(ERROR) \u003c\u003c \"key storage binding seed already set\";                    \n        return false;                                                            \n    }                                                                            \n    if (seed.empty()) {                                                          \n        LOG(ERROR) \u003c\u003c \"key storage binding seed is empty\";                       \n        return false;                                                            \n    }                                                                            \n    storage_binding_info.seed \u003d seed;                                            \n    return true;",
+      "parentUuid": "74780457_08b004c5",
+      "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
