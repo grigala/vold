@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6ba17d_50ed13ba",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-01-25T19:25:42Z",
+      "side": 1,
+      "message": "The state needs to be set to state IN_USE here, otherwise the seed won\u0027t be used.",
+      "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
