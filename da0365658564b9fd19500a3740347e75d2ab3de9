@@ -52,6 +52,24 @@
       "parentUuid": "74780457_08b004c5",
       "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6312c15_2931b5d8",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-01-25T19:49:24Z",
+      "side": 1,
+      "message": "I considered that, actually. However, we still need the \u0027keys_derived\u0027 state to be tracked so it\u0027s the same amount of data we\u0027re juggling. It\u0027s just a question of whether state is implicit or explicit.\n\nFor instance, explicit state seems like it would be handy when debugging what\u0027s going on with vold key storage.\n\nWe may also want to expose whether or not key storage is encrypted (in which case we\u0027d need to add an accessor call to IVold). That is going to be easier with explicit state.\n\nThat said, none of these are super strong arguments one way or the other. If you believe that there are downsides and we should go with implicit state, I\u0027m open to making the change.",
+      "parentUuid": "740ff521_cd7ebe13",
+      "revId": "da0365658564b9fd19500a3740347e75d2ab3de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
