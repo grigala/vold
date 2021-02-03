@@ -43,6 +43,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <android/system/suspend/1.0/ISystemSuspend.h>
 
 using android::base::Basename;
 using android::base::ReadFileToString;
@@ -60,6 +61,8 @@ using HStorage = android::hardware::health::storage::V1_0::IStorage;
 using HGarbageCollectCallback = android::hardware::health::storage::V1_0::IGarbageCollectCallback;
 using HResult = android::hardware::health::storage::V1_0::Result;
 using std::string_literals::operator""s;
+
+using android::system::suspend::V1_0::ISystemSuspend;
 
 namespace android {
 namespace vold {
@@ -154,6 +157,10 @@ static void addFromFstab(std::list<std::string>* paths, PathTypes path_type) {
 }
 
 void Trim(const android::sp<android::os::IVoldTaskListener>& listener) {
+    if (!ISystemSuspend::tryGetService()){
+         LOG(ERROR) << "ISystemSuspend::getService() failed.";
+         return;
+    }
     android::wakelock::WakeLock wl{kWakeLock};
 
     // Collect both fstab and vold volumes
@@ -414,6 +421,12 @@ int RunIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) {
 
     LOG(DEBUG) << "idle maintenance started";
 
+    if (!ISystemSuspend::tryGetService()){
+         idle_maint_stat = IdleMaintStats::kStopped;
+         LOG(ERROR) << "ISystemSuspend::getService() failed.";
+         return android::OK;
+    }
+
     android::wakelock::WakeLock wl{kWakeLock};
 
     std::list<std::string> paths;
@@ -448,6 +461,10 @@ int RunIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) {
 }
 
 int AbortIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) {
+    if (!ISystemSuspend::tryGetService()){
+         LOG(ERROR) << "ISystemSuspend::getService() failed.";
+         return android::OK;
+    }
     android::wakelock::WakeLock wl{kWakeLock};
 
     std::unique_lock<std::mutex> lk(cv_m);
