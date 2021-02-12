@@ -907,6 +907,7 @@ binder::Status VoldNativeService::earlyBootEnded() {
     ENFORCE_SYSTEM_OR_ROOT;
     ACQUIRE_LOCK;
 
+    incfs::features();
     Keymaster::earlyBootEnded();
     return Ok();
 }
