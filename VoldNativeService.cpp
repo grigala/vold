@@ -905,6 +905,8 @@ binder::Status VoldNativeService::resetCheckpoint() {
 
 binder::Status VoldNativeService::earlyBootEnded() {
     ENFORCE_SYSTEM_OR_ROOT;
+    incfs::features();
+
     ACQUIRE_LOCK;
 
     Keymaster::earlyBootEnded();
