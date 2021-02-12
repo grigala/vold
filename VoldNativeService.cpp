@@ -907,6 +907,11 @@ binder::Status VoldNativeService::earlyBootEnded() {
     ENFORCE_SYSTEM_OR_ROOT;
     ACQUIRE_LOCK;
 
+    // Obtaining IncFS features triggers initialization of IncFS.
+    // It has to be done early enough in loading cycle
+    // so that we can check them in SystemConfig.
+    incfs::features();
+
     Keymaster::earlyBootEnded();
     return Ok();
 }
