@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87dae1b_ae524d22",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-02-12T14:04:54Z",
+      "side": 1,
+      "message": "Hi Lin\n\nCould you use acquire/release_wakelock() from libpower instead?\nhttps://cs.android.com/android/platform/superproject/+/master:hardware/libhardware_legacy/power.cpp;l\u003d45",
+      "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
