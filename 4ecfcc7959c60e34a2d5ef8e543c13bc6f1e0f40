@@ -16,6 +16,24 @@
       "message": "Hi Lin\n\nCould you use acquire/release_wakelock() from libpower instead?\nhttps://cs.android.com/android/platform/superproject/+/master:hardware/libhardware_legacy/power.cpp;l\u003d45",
       "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2543dd5a_4c13fb73",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1247389
+      },
+      "writtenOn": "2021-02-17T03:20:53Z",
+      "side": 1,
+      "message": "It used acquire_wakelock() before.\nHowever, it is modified by below commit.\n\nhttps://android.googlesource.com/platform/system/vold/+/15bbe22879c293e8836a4e6bce18a28cfdbf0609%5E%21/#F1",
+      "parentUuid": "d87dae1b_ae524d22",
+      "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
