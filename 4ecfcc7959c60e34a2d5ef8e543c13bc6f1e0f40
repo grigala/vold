@@ -70,6 +70,24 @@
       "parentUuid": "1d0734a9_c38e3b4e",
       "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d914a91d_d6c6f368",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-02-18T15:45:21Z",
+      "side": 1,
+      "message": "Hi Denis. To confirm using the acquireOk() check from aosp/1592033 instead of the tryGetService() fixes issue? If so, lets rebase your vold change on aosp/1592033 and use acquireOk() check and upload for review.\n\nSince the header change causes ABI problem, please use your original proposal for R",
+      "parentUuid": "5adf813c_10034cc3",
+      "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
