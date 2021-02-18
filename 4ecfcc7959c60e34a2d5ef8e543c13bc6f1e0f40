@@ -52,6 +52,24 @@
       "parentUuid": "2543dd5a_4c13fb73",
       "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adf813c_10034cc3",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1247389
+      },
+      "writtenOn": "2021-02-18T07:56:39Z",
+      "side": 1,
+      "message": "It would get \u0027header-abi-diff\u0027 build failure after applying this aosp/1592033 on R branch. \nAfter skipping the build failure, the patch works\n(vold wouldn\u0027t crash even if system_suspend service exited) .\nThus, please merge it. Thanks.\n\n[build error]\n(prebuilts/clang-tools/linux-x86/bin/header-abi-diff -allow-unreferenced-changes -allow-unreferenced-elf-symbol-changes -lib libhardware_legacy -arch arm64 -o out/soong/.intermediates/hardware/libhardware_legacy/libhardware_legacy/android_vendor.30_arm64_armv8-a_cortex-a53_shared/libhardware_legacy.so.abidiff -new out/soong/.intermediates/hardware/libhardware_legacy/libhardware_legacy/android_vendor.30_arm64_armv8-a_cortex-a53_shared/libhardware_legacy.so.lsdump -old prebuilts/abi-dumps/vndk/30/64/arm64_armv8-a/source-based/libhardware_legacy.so.lsdump)|| (echo \u0027error: Please update ABI references with: $ANDROID_BUILD_TOP/development/vndk/tools/header-checker/utils/create_reference_dumps.py  -l libhardware_legacy\u0027 \u0026\u0026 (mkdir -p $DIST_DIR/abidiffs \u0026\u0026 cp out/soong/.intermediates/hardware/libhardware_legacy/libhardware_legacy/android_vendor.30_arm64_armv8-a_cortex-a53_shared/libhardware_legacy.so.abidiff $DIST_DIR/abidiffs/) \u0026\u0026 exit 1)\n******************************************************\nerror: VNDK library: libhardware_legacy\u0027s ABI has EXTENDING CHANGES Please check compatibility report at: out/soong/.intermediates/hardware/libhardware_legacy/libhardware_legacy/android_vendor.30_arm64_armv8-a_cortex-a53_shared/libhardware_legacy.so.abidiff\n******************************************************",
+      "parentUuid": "1d0734a9_c38e3b4e",
+      "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
