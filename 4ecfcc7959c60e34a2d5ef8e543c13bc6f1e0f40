@@ -88,6 +88,24 @@
       "parentUuid": "5adf813c_10034cc3",
       "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22316678_58505493",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1247389
+      },
+      "writtenOn": "2021-02-19T05:20:25Z",
+      "side": 1,
+      "message": "The patch (aosp/1592033) can fix this issue.\nPleaase merge it to aosp/master branch.\nThanks.",
+      "parentUuid": "d914a91d_d6c6f368",
+      "revId": "4ecfcc7959c60e34a2d5ef8e543c13bc6f1e0f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
