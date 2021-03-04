@@ -542,7 +542,8 @@ status_t KillProcessesUsingPath(const std::string& path) {
 
     // Send SIGKILL a second time to determine if we've
     // actually killed everyone with open files
-    if (KillProcessesWithOpenFiles(path, SIGKILL) == 0) {
+    // This time, we also kill the FUSE daemon if found
+    if (KillProcessesWithOpenFiles(path, SIGKILL, true) == 0) {
         return OK;
     }
     PLOG(ERROR) << "Failed to kill processes using " << path;
