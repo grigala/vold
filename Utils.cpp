@@ -495,6 +495,16 @@ status_t ForceUnmount(const std::string& path) {
     if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
         return OK;
     }
+
+    // Send SIGKILL a second time to determine if we've
+    // actually killed everyone with open files
+    // This time, we also kill the FUSE daemon if found
+    KillProcessesWithOpenFiles(path, SIGKILL, true);
+    if (sSleepOnUnmount) sleep(5);
+    if (!umount2(cpath, UMOUNT_NOFOLLOW) || errno == EINVAL || errno == ENOENT) {
+        return OK;
+    }
+
     PLOG(INFO) << "ForceUnmount failed";
     return -errno;
 }
@@ -542,7 +552,8 @@ status_t KillProcessesUsingPath(const std::string& path) {
 
     // Send SIGKILL a second time to determine if we've
     // actually killed everyone with open files
-    if (KillProcessesWithOpenFiles(path, SIGKILL) == 0) {
+    // This time, we also kill the FUSE daemon if found
+    if (KillProcessesWithOpenFiles(path, SIGKILL, true) == 0) {
         return OK;
     }
     PLOG(ERROR) << "Failed to kill processes using " << path;
