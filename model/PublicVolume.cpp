@@ -218,8 +218,9 @@ status_t PublicVolume::doMount() {
             usleep(50000);  // 50ms
 
             nsecs_t now = systemTime(SYSTEM_TIME_BOOTTIME);
-            if (nanoseconds_to_milliseconds(now - start) > 5000) {
+            if (nanoseconds_to_milliseconds(now - start) > 10*1000) {
                 LOG(WARNING) << "Timed out while waiting for sdcardfs to spin up";
+                doUnmount();
                 return -ETIMEDOUT;
             }
         }
