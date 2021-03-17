@@ -178,7 +178,6 @@ binder::Status VoldNativeService::shutdown() {
 
 binder::Status VoldNativeService::abortFuse() {
     ENFORCE_SYSTEM_OR_ROOT;
-    ACQUIRE_LOCK;
 
     return translate(VolumeManager::Instance()->abortFuse());
 }
