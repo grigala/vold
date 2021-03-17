@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0119ea5_2d77221c",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-17T18:20:24Z",
+      "side": 0,
+      "message": "Is there some sort of \"using\" import we can do to avoid all these changes?",
+      "revId": "66916e93dcbbf4e5de0a927d20c197f417dd8fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
