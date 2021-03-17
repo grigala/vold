@@ -16,6 +16,29 @@
       "message": "hi maco,\n\nPlease help review this patch.\nThanks!",
       "revId": "55dfb929729aac2ee99dcef3be788a0e93b614c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c9019f_2a1169ee",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2021-03-17T09:45:52Z",
+      "side": 1,
+      "message": "looks good, but please add a comment why you are not taking the lock here.",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 27
+      },
+      "revId": "55dfb929729aac2ee99dcef3be788a0e93b614c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
