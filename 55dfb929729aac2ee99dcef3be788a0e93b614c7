@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fde3dfc_4858110b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214664
+      },
+      "writtenOn": "2021-03-17T08:58:50Z",
+      "side": 1,
+      "message": "hi maco,\n\nPlease help review this patch.\nThanks!",
+      "revId": "55dfb929729aac2ee99dcef3be788a0e93b614c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
