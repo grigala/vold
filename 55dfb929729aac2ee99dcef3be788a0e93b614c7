@@ -63,6 +63,30 @@
       },
       "revId": "55dfb929729aac2ee99dcef3be788a0e93b614c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7a9755_f25d99b3",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2021-03-17T09:56:17Z",
+      "side": 1,
+      "message": "sorry, can you also explain that this could lead to a deadlock, in case the vold lock is held by a thread that is blocked on a FUSE operation.",
+      "parentUuid": "d12159c3_4e060d06",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 27
+      },
+      "revId": "55dfb929729aac2ee99dcef3be788a0e93b614c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
