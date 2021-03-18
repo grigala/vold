@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef3d1dd_a9a9c2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-03-18T19:25:59Z",
+      "side": 1,
+      "message": "Martijn, wdyt about my comment below?",
+      "revId": "95f5538d25ce2a65e688e54eabd1077828e43cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9904e61f_221a9208",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-03-18T19:25:59Z",
+      "side": 1,
+      "message": "I wonder if we should kill the forked sdcard process first before unmounting. I\u0027m a bit worried about a race between doUnmount() and the sdcard process that was spun?\n\nIt\u0027s arguably better than it was before anyways and it\u0027s an unlikely path to hit, so maybe not worth the trouble, especially as sdcardfs is deprecated",
+      "range": {
+        "startLine": 221,
+        "startChar": 12,
+        "endLine": 223,
+        "endChar": 28
+      },
+      "revId": "95f5538d25ce2a65e688e54eabd1077828e43cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
