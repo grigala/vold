@@ -52,6 +52,12 @@ PublicVolume::PublicVolume(dev_t device) : VolumeBase(Type::kPublic), mDevice(de
     mDevPath = StringPrintf("/dev/block/vold/%s", getId().c_str());
     mFuseMounted = false;
     mUseSdcardFs = IsSdcardfsUsed();
+    mFileSystem = IFileSystem::getService();
+
+    if(mFileSystem == nullptr){
+        printf("failed to get service IFileSystem\n");
+        LOG(WARNING) << "failed to get service IFileSystem";
+    }
 }
 
 PublicVolume::~PublicVolume() {}
@@ -111,8 +117,22 @@ status_t PublicVolume::doMount() {
             return -EIO;
         }
     } else {
-        LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
-        return -EIO;
+        if(mFileSystem == nullptr){
+            LOG(ERROR) << "failed to get service IFileSystem";
+            return -EIO;
+        }
+
+        if(mFileSystem->getIsSupported(mFsType)){
+            LOG(DEBUG) << "FileSystem Supported: " << mFsType << ",start to do filesystem check";
+            if(mFileSystem->doCheck(mFsType,mDevPath)){
+                LOG(ERROR) << getId() << " failed filesystem check";
+                return -EIO;
+            }
+        }else{
+            LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
+            return -EIO;
+        }
+
     }
 
     // Use UUID as stable name, if available
@@ -151,6 +171,14 @@ status_t PublicVolume::doMount() {
                          (isVisible ? AID_MEDIA_RW : AID_EXTERNAL_STORAGE), 0007)) {
             PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
             return -EIO;
+        }
+    }else{
+        if(mFileSystem->doMount(mFsType,mDevPath, mRawPath)){
+            PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
+            return -EIO;
+        }
+        else{
+            PLOG(DEBUG) << getId() << " succeed to mount " << mDevPath;
         }
     }
 

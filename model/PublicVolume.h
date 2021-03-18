@@ -20,6 +20,8 @@
 #include "VolumeBase.h"
 
 #include <cutils/multiuser.h>
+#include <android/hardware/filesystem/1.0/IFileSystem.h>
+using ::android::hardware::filesystem::V1_0::IFileSystem;
 
 namespace android {
 namespace vold {
@@ -53,6 +55,8 @@ class PublicVolume : public VolumeBase {
     status_t initAsecStage();
 
   private:
+    /*Custom filesystem HAL */
+    sp<IFileSystem> mFileSystem;
     /* Kernel device representing partition */
     dev_t mDevice;
     /* Block device path */
