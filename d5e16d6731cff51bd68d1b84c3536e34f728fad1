@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f16a0d_1b9d5106",
+        "filename": "Keymaster.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-19T19:51:23Z",
+      "side": 1,
+      "message": "i.e. change the name of the class and files to Keystore2*...it should probably go in a separate patch, and it would be easier to develop that patch after the rest of this goes in",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
