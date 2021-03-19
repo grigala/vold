@@ -1,6 +1,189 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575140ca_9a5010d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "Great work, thank you!",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd667c9_fd83b995",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "logKeystore2ExceptionIfPresent or something?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c6305a_626f4133",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "This will always eat the whole buffer, no matter how large?",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f377de44_fac36f1b",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "If !output is an error, you need to log something here; maybe give it its own if statement?",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 59,
+        "endChar": 51
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84b1274_c7da20f3",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "what is this value, can we define a const for it? thanks!",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694b00ac_584ead99",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "No need, all logged errors are :( :)",
+      "range": {
+        "startLine": 113,
+        "startChar": 60,
+        "endLine": 113,
+        "endChar": 63
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55058bb_54e55236",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "Any thoughts on how to fix this? Vold has an auto-zeroizing byte type in KeyBuffer.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c6585f_5bb7c749",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "If we are safe to hardcode this, then yes, let\u0027s just remove this and all calling code.",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d132c0a6_96369abd",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "Let\u0027s do it.",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f16a0d_1b9d5106",
@@ -14,6 +197,47 @@
       "writtenOn": "2021-03-19T19:51:23Z",
       "side": 1,
       "message": "i.e. change the name of the class and files to Keystore2*...it should probably go in a separate patch, and it would be easier to develop that patch after the rest of this goes in",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba1b826_d010fb64",
+        "filename": "Keymaster.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "Agreed, let\u0027s land that in T!",
+      "parentUuid": "d9f16a0d_1b9d5106",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d1a31c_5d0fb558",
+        "filename": "Keymaster.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-03-19T22:16:46Z",
+      "side": 1,
+      "message": "This should all go.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
       "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
