@@ -22,6 +22,30 @@
       },
       "revId": "c1eeb6e32952f36b18584df36c379d6165548eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ce3f71_b358c0d1",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1061218
+      },
+      "writtenOn": "2021-03-22T12:20:56Z",
+      "side": 1,
+      "message": "Yes, removed also.",
+      "parentUuid": "2a3b2d72_9f3c5f3e",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "c1eeb6e32952f36b18584df36c379d6165548eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
