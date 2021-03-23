@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f2841d_be6d6f91",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd667c9_fd83b995",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c6305a_626f4133",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8b44cd_fc421f80",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "There\u0027s a loop in km_compat.cpp that ensures that all the input is consumed, which is why I removed the loop that used to be here. But the AIDL interface specifies that the input can only be at most 32KiB large. So I\u0027m adding back the loop now.",
+      "parentUuid": "08c6305a_626f4133",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f377de44_fac36f1b",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-19T22:16:46Z",
       "side": 1,
       "message": "If !output is an error, you need to log something here; maybe give it its own if statement?",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 59,
+        "endChar": 51
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43799ca5_3d4d40b4",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f377de44_fac36f1b",
       "range": {
         "startLine": 59,
         "startChar": 44,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eccf900_2fef6bbf",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84b1274_c7da20f3",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694b00ac_584ead99",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-03-19T22:16:46Z",
       "side": 1,
       "message": "No need, all logged errors are :( :)",
+      "range": {
+        "startLine": 113,
+        "startChar": 60,
+        "endLine": 113,
+        "endChar": 63
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708c1d55_848ba620",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694b00ac_584ead99",
       "range": {
         "startLine": 113,
         "startChar": 60,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92ba7094_083857ac",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "The code might get quite messy if we try not to leave this key in memory. We need to wrap the key in an optional\u003cvector\u003cuint8_t\u003e\u003e in a key descriptor. We\u0027re passing this key descriptor through the AIDL interface to keystore2 by value, so that\u0027s another copy. Keystore2 passes that key to the keymint device (and I\u0027m not sure how many copies keystore2 might make because I\u0027m not familiar enough with rust yet). If the keymint device is km_compat.cpp, that makes a further copy to remove the blob prefix before passing it to the underlying device.\n\nAll this would be much easier if we could pass a KeyBuffer through AIDL, but I\u0027m not sure how we\u0027d do that. I could instead try to add zeroization code manually to each vector/string copy made for the key but that might be quite messy.\n\nHow bad is it to leave this key in memory? The current code as it is seems to be doing that anyway...",
+      "parentUuid": "a55058bb_54e55236",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3c6585f_5bb7c749",
         "filename": "Keymaster.cpp",
         "patchSetId": 3
@@ -163,6 +301,24 @@
       "writtenOn": "2021-03-19T22:16:46Z",
       "side": 1,
       "message": "If we are safe to hardcode this, then yes, let\u0027s just remove this and all calling code.",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d979453b_dbea9957",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done. (In a separate patch)",
+      "parentUuid": "b3c6585f_5bb7c749",
       "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -180,6 +336,24 @@
       "writtenOn": "2021-03-19T22:16:46Z",
       "side": 1,
       "message": "Let\u0027s do it.",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9299645b_dfbc9717",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done (in separate patch).",
+      "parentUuid": "d132c0a6_96369abd",
       "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -219,6 +393,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5931b9d7_967d13f4",
+        "filename": "Keymaster.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ba1b826_d010fb64",
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d1a31c_5d0fb558",
@@ -232,6 +424,30 @@
       "writtenOn": "2021-03-19T22:16:46Z",
       "side": 1,
       "message": "This should all go.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "d5e16d6731cff51bd68d1b84c3536e34f728fad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038deecf_3c00a184",
+        "filename": "Keymaster.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d1a31c_5d0fb558",
       "range": {
         "startLine": 138,
         "startChar": 0,

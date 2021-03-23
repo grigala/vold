@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed610964_afd085f9",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 0,
+      "message": "I\u0027ll bring this back in the next version for now, then.",
+      "parentUuid": "6c17ac49_b624274a",
+      "revId": "66916e93dcbbf4e5de0a927d20c197f417dd8fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e575a65_2d6f07c3",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-03-19T22:16:46Z",
       "side": 0,
       "message": "We should have some sort of comment here, if only to say that this now represents Keystore2!",
+      "revId": "66916e93dcbbf4e5de0a927d20c197f417dd8fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69751dc_9bcba06d",
+        "filename": "Keymaster.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-03-23T10:51:37Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9e575a65_2d6f07c3",
       "revId": "66916e93dcbbf4e5de0a927d20c197f417dd8fb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
