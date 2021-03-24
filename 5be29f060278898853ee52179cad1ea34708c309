@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1190f0_fece33a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-03-24T16:01:22Z",
+      "side": 1,
+      "message": "How are you starting wait_for_keymaster?  It is meant to be used with `exec_start` since its intention is to block init until keymaster has started.  `exec_start` sets oneshot automatically for the service that it is used with (https://cs.android.com/android/platform/superproject/+/master:system/core/init/service.cpp;l\u003d380;drc\u003dmaster), so this should be unneeded in the typical case.",
+      "revId": "5be29f060278898853ee52179cad1ea34708c309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
