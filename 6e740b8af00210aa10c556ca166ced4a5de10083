@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afb0058_619ea554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:35:41Z",
+      "side": 1,
+      "message": "Is this removing support for something that was previously supported, or is this just a cleanup?",
+      "revId": "6e740b8af00210aa10c556ca166ced4a5de10083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
