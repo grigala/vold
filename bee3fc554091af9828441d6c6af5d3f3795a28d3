@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74692e9f_ccf0d2a2",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "Where does this number come from?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02477157_6abb6fca",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "Where does this number come from?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1604c47_5aa863cc",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "const std::string \u0026",
+      "range": {
+        "startLine": 40,
+        "startChar": 62,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62deb6a5_f627d59b",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea99381_a35abc8e",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "This buffer can contain the raw storage encryption keys, so it should be zeroized, but it\u0027s not.  Is this a regression from the previous behavior, or did blob2hidlVec not do this correctly either?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e3340f_dbc79a9d",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "Is this missing a call to ks2Operation-\u003eabort()?  Likewise below.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eca308a_088d70c3",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "This is actually connecting to the \"android.security.maintenance\" Binder service, not \"android.system.keystore2\".  Are these actually both keystore2?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 74
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920f0adc_30da3398",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "Unaddressed / untracked TODO.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 91
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e82086_0da98116",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "It\u0027s odd to have \u0027using namespace\u0027 in the middle of a file.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108e6d72_310e6cfc",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:27:43Z",
+      "side": 1,
+      "message": "Unaddressed / untracked TODO.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 73
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
