@@ -16,6 +16,24 @@
       "message": "KeyAuthentication::usesKeymaster() is:\n\n    bool usesKeymaster() const { return !token.empty() || secret.empty(); };\n\nThat implies that \u0027token\u0027 might be nonempty.  If that\u0027s the case, then this change isn\u0027t correct.  If that\u0027s no longer the case, then \u0027token\u0027 needs to be properly removed (from KeyAuthentication and from the binder APIs that are used to pass it to vold).",
       "revId": "b0f5084d6f4760aa49a392e9e594447b1ad92ee6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3fa979_509a3cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-24T23:42:07Z",
+      "side": 1,
+      "message": "I\u0027m specifically concerned that something might still be using this, which we might not figure out until later after this change possibly introduced a vulnerability by causing the auth token to be ignored.  How sure are we that no one is using this (including on devices upgraded from a previous version of Android?).",
+      "parentUuid": "66f7e93e_e6c0a52d",
+      "revId": "b0f5084d6f4760aa49a392e9e594447b1ad92ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
