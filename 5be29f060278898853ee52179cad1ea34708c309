@@ -16,6 +16,24 @@
       "message": "How are you starting wait_for_keymaster?  It is meant to be used with `exec_start` since its intention is to block init until keymaster has started.  `exec_start` sets oneshot automatically for the service that it is used with (https://cs.android.com/android/platform/superproject/+/master:system/core/init/service.cpp;l\u003d380;drc\u003dmaster), so this should be unneeded in the typical case.",
       "revId": "5be29f060278898853ee52179cad1ea34708c309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c465c01_a818000b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294047
+      },
+      "writtenOn": "2021-03-25T01:03:46Z",
+      "side": 1,
+      "message": "Thank you for your reminder, I mistakenly thought that \"start_for_keymaster\" is required to enable metadata encryption. Changed it to \"exec_start start_for_keymaster\" to avoid this CL.",
+      "parentUuid": "be1190f0_fece33a9",
+      "revId": "5be29f060278898853ee52179cad1ea34708c309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
