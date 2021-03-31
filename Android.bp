@@ -76,6 +76,7 @@ cc_defaults {
 
 cc_library_static {
     name: "libvold_binder",
+    host_supported: true,
     defaults: ["vold_default_flags"],
 
     srcs: [
