@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "510a8c1e_49a165c9",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74692e9f_ccf0d2a2",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02477157_6abb6fca",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-24T23:27:43Z",
       "side": 1,
       "message": "Where does this number come from?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2523215e_00e69821",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02477157_6abb6fca",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3977be8_580e3670",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62deb6a5_f627d59b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e66a3e_87b4a12c",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1604c47_5aa863cc",
+      "range": {
+        "startLine": 40,
+        "startChar": 62,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cea99381_a35abc8e",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-03-24T23:27:43Z",
       "side": 1,
       "message": "This buffer can contain the raw storage encryption keys, so it should be zeroized, but it\u0027s not.  Is this a regression from the previous behavior, or did blob2hidlVec not do this correctly either?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56de43f7_f2d33c7b",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "From what I understood from Janis, the old code would make a bunch of copies as a result of transferring data via binder, so this isn\u0027t actually a regression. But I\u0027ve added code to zeroize the vector here, because we will soon have an \"@sensitive\" AIDL tag that will zeroize all the copies made after we pass these vectors as arguments to the functions, so we won\u0027t have a bunch of copies of the keys lying around in memory anymore because of these binder calls.",
+      "parentUuid": "cea99381_a35abc8e",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cefe065_f05c9282",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary - The AIDL spec says \"Any error condition except `ResponseCode::OPERATION_BUSY` finalizes the operation...\". And a ResponseCode::OPERATION_BUSY gets returned if we concurrently call two methods on the same operation, which we can\u0027t do here.",
+      "parentUuid": "18e3340f_dbc79a9d",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eca308a_088d70c3",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-03-24T23:27:43Z",
       "side": 1,
       "message": "This is actually connecting to the \"android.security.maintenance\" Binder service, not \"android.system.keystore2\".  Are these actually both keystore2?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 74
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f44f344_dbcd089d",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "I\u0027ll call it \"keystore2 maintenance service\" instead, to make it a little better.",
+      "parentUuid": "8eca308a_088d70c3",
       "range": {
         "startLine": 203,
         "startChar": 0,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "827bf8b8_c6e013dd",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "It\u0027s addressed in this patch https://android-review.googlesource.com/c/platform/system/vold/+/1649730",
+      "parentUuid": "920f0adc_30da3398",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 91
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5e82086_0da98116",
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e321476_5060be3e",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e82086_0da98116",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108e6d72_310e6cfc",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-03-24T23:27:43Z",
       "side": 1,
       "message": "Unaddressed / untracked TODO.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 73
+      },
+      "revId": "bee3fc554091af9828441d6c6af5d3f3795a28d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c162f2_27767c71",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:41Z",
+      "side": 1,
+      "message": "I checked with Shawn that the tag is going away because all keymaster devices will anyway do what the tag would have told them to do.",
+      "parentUuid": "108e6d72_310e6cfc",
       "range": {
         "startLine": 367,
         "startChar": 0,
