@@ -34,6 +34,42 @@
       "parentUuid": "66f7e93e_e6c0a52d",
       "revId": "b0f5084d6f4760aa49a392e9e594447b1ad92ee6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6176f32f_809d2dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3fa979_509a3cb6",
+      "revId": "b0f5084d6f4760aa49a392e9e594447b1ad92ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913ddeec_f0dddc7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:25Z",
+      "side": 1,
+      "message": "We\u0027re sure that token is supposed to be empty. I\u0027ve removed \u0027token\u0027 from KeyAuthentication, and VoldNativeService.cpp now returns an error if token is non-empty. I\u0027ve opened b/184723544 for removing the token from the IVold interface and simplifying all the callers (mostly java files in frameworks/base).",
+      "parentUuid": "9f3fa979_509a3cb6",
+      "revId": "b0f5084d6f4760aa49a392e9e594447b1ad92ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
