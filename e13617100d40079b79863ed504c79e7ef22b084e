@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f5e8a4_9802f9b1",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-04-07T17:47:51Z",
+      "side": 1,
+      "message": "Nit: you can actually abolish this param and all mention of \"salt\" in this file. But I don\u0027t think that\u0027s necessary to land this change.",
+      "range": {
+        "startLine": 422,
+        "startChar": 25,
+        "endLine": 422,
+        "endChar": 49
+      },
+      "revId": "e13617100d40079b79863ed504c79e7ef22b084e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
