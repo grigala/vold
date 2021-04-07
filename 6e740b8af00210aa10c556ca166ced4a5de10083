@@ -16,6 +16,24 @@
       "message": "Is this removing support for something that was previously supported, or is this just a cleanup?",
       "revId": "6e740b8af00210aa10c556ca166ced4a5de10083",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003944fd_79e7b550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-07T12:26:54Z",
+      "side": 1,
+      "message": "This ends up being just cleanup. All android devices have been required to have a TEE since at least N, and the only two devices with a SOFTWARE keymaster are Goldfish and ARC++. Both those keymasters generate \"standalone\" keys (i.e. keys that don\u0027t require /data or other services to be running before they can be used), and that\u0027s all cryptfs.cpp really needs. This info really belongs in the main vold + keystore2 patch, so I\u0027ll put it in the commit message/code in that patch as appropriate.",
+      "parentUuid": "7afb0058_619ea554",
+      "revId": "6e740b8af00210aa10c556ca166ced4a5de10083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
