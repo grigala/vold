@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30d69ca_cc6ddae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-08T00:01:57Z",
+      "side": 1,
+      "message": "That raises the question of why Keystore2 supports STRONGBOX then.  Is this conclusion about STRONGBOX not being useful specific to storage encryption, not to any use of Keystore2?",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "77add7dfd0457b5607923af3a5f020628828958d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
