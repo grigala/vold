@@ -22,6 +22,30 @@
       },
       "revId": "77add7dfd0457b5607923af3a5f020628828958d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20731cd8_f0f2465f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-08T00:19:10Z",
+      "side": 1,
+      "message": "Yes, the conclusion was specific to storage encryption (I\u0027m really just parroting the comment that currently there for why we skip over STRONGBOX instances when choosing a Keymaster device in Keymaster::Keymaster())",
+      "parentUuid": "e30d69ca_cc6ddae2",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "77add7dfd0457b5607923af3a5f020628828958d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
