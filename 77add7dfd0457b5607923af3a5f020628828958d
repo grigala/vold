@@ -46,6 +46,30 @@
       },
       "revId": "77add7dfd0457b5607923af3a5f020628828958d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8299318_89b7ecf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-08T00:19:36Z",
+      "side": 1,
+      "message": "I updated the commit message to make that a little clearer",
+      "parentUuid": "20731cd8_f0f2465f",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "77add7dfd0457b5607923af3a5f020628828958d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
