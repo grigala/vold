@@ -110,12 +110,44 @@ bool KeymasterOperation::finish(std::string* output) {
     return true;
 }
 
+// Each attempt to connect to Keystore2 takes about 5s to timeout, so let's
+// try to connect for about a minute.
+//
+// We want to do this because a connection failure is likely fatal, so we want to
+// err on the side of more attempts.
+//
+// In particular, keystore2 can take long to start up on certain devices if it has
+// to wait for the kernel's entropy pool to be initialized (we've tried to ensure
+// that keystore2 doesn't rely on the kernel entropy pool initialization by
+// e.g. directly/indirectly calling getrandom(), but new instances of the call
+// are easy to add inadvertently).
+static constexpr const int MAX_KEYSTORE2_CONNECT_ATTEMPTS = 12;
+
 Keymaster::Keymaster() {
-    ::ndk::SpAIBinder binder(AServiceManager_getService(keystore2_service_name));
+    securityLevel = nullptr;
+
+    AIBinder* service = nullptr;
+    for (int num_attempts = 0; num_attempts < MAX_KEYSTORE2_CONNECT_ATTEMPTS; num_attempts++) {
+        service = AServiceManager_getService(keystore2_service_name);
+
+        if (service) {
+            LOG(INFO) << "Keystore2 ready. Connected after " << num_attempts << " attempt(s)";
+            break;
+        }
+        LOG(WARNING) << "Failed attempt " << num_attempts << " in connecting to Keystore2";
+    }
+    if (!service) {
+        LOG(ERROR) << "Couldn't connect to Keystore2 even after " << MAX_KEYSTORE2_CONNECT_ATTEMPTS
+                   << " attempts";
+        return;
+    }
+
+    ::ndk::SpAIBinder binder(service);
     auto keystore2Service = ks2::IKeystoreService::fromBinder(binder);
 
     if (!keystore2Service) {
-        LOG(ERROR) << "Vold unable to connect to keystore2.";
+        LOG(ERROR) << "Vold unable to construct keystore2 service object from keystore2 binder "
+                      "connection.";
         return;
     }
 
