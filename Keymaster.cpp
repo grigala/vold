@@ -110,7 +110,15 @@ bool KeymasterOperation::finish(std::string* output) {
 }
 
 Keymaster::Keymaster() {
-    ::ndk::SpAIBinder binder(AServiceManager_getService(keystore2_service_name));
+    AIBinder* service = nullptr;
+    int attempt = 0;
+
+    while (!service) {
+        attempt++;
+        LOG(INFO) << "Trying to get keystore2 service. Attempt: " << attempt;
+        service = AServiceManager_getService(keystore2_service_name);
+    }
+    ::ndk::SpAIBinder binder(service);
     auto keystore2Service = ks2::IKeystoreService::fromBinder(binder);
 
     if (!keystore2Service) {
