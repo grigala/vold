@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd1a020_7015015d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-04-15T20:32:06Z",
+      "side": 1,
+      "message": "Hey! I\u0027ve been vexed by a strange/inconsistent boot regression this week on different kernels (\"vdc: Command: cryptfs enablefilecrypto Failed: Status(-8, EX_SERVICE_SPECIFIC): \u00270: \u0027\"), and booting with this series resolves the issue for me so far.\n\n",
+      "revId": "d042673071fd6f87c183bcc6be6218e961411884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
