@@ -33,6 +33,24 @@
       "message": "John - can you raise a bug for your issue and include a bug report? Thanks!",
       "revId": "d042673071fd6f87c183bcc6be6218e961411884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8af56bd_085f8ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-04-15T20:40:06Z",
+      "side": 1,
+      "message": "Let me recheck if the merged fix you pointed out resolves it, and if not I\u0027ll try try to file a bug somewhere (via issuetracker ok? or should I ping Alistair to help me for a proper bug).",
+      "parentUuid": "93c24ce2_a51664dc",
+      "revId": "d042673071fd6f87c183bcc6be6218e961411884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
