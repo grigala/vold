@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b262874f_4934aef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2021-04-20T22:50:47Z",
+      "side": 1,
+      "message": "This seems to address the issue I\u0027ve been seeing.\n\nSample log output:\n\n  [    6.785660] \u003c2\u003e.(2)[354:wait_for_keymas]wait_for_keymaster: Waiting for Keystore2\n  [    6.788084] \u003c0\u003e.(0)[354:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027...\n  [   11.806496] \u003c0\u003e.(0)[354:wait_for_keymas]ServiceManager: Service android.system.keystore2.IKeystoreService/default didn\u0027t start. Returning NULL\n  [   11.808156] \u003c0\u003e.(0)[354:wait_for_keymas]wait_for_keymaster: Vold unable to connect to keystore2.\n  [   11.809281] \u003c0\u003e.(0)[354:wait_for_keymas]wait_for_keymaster: Failed attempt 1 in connecting to Keystore2\n  [   11.810685] \u003c0\u003e.(0)[354:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027...\n  [   15.627761] \u003c0\u003e.(0)[354:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027 successful after waiting 3817ms\n  [   15.630236] \u003c0\u003e.(0)[354:wait_for_keymas]wait_for_keymaster: Keystore2 ready. Connected after 2 attempt(s)\n",
+      "revId": "9966dd58afc98c99bea3060fe1442d007356e86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
