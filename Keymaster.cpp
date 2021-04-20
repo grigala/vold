@@ -110,6 +110,8 @@ bool KeymasterOperation::finish(std::string* output) {
 }
 
 Keymaster::Keymaster() {
+    securityLevel = nullptr;
+
     ::ndk::SpAIBinder binder(AServiceManager_getService(keystore2_service_name));
     auto keystore2Service = ks2::IKeystoreService::fromBinder(binder);
 
