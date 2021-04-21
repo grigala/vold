@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6750a29a_72a78f5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-04-21T04:21:04Z",
+      "side": 1,
+      "message": "This bit about wait_for_keymaster looks like a leftover from the other change and doesn\u0027t look quite right for this commit? Or do I have it wrong?",
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1932d013_9163a1a3",
