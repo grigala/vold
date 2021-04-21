@@ -16,6 +16,23 @@
       "message": "This looks to work on my device.  Log excerpt:\n\n  [    6.744315] \u003c2\u003e.(2)[355:wait_for_keymas]wait_for_keymaster: Waiting for Keymaster device\n  [    6.746785] \u003c1\u003e.(1)[355:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027...\n  [   11.766836] \u003c2\u003e.(2)[355:wait_for_keymas]ServiceManager: Service android.system.keystore2.IKeystoreService/default didn\u0027t start. Returning NULL\n  [   11.768500] \u003c2\u003e.(2)[355:wait_for_keymas]wait_for_keymaster: Failed attempt 1 in connecting to Keystore2\n  [   11.769893] \u003c1\u003e.(1)[355:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027...\n  [   16.795319] \u003c1\u003e.(1)[355:wait_for_keymas]ServiceManager: Service android.system.keystore2.IKeystoreService/default didn\u0027t start. Returning NULL\n  [   16.796996] \u003c1\u003e.(1)[355:wait_for_keymas]wait_for_keymaster: Failed attempt 2 in connecting to Keystore2\n  [   16.798392] \u003c1\u003e.(1)[355:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027...\n  [   16.900647] \u003c2\u003e.(2)[355:wait_for_keymas]ServiceManager: Waiting for service \u0027android.system.keystore2.IKeystoreService/default\u0027 on \u0027/dev/binder\u0027 successful after waiting 102ms\n  [   16.902692] \u003c2\u003e.(2)[355:wait_for_keymas]wait_for_keymaster: Keystore2 ready. Connected after 3 attempt(s)\n  [   16.904390] \u003c2\u003e.(2)[355:wait_for_keymas]wait_for_keymaster: Keymaster device ready\n",
       "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86538531_ba7117af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-04-21T02:32:44Z",
+      "side": 1,
+      "message": "This changes helps on HiKey960. Let me know if there\u0027s anything else to test or try.",
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
