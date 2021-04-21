@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85978900_80743108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-04-21T04:58:54Z",
+      "side": 1,
+      "message": "As an alternative to this patch, you can temporarily add this to a convenient .rc file. You\u0027ll probably need to increase the serial baud rate to eg 3000000.\n\n```\nservice kmsg_logcat /system/bin/logcat\n    stdio_to_kmsg\n    class early_hal\n    priority 10\n```",
+      "revId": "aa57821ec7a231386373b4c8a539a8ab297441d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
