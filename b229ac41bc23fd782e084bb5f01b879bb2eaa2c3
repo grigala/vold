@@ -16,6 +16,41 @@
       "message": "Satya - am I right in thinking that this test was introduced in aosp/1640885? Do you anticipate any issues with removing it?",
       "revId": "b229ac41bc23fd782e084bb5f01b879bb2eaa2c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7621f88b_08057dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-23T03:27:37Z",
+      "side": 1,
+      "message": "Yes, I added this there, and looking at it again now, I think I shouldn\u0027t have. I think the only issue with removing it is we\u0027ll be dereferencing the std::optional \"output\" unconditionally on line 84 :)",
+      "parentUuid": "76ec67f5_150362f1",
+      "revId": "b229ac41bc23fd782e084bb5f01b879bb2eaa2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a39dca1_be34e397",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-23T03:27:37Z",
+      "side": 1,
+      "message": "If we\u0027re removing the !output check, don\u0027t we need to make this line conditional on (output)?",
+      "revId": "b229ac41bc23fd782e084bb5f01b879bb2eaa2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
