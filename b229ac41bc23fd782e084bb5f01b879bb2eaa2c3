@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ec67f5_150362f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-04-23T03:05:49Z",
+      "side": 1,
+      "message": "Satya - am I right in thinking that this test was introduced in aosp/1640885? Do you anticipate any issues with removing it?",
+      "revId": "b229ac41bc23fd782e084bb5f01b879bb2eaa2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
