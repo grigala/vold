@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70330f53_229aa2f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-04-23T03:32:09Z",
+      "side": 1,
+      "message": "I don\u0027t actually know if there\u0027s a difference here between \"output\" containing a 0-length vector and \"output\" being std::nullopt. And if there isn\u0027t a difference, I don\u0027t get why keystore2::update() even takes a pointer to an optional vector as argument (instead of just a pointer to a vector)....",
+      "parentUuid": "7621f88b_08057dcf",
+      "revId": "b229ac41bc23fd782e084bb5f01b879bb2eaa2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a39dca1_be34e397",
