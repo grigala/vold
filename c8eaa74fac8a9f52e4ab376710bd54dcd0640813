@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20230ca0_138be6fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-23T19:36:36Z",
+      "side": 1,
+      "message": "If we submit this regardless as a robustness improvement (as I\u0027m suggesting), then this paragraph should be dropped.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d39d9160_49e9a54c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -110,6 +133,52 @@
         "startChar": 0,
         "endLine": 113,
         "endChar": 37
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e422a22_ae17d26c",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-23T19:36:36Z",
+      "side": 1,
+      "message": "Couldn\u0027t this be written as:\n\n    for (int num_attempts \u003d 0; num_attempts \u003c MAX_KEYSTORE2_CONNECT_ATTEMPTS; num_attempts++)",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb45a65c_0719b95c",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-23T19:36:36Z",
+      "side": 1,
+      "message": "The INFO message above will say that keystore2 was already connected to.  But then this error message can say unable to connect, which is contradictory.  It looks like either this condition is impossible, or this error message should be changed to something more accurate.",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 61
       },
       "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
