@@ -18,6 +18,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39d9160_49e9a54c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-23T18:58:20Z",
+      "side": 1,
+      "message": "Just 185934601 is enough since the othter bugs are duped to it.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1932d013_9163a1a3",
@@ -65,6 +88,29 @@
       "writtenOn": "2021-04-23T18:54:53Z",
       "side": 1,
       "message": "I actually think we should make this change anyway, for robustness.  There is already a timeout in place (5 seconds), and I doubt there is anything special about that number.  I think it would make sense to use a longer timeout, which means retrying if we can\u0027t control that 5 seconds directly.\n\nOne request though: there should be a comment to the code that mentions the entropy issue and that the longer timeout is used mainly because of it.",
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd631a1_92f5e220",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-23T18:58:20Z",
+      "side": 1,
+      "message": "Mention that we use a longer timeout because (a) this is critical for boot, so trying hard makes sense and (b) keystore2 might have to wait for the kernel\u0027s entropy pool to be initialized?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 37
+      },
       "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
