@@ -50,6 +50,23 @@
       "message": "This changes helps on HiKey960. Let me know if there\u0027s anything else to test or try.",
       "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80331109_a753d283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-23T18:54:53Z",
+      "side": 1,
+      "message": "I actually think we should make this change anyway, for robustness.  There is already a timeout in place (5 seconds), and I doubt there is anything special about that number.  I think it would make sense to use a longer timeout, which means retrying if we can\u0027t control that 5 seconds directly.\n\nOne request though: there should be a comment to the code that mentions the entropy issue and that the longer timeout is used mainly because of it.",
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
