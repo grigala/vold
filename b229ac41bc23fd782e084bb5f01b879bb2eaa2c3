@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "795b23e3_78d32f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-04-23T04:39:09Z",
+      "side": 1,
+      "message": "I think this is the same question as: in IKeystoreOperation.aidl, why is there a `nullable` annotation in\n\n    @nullable byte[] update(in byte[] input);\n\nAnd I don\u0027t know the answer, but I guess they wanted to distinguish between no result and a zero length result just for clearer semantics. For our purposes, I agree that simply guarding the call to `consumer` with a check that the optional vector is present suffices.",
+      "parentUuid": "70330f53_229aa2f1",
+      "revId": "b229ac41bc23fd782e084bb5f01b879bb2eaa2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a39dca1_be34e397",
