@@ -171,6 +171,10 @@ status_t Disk::destroy() {
 }
 
 void Disk::createPublicVolume(dev_t device) {
+    if (ignorePartition(device)) {
+        return;
+    }
+
     auto vol = std::shared_ptr<VolumeBase>(new PublicVolume(device));
     if (mJustPartitioned) {
         LOG(DEBUG) << "Device just partitioned; silently formatting";
@@ -318,6 +322,36 @@ status_t Disk::readMetadata() {
     if (listener) listener->onDiskMetadataChanged(getId(), mSize, mLabel, mSysPath);
 
     return OK;
+}
+
+//Ignore the partitions whose UUIDs are already being actively used elsewhere.
+bool Disk::ignorePartition(dev_t partDevice) {
+    std::string devPath;
+    devPath = StringPrintf("/dev/block/vold/public:%u,%u", major(partDevice), minor(partDevice));
+
+    if (CreateDeviceNode(devPath, partDevice)) {
+        LOG(ERROR) << "CreateDeviceNode error:" << devPath;
+        return false;
+    }
+
+    std::string mFsUuid;
+    std::string unused;
+    if (ReadMetadataUntrusted(devPath, &unused, &mFsUuid, &unused) != OK) {
+        LOG(ERROR) << "ReadMetadataUntrusted error:" << devPath;
+        DestroyDeviceNode(devPath);
+        return false;
+    }
+
+    DestroyDeviceNode(devPath);
+
+    std::string tempPath = StringPrintf("/mnt/media_rw/%s", mFsUuid.c_str());
+    if (GetDevice(tempPath) != 0) {
+        LOG(WARNING) << "Ignore this partition " << devPath
+                     << ", because there is already a partition with the same UUID mounted";
+        return true;
+    }
+
+    return false;
 }
 
 status_t Disk::readPartitions() {
