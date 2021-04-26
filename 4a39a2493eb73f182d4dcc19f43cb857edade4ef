@@ -105,6 +105,24 @@
       "parentUuid": "4305cd97_092d877d",
       "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136f7b30_0c20193e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2021-04-26T09:42:59Z",
+      "side": 1,
+      "message": "Hi Eric,\n\nWe find below 2 functions which use UUID to get USB volume name.\nIf we don\u0027t change the UUID, we can\u0027t distinguish these two usb volumes.\n\nStorageVolume.java\npublic @Nullable String getMediaStoreVolumeName() {\n\n    if (isPrimary()) {\n        return MediaStore.VOLUME_EXTERNAL_PRIMARY;\n    } else {\n        return getNormalizedUuid();\n    }\n}       \n     \nStorageManager.java            \npublic @Nullable VolumeRecord findRecordByUuid(String fsUuid) {\n    Preconditions.checkNotNull(fsUuid);\n    // TODO; go directly to service to make this faster\n    for (VolumeRecord rec : getVolumeRecords()) {\n        if (Objects.equals(rec.fsUuid, fsUuid)) {\n            return rec;\n        }\n    }\n    return null;\n}\nBelow function parses mount path to get volume name.\nIf we don\u0027t change the UUID same as mount path, the volume name would be invalid.\nFileUtils.java\nprivate static final Pattern PATTERN_VOLUME_NAME \u003d Pattern.compile(\n\n    \"(?i)^/storage/([^/]+)\");\npublic static @Nullable String extractVolumeName(@Nullable String data) {\n    if (data \u003d\u003d null) return null;\n    final Matcher matcher \u003d PATTERN_VOLUME_NAME.matcher(data);\n    if (matcher.find()) {\n        final String volumeName \u003d matcher.group(1);\n        if (volumeName.equals(\"emulated\")) {\n            return MediaStore.VOLUME_EXTERNAL_PRIMARY;\n        } else {\n            return normalizeUuid(volumeName);\n        }\n    } else {\n        return MediaStore.VOLUME_INTERNAL;\n    }\n}",
+      "parentUuid": "ef2d612d_f19e57cc",
+      "revId": "4a39a2493eb73f182d4dcc19f43cb857edade4ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
