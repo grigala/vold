@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f852c8f3_7d9f0615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-26T18:51:01Z",
+      "side": 1,
+      "message": "I removed the \"fix-fde\" topic so that this change can be submitted separately, as it\u0027s an independent change.",
+      "revId": "940c0e5f6ee357ea8b5cd426053fb5b3e4c05bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
