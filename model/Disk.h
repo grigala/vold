@@ -80,6 +80,7 @@ class Disk {
     status_t destroy();
 
     status_t readMetadata();
+    bool ignorePartition(dev_t partDevice);
     status_t readPartitions();
     void initializePartition(std::shared_ptr<StubVolume> vol);
 
