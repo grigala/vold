@@ -889,6 +889,7 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
             android::vold::RestoreconRecursive(system_ce_path);
             android::vold::RestoreconRecursive(vendor_ce_path);
             android::vold::RestoreconRecursive(misc_ce_path);
+            android::vold::RestoreconRecursive(media_ce_path);
         }
     }
     if (!prepare_subdirs("prepare", volume_uuid, user_id, flags)) return false;
