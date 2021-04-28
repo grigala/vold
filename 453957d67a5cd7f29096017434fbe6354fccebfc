@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ea88f7_173be4cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-28T21:40:29Z",
+      "side": 1,
+      "message": "What is the user-visible impact of this change?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "af6ca1c8_a1a7c4d2",
@@ -14,6 +37,75 @@
       "writtenOn": "2021-04-28T15:12:54Z",
       "side": 1,
       "message": "Jeff/Eric - can you review the latest patchset?",
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4093a736_634640b0",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-28T21:40:29Z",
+      "side": 1,
+      "message": "The device node already gets created and the metadata already gets read elsewhere.  Maybe there is a better place for this \"ignore the partition\" logic that would avoid doing this duplicate work?",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9fe614_f963f9bd",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-28T21:40:29Z",
+      "side": 1,
+      "message": "PublicVolume::doMount() implies that mFsUuid may be empty.  That case isn\u0027t being handled here.",
+      "range": {
+        "startLine": 347,
+        "startChar": 60,
+        "endLine": 347,
+        "endChar": 75
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd209109_21b46930",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-04-28T21:40:29Z",
+      "side": 1,
+      "message": "It might be better to look in the VolumeManager data structures to determine whether a partition with the same UUID is mounted, rather than check the filesystem directly.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 5
+      },
       "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
