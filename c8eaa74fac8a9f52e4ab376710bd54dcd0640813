@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e3fb40_389f8383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-05T07:51:45Z",
+      "side": 1,
+      "message": "Right - Fixed it :)",
+      "parentUuid": "6750a29a_72a78f5c",
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20230ca0_138be6fd",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a6586c_676e1f66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-05T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20230ca0_138be6fd",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d39d9160_49e9a54c",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-23T18:58:20Z",
       "side": 1,
       "message": "Just 185934601 is enough since the othter bugs are duped to it.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3746dd5d_0cd41e45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-05T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d39d9160_49e9a54c",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -138,6 +204,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f813d77_a234c1dc",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-05T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd631a1_92f5e220",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 37
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e422a22_ae17d26c",
@@ -161,6 +251,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c706a4d2_beaa02bc",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-05T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e422a22_ae17d26c",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb45a65c_0719b95c",
@@ -174,6 +288,30 @@
       "writtenOn": "2021-04-23T19:36:36Z",
       "side": 1,
       "message": "The INFO message above will say that keystore2 was already connected to.  But then this error message can say unable to connect, which is contradictory.  It looks like either this condition is impossible, or this error message should be changed to something more accurate.",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "c8eaa74fac8a9f52e4ab376710bd54dcd0640813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab51af58_b81a344f",
+        "filename": "Keymaster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-05T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb45a65c_0719b95c",
       "range": {
         "startLine": 141,
         "startChar": 8,
