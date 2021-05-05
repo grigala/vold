@@ -34,6 +34,24 @@
       "parentUuid": "a353d24e_3b339523",
       "revId": "7c8a7a33bde9af04be7962981699898be98e5b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639c7456_14550f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-05T18:14:38Z",
+      "side": 1,
+      "message": "Will AServiceManager_waitForService() print a warning message if it takes too long?  If so, it sounds fine.",
+      "parentUuid": "d82bde11_2be2563d",
+      "revId": "7c8a7a33bde9af04be7962981699898be98e5b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
