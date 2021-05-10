@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae62ed6f_254bd8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2021-05-10T23:40:26Z",
+      "side": 1,
+      "message": "Just cherry-picking. Already merged in sc-dev",
+      "revId": "3f1941c644de4a41232cc5896cda10d97fed3bd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
