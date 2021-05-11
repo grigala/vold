@@ -126,7 +126,8 @@ static bool get_number_of_sectors(const std::string& real_blkdev, uint64_t* nr_s
 
 static bool create_crypto_blk_dev(const std::string& dm_name, const std::string& blk_device,
                                   const KeyBuffer& key, const CryptoOptions& options,
-                                  std::string* crypto_blkdev, uint64_t* nr_sec) {
+                                  std::string* crypto_blkdev, uint64_t* nr_sec,
+                                  std::optional<KeyBuffer>* upgradedKey) {
     if (!get_number_of_sectors(blk_device, nr_sec)) return false;
     // TODO(paulcrowley): don't hardcode that DmTargetDefaultKey uses 4096-byte
     // sectors
@@ -134,7 +135,7 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
 
     KeyBuffer module_key;
     if (options.use_hw_wrapped_key) {
-        if (!exportWrappedStorageKey(key, &module_key)) {
+        if (!exportWrappedStorageKey(key, &module_key, upgradedKey)) {
             LOG(ERROR) << "Failed to get ephemeral wrapped key";
             return false;
         }
@@ -249,7 +250,9 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
 
     std::string crypto_blkdev;
     uint64_t nr_sec;
-    if (!create_crypto_blk_dev(kDmNameUserdata, blk_device, key, options, &crypto_blkdev, &nr_sec))
+    std::optional<KeyBuffer> upgradedKey;
+    if (!create_crypto_blk_dev(kDmNameUserdata, blk_device, key, options, &crypto_blkdev, &nr_sec,
+                               &upgradedKey))
         return false;
 
     if (needs_encrypt) {
@@ -300,7 +303,10 @@ bool defaultkey_setup_ext_volume(const std::string& label, const std::string& bl
     CryptoOptions options;
     if (!get_volume_options(&options)) return false;
     uint64_t nr_sec;
-    return create_crypto_blk_dev(label, blk_device, key, options, out_crypto_blkdev, &nr_sec);
+    /* TODO need to propogate this upgradedKey to callers */
+    std::optional<KeyBuffer> upgradedKey;
+    return create_crypto_blk_dev(label, blk_device, key, options, out_crypto_blkdev, &nr_sec,
+                                 &upgradedKey);
 }
 
 bool destroy_dsu_metadata_key(const std::string& dsu_slot) {

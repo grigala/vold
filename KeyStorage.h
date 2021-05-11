@@ -20,6 +20,7 @@
 #include "KeyBuffer.h"
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -66,7 +67,7 @@ bool runSecdiscardSingle(const std::string& file);
 // Generate wrapped storage key using keymaster. Uses STORAGE_KEY tag in keymaster.
 bool generateWrappedStorageKey(KeyBuffer* key);
 // Export the per-boot boot wrapped storage key using keymaster.
-bool exportWrappedStorageKey(const KeyBuffer& kmKey, KeyBuffer* key);
+bool exportWrappedStorageKey(const KeyBuffer& kmKey, KeyBuffer* key, std::optional<KeyBuffer>* upgradedKey);
 
 // Set a seed to be mixed into all key storage encryption keys.
 bool setKeyStorageBindingSeed(const std::vector<uint8_t>& seed);

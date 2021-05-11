@@ -162,12 +162,12 @@ bool generateWrappedStorageKey(KeyBuffer* key) {
     return true;
 }
 
-bool exportWrappedStorageKey(const KeyBuffer& kmKey, KeyBuffer* key) {
+bool exportWrappedStorageKey(const KeyBuffer& kmKey, KeyBuffer* key, std::optional<KeyBuffer>* upgradedKey) {
     Keymaster keymaster;
     if (!keymaster) return false;
     std::string key_temp;
 
-    if (!keymaster.exportKey(kmKey, &key_temp)) return false;
+    if (!keymaster.exportKey(kmKey, &key_temp, upgradedKey)) return false;
     *key = KeyBuffer(key_temp.size());
     memcpy(reinterpret_cast<void*>(key->data()), key_temp.c_str(), key->size());
     return true;

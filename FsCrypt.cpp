@@ -253,10 +253,10 @@ static bool get_data_file_encryption_options(EncryptionOptions* options) {
 }
 
 static bool install_storage_key(const std::string& mountpoint, const EncryptionOptions& options,
-                                const KeyBuffer& key, EncryptionPolicy* policy) {
+                                const KeyBuffer& key, EncryptionPolicy* policy, std::optional<KeyBuffer>* upgradedKey) {
     KeyBuffer ephemeral_wrapped_key;
     if (options.use_hw_wrapped_key) {
-        if (!exportWrappedStorageKey(key, &ephemeral_wrapped_key)) {
+        if (!exportWrappedStorageKey(key, &ephemeral_wrapped_key, upgradedKey)) {
             LOG(ERROR) << "Failed to get ephemeral wrapped key";
             return false;
         }
@@ -289,6 +289,14 @@ static bool get_volume_file_encryption_options(EncryptionOptions* options) {
     return true;
 }
 
+static bool update_fixated_user_ce_key(userid_t user_id,
+                                       const android::vold::KeyAuthentication& auth,
+                                       const KeyBuffer& upgradedKey)
+{
+    /* TODO */
+    return true;
+}
+
 static bool read_and_install_user_ce_key(userid_t user_id,
                                          const android::vold::KeyAuthentication& auth) {
     if (s_ce_policies.count(user_id) != 0) return true;
@@ -297,7 +305,10 @@ static bool read_and_install_user_ce_key(userid_t user_id,
     KeyBuffer ce_key;
     if (!read_and_fixate_user_ce_key(user_id, auth, &ce_key)) return false;
     EncryptionPolicy ce_policy;
-    if (!install_storage_key(DATA_MNT_POINT, options, ce_key, &ce_policy)) return false;
+    std::optional<KeyBuffer> upgradedKey;
+    if (!install_storage_key(DATA_MNT_POINT, options, ce_key, &ce_policy, &upgradedKey)) return false;
+    if (upgradedKey && !update_fixated_user_ce_key(user_id, auth, *upgradedKey)) return false;
+
     s_ce_policies[user_id] = ce_policy;
     LOG(DEBUG) << "Installed ce key for user " << user_id;
     return true;
@@ -348,10 +359,14 @@ static bool create_and_install_user_keys(userid_t user_id, bool create_ephemeral
             return false;
     }
     EncryptionPolicy de_policy;
-    if (!install_storage_key(DATA_MNT_POINT, options, de_key, &de_policy)) return false;
+    std::optional<KeyBuffer> upgradedDeKey;
+    if (!install_storage_key(DATA_MNT_POINT, options, de_key, &de_policy, &upgradedDeKey)) return false;
+    /* TODO persist upgradedDeKey */
     s_de_policies[user_id] = de_policy;
     EncryptionPolicy ce_policy;
-    if (!install_storage_key(DATA_MNT_POINT, options, ce_key, &ce_policy)) return false;
+    std::optional<KeyBuffer> upgradedCeKey;
+    if (!install_storage_key(DATA_MNT_POINT, options, ce_key, &ce_policy, &upgradedCeKey)) return false;
+    /* TODO persist upgradedCeKey */
     s_ce_policies[user_id] = ce_policy;
     LOG(DEBUG) << "Created keys for user " << user_id;
     return true;
@@ -404,7 +419,8 @@ static bool load_all_de_keys() {
         KeyBuffer de_key;
         if (!retrieveKey(key_path, kEmptyAuthentication, &de_key)) return false;
         EncryptionPolicy de_policy;
-        if (!install_storage_key(DATA_MNT_POINT, options, de_key, &de_policy)) return false;
+        std::optional<KeyBuffer> upgradedKey;
+        if (!install_storage_key(DATA_MNT_POINT, options, de_key, &de_policy, &upgradedKey)) return false;
         auto ret = s_de_policies.insert({user_id, de_policy});
         if (!ret.second && ret.first->second != de_policy) {
             LOG(ERROR) << "DE policy for user" << user_id << " changed";
@@ -440,7 +456,8 @@ bool fscrypt_initialize_systemwide_keys() {
         return false;
 
     EncryptionPolicy device_policy;
-    if (!install_storage_key(DATA_MNT_POINT, options, device_key, &device_policy)) return false;
+    std::optional<KeyBuffer> upgradedKey;
+    if (!install_storage_key(DATA_MNT_POINT, options, device_key, &device_policy, &upgradedKey)) return false;
 
     std::string options_string;
     if (!OptionsToString(device_policy.options, &options_string)) {
@@ -457,7 +474,7 @@ bool fscrypt_initialize_systemwide_keys() {
     KeyBuffer per_boot_key;
     if (!generateStorageKey(makeGen(options), &per_boot_key)) return false;
     EncryptionPolicy per_boot_policy;
-    if (!install_storage_key(DATA_MNT_POINT, options, per_boot_key, &per_boot_policy)) return false;
+    if (!install_storage_key(DATA_MNT_POINT, options, per_boot_key, &per_boot_policy, &upgradedKey)) return false;
     std::string per_boot_ref_filename = std::string("/data") + fscrypt_key_per_boot_ref;
     if (!android::vold::writeStringToFile(per_boot_policy.key_raw_ref, per_boot_ref_filename))
         return false;
@@ -664,7 +681,8 @@ static bool read_or_create_volkey(const std::string& misc_path, const std::strin
     KeyBuffer key;
     if (!retrieveOrGenerateKey(key_path, key_path + "_tmp", auth, makeGen(options), &key))
         return false;
-    if (!install_storage_key(BuildDataPath(volume_uuid), options, key, policy)) return false;
+    std::optional<KeyBuffer> upgradedKey;
+    if (!install_storage_key(BuildDataPath(volume_uuid), options, key, policy, &upgradedKey)) return false;
     return true;
 }
 

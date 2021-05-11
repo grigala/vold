@@ -150,7 +150,7 @@ bool Keymaster::generateKey(const km::AuthorizationSet& inParams, std::string* k
     return true;
 }
 
-bool Keymaster::exportKey(const KeyBuffer& kmKey, std::string* key) {
+bool Keymaster::exportKey(const KeyBuffer& kmKey, std::string* key, std::optional<KeyBuffer>* upgradedKey) {
     bool ret = false;
     ks2::KeyDescriptor storageKey = {
             .domain = ks2::Domain::BLOB,
@@ -166,11 +166,14 @@ bool Keymaster::exportKey(const KeyBuffer& kmKey, std::string* key) {
         *key = std::string(ephemeral_key_response.ephemeralKey.begin(),
                            ephemeral_key_response.ephemeralKey.end());
 
-    // TODO b/185811713 store the upgraded key blob if provided and delete the old key blob.
+    if (upgradedKey && ephemeral_key_response.upgradedBlob)
+        *upgradedKey = std::make_optional<KeyBuffer>(ephemeral_key_response.upgradedBlob->begin(), ephemeral_key_response.upgradedBlob->end());
 
     ret = true;
 out:
     zeroize_vector(ephemeral_key_response.ephemeralKey);
+    if (ephemeral_key_response.upgradedBlob)
+        zeroize_vector(*ephemeral_key_response.upgradedBlob);
     zeroize_vector(storageKey.blob.value());
     return ret;
 }
