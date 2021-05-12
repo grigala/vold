@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053c8112_ecfd5135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-12T17:32:52Z",
+      "side": 1,
+      "message": "Isn\u0027t this unnecessary because the type is std::shared_ptr, not a raw pointer?  It is already null by default.",
+      "revId": "8121b40f0ced8517d163b4956a75bd8a0b007b4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
