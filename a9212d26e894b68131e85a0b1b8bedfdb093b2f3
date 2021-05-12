@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51acdb17_d6c40d23",
+        "filename": "KeyStorage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-12T18:41:04Z",
+      "side": 1,
+      "message": "This is better, but this comment is still confusing.\n\nFirst because \"appId\" is really a Keymaster thing (but vold reuses the term for what it does in the non-Keymaster case), and second because vold never does stretching anymore.\n\nMaybe just delete this sentence for now and leave it at \"Represents the information needed to decrypt a disk encryption key.\".",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "a9212d26e894b68131e85a0b1b8bedfdb093b2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
