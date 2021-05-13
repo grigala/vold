@@ -16,6 +16,29 @@
       "message": "Do we need to fix the rename in `fixate_user_ce_key`?",
       "revId": "9475b11a1e07d0577d3d784efbe275af2f9a46bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d21c6f_bdac585c",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-05-13T20:15:43Z",
+      "side": 1,
+      "message": "If you have to update this code anyway for whatever reason, I prefer that the PLOG be next to the system call.",
+      "range": {
+        "startLine": 614,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 12
+      },
+      "revId": "9475b11a1e07d0577d3d784efbe275af2f9a46bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
