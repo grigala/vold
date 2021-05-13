@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c6a4b4_53f041e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-13T18:29:05Z",
+      "side": 1,
+      "message": "It was causing problems with aosp/1701925 - Cody asked me if I had any idea why, and I was worried I\u0027d messed something up with the vold-keystore2 changes :).\nUpdating the commit message and Test field to reflect this.",
+      "parentUuid": "b5fbec00_fb3cb864",
+      "revId": "edad7011caa0bdffcfdea925d7d444e5c4d28c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09524e43_2fe31e6c",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf7cfd7_4d125e4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-13T18:29:05Z",
+      "side": 1,
+      "message": "Updated Test",
+      "parentUuid": "09524e43_2fe31e6c",
+      "revId": "edad7011caa0bdffcfdea925d7d444e5c4d28c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f093e3a_f3be8ef0",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-05-13T17:30:03Z",
       "side": 1,
       "message": "I think a simpler solution would be to just replace the directory name in the list, like this:\n\n    static bool RenameKeyDir(const std::string\u0026 old_name, const std::string\u0026 new_name) {\n        std::lock_guard\u003cstd::mutex\u003e lock(key_upgrade_lock);                      \n                                                                                 \n        if (rename(old_name.c_str(), new_name.c_str()) !\u003d 0) return false;       \n                                                                                 \n        for (auto it \u003d key_dirs_to_commit.begin(); it !\u003d key_dirs_to_commit.end(); it++) {\n            if (*it \u003d\u003d old_name) *it \u003d new_name;                                 \n        }                                                                        \n        return true;                                                             \n    }\n\n(IsSameFile() won\u0027t work here, and it\u0027s not really needed in this case since we just called storeKey() with old_name.  So, just comparing the strings should be good enough.)",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 5
+      },
+      "revId": "edad7011caa0bdffcfdea925d7d444e5c4d28c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d017a6_ff47a8c5",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2021-05-13T18:29:05Z",
+      "side": 1,
+      "message": "Thanks! This is way cleaner :)",
+      "parentUuid": "2f093e3a_f3be8ef0",
       "range": {
         "startLine": 604,
         "startChar": 0,
