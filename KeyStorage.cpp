@@ -274,16 +274,20 @@ static void ScheduleKeyCommit(const std::string& dir) {
     key_dirs_to_commit.push_back(dir);
 }
 
-static void CancelPendingKeyCommit(const std::string& dir) {
+// Cancel any scheduled commit for |dir|.
+// Returns true if a scheduled commit was cancelled, and false otherwise.
+static bool CancelPendingKeyCommit(const std::string& dir) {
     std::lock_guard<std::mutex> lock(key_upgrade_lock);
     for (auto it = key_dirs_to_commit.begin(); it != key_dirs_to_commit.end(); it++) {
         if (IsSameFile(*it, dir)) {
             LOG(DEBUG) << "Cancelling pending commit of upgraded key " << dir
-                       << " because it is being destroyed";
+                       << " because it is being destroyed/renamed";
             key_dirs_to_commit.erase(it);
-            break;
+            return true;
         }
     }
+
+    return false;
 }
 
 // Deletes a leftover upgraded key, if present.  An upgraded key can be left
@@ -591,11 +595,25 @@ bool storeKeyAtomically(const std::string& key_path, const std::string& tmp_path
         destroyKey(tmp_path);  // May be partially created so ignore errors
     }
     if (!storeKey(tmp_path, auth, key)) return false;
+
+    // storeKey() might schedule the given argument directory for a deferred commit
+    // if a key was upgraded. Since we'll rename tmp_path to key_path, we need to
+    // schedule key_path for the deferred commit instead of tmp_path.
+    bool dir_needs_commit = CancelPendingKeyCommit(tmp_path);
+
     if (rename(tmp_path.c_str(), key_path.c_str()) != 0) {
         PLOG(ERROR) << "Unable to move new key to location: " << key_path;
         return false;
     }
     if (!FsyncParentDirectory(key_path)) return false;
+
+    if (dir_needs_commit) {
+        LOG(DEBUG) << "Rescheduling commit of upgraded key in " << key_path << " (originally in "
+                   << tmp_path << ")";
+        std::lock_guard<std::mutex> lock(key_upgrade_lock);
+        ScheduleKeyCommit(key_path);
+    }
+
     LOG(DEBUG) << "Created key: " << key_path;
     return true;
 }
