@@ -292,10 +292,14 @@ static void CancelPendingKeyCommit(const std::string& dir) {
 // However, @old_name must be the path to the directory that was used to put that
 // directory into the deferred commit list in the first place (since this function
 // directly compares paths instead of using IsSameFile()).
-static bool RenameKeyDir(const std::string& old_name, const std::string& new_name) {
+bool RenameKeyDir(const std::string& old_name, const std::string& new_name) {
     std::lock_guard<std::mutex> lock(key_upgrade_lock);
 
-    if (rename(old_name.c_str(), new_name.c_str()) != 0) return false;
+    if (rename(old_name.c_str(), new_name.c_str()) != 0) {
+        PLOG(ERROR) << "Unable to rename key-dir from \"" << old_name << "\" to \"" << new_name
+                    << "\"";
+        return false;
+    }
 
     // IsSameFile() doesn't work here since we just renamed @old_name.
     for (auto it = key_dirs_to_commit.begin(); it != key_dirs_to_commit.end(); it++) {
@@ -610,10 +614,8 @@ bool storeKeyAtomically(const std::string& key_path, const std::string& tmp_path
     }
     if (!storeKey(tmp_path, auth, key)) return false;
 
-    if (!RenameKeyDir(tmp_path, key_path)) {
-        PLOG(ERROR) << "Unable to move new key to location: " << key_path;
-        return false;
-    }
+    if (!RenameKeyDir(tmp_path, key_path)) return false;
+
     if (!FsyncParentDirectory(key_path)) return false;
     LOG(DEBUG) << "Created key: " << key_path;
     return true;
