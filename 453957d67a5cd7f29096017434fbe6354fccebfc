@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63c78632_40504bc2",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1342824
+      },
+      "writtenOn": "2021-05-19T06:15:41Z",
+      "side": 1,
+      "message": "Yes, you are right.\nWe add code to check if mFsUuid is empty.",
+      "parentUuid": "ec9fe614_f963f9bd",
+      "range": {
+        "startLine": 347,
+        "startChar": 60,
+        "endLine": 347,
+        "endChar": 75
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd209109_21b46930",
         "filename": "model/Disk.cpp",
         "patchSetId": 5
@@ -148,6 +172,30 @@
       "writtenOn": "2021-04-28T21:40:29Z",
       "side": 1,
       "message": "It might be better to look in the VolumeManager data structures to determine whether a partition with the same UUID is mounted, rather than check the filesystem directly.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 5
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43392752_e97d6f9d",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1342824
+      },
+      "writtenOn": "2021-05-19T06:15:41Z",
+      "side": 1,
+      "message": "Yes, we modify this code.\nPlease review the new patchset, thanks.",
+      "parentUuid": "bd209109_21b46930",
       "range": {
         "startLine": 347,
         "startChar": 0,
