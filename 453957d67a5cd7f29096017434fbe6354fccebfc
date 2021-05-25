@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb59d01b_369ca2ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-25T05:10:00Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m having trouble understanding.  Are you saying that after this change, the user is given the option to format the device, but they weren\u0027t before?\n\nCan you please update the commit message to describe the problem being solved along with why this is the best solution to it?  Note that the linked bug says that the problem is that the volume cannot be mounted, which this change does not solve anymore (as it\u0027s apparently not feasible to change or stop using the UUIDs), so please be clear about what your change is doing.",
+      "parentUuid": "e4f91e15_62f4943e",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "af6ca1c8_a1a7c4d2",
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08d583a6_7e08438b",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-25T05:10:00Z",
+      "side": 1,
+      "message": "That\u0027s true; however, note that currently, the UUID doesn\u0027t get remembered (via mInternalPath) until PublicVolume::doMount().  That means that with your solution, we can still get volumes with duplicate UUIDs if the following events occur:\n\n1. Volume A created\n2. Volume B created\n3. Volume A mounted\n4. Volume B mounted (fails due to duplicate UUID)\n\nAlso, it\u0027s a layering violation for Disk to have hard-coded paths specific to PublicVolumes.\n\nI think that the following implementation would be better:\n\n- For PublicVolume, read the metadata in doCreate() rather than in doMount().\n- In PublicVolume::doCreate(), return -EEXIST if the UUID is a duplicate.  You can use `vm-\u003elistVolumes(VolumeBase::Type::kPublic, publicIds)` to list the other public volumes and then compare mFsUuid directly.\n- Make VolumeBase::create() handle errors from doCreate() by returning early.\n- Make Disk::createPublicVolume() handle errors from vol-\u003ecreate() by not adding the volume to mVolumes.\n\nThat way, vold will reliably ignore volumes with duplicate UUIDs.\n\nBut I am not an expert in this code... jsharkey@ will probably have some better insight.",
+      "parentUuid": "b8fc783e_e22c7a69",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec9fe614_f963f9bd",
         "filename": "model/Disk.cpp",
         "patchSetId": 5
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Yes, you are right.\nWe add code to check if mFsUuid is empty.",
       "parentUuid": "ec9fe614_f963f9bd",
+      "range": {
+        "startLine": 347,
+        "startChar": 60,
+        "endLine": 347,
+        "endChar": 75
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79441dfa_b2d66fe3",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-25T05:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c78632_40504bc2",
       "range": {
         "startLine": 347,
         "startChar": 60,
@@ -196,6 +268,30 @@
       "side": 1,
       "message": "Yes, we modify this code.\nPlease review the new patchset, thanks.",
       "parentUuid": "bd209109_21b46930",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 5
+      },
+      "revId": "453957d67a5cd7f29096017434fbe6354fccebfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d32164b_2bd01d6c",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-05-25T05:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43392752_e97d6f9d",
       "range": {
         "startLine": 347,
         "startChar": 0,
