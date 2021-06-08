@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42377853_34680154",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-06-08T22:50:16Z",
+      "side": 1,
+      "message": "Might be best to document this restriction in docs for `key_dirs_to_commit` and `ScheduleKeyCommit`.",
+      "revId": "973b249567ee3401a488a64dad6f2909d6607911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
