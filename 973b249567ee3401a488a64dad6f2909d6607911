@@ -16,6 +16,24 @@
       "message": "Might be best to document this restriction in docs for `key_dirs_to_commit` and `ScheduleKeyCommit`.",
       "revId": "973b249567ee3401a488a64dad6f2909d6607911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ebc2b1_895ea859",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-06-08T23:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42377853_34680154",
+      "revId": "973b249567ee3401a488a64dad6f2909d6607911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
