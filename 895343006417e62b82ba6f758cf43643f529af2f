@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c406ce_9ae560fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-06-08T18:11:55Z",
+      "side": 1,
+      "message": "Retrying presubmit yet again because the failing test might have been fixed now (http://b/190181415)...",
+      "revId": "895343006417e62b82ba6f758cf43643f529af2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
