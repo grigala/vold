@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f379a77_6cc3ef9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-06-15T20:03:52Z",
+      "side": 1,
+      "message": "Great, thanks Eric!",
+      "revId": "d86a8abec7afecaf58795a6ef5a8e2f81cafdcce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9271adca_43b5dbd4",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-06-15T20:03:52Z",
+      "side": 1,
+      "message": "might as well get this one too",
+      "range": {
+        "startLine": 400,
+        "startChar": 42,
+        "endLine": 400,
+        "endChar": 51
+      },
+      "revId": "d86a8abec7afecaf58795a6ef5a8e2f81cafdcce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
