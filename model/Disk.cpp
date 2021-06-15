@@ -348,7 +348,7 @@ status_t Disk::readPartitions() {
     }
 
     Table table = Table::kUnknown;
-    bool foundParts = false;
+    bool tryEntireDevice = true;
     for (const auto& line : output) {
         auto split = android::base::Split(line, kSgdiskToken);
         auto it = split.begin();
@@ -365,8 +365,6 @@ status_t Disk::readPartitions() {
                 continue;
             }
         } else if (*it == "PART") {
-            foundParts = true;
-
             if (++it == split.end()) continue;
             int i = 0;
             if (!android::base::ParseInt(*it, &i, 1, maxMinors)) {
@@ -389,6 +387,7 @@ status_t Disk::readPartitions() {
                     case 0x0b:  // W95 FAT32 (LBA)
                     case 0x0c:  // W95 FAT32 (LBA)
                     case 0x0e:  // W95 FAT16 (LBA)
+                        tryEntireDevice = false;
                         createPublicVolume(partDevice);
                         break;
                 }
@@ -399,8 +398,10 @@ status_t Disk::readPartitions() {
                 auto partGuid = *it;
 
                 if (android::base::EqualsIgnoreCase(typeGuid, kGptBasicData)) {
+                    tryEntireDevice = false;
                     createPublicVolume(partDevice);
                 } else if (android::base::EqualsIgnoreCase(typeGuid, kGptAndroidExpand)) {
+                    tryEntireDevice = false;
                     createPrivateVolume(partDevice, partGuid);
                 }
             }
@@ -408,7 +409,7 @@ status_t Disk::readPartitions() {
     }
 
     // Ugly last ditch effort, treat entire disk as partition
-    if (table == Table::kUnknown || !foundParts) {
+    if (tryEntireDevice)) {
         LOG(WARNING) << mId << " has unknown partition table; trying entire device";
 
         std::string fsType;
