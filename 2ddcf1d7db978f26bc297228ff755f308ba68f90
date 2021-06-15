@@ -16,6 +16,24 @@
       "message": "Looks good, but this will need to be rebased.",
       "revId": "2ddcf1d7db978f26bc297228ff755f308ba68f90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902f474b_b4685ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-06-15T22:56:05Z",
+      "side": 1,
+      "message": "Done, PTAL!",
+      "parentUuid": "6c2f7a43_82fbd064",
+      "revId": "2ddcf1d7db978f26bc297228ff755f308ba68f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
