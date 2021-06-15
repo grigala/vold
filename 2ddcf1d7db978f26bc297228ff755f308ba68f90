@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2f7a43_82fbd064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-06-15T21:46:52Z",
+      "side": 1,
+      "message": "Looks good, but this will need to be rebased.",
+      "revId": "2ddcf1d7db978f26bc297228ff755f308ba68f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
