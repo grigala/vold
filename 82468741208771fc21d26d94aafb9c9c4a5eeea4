@@ -16,6 +16,24 @@
       "message": "There\u0027s some details about how this works that I\u0027d fix if we\u0027re going to submit this - better to replace both foundParts and foundType with a tryEntireDevice boolean - but adding Nikita for his thoughts on whether this whole thing is a good idea in the first place.",
       "revId": "82468741208771fc21d26d94aafb9c9c4a5eeea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeda4fb5_a2898f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1097090
+      },
+      "writtenOn": "2021-06-17T03:02:22Z",
+      "side": 1,
+      "message": "I had replaced foundParts with tryEntireDevice.",
+      "parentUuid": "16a91851_9b1da61d",
+      "revId": "82468741208771fc21d26d94aafb9c9c4a5eeea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
