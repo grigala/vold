@@ -22,6 +22,30 @@
       },
       "revId": "2c0045bd466c97b8dc3a0c99c57f71bea4d10b43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277db78c_ea0df52c",
+        "filename": "vold.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-06-21T18:16:22Z",
+      "side": 1,
+      "message": "Yes, this is equivalent.\n\nProcessCapacityHigh profile is defined here:\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/libprocessgroup/profiles/task_profiles.json;l\u003d333 and it causes a process to join \"foreground\" group in \"cpuset\" controller hierarchy. That\u0027s the same as writing PID into /dev/cpuset/foreground/tasks.\n\nWhat you pointed out in your question if the profile called \"CPUSET_SP_FOREGROUND\" and it\u0027s an aggregation of several other profiles including ProcessCapacityHigh.",
+      "parentUuid": "ba9080d2_f2313b48",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 37
+      },
+      "revId": "2c0045bd466c97b8dc3a0c99c57f71bea4d10b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
