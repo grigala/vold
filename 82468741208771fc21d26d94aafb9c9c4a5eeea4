@@ -34,6 +34,24 @@
       "parentUuid": "16a91851_9b1da61d",
       "revId": "82468741208771fc21d26d94aafb9c9c4a5eeea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01bb134_ca4b1845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-06-25T21:30:52Z",
+      "side": 1,
+      "message": "This will break adoptable storage; tryEntireDevice must also be set if the `table \u003d\u003d Table::kGpt` branch is taken.\n\nAlso, with this change you should remove the test for `table \u003d\u003d Table::kUnknown`. First, it\u0027s now redundant, and second, we set `tryEntireDevice \u003d false` when we\u0027ve found a different kind of match, so we definitely shouldn\u0027t be trying the entire device in those circumstances.",
+      "parentUuid": "eeda4fb5_a2898f51",
+      "revId": "82468741208771fc21d26d94aafb9c9c4a5eeea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
