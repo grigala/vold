@@ -16,6 +16,75 @@
       "message": "Hey Eric PTAL.",
       "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77db4bfc_f373cdbe",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-07-07T23:14:08Z",
+      "side": 1,
+      "message": "This part doesn\u0027t compile:\n\n  system/vold/vdc.cpp:74:76: error: member reference base type \u0027android::status_t\u0027 (aka \u0027int\u0027) is not a structure or union",
+      "range": {
+        "startLine": 74,
+        "startChar": 69,
+        "endLine": 74,
+        "endChar": 96
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e1c947_2cd7f1bc",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-07-07T23:14:08Z",
+      "side": 1,
+      "message": "Why is the seed value not okay to log, but okay to put on the command line (which makes it temporarily visible in procfs, and will also result in it being logged if the command is executed from an init script)?",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3f0e5d_a712195f",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-07-07T23:14:08Z",
+      "side": 1,
+      "message": "This should be moved up next to the other cryptfs commands.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
