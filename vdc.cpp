@@ -28,6 +28,7 @@
 #include <sys/types.h>
 #include <sys/un.h>
 
+#include "Utils.h"
 #include "android/os/IVold.h"
 
 #include <android-base/logging.h>
@@ -37,6 +38,7 @@
 #include <android-base/strings.h>
 #include <binder/IServiceManager.h>
 #include <binder/Status.h>
+#include <utils/Errors.h>
 
 #include <private/android_filesystem_config.h>
 
@@ -62,6 +64,21 @@ static void checkStatus(std::vector<std::string>& cmd, android::binder::Status s
     std::string command = ::android::base::Join(cmd, " ");
     LOG(ERROR) << "Command: " << command << " Failed: " << status.toString8().string();
     exit(ENOTTY);
+}
+
+static void bindkeys(const std::vector<std::string>& args,
+                     const android::sp<android::os::IVold>& vold) {
+    std::string raw_bytes;
+    android::status_t status = android::vold::HexToStr(args[2], raw_bytes);
+    if (status != android::OK) {
+        LOG(ERROR) << "Extraction of args[2] (the seed) failed: " << status.toString8().string();
+        exit(status);
+    }
+
+    // Don't ever log the seed value, so truncate args
+    std::vector<std::string> log_safe_args{args[2]};
+    std::vector<uint8_t> seed{raw_bytes.begin(), raw_bytes.end()};
+    checkStatus(log_safe_args, vold->setStorageBindingSeed(seed));
 }
 
 int main(int argc, char** argv) {
@@ -159,6 +176,8 @@ int main(int argc, char** argv) {
         checkStatus(args, vold->resetCheckpoint());
     } else if (args[0] == "keymaster" && args[1] == "earlyBootEnded") {
         checkStatus(args, vold->earlyBootEnded());
+    } else if (args[0] == "cryptfs" && args[1] == "bindkeys" && args.size() == 3) {
+        bindkeys(args, vold);
     } else {
         LOG(ERROR) << "Raw commands are no longer supported";
         exit(EINVAL);
