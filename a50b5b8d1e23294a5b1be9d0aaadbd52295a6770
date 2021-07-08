@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6918a5c8_cf220d06",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-07-08T19:50:46Z",
+      "side": 1,
+      "message": "I guess this is okay, but I\u0027d like paulcrowley@ to take a look too.  It would be helpful if the expected secrecy of the binding seed (or lack thereof) was clearly defined.",
+      "parentUuid": "cc36675b_b2594b33",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae3f0e5d_a712195f",
         "filename": "vdc.cpp",
         "patchSetId": 1
