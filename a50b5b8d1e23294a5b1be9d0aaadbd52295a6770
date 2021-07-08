@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "065d96cb_f2cf24b7",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1595133
+      },
+      "writtenOn": "2021-07-08T00:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77db4bfc_f373cdbe",
+      "range": {
+        "startLine": 74,
+        "startChar": 69,
+        "endLine": 74,
+        "endChar": 96
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25e1c947_2cd7f1bc",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-07-07T23:14:08Z",
       "side": 1,
       "message": "This should be moved up next to the other cryptfs commands.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722dcad5_7bd208f9",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1595133
+      },
+      "writtenOn": "2021-07-08T00:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3f0e5d_a712195f",
       "range": {
         "startLine": 179,
         "startChar": 0,
