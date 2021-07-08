@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc36675b_b2594b33",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-07-08T17:50:40Z",
+      "side": 1,
+      "message": "This will never be called by an init script, so I think we\u0027re ok there.\n\nAs for showing up in proc, I think we\u0027re also ok. This will be run fairly early in boot, and if an attacker can read procfs at that point I think we\u0027re \"in trouble\".\n\nThat said, this is admittedly a bit of a wart. We could move the seed into the environment (or maybe even auxv) if this is a major concern.",
+      "parentUuid": "25e1c947_2cd7f1bc",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae3f0e5d_a712195f",
         "filename": "vdc.cpp",
         "patchSetId": 1
