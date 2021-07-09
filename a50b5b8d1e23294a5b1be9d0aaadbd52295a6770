@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41029e83_eb2702be",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1880185
+      },
+      "writtenOn": "2021-07-09T20:15:03Z",
+      "side": 1,
+      "message": "how about using environment variable to pass the seed value ?\nOnly root had access to that in procfs.\nAnd it requires minimal changes to current CLs.",
+      "parentUuid": "05893233_6823d4fc",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "a50b5b8d1e23294a5b1be9d0aaadbd52295a6770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae3f0e5d_a712195f",
         "filename": "vdc.cpp",
         "patchSetId": 1
