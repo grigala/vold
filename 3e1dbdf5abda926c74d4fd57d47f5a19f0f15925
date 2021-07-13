@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f6f64c_835b9646",
+        "filename": "vdc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1880185
+      },
+      "writtenOn": "2021-07-13T23:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66d5057_e2d353ab",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "3e1dbdf5abda926c74d4fd57d47f5a19f0f15925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff619e78_249de18b",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "\"I think we should just pass `args` here, now that we no longer have the seed in args.\"\n\n+1 sgtm",
       "parentUuid": "ff619e78_249de18b",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "3e1dbdf5abda926c74d4fd57d47f5a19f0f15925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725162d8_38147398",
+        "filename": "vdc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1880185
+      },
+      "writtenOn": "2021-07-13T23:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c35be8_675d6279",
       "range": {
         "startLine": 88,
         "startChar": 4,
