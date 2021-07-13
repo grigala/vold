@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0420ccc2_45c9dcff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-07-13T04:04:47Z",
+      "side": 1,
+      "message": "Please don\u0027t set the Lint +1, Code-Review +1, Verified +1, or Open-Source-Licensing +1 flags on your own code.",
+      "revId": "29c6eb054e1bf39033ff960823ff6e70a2852e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
