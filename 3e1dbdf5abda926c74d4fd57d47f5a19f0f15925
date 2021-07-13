@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66d5057_e2d353ab",
+        "filename": "vdc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-07-13T22:11:42Z",
+      "side": 1,
+      "message": "There\u0027s no need for both `seed_value` and `env_value`. One variable should be plenty (just pass env_value to HexToStr below).",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "3e1dbdf5abda926c74d4fd57d47f5a19f0f15925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff619e78_249de18b",
+        "filename": "vdc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-07-13T22:11:42Z",
+      "side": 1,
+      "message": "Nothing seems to be truncated here. In fact, this is always logging only the seed (the opposite of what the comment says).\n\nI think we should just pass `args` here, now that we no longer have the seed in args.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "3e1dbdf5abda926c74d4fd57d47f5a19f0f15925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
