@@ -16,6 +16,23 @@
       "message": "Please don\u0027t set the Lint +1, Code-Review +1, Verified +1, or Open-Source-Licensing +1 flags on your own code.",
       "revId": "29c6eb054e1bf39033ff960823ff6e70a2852e80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062a2d57_37a35474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-07-14T22:33:00Z",
+      "side": 1,
+      "message": "I agree with my colleagues comments above that this CL should not be merged.\n\nAs one example of why, consider a device which has been properly formatted for an alternative operating system (such as BeOS); we shouldn\u0027t attempt to mount it simply because it \"looks\" different.  It\u0027s only safe for us to fallback to considering the entire raw block device when there\u0027s a missing or empty partition table.",
+      "revId": "29c6eb054e1bf39033ff960823ff6e70a2852e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
