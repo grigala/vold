@@ -142,11 +142,12 @@ Status cp_startCheckpoint(int retry) {
 
 namespace {
 
+volatile bool needsCheckpoint = false;
 volatile bool isCheckpointing = false;
 
 volatile bool needsCheckpointWasCalled = false;
 
-// Protects isCheckpointing, needsCheckpointWasCalled and code that makes decisions based on status
+// Protects needsCheckpoint, isCheckpointing, needsCheckpointWasCalled and code that makes decisions based on status
 // of isCheckpointing
 std::mutex isCheckpointingLock;
 }
@@ -206,6 +207,7 @@ Status cp_commitChanges() {
     SetProperty("vold.checkpoint_committed", "1");
     LOG(INFO) << "Checkpoint has been committed.";
     isCheckpointing = false;
+    needsCheckpoint = false;
     if (!android::base::RemoveFileIfExists(kMetadataCPFile, &err_str))
         return error(err_str.c_str());
 
@@ -271,23 +273,23 @@ bool cp_needsCheckpoint() {
     std::lock_guard<std::mutex> lock(isCheckpointingLock);
 
     // Make sure we only return true during boot. See b/138952436 for discussion
-    if (needsCheckpointWasCalled) return isCheckpointing;
+    if (needsCheckpointWasCalled) return needsCheckpoint;
     needsCheckpointWasCalled = true;
 
     bool ret;
     std::string content;
     sp<IBootControl> module = IBootControl::getService();
 
-    if (isCheckpointing) return isCheckpointing;
+    if (needsCheckpoint) return needsCheckpoint;
 
     if (module && module->isSlotMarkedSuccessful(module->getCurrentSlot()) == BoolResult::FALSE) {
-        isCheckpointing = true;
+        needsCheckpoint = true;
         return true;
     }
     ret = android::base::ReadFileToString(kMetadataCPFile, &content);
     if (ret) {
         ret = content != "0";
-        isCheckpointing = ret;
+        needsCheckpoint = ret;
         return ret;
     }
     return false;
@@ -354,7 +356,7 @@ Status cp_prepareCheckpoint() {
     // Log to notify CTS - see b/137924328 for context
     LOG(INFO) << "cp_prepareCheckpoint called";
     std::lock_guard<std::mutex> lock(isCheckpointingLock);
-    if (!isCheckpointing) {
+    if (!needsCheckpoint) {
         return Status::ok();
     }
 
@@ -386,8 +388,10 @@ Status cp_prepareCheckpoint() {
             LOG(INFO) << "Trimmed " << range.len << " bytes on " << mount_rec.mount_point << " in "
                       << nanoseconds_to_milliseconds(time) << "ms for checkpoint";
 
-            setBowState(mount_rec.blk_device, "1");
+            isCheckpointing = setBowState(mount_rec.blk_device, "1");
         }
+        if (fstab_rec->fs_mgr_flags.checkpoint_fs)
+            isCheckpointing = true;
         if (fstab_rec->fs_mgr_flags.checkpoint_blk || fstab_rec->fs_mgr_flags.checkpoint_fs) {
             std::thread(cp_healthDaemon, std::string(mount_rec.mount_point),
                         std::string(mount_rec.blk_device),
