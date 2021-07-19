@@ -154,16 +154,13 @@ std::mutex isCheckpointingLock;
 Status cp_commitChanges() {
     std::lock_guard<std::mutex> lock(isCheckpointingLock);
 
-    if (!isCheckpointing) {
-        return Status::ok();
-    }
     if (android::base::GetProperty("persist.vold.dont_commit_checkpoint", "0") == "1") {
         LOG(WARNING)
             << "NOT COMMITTING CHECKPOINT BECAUSE persist.vold.dont_commit_checkpoint IS 1";
         return Status::ok();
     }
     sp<IBootControl> module = IBootControl::getService();
-    if (module) {
+    if (module && module->isSlotMarkedSuccessful(module->getCurrentSlot()) == BoolResult::FALSE) {
         CommandResult cr;
         module->markBootSuccessful([&cr](CommandResult result) { cr = result; });
         if (!cr.success)
@@ -173,6 +170,9 @@ Status cp_commitChanges() {
         if (!SetProperty("ota.warm_reset", "0")) {
             LOG(WARNING) << "Failed to reset the warm reset flag";
         }
+    }
+    if (!isCheckpointing) {
+        return Status::ok();
     }
     // Must take action for list of mounted checkpointed things here
     // To do this, we walk the list of mounted file systems.
@@ -386,7 +386,7 @@ Status cp_prepareCheckpoint() {
             LOG(INFO) << "Trimmed " << range.len << " bytes on " << mount_rec.mount_point << " in "
                       << nanoseconds_to_milliseconds(time) << "ms for checkpoint";
 
-            setBowState(mount_rec.blk_device, "1");
+            isCheckpointing &= setBowState(mount_rec.blk_device, "1");
         }
         if (fstab_rec->fs_mgr_flags.checkpoint_blk || fstab_rec->fs_mgr_flags.checkpoint_fs) {
             std::thread(cp_healthDaemon, std::string(mount_rec.mount_point),
