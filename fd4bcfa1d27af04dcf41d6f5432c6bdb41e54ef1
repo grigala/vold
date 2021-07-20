@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cbece2_d401ebb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2021-07-20T19:21:03Z",
+      "side": 1,
+      "message": "If you make this one small change, I think we are ready to check this in.\n\nThanks for this!\n\nPaul",
+      "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12deb70_3662076f",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2021-07-20T19:21:03Z",
+      "side": 1,
+      "message": "Make this \u0026\u003d ? This is a loop, so in theory there could be multiple checkpoint volumes in the future (this is not supported as of now, but good to plan ahead).",
+      "range": {
+        "startLine": 389,
+        "startChar": 28,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
