@@ -39,6 +39,30 @@
       },
       "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad43e2d7_c7bdc3ec",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1480345
+      },
+      "writtenOn": "2021-07-21T06:46:24Z",
+      "side": 1,
+      "message": "Done.\n\nAlso, I moved the operation of \"marking slot as successful\" before checking \"isCheckpointing\", so the slot can be marked as \"successful\" in this condition.",
+      "parentUuid": "f12deb70_3662076f",
+      "range": {
+        "startLine": 389,
+        "startChar": 28,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
