@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77634569_faa1e178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2021-07-22T15:34:10Z",
+      "side": 1,
+      "message": "Daniel - can you comment on this latest change? I\u0027m slightly worried that we now try to mark the slot successful every boot.",
+      "revId": "83bffd968cbb6769c34a7a1951e35c1f097044fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
