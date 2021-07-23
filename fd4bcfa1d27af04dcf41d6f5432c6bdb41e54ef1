@@ -87,6 +87,30 @@
       },
       "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800986d0_b554b8ce",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2021-07-23T08:02:18Z",
+      "side": 1,
+      "message": "We could just have another variable tracking this special case. Like isNoBow, and instead of moving the checkpointing check, we could continue into the next block if !isCheckpoint \u0026\u0026 isNoBow. No more work in the common case then.",
+      "parentUuid": "2ea42f5e_7619b2b8",
+      "range": {
+        "startLine": 389,
+        "startChar": 28,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
