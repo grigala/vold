@@ -135,6 +135,30 @@
       },
       "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a174378d_048f2a24",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2021-07-28T21:09:31Z",
+      "side": 1,
+      "message": "Yeah. We\u0027d set both isCheckpointing and isNoBow, since if the bow doesn\u0027t exist and we\u0027re hitting that point, then the checkpointing isn\u0027t happening. The isNoBow allows us to skip interacting with BootControl service every time when we don\u0027t need to.",
+      "parentUuid": "aeb894d3_ba7b569c",
+      "range": {
+        "startLine": 389,
+        "startChar": 28,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "fd4bcfa1d27af04dcf41d6f5432c6bdb41e54ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
