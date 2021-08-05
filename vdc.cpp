@@ -105,6 +105,9 @@ int main(int argc, char** argv) {
         usage(argv[0]);
         exit(5);
     }
+#ifndef __ANDROID__
+    android::setDefaultServiceManager(android::createRpcDelegateServiceManager());
+#endif
     android::sp<android::IBinder> binder = getServiceAggressive();
     if (!binder) {
         LOG(ERROR) << "Failed to obtain vold Binder";

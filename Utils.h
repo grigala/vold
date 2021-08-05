@@ -29,7 +29,9 @@
 #include <string>
 #include <vector>
 
+#ifdef __ANDROID__
 struct DIR;
+#endif
 
 namespace android {
 namespace vold {

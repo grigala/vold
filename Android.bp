@@ -72,6 +72,7 @@ cc_defaults {
 cc_library_static {
     name: "libvold_binder",
     defaults: ["vold_default_flags"],
+    host_supported: true,
 
     srcs: [
         ":vold_aidl",
@@ -219,6 +220,7 @@ cc_binary {
 cc_binary {
     name: "vdc",
     defaults: ["vold_default_flags"],
+    host_supported: true,
 
     srcs: [
         "vdc.cpp",
