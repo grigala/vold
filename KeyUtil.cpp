@@ -31,6 +31,7 @@
 #include <keyutils.h>
 
 #include "KeyStorage.h"
+#include "Keystore.h"
 #include "Utils.h"
 
 namespace android {
@@ -398,10 +399,19 @@ bool evictKey(const std::string& mountpoint, const EncryptionPolicy& policy) {
 bool retrieveOrGenerateKey(const std::string& key_path, const std::string& tmp_path,
                            const KeyAuthentication& key_authentication, const KeyGeneration& gen,
                            KeyBuffer* key) {
+    // This is only called when mCryptLock is held
+    static bool first_call = true;
+
     if (pathExists(key_path)) {
+        first_call = false;
         LOG(DEBUG) << "Key exists, using: " << key_path;
         if (!retrieveKey(key_path, key_authentication, key)) return false;
     } else {
+        if (first_call) {
+            LOG(INFO) << "First key does not exist, calling deleteAllKeys";
+            Keystore::deleteAllKeys();
+        }
+        first_call = false;
         if (!gen.allow_gen) {
             LOG(ERROR) << "No key found in " << key_path;
             return false;
