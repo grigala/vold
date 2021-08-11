@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66235d5_df90de24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-08-11T17:39:45Z",
+      "side": 1,
+      "message": "We\u0027re confident that everything else runs later - vold is the only client of the \"supply your own keyblob\" interface.",
+      "parentUuid": "b2f31926_895e6dd2",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 56
+      },
+      "revId": "6f00f68bac8fb34bbf6f5a76f96470356d5e2295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "778d738a_5efd8727",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I agree that this is not ideal.\n\nYou can call it a stop gap measure for hypothetical devices that don\u0027t clear the rollback resistance database during factory reset.\n\nAssuming the bootloader is locked, though, and the device boots to the setup assistant right after factory reset, this still happens in a timely manner.",
       "parentUuid": "778d738a_5efd8727",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "6f00f68bac8fb34bbf6f5a76f96470356d5e2295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b13c14c_a99f0e20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-08-11T17:39:45Z",
+      "side": 1,
+      "message": "Clarified in the commit message. Will add a comment in a later CL.",
+      "parentUuid": "bc692b68_0152ca4f",
       "range": {
         "startLine": 12,
         "startChar": 17,
