@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f31926_895e6dd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-08-11T16:29:00Z",
+      "side": 1,
+      "message": "Are we sure?  Storage encryption isn\u0027t the only thing that uses keystore.",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 56
+      },
+      "revId": "6f00f68bac8fb34bbf6f5a76f96470356d5e2295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778d738a_5efd8727",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-08-11T16:29:00Z",
+      "side": 1,
+      "message": "Isn\u0027t this fundamentally broken?  The point of a factory reset is that it deletes the data, regardless of what gets flashed onto the device afterwards.  Shouldn\u0027t we be fixing factory reset instead?",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "6f00f68bac8fb34bbf6f5a76f96470356d5e2295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
