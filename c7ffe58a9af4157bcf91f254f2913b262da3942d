@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d64412c9_20d06115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-09-01T21:47:55Z",
+      "side": 1,
+      "message": "Have a look at https://source.android.com/devices/architecture/configuration/add-system-properties too.",
+      "revId": "c7ffe58a9af4157bcf91f254f2913b262da3942d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca524911_1d3009e3",
         "filename": "KeyStorage.cpp",
         "patchSetId": 1
