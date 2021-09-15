@@ -37,6 +37,8 @@ namespace vold {
 static const char* kVoldAppDataIsolationEnabled = "persist.sys.vold_app_data_isolation_enabled";
 static const char* kExternalStorageSdcardfs = "external_storage.sdcardfs.enabled";
 
+static const int kUntrustedFsckSleepTime = 45;  // seconds
+
 /* SELinux contexts used depending on the block device type */
 extern security_context_t sBlkidContext;
 extern security_context_t sBlkidUntrustedContext;
@@ -106,8 +108,10 @@ status_t ReadMetadataUntrusted(const std::string& path, std::string* fsType, std
 /* Returns either WEXITSTATUS() status, or a negative errno */
 status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::string>* output = nullptr,
                     security_context_t context = nullptr);
+status_t ForkExecvp_timeout(const std::vector<std::string>& args, int seconds,
+                            security_context_t context = nullptr);
 
-pid_t ForkExecvpAsync(const std::vector<std::string>& args);
+pid_t ForkExecvpAsync(const std::vector<std::string>& args, security_context_t context = nullptr);
 
 /* Gets block device size in bytes */
 status_t GetBlockDevSize(int fd, uint64_t* size);
