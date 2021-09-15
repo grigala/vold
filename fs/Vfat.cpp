@@ -50,6 +50,7 @@ namespace vfat {
 
 static const char* kMkfsPath = "/system/bin/newfs_msdos";
 static const char* kFsckPath = "/system/bin/fsck_msdos";
+static const char* kTimeout = "/system/bin/timeout";
 
 bool IsSupported() {
     return access(kMkfsPath, X_OK) == 0 && access(kFsckPath, X_OK) == 0 &&
@@ -61,6 +62,8 @@ status_t Check(const std::string& source) {
     int rc = 0;
     do {
         std::vector<std::string> cmd;
+        cmd.push_back(kTimeout);
+        cmd.push_back("45s");
         cmd.push_back(kFsckPath);
         cmd.push_back("-p");
         cmd.push_back("-f");
@@ -98,6 +101,12 @@ status_t Check(const std::string& source) {
             case 8:
                 LOG(ERROR) << "Filesystem check failed (no filesystem)";
                 errno = ENODATA;
+                return -1;
+
+            case 124:
+            case 137:
+                LOG(ERROR) << "Filesystem check timed out";
+                errno = ETIMEDOUT;
                 return -1;
 
             default:
