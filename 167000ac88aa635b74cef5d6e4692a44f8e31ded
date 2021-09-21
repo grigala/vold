@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96082497_d5f8041a",
+        "filename": "Utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-21T21:07:08Z",
+      "side": 1,
+      "message": "Hmm, this design appears to be quite fork-heavy compared to external/toybox/toys/other/timeout.c.  Could you wrap and invoke that existing utility instead of attempting to recreate timeout logic here?\n\nReusing that existing timeout tool looks like it\u0027d also enables collecting of any in-progress stdout data, instead of discarding it.\n\nI wonder if the SELinux experts could help us figure out a way to make that work while preserving the existing domain transitions we have.",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 33
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfdcf77d_bdf5c28f",
+        "filename": "Utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-21T21:07:08Z",
+      "side": 1,
+      "message": "Could you pivot to using std::chrono::duration, which will let you write constants like this in a more type-safe way:\n\n  static constexpr std::chrono::nanoseconds kCommandRetryTimeout \u003d 5s;",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fed079_723f31d3",
+        "filename": "Utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-21T21:07:08Z",
+      "side": 1,
+      "message": "See above feedback to migrate to std::chrono::duration",
+      "range": {
+        "startLine": 111,
+        "startChar": 66,
+        "endLine": 111,
+        "endChar": 77
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1adf2c5_99ffa220",
+        "filename": "Utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-09-21T21:07:08Z",
+      "side": 1,
+      "message": "The style within this file would mean this should be written as \"ForkExecvpTimeout\".",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
