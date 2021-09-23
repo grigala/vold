@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d54bd8_e2301426",
+        "filename": "Utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2021-09-23T23:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfdcf77d_bdf5c28f",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8fed079_723f31d3",
@@ -107,6 +131,54 @@
       "writtenOn": "2021-09-21T21:07:08Z",
       "side": 1,
       "message": "The style within this file would mean this should be written as \"ForkExecvpTimeout\".",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4836ee87_f1a2d0b8",
+        "filename": "Utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2021-09-23T23:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8fed079_723f31d3",
+      "range": {
+        "startLine": 111,
+        "startChar": 66,
+        "endLine": 111,
+        "endChar": 77
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72555640_cee873c8",
+        "filename": "Utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2021-09-23T23:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1adf2c5_99ffa220",
       "range": {
         "startLine": 111,
         "startChar": 9,
