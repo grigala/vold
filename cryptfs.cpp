@@ -343,8 +343,7 @@ static bool write_string_to_buf(const std::string& towrite, uint8_t* buffer, uin
 }
 
 static int keymaster_create_key_for_cryptfs_scrypt(uint32_t rsa_key_size, uint64_t rsa_exponent,
-                                                   uint32_t ratelimit, uint8_t* key_buffer,
-                                                   uint32_t key_buffer_size,
+                                                   uint8_t* key_buffer, uint32_t key_buffer_size,
                                                    uint32_t* key_out_size) {
     if (key_out_size) {
         *key_out_size = 0;
@@ -357,8 +356,7 @@ static int keymaster_create_key_for_cryptfs_scrypt(uint32_t rsa_key_size, uint64
     auto keyParams = km::AuthorizationSetBuilder()
                              .RsaSigningKey(rsa_key_size, rsa_exponent)
                              .NoDigestOrPadding()
-                             .Authorization(km::TAG_NO_AUTH_REQUIRED)
-                             .Authorization(km::TAG_MIN_SECONDS_BETWEEN_OPS, ratelimit);
+                             .Authorization(km::TAG_NO_AUTH_REQUIRED);
     std::string key;
     if (!dev.generateKey(keyParams, &key)) return -1;
     if (!write_string_to_buf(key, key_buffer, key_buffer_size, key_out_size)) return -1;
@@ -372,9 +370,9 @@ static int keymaster_create_key(struct crypt_mnt_ftr* ftr) {
         return 0;
     }
 
-    int rc = keymaster_create_key_for_cryptfs_scrypt(
-        RSA_KEY_SIZE, RSA_EXPONENT, KEYMASTER_CRYPTFS_RATE_LIMIT, ftr->keymaster_blob,
-        KEYMASTER_BLOB_SIZE, &ftr->keymaster_blob_size);
+    int rc =
+            keymaster_create_key_for_cryptfs_scrypt(RSA_KEY_SIZE, RSA_EXPONENT, ftr->keymaster_blob,
+                                                    KEYMASTER_BLOB_SIZE, &ftr->keymaster_blob_size);
     if (rc) {
         if (ftr->keymaster_blob_size > KEYMASTER_BLOB_SIZE) {
             SLOGE("Keymaster key blob too large");
