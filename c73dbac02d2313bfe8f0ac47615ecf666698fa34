@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14415282_65bb3bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-10-15T19:27:36Z",
+      "side": 1,
+      "message": "LGTM.  There is some code that claims to handle vold being restarted, but as far as can tell it doesn\u0027t actually work properly, as this case isn\u0027t actually tested/supported.",
+      "revId": "c73dbac02d2313bfe8f0ac47615ecf666698fa34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
