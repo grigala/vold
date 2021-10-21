@@ -211,6 +211,12 @@ static bool prepare_subdirs(const std::string& volume_uuid, int user_id, int fla
             // TODO: Return false if this returns false once sure this should succeed.
             prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/apexrollback");
             prepare_apex_subdirs(sehandle, misc_ce_path);
+
+            // TODO(b/203742483) the checkin directory was created with the wrong permission &
+            // context. Delete the directory to get these devices out of the bad state. Revert the
+            // change once the droidfood population is on newer build.
+            android::vold::DeleteDirContentsAndDir(misc_ce_path + "/checkin");
+
             // Give gmscore (who runs in cache group) access to the checkin directory. Also provide
             // the user id to set the correct selinux mls_level.
             if (!prepare_dir_for_user(sehandle, 0770, AID_SYSTEM, AID_CACHE,
