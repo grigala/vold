@@ -16,6 +16,29 @@
       "message": "Tested P1A.211019.001 -\u003e P26983804 on bramble, and the update pass. The alternative fix is to grant the relabel permission temporarily to vold_prepare_subdirs...",
       "revId": "74526b9f35727f84b95e72a0d94c66d8c7388251",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63976316_76f408f6",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-10-22T03:10:49Z",
+      "side": 1,
+      "message": "Would this... clear AndroidId and mess up metrics?",
+      "range": {
+        "startLine": 218,
+        "startChar": 68,
+        "endLine": 218,
+        "endChar": 75
+      },
+      "revId": "74526b9f35727f84b95e72a0d94c66d8c7388251",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
