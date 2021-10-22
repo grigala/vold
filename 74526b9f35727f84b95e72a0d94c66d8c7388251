@@ -39,6 +39,30 @@
       },
       "revId": "74526b9f35727f84b95e72a0d94c66d8c7388251",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2242f4_7c306827",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-10-22T03:41:49Z",
+      "side": 1,
+      "message": "It only stores the backup copy of security token, no android id. Plus the directory is added 1 week ago, no active users yet.",
+      "parentUuid": "63976316_76f408f6",
+      "range": {
+        "startLine": 218,
+        "startChar": 68,
+        "endLine": 218,
+        "endChar": 75
+      },
+      "revId": "74526b9f35727f84b95e72a0d94c66d8c7388251",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
