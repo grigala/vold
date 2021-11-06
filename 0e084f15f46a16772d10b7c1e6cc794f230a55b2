@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06b8133_86ac8e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-11-06T18:13:27Z",
+      "side": 1,
+      "message": "In some cases the functions themselves are supposed to report the error that caused them to fail and that\u0027s why the caller is just returning false without adding its own report, but I don\u0027t think it does any harm to add an extra report giving context.",
+      "revId": "0e084f15f46a16772d10b7c1e6cc794f230a55b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
