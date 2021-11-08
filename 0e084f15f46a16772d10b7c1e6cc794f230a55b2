@@ -16,6 +16,75 @@
       "message": "In some cases the functions themselves are supposed to report the error that caused them to fail and that\u0027s why the caller is just returning false without adding its own report, but I don\u0027t think it does any harm to add an extra report giving context.",
       "revId": "0e084f15f46a16772d10b7c1e6cc794f230a55b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942f8fad_6c12cbde",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-11-08T18:08:49Z",
+      "side": 1,
+      "message": "This doesn\u0027t exactly match the function name.",
+      "range": {
+        "startLine": 663,
+        "startChar": 27,
+        "endLine": 663,
+        "endChar": 52
+      },
+      "revId": "0e084f15f46a16772d10b7c1e6cc794f230a55b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b484f5b6_d7fef85a",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-11-08T18:08:49Z",
+      "side": 1,
+      "message": "Maybe fix this to show the correct function name?",
+      "range": {
+        "startLine": 248,
+        "startChar": 23,
+        "endLine": 248,
+        "endChar": 44
+      },
+      "revId": "0e084f15f46a16772d10b7c1e6cc794f230a55b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afc06a9_e8acad2c",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-11-08T18:08:49Z",
+      "side": 1,
+      "message": "Since this message is being split up, it might as well be worded properly, e.g.:\n\nFormat of crypto_blockdev on mount_point succeeded.\nFormat of crypto_blockdev on mount_point failed (err\u003derror).",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 100
+      },
+      "revId": "0e084f15f46a16772d10b7c1e6cc794f230a55b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
