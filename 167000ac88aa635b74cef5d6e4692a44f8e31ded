@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "366cade8_348bd552",
+        "filename": "Utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2021-11-08T08:04:35Z",
+      "side": 1,
+      "message": "i think it\u0027s possible to do what Jeff is asking, but you just can\u0027t transition into the generic toybox domain. Perhaps something like\n\ndomain_auto_trans(vold, toybox_exec, fsck)\n\nUnfortunately, I don\u0027t know enough about the current setup to offer detailed advice. Let me know if you want to chat about it.",
+      "parentUuid": "203ad871_6d04f257",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 33
+      },
+      "revId": "167000ac88aa635b74cef5d6e4692a44f8e31ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfdcf77d_bdf5c28f",
         "filename": "Utils.h",
         "patchSetId": 3
