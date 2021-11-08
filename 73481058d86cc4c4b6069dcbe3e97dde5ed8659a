@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcfe0f0_1d5d69ba",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-11-08T18:55:09Z",
+      "side": 1,
+      "message": "These should log mount_point the variable, not the string \"mount_point\".\n\nAlso note that the filesystem isn\u0027t mounted yet, so the wording is confusing.  Writing\n\n    \" for \" \u003c\u003c mount_point\n    \nwould be a bit clearer, I think.",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 88
+      },
+      "revId": "73481058d86cc4c4b6069dcbe3e97dde5ed8659a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
