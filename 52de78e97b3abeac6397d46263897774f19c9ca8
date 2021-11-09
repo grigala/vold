@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83f6070_82e8c46c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2021-11-09T15:24:07Z",
+      "side": 1,
+      "message": "Thank you for making this change! It has been a longstanding problem that vold doesn\u0027t log to the serial port in early boot, and our other ways around this have been pretty unsatisfactory. This should make lots of bugs easier to debug!",
+      "revId": "52de78e97b3abeac6397d46263897774f19c9ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
