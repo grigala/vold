@@ -1002,7 +1002,7 @@ int VolumeManager::setupAppDir(const std::string& path, int32_t appUid, bool fix
             // The volume must be mounted
             return false;
         }
-        if ((vol.getMountFlags() & VolumeBase::MountFlags::kVisible) == 0) {
+        if (!vol.isVisibleForWrite()) {
             // and visible
             return false;
         }
@@ -1077,7 +1077,7 @@ int VolumeManager::createObb(const std::string& sourcePath, const std::string& s
                 // The volume must be mounted
                 return false;
             }
-            if ((vol.getMountFlags() & VolumeBase::MountFlags::kVisible) == 0) {
+            if (!vol.isVisibleForWrite()) {
                 // and visible
                 return false;
             }
