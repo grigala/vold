@@ -22,6 +22,30 @@
       },
       "revId": "4b1e3e06a78d841c94a09dd7d10f0e7d9860fb7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6aea8b_b6f0f7d1",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-11-12T18:02:00Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion!",
+      "parentUuid": "ef7ab057_c1396ea0",
+      "range": {
+        "startLine": 163,
+        "startChar": 14,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "4b1e3e06a78d841c94a09dd7d10f0e7d9860fb7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
