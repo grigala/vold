@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7ab057_c1396ea0",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-11-12T14:28:25Z",
+      "side": 1,
+      "message": "Calling these flags seem confusing now since you\u0027d expect the mount_flag_visible to contain the mount_flag_read_only. Can we instead split mount_flag_visible into:\n\nmount_flag_visible_read \u003d 2\nmount_flag_visble_write \u003d 4\n\nThat way we can:\nisVisibleWrite \u003d flag \u0026 mfvw !\u003d 0\nisVisibleRead \u003d flag \u0026 mfvr!\u003d 0\nisVisible \u003d isVisibleRead || isVisibleWrite\n\nWhich seems a bit clearer IMO. I guess you\u0027d need to make appropriate change to VolumeBase::MountFlags and it\u0027s usages",
+      "range": {
+        "startLine": 163,
+        "startChar": 14,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "4b1e3e06a78d841c94a09dd7d10f0e7d9860fb7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
