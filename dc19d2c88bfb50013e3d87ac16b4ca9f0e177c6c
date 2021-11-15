@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8859081_24959b08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-11-15T03:20:05Z",
+      "side": 1,
+      "message": "Looks like the other topic CL causes merge conflicts.\nLet me first send CLs to internal master and then cherry-pick them to AOSP (with the same Change-Id + Merged-In) once they are submitted.",
+      "revId": "dc19d2c88bfb50013e3d87ac16b4ca9f0e177c6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
