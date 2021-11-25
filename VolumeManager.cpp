@@ -899,10 +899,22 @@ int VolumeManager::reset() {
     }
     mInternalEmulatedVolumes.clear();
 
+    // Destroy and recreate all disks except that StubVolume disks are just
+    // destroyed and removed from both mDisks and mPendingDisks.
+    // StubVolumes are managed from outside Android (e.g. from Chrome OS) and
+    // their disk recreation on reset events should be handled from outside by
+    // calling createStubVolume() again.
+    std::list<std::shared_ptr<android::vold::Disk>> disks;
     for (const auto& disk : mDisks) {
         disk->destroy();
-        disk->create();
+        if (!disk->isStub()) {
+            disk->create();
+            disks.push_back(disk);
+        }
     }
+    mDisks = disks;
+    mPendingDisks.remove_if(std::bind(&android::vold::Disk::isStub, std::placeholders::_1));
+
     updateVirtualDisk();
     mAddedUsers.clear();
     mStartedUsers.clear();
