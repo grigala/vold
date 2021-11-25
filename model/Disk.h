@@ -89,6 +89,8 @@ class Disk {
     status_t partitionPrivate();
     status_t partitionMixed(int8_t ratio);
 
+    bool isStub() const { return (mFlags & kStubInvisible) || (mFlags & kStubVisible); }
+
   private:
     /* ID that uniquely references this disk */
     std::string mId;
@@ -122,8 +124,6 @@ class Disk {
     void destroyAllVolumes();
 
     int getMaxMinors();
-
-    bool isStub() { return (mFlags & kStubInvisible) || (mFlags & kStubVisible); }
 
     DISALLOW_COPY_AND_ASSIGN(Disk);
 };
