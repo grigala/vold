@@ -39,6 +39,7 @@
 #include <mntent.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -53,6 +54,7 @@
 #include <mutex>
 #include <regex>
 #include <thread>
+#include <unordered_set>
 
 #ifndef UMOUNT_NOFOLLOW
 #define UMOUNT_NOFOLLOW 0x00000008 /* Don't follow symlink on umount */
@@ -1438,16 +1440,47 @@ bool writeStringToFile(const std::string& payload, const std::string& filename) 
     return true;
 }
 
-status_t AbortFuseConnections() {
-    namespace fs = std::filesystem;
+static status_t findAllFuseMountPoints(std::vector<std::string>& mountPoints) {
+    std::unique_ptr<FILE, int (*)(FILE*)> mnts(setmntent("/proc/mounts", "re"), endmntent);
+    if (!mnts) {
+        PLOG(ERROR) << "Unable to open /proc/mounts";
+        return -errno;
+    }
 
-    for (const auto& itEntry : fs::directory_iterator("/sys/fs/fuse/connections")) {
-        std::string abortPath = itEntry.path().string() + "/abort";
+    struct mntent* mnt;
+    while ((mnt = getmntent(mnts.get())) != nullptr) {
+        if (strcmp(mnt->mnt_fsname, "/dev/fuse") == 0) {
+            auto mountPoint = std::string(mnt->mnt_dir) + "/";
+            mountPoints.push_back(mountPoint);
+        }
+    }
+
+    return OK;
+}
+
+status_t AbortFuseConnections() {
+    std::vector<std::string> fuseMountPoints;
+    status_t ret = findAllFuseMountPoints(fuseMountPoints);
+    if (ret != OK) {
+        PLOG(ERROR) << "Failed to get all fuse mount points";
+        return ret;
+    }
+
+    std::unordered_set<dev_t> abortedDevices;
+    for (const auto& fuseMountPoint : fuseMountPoints) {
+        dev_t deviceId = GetDevice(fuseMountPoint);
+        if (abortedDevices.count(deviceId) > 0) {
+            continue;
+        }
+
+        const std::string abortPath =
+                StringPrintf("/sys/fs/fuse/connections/%llu/abort", (unsigned long long)deviceId);
         LOG(DEBUG) << "Aborting fuse connection entry " << abortPath;
-        bool ret = writeStringToFile("1", abortPath);
-        if (!ret) {
+        if (!writeStringToFile("1", abortPath)) {
             LOG(WARNING) << "Failed to write to " << abortPath;
         }
+
+        abortedDevices.insert(deviceId);
     }
 
     return OK;
