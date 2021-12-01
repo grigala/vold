@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e605ac_f9ba6b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-01T11:15:27Z",
+      "side": 1,
+      "message": "No worries 😊",
+      "parentUuid": "b57b0639_a933e08b",
+      "revId": "bf54edb39e837c0c685c0c3d3d575571e0164b5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4abc9b2_4f66f305",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-12-01T10:50:36Z",
       "side": 1,
       "message": "Shouldn\u0027t we skip destroy for stub volumes as well to be consistent with your comment about managing stubs outside of Android?",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 908,
+        "endChar": 24
+      },
+      "revId": "bf54edb39e837c0c685c0c3d3d575571e0164b5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f277811e_47b6f049",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-01T11:15:27Z",
+      "side": 1,
+      "message": "Thanks for the suggestion!\nSomehow I\u0027ve never thought about the idea, but maybe we can call IVold.destroyStubVolume() upon vold reset events, and then call IVold.createStubVolume(). (The current patch set assumes that we only call IVold.createStubVolume().) Let me check whether it works.",
+      "parentUuid": "d4abc9b2_4f66f305",
       "range": {
         "startLine": 908,
         "startChar": 0,
