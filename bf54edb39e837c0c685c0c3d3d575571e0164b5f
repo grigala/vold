@@ -98,6 +98,30 @@
       },
       "revId": "bf54edb39e837c0c685c0c3d3d575571e0164b5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41cbf60_8523cee9",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-01T14:46:52Z",
+      "side": 1,
+      "message": "Hmm, this is our implementation detail, but it seems that letting vold handle disk removal seems to be a lot easier to implement… I agree that skipping destroy as well is logically clearer here, but can we have this change as-is? (I\u0027ve modified the code comment a bit.)\n\nIf additional information is needed, I\u0027ll write down some details in our shared document.\nIn short, currently we are not guaranteed to know correct volume IDs of existing StubVolumes e.g. after we run \"adb shell stop\" and \"adb shell start\". As a result, we cannot properly call destroyStubVolume() in such a case. It\u0027s easier to just get a notice from Android that all StubVolumes are cleared, and then call createStubVolumes() from scratch.",
+      "parentUuid": "f277811e_47b6f049",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 908,
+        "endChar": 24
+      },
+      "revId": "bf54edb39e837c0c685c0c3d3d575571e0164b5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
