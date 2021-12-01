@@ -39,6 +39,7 @@
 #include <mntent.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -52,6 +53,7 @@
 #include <list>
 #include <mutex>
 #include <regex>
+#include <set>
 #include <thread>
 
 #ifndef UMOUNT_NOFOLLOW
@@ -1438,14 +1440,63 @@ bool writeStringToFile(const std::string& payload, const std::string& filename) 
     return true;
 }
 
-status_t AbortFuseConnections() {
-    namespace fs = std::filesystem;
+// Returns the list of mount points of type "fuse". The fusectl filesystem /sys/fs/fuse/connections
+// can contain entries for fuse connections managed outside of Android like virtiofs fuse
+// connections in ARCVM. Mount points for such connections are not included in the return value
+// here, because they have different type names (e.g. "virtiofs" for virtiofs connections).
+static status_t findAllFuseMountPoints(std::vector<std::string>& mountPoints) {
+    std::unique_ptr<FILE, int (*)(FILE*)> mnts(setmntent("/proc/mounts", "re"), endmntent);
+    if (!mnts) {
+        PLOG(ERROR) << "Unable to open /proc/mounts";
+        return -errno;
+    }
 
+    struct mntent* mnt;
+    while ((mnt = getmntent(mnts.get())) != nullptr) {
+        if (strcmp(mnt->mnt_type, "fuse") == 0) {
+            mountPoints.push_back(mnt->mnt_dir);
+        }
+    }
+
+    return OK;
+}
+
+status_t abortAllConnectionsInFusectl() {
+    namespace fs = std::filesystem;
     for (const auto& itEntry : fs::directory_iterator("/sys/fs/fuse/connections")) {
         std::string abortPath = itEntry.path().string() + "/abort";
         LOG(DEBUG) << "Aborting fuse connection entry " << abortPath;
-        bool ret = writeStringToFile("1", abortPath);
-        if (!ret) {
+        if (!writeStringToFile("1", abortPath)) {
+            LOG(WARNING) << "Failed to write to " << abortPath;
+        }
+    }
+
+    return OK;
+}
+
+status_t AbortFuseConnections() {
+    std::vector<std::string> fuseMountPoints;
+    if (findAllFuseMountPoints(fuseMountPoints) != OK) {
+        LOG(WARNING) << "Failed to get all fuse mount points";
+        return abortAllConnectionsInFusectl();
+    }
+
+    std::set<dev_t> fuseDeviceIds;
+    for (const auto& mountPoint : fuseMountPoints) {
+        struct stat sb;
+        if (stat(mountPoint.c_str(), &sb) != 0) {
+            PLOG(WARNING) << "Failed to stat " << mountPoint;
+            return abortAllConnectionsInFusectl();
+        }
+
+        fuseDeviceIds.insert(sb.st_dev);
+    }
+
+    for (const auto& deviceId : fuseDeviceIds) {
+        const std::string abortPath =
+                StringPrintf("/sys/fs/fuse/connections/%llu/abort", (unsigned long long)deviceId);
+        LOG(DEBUG) << "Aborting fuse connection entry " << abortPath;
+        if (!writeStringToFile("1", abortPath)) {
             LOG(WARNING) << "Failed to write to " << abortPath;
         }
     }
