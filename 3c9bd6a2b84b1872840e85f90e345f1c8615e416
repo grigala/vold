@@ -22,6 +22,30 @@
       },
       "revId": "3c9bd6a2b84b1872840e85f90e345f1c8615e416",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515e28fb_3d7648b2",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2021-12-02T18:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a81c30_e990a16f",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 13
+      },
+      "revId": "3c9bd6a2b84b1872840e85f90e345f1c8615e416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
