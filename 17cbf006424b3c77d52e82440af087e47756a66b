@@ -33,6 +33,24 @@
       "message": "LGTM, though I\u0027m curious: are your FUSE connections not mounted then?",
       "revId": "17cbf006424b3c77d52e82440af087e47756a66b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad32b64_00d7b1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-06T11:25:14Z",
+      "side": 1,
+      "message": "In our case, they are mounted, but their fsnames are some tag like _data_media (not /dev/fuse):\n\n# mount\n[...]\n_data_media on /data/media type virtiofs [...]\n[...]\n# stat /data/media | grep Device\nDevice: 2eh/46d  Inode: 3146166  Links: 3        Device type: 0,0\n# ls /sys/fs/fuse/connections/46\nabort  congestion_threshold  filesystem  max_background  waiting\n\nFYI, these tags are specified on the Chrome OS side when sharing files with ARC via virtio-fs:\nhttps://source.chromium.org/chromium/chromiumos/platform2/+/HEAD:vm_tools/concierge/service_arc.cc;l\u003d197-198;drc\u003d277533c2235f390d476a594a942da689e9110032\nThey can be mounted on the Android filesystem by commands like \"mount _data_media -t virtiofs \u003cdst\u003e\".\n\nDoes this answer your question?",
+      "parentUuid": "c64f1b28_84813a9e",
+      "revId": "17cbf006424b3c77d52e82440af087e47756a66b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
