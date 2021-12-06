@@ -22,6 +22,53 @@
       },
       "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de12653_2a808238",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-12-06T11:54:15Z",
+      "side": 1,
+      "message": "Why not mDisks.remove_if() like below, that way we don\u0027t need a separate state to track |disks|\n\n(btw, I believe the re-assignment is safe, but it seems cleaner to remove_if)",
+      "parentUuid": "d55af1d0_325041eb",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 19
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26b84ef_7de51c88",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-12-06T11:54:15Z",
+      "side": 1,
+      "message": "Can\u0027t we write something simpler like: \n\n[](auto disk){ return disk-\u003eStub() };",
+      "range": {
+        "startLine": 916,
+        "startChar": 28,
+        "endLine": 916,
+        "endChar": 90
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
