@@ -16,6 +16,52 @@
       "message": "Why is the format failing? It should be fine without the size parameter.\n\nAlso please don\u0027t add sleep(1) to a generic Android function, this will have wide ranging and bad effect. What is this fixing?",
       "revId": "6e5d447fd401cad81b0a3dc25714b2a34d10bcf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c48db7_18b91845",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2021-12-06T13:20:40Z",
+      "side": 1,
+      "message": "Please don\u0027t use sleep() to fix problems :(",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 13
+      },
+      "revId": "6e5d447fd401cad81b0a3dc25714b2a34d10bcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535e880b_4df8ab87",
+        "filename": "model/PrivateVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2021-12-06T13:20:40Z",
+      "side": 1,
+      "message": "please explain why passing in the size helps. Internally ext4::Format calls mke2fs, and the documentation of mke2fs says:\n\nIf fs-size is omitted, mke2fs will create the file system based on the  device-size. \n\nWhat\u0027s different on your device for this to not work correctly?",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 65
+      },
+      "revId": "6e5d447fd401cad81b0a3dc25714b2a34d10bcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
