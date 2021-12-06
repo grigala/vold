@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55af1d0_325041eb",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-12-06T09:45:45Z",
+      "side": 1,
+      "message": "Is this assignment safe since disks is allocated on the stack?",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 19
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
