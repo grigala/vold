@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c322b549_2f754378",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-12-07T09:55:15Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused, I\u0027m not suggesting changing the destroy/create calls, just rewriting how Stub disks are removed from mDisks to match mPendingDisks? Am I missing something?",
+      "parentUuid": "f47c1397_828ca843",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 19
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e26b84ef_7de51c88",
         "filename": "VolumeManager.cpp",
         "patchSetId": 3
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "I\u0027ll check whether we can write this in a simple way.\n\nAnother possible idea might be to define a function removeStubVolumeDisks() or something like that which uses iterators in the same way as handleDiskRemoved() does:\nhttps://cs.android.com/android/platform/system/vold/+/master:VolumeManager.cpp;l\u003d289;drc\u003d2991cbe49fb54bbdfaabb392b59bb495c2aae605\nThis way we can clean up mDisks in an in-place manner without allocating disks on the stack. What do you think?",
       "parentUuid": "e26b84ef_7de51c88",
+      "range": {
+        "startLine": 916,
+        "startChar": 28,
+        "endLine": 916,
+        "endChar": 90
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd18956_83acd012",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-12-07T09:55:15Z",
+      "side": 1,
+      "message": "I think the remove_if is cleaner, I\u0027m just wondering if we could use a simpler syntax with lambdas?",
+      "parentUuid": "c74937e3_d3e3426a",
       "range": {
         "startLine": 916,
         "startChar": 28,
