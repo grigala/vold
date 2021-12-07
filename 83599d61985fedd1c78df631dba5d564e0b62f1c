@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea12a01_ad9f1441",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-07T10:41:48Z",
+      "side": 1,
+      "message": "Rewrote to use remove_if with a lambda expression.",
+      "parentUuid": "fe759b91_4576b45d",
+      "range": {
+        "startLine": 915,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 19
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e26b84ef_7de51c88",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "I think the remove_if is cleaner, I\u0027m just wondering if we could use a simpler syntax with lambdas?",
       "parentUuid": "c74937e3_d3e3426a",
+      "range": {
+        "startLine": 916,
+        "startChar": 28,
+        "endLine": 916,
+        "endChar": 90
+      },
+      "revId": "83599d61985fedd1c78df631dba5d564e0b62f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baac7dfe_149f6cd6",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-07T10:41:48Z",
+      "side": 1,
+      "message": "Thanks! I see. Rewrote to use a lambda expression.",
+      "parentUuid": "ffd18956_83acd012",
       "range": {
         "startLine": 916,
         "startChar": 28,

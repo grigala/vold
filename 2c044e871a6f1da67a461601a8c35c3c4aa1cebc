@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba442a67_a4c747bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-07T10:41:48Z",
+      "side": 1,
+      "message": "Rewrote the disk removal logic with remove_if + a lambda expression. Please take another look when you have time. Thanks!",
+      "revId": "2c044e871a6f1da67a461601a8c35c3c4aa1cebc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
