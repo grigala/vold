@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "533883f1_6419a344",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-07T08:41:30Z",
+      "side": 1,
+      "message": "In our environment, yes it\u0027s \"fuse\" for the mount points to be returned from this function (while it\u0027s \"virtiofs\" for those that we\u0027d like to avoid aborting). So indeed we can use mnt_type here.\nFYI, both mnt_fsname and mnt_type are specified in this file:\nhttps://cs.android.com/android/platform/system/vold/+/master:Utils.cpp;l\u003d1609;drc\u003dae8550fd20c3e6f3778f156bfaccba3a7ae161cf\nI chose \"/dev/fuse\" because it felt to be less ambiguous but it might not be the case.",
+      "parentUuid": "70e3f920_fc6c2bd8",
+      "range": {
+        "startLine": 1452,
+        "startChar": 24,
+        "endLine": 1452,
+        "endChar": 34
+      },
+      "revId": "17cbf006424b3c77d52e82440af087e47756a66b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53552e67_661f7664",
         "filename": "Utils.cpp",
         "patchSetId": 4
@@ -89,6 +113,30 @@
       "writtenOn": "2021-12-06T18:38:39Z",
       "side": 1,
       "message": "Why is this necessary?",
+      "range": {
+        "startLine": 1453,
+        "startChar": 56,
+        "endLine": 1453,
+        "endChar": 62
+      },
+      "revId": "17cbf006424b3c77d52e82440af087e47756a66b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561e2c28_67f92589",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-07T08:41:30Z",
+      "side": 1,
+      "message": "It\u0027s not necessary, but just to make the function consistent with findMountPointsWithPrefix(): \nhttps://cs.android.com/android/platform/system/vold/+/master:Utils.cpp;l\u003d1236;drc\u003dae8550fd20c3e6f3778f156bfaccba3a7ae161cf",
+      "parentUuid": "53552e67_661f7664",
       "range": {
         "startLine": 1453,
         "startChar": 56,
