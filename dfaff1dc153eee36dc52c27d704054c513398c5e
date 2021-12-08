@@ -16,6 +16,23 @@
       "message": "Changed a local variable name to camelCase to make it consistent with most of the other local variable names in the source file.",
       "revId": "dfaff1dc153eee36dc52c27d704054c513398c5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef80c52_b91101fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-08T08:25:23Z",
+      "side": 1,
+      "message": "Thanks a lot for the very helpful review!",
+      "revId": "dfaff1dc153eee36dc52c27d704054c513398c5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
