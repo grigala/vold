@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625f1079_2f006a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-10T10:21:29Z",
+      "side": 1,
+      "message": "I\u0027m sorry for editing the CL again. Modified so that AbortFuseConnections() skips a mount point when stat fails; the previous patch set tried to write to /sys/fs/fuse/connections/0/abort in such a case.\n\nCould you please take another look when you have time? Thank you!",
+      "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
