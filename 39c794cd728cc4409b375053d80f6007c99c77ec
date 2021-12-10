@@ -16,6 +16,29 @@
       "message": "I\u0027m sorry for editing the CL again. Modified so that AbortFuseConnections() skips a mount point when stat fails; the previous patch set tried to write to /sys/fs/fuse/connections/0/abort in such a case.\n\nCould you please take another look when you have time? Thank you!",
       "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb512d4_5af2b211",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-12-10T10:49:59Z",
+      "side": 1,
+      "message": "I think we should still abort *especially* if stat failed cos this is used to recover the device from unexpected situations and even if stat fails, we want to continue with the abort",
+      "range": {
+        "startLine": 1475,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 9
+      },
+      "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
