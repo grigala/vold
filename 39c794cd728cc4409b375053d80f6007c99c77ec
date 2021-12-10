@@ -39,6 +39,30 @@
       },
       "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fb119d_78fcaad9",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-10T11:01:07Z",
+      "side": 1,
+      "message": "Thanks! Hmm, then maybe we should abort all fuse connections (regardless of device ids) using fs::directory_iterator() as in the original AbortFuseConnections(), when either findAllFuseMountPoints() or stat fails? I\u0027d like to avoid aborting all fuse connections as it will result in malfunction of ARCVM...\nI wonder whether there is a more reliable way for selectively aborting MP FUSE than to use stat here.",
+      "parentUuid": "adb512d4_5af2b211",
+      "range": {
+        "startLine": 1475,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 9
+      },
+      "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
