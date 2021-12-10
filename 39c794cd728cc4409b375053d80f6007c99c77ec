@@ -63,6 +63,30 @@
       },
       "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e53079_dd9f15d7",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-10T11:20:58Z",
+      "side": 1,
+      "message": "One random idea is to use stat to get the set of device ids that are *not* of type fuse, and then abort fuse connections that are not in this set. This way, we can abort connections for mount points on which stat fails (although we would need to abort all connections when findAllFuseMountPoints()). What do you think?\n\nActually, I do not have a clear idea about how reliable stat is in situations where we need to rely on this AbortFuseConnections() function.",
+      "parentUuid": "59fb119d_78fcaad9",
+      "range": {
+        "startLine": 1475,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 9
+      },
+      "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
