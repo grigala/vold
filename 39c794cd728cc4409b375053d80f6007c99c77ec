@@ -87,6 +87,30 @@
       },
       "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab170a5_30ed4469",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2021-12-11T01:45:29Z",
+      "side": 1,
+      "message": "Or can we turn back to the idea of using the \"filesystem\" attribute, that is, land aosp/1437953 (or maybe modify it so that a fuse connection is aborted iff it does not have the \"filesystem\" attribute or its \"filesystem\" is \"fuse\")?",
+      "parentUuid": "81e53079_dd9f15d7",
+      "range": {
+        "startLine": 1475,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 9
+      },
+      "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
