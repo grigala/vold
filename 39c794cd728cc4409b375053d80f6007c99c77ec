@@ -111,6 +111,30 @@
       },
       "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e453cfbe_a05e8588",
+        "filename": "Utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2022-01-13T15:27:32Z",
+      "side": 1,
+      "message": "Revised so that the original AbortFuseConnections() (now called abortAllConnectionsInFusectl()) is called when either (1) findAllFuseMountPoints() or (2) stat fails.",
+      "parentUuid": "fab170a5_30ed4469",
+      "range": {
+        "startLine": 1475,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 9
+      },
+      "revId": "39c794cd728cc4409b375053d80f6007c99c77ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
