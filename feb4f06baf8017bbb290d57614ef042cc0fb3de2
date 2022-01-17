@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01996e53_b308d85c",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2022-01-17T12:29:59Z",
+      "side": 1,
+      "message": "nit: maybe INFO?\n\nAnd please add some comments about how there are virtiofs fuse connections managed outside Android (on ARC++) and Android shouldn\u0027t abort those",
+      "range": {
+        "startLine": 1373,
+        "startChar": 16,
+        "endLine": 1373,
+        "endChar": 21
+      },
+      "revId": "feb4f06baf8017bbb290d57614ef042cc0fb3de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
