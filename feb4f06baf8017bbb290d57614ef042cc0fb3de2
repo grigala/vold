@@ -22,6 +22,30 @@
       },
       "revId": "feb4f06baf8017bbb290d57614ef042cc0fb3de2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8df44ab_6ed32616",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1071888
+      },
+      "writtenOn": "2022-01-19T02:34:33Z",
+      "side": 1,
+      "message": "Done\n\nCould you take another look? Thanks!",
+      "parentUuid": "01996e53_b308d85c",
+      "range": {
+        "startLine": 1373,
+        "startChar": 16,
+        "endLine": 1373,
+        "endChar": 21
+      },
+      "revId": "feb4f06baf8017bbb290d57614ef042cc0fb3de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
