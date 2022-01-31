@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a2bd16_92ad3bc8",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2022-01-31T23:01:18Z",
+      "side": 1,
+      "message": "Don\u0027t understand this - doesn\u0027t the path start with \u0027/\u0027 so this could never be true?",
+      "range": {
+        "startLine": 1780,
+        "startChar": 7,
+        "endLine": 1780,
+        "endChar": 26
+      },
+      "revId": "18eb8772467d45a234cd4343a4e9a45cb938d996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8632a9_3f39e147",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2022-01-31T23:01:18Z",
+      "side": 1,
+      "message": "shouldn\u0027t we check for .. here too? To avoid monkey business?",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 30
+      },
+      "revId": "18eb8772467d45a234cd4343a4e9a45cb938d996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
