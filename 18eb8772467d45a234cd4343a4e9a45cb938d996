@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4ff49a_95ddf162",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2022-02-01T00:13:31Z",
+      "side": 1,
+      "message": "yep, I believe this belongs to the inner loop and not here. I probably accidentally removed it in the wrong place\nbut given this is a merge, I\u0027d rather have a separate CL for that",
+      "parentUuid": "68a2bd16_92ad3bc8",
+      "range": {
+        "startLine": 1780,
+        "startChar": 7,
+        "endLine": 1780,
+        "endChar": 26
+      },
+      "revId": "18eb8772467d45a234cd4343a4e9a45cb938d996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe8632a9_3f39e147",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-31T23:01:18Z",
       "side": 1,
       "message": "shouldn\u0027t we check for .. here too? To avoid monkey business?",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 30
+      },
+      "revId": "18eb8772467d45a234cd4343a4e9a45cb938d996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c849a09_7d03e0b1",
+        "filename": "Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2022-02-01T00:13:31Z",
+      "side": 1,
+      "message": "you\u0027re right, but should get fixed in a different CL",
+      "parentUuid": "fe8632a9_3f39e147",
       "range": {
         "startLine": 1790,
         "startChar": 8,
