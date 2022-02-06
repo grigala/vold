@@ -101,6 +101,7 @@ class VolumeManager {
     }
 
     void listVolumes(android::vold::VolumeBase::Type type, std::list<std::string>& list) const;
+    void listMountedExternalPrivateVolumeUuids(std::list<std::string>& list);
 
     const std::set<userid_t>& getStartedUsers() const { return mStartedUsers; }
 

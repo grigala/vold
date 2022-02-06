@@ -346,6 +346,18 @@ void VolumeManager::listVolumes(android::vold::VolumeBase::Type type,
     }
 }
 
+void VolumeManager::listMountedExternalPrivateVolumeUuids(std::list<std::string>& list) {
+    std::list<std::string> private_vols;
+    listVolumes(VolumeBase::Type::kPrivate, private_vols);
+    for (const std::string& id : private_vols) {
+        PrivateVolume* pvol = static_cast<PrivateVolume*>(findVolume(id).get());
+        auto fs_uuid = pvol->getFsUuid();
+        if (pvol->getState() == VolumeBase::State::kMounted && !fs_uuid.empty()) {
+            list.push_back(fs_uuid);
+        }
+    }
+}
+
 int VolumeManager::forgetPartition(const std::string& partGuid, const std::string& fsUuid) {
     std::string normalizedGuid;
     if (android::vold::NormalizeHex(partGuid, normalizedGuid)) {

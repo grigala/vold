@@ -646,16 +646,50 @@ binder::Status VoldNativeService::getUnlockedUsers(std::vector<int>* _aidl_retur
 binder::Status VoldNativeService::unlockUserKey(int32_t userId, int32_t userSerial,
                                                 const std::string& secret) {
     ENFORCE_SYSTEM_OR_ROOT;
-    ACQUIRE_CRYPT_LOCK;
 
-    return translateBool(fscrypt_unlock_user_key(userId, userSerial, secret));
+    // Collect all Private Volumes UUIDs
+    std::list<std::string> private_vol_uuids;
+    {
+        ACQUIRE_LOCK;
+        VolumeManager::Instance()->listMountedExternalPrivateVolumeUuids(private_vol_uuids);
+    }
+
+    bool res = true;
+    {
+        ACQUIRE_CRYPT_LOCK;
+        // Unlock internal storage first
+        res &= fscrypt_unlock_user_key(userId, userSerial, secret);
+        // Then unlock adopted storage
+        for (auto uuid : private_vol_uuids) {
+            res &= fscrypt_unlock_user_volume_key(uuid, userId);
+        }
+    }
+
+    return translateBool(res);
 }
 
 binder::Status VoldNativeService::lockUserKey(int32_t userId) {
     ENFORCE_SYSTEM_OR_ROOT;
-    ACQUIRE_CRYPT_LOCK;
 
-    return translateBool(fscrypt_lock_user_key(userId));
+    // Collect all Private Volumes UUIDs
+    std::list<std::string> private_vol_uuids;
+    {
+        ACQUIRE_LOCK;
+        VolumeManager::Instance()->listMountedExternalPrivateVolumeUuids(private_vol_uuids);
+    }
+
+    bool res = true;
+    {
+        ACQUIRE_CRYPT_LOCK;
+        // Lock internal storage first
+        res &= fscrypt_lock_user_key(userId);
+        // Then lock adopted storage
+        for (auto uuid : private_vol_uuids) {
+            res &= fscrypt_lock_user_volume_key(uuid, userId);
+        }
+    }
+
+    return translateBool(res);
 }
 
 binder::Status VoldNativeService::prepareUserStorage(const std::optional<std::string>& uuid,
