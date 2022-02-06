@@ -105,6 +105,8 @@ EncryptionPolicy s_device_policy;
 // Map user ids to encryption policies
 std::map<userid_t, EncryptionPolicy> s_de_policies;
 std::map<userid_t, EncryptionPolicy> s_ce_policies;
+std::map<std::string, std::map<userid_t, EncryptionPolicy>> s_volume_ce_policies;
+std::map<std::string, std::map<userid_t, EncryptionPolicy>> s_volume_de_policies;
 
 }  // namespace
 
@@ -893,6 +895,7 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
                 if (!read_or_create_volkey(misc_de_empty_volume_path, volume_uuid, &de_policy)) {
                     return false;
                 }
+                s_volume_de_policies[volume_uuid][user_id] = de_policy;
             }
         }
 
@@ -937,6 +940,7 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
                 if (!read_or_create_volkey(misc_ce_empty_volume_path, volume_uuid, &ce_policy)) {
                     return false;
                 }
+                s_volume_ce_policies[volume_uuid][user_id] = ce_policy;
             }
         }
 
@@ -1071,5 +1075,52 @@ bool fscrypt_destroy_volume_keys(const std::string& volume_uuid) {
     res &= android::vold::runSecdiscardSingle(secdiscardable_path);
     res &= destroy_volume_keys("/data/misc_ce", volume_uuid);
     res &= destroy_volume_keys("/data/misc_de", volume_uuid);
+    if (!volume_uuid.empty()) {
+        // Dropping the policies stored in memory as they are not required anymore
+        s_volume_de_policies.erase(volume_uuid);
+        s_volume_ce_policies.erase(volume_uuid);
+    }
     return res;
+}
+
+bool fscrypt_unlock_user_volume_key(const std::string& volume_uuid, userid_t user_id) {
+    LOG(DEBUG) << "fscrypt_unlock_user_volume_key userid " << user_id << ", uuid "
+               << escape_empty(volume_uuid);
+    // Skipping Internal Storage, has null UUID
+    if (volume_uuid.empty()) return true;
+    auto misc_ce_path = android::vold::BuildDataMiscCePath("", user_id);
+    auto misc_de_path = android::vold::BuildDataMiscDePath("", user_id);
+    if (IsFbeEnabled()) {
+        EncryptionPolicy de_policy;
+        if (!read_or_create_volkey(misc_de_path, volume_uuid, &de_policy)) return false;
+        s_volume_de_policies[volume_uuid][user_id] = de_policy;
+        EncryptionPolicy ce_policy;
+        if (!read_or_create_volkey(misc_ce_path, volume_uuid, &ce_policy)) return false;
+        s_volume_ce_policies[volume_uuid][user_id] = ce_policy;
+    }
+    return true;
+}
+
+bool fscrypt_lock_user_volume_key(const std::string& volume_uuid, userid_t user_id) {
+    LOG(DEBUG) << "fscrypt_lock_user_volume_key userid " << user_id << ", uuid "
+               << escape_empty(volume_uuid);
+    // Skipping Internal Storage, has null UUID
+    if (volume_uuid.empty()) return true;
+    bool success = true;
+    if (IsFbeEnabled()) {
+        EncryptionPolicy de_policy;
+        if (lookup_policy(s_volume_de_policies[volume_uuid], user_id, &de_policy)) {
+            success &=
+                    android::vold::evictKey(android::vold::BuildDataPath(volume_uuid), de_policy);
+        }
+        EncryptionPolicy ce_policy;
+        if (lookup_policy(s_volume_ce_policies[volume_uuid], user_id, &ce_policy)) {
+            success &=
+                    android::vold::evictKey(android::vold::BuildDataPath(volume_uuid), ce_policy);
+            drop_caches_if_needed();
+        }
+        s_volume_de_policies[volume_uuid].erase(user_id);
+        s_volume_ce_policies[volume_uuid].erase(user_id);
+    }
+    return success;
 }

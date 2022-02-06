@@ -95,6 +95,8 @@ interface IVold {
     int[] getUnlockedUsers();
     void unlockUserKey(int userId, int userSerial, @utf8InCpp String secret);
     void lockUserKey(int userId);
+    void unlockUserKeyForVolume(in @utf8InCpp String uuid, int userId);
+    void lockUserKeyForVolume(in @utf8InCpp String uuid, int userId);
 
     void prepareUserStorage(@nullable @utf8InCpp String uuid, int userId, int userSerial,
                             int storageFlags);
