@@ -658,6 +658,20 @@ binder::Status VoldNativeService::lockUserKey(int32_t userId) {
     return translateBool(fscrypt_lock_user_key(userId));
 }
 
+binder::Status VoldNativeService::unlockUserKeyForVolume(const std::string& uuid, int32_t userId) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    return translateBool(fscrypt_unlock_user_volume_key(uuid, userId));
+}
+
+binder::Status VoldNativeService::lockUserKeyForVolume(const std::string& uuid, int32_t userId) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    return translateBool(fscrypt_lock_user_volume_key(uuid, userId));
+}
+
 binder::Status VoldNativeService::prepareUserStorage(const std::optional<std::string>& uuid,
                                                      int32_t userId, int32_t userSerial,
                                                      int32_t flags) {

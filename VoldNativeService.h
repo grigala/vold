@@ -122,6 +122,8 @@ class VoldNativeService : public BinderService<VoldNativeService>, public os::Bn
     binder::Status getUnlockedUsers(std::vector<int>* _aidl_return);
     binder::Status unlockUserKey(int32_t userId, int32_t userSerial, const std::string& secret);
     binder::Status lockUserKey(int32_t userId);
+    binder::Status unlockUserKeyForVolume(const std::string& uuid, int32_t userId);
+    binder::Status lockUserKeyForVolume(const std::string& uuid, int32_t userId);
 
     binder::Status prepareUserStorage(const std::optional<std::string>& uuid, int32_t userId,
                                       int32_t userSerial, int32_t flags);
