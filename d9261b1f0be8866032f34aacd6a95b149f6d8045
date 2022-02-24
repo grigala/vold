@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1bba74_54f74149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1097090
+      },
+      "writtenOn": "2022-02-24T08:34:11Z",
+      "side": 1,
+      "message": "Hi Daniel Rosenberg, based on this modification, the log of fsck_msdos has gone from logcat.",
+      "revId": "d9261b1f0be8866032f34aacd6a95b149f6d8045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
