@@ -16,6 +16,41 @@
       "message": "Why did the ForceUnmount fail? Can we kill any processes using the volume instead of lazy unmount?",
       "revId": "4c45ac64764e58029d8308722c2d50f9e91102c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a06304_3afa996c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2022-02-24T06:15:10Z",
+      "side": 1,
+      "message": "Hi Zimuzo,\nplz refer to b/194163828, even though Vold will check for processes using the volume and send kill signal, forceUnmount will still failed due to : Device or resource busy for some reason.\n\nLazy unmount can deal this situation and remove the directory properly.",
+      "parentUuid": "eaf16edb_717d71e3",
+      "revId": "4c45ac64764e58029d8308722c2d50f9e91102c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8475db_542077dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2022-02-24T06:15:10Z",
+      "side": 1,
+      "message": "Reply to Zimuzo G.",
+      "revId": "4c45ac64764e58029d8308722c2d50f9e91102c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
