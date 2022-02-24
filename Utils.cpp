@@ -1808,5 +1808,34 @@ std::pair<android::base::unique_fd, std::string> OpenDirInProcfs(std::string_vie
     return {std::move(fd), std::move(linkPath)};
 }
 
+bool IsFuseBpfEnabled() {
+    /*
+     * MediaProvider only supports FUSE BPF from Android Tiramisu.
+     */
+    if (android::base::GetIntProperty("ro.build.version.sdk", 0) < 32) {
+        return false;
+    }
+
+    /*
+     * The persistent system property persist.sys.fuse.bpf.enable can be set to
+     * false to disable FUSE BPF. The default value of the property if not set
+     * is true.
+     */
+    if (android::base::GetBoolProperty("persist.sys.fuse.bpf.enable", true) == false) {
+        return false;
+    }
+
+    /*
+     * Never use FUSE BPF if the kernel doesn't support it.
+     * /sys/fs/fuse/bpf_prog_type_fuse is a file that only exists on kernels with FUSE BPF, thus
+     * it's used to test if the kernel supports it.
+     */
+    if (access("/sys/fs/fuse/bpf_prog_type_fuse", F_OK) != 0) {
+        return false;
+    }
+
+    return true;
+}
+
 }  // namespace vold
 }  // namespace android
