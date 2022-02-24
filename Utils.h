@@ -218,6 +218,8 @@ status_t PrepareAndroidDirs(const std::string& volumeRoot);
 // referenced inside the current process via the virtual procfs symlink returned here.
 std::pair<android::base::unique_fd, std::string> OpenDirInProcfs(std::string_view path);
 
+bool IsFuseBpfEnabled();
+
 }  // namespace vold
 }  // namespace android
 
