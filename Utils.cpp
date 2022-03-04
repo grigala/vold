@@ -1813,6 +1813,7 @@ bool IsFuseBpfEnabled() {
      * MediaProvider only supports FUSE BPF from Android Tiramisu.
      */
     if (android::base::GetIntProperty("ro.build.version.sdk", 0) < 32) {
+        LOG(ERROR) << "XXX FUSE BPF not enabled in this release";
         return false;
     }
 
@@ -1822,6 +1823,7 @@ bool IsFuseBpfEnabled() {
      * is true.
      */
     if (android::base::GetBoolProperty("persist.sys.fuse.bpf.enable", true) == false) {
+        LOG(ERROR) << "XXX FUSE BPF disabled by flag";
         return false;
     }
 
@@ -1831,8 +1833,10 @@ bool IsFuseBpfEnabled() {
      * it's used to test if the kernel supports it.
      */
     if (access("/sys/fs/fuse/bpf_prog_type_fuse", F_OK) != 0) {
+        LOG(ERROR) << "XXX FUSE BPF not supported by kernel";
         return false;
     }
+    LOG(ERROR) << "XXX FUSE BPF IS ENABLED";
 
     return true;
 }
