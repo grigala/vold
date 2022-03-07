@@ -22,6 +22,30 @@
       },
       "revId": "a6f36ae8d0c73e347a13fd54200af171d6ae0794",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e72d83_c845cbbf",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1439319
+      },
+      "writtenOn": "2022-03-07T14:33:33Z",
+      "side": 1,
+      "message": "PackageManager treats everything under `/data/user/0/` as a package. So if we had used `/data/user/0/supplemental`, it would think `supplemental` is a package and try to search for it during reconciliation. When it doesn\u0027t find it, it deletes it thinking it\u0027s an uninstalled package.\n\nSo we decided to use `/data/misc_{ce,de}/\u003cuser_id\u003e/supplemental` instead.\n\n\u003e also who clean up these dirs when the hosting app is uninstalled? installd?\n\nYes. Installd will clean them up.",
+      "parentUuid": "16489e8d_92e7964d",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 77
+      },
+      "revId": "a6f36ae8d0c73e347a13fd54200af171d6ae0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
