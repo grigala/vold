@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16489e8d_92e7964d",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2022-03-07T14:25:53Z",
+      "side": 1,
+      "message": "Curious why the choice of /data/misc ? Over say /data/user/0 ? Is it to avoid collision with normal package names?\n\nalso who clean up these dirs when the hosting app is uninstalled? installd?",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 77
+      },
+      "revId": "a6f36ae8d0c73e347a13fd54200af171d6ae0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
