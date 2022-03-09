@@ -16,6 +16,24 @@
       "message": "This line can go too",
       "revId": "7b766a669ff569ee4f7d45398c2ecbf93a46c0bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476205f7_0b10e7cb",
+        "filename": "EncryptInplace.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-03-09T21:06:35Z",
+      "side": 1,
+      "message": "Good catch, removed now.  I wonder why vold uses -Wno-unused-variable in its compiler flags.",
+      "parentUuid": "68431729_11684750",
+      "revId": "7b766a669ff569ee4f7d45398c2ecbf93a46c0bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
