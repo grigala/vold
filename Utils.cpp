@@ -705,8 +705,10 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
                     char* context) {
     auto argv = ConvertToArgv(args);
 
-    android::base::unique_fd pipe_read, pipe_write;
-    if (!android::base::Pipe(&pipe_read, &pipe_write)) {
+    android::base::unique_fd pipe_read_out, pipe_write_out;
+    android::base::unique_fd pipe_read_err, pipe_write_err;
+    if (!android::base::Pipe(&pipe_read_out, &pipe_write_out) ||
+        !android::base::Pipe(&pipe_read_err, &pipe_write_err)) {
         PLOG(ERROR) << "Pipe in ForkExecvp";
         return -errno;
     }
@@ -719,12 +721,18 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
                 abort();
             }
         }
-        pipe_read.reset();
-        if (dup2(pipe_write.get(), STDOUT_FILENO) == -1) {
-            PLOG(ERROR) << "dup2 in ForkExecvp";
+        pipe_read_out.reset();
+        pipe_read_err.reset();
+        if (dup2(pipe_write_out.get(), STDOUT_FILENO) == -1) {
+            PLOG(ERROR) << "dup2 in ForkExecvp for stdout";
             _exit(EXIT_FAILURE);
         }
-        pipe_write.reset();
+        pipe_write_out.reset();
+        if (dup2(pipe_write_err.get(), STDERR_FILENO) == -1) {
+            PLOG(ERROR) << "dup2 in ForkExecvp for stderr";
+            _exit(EXIT_FAILURE);
+        }
+        pipe_write_err.reset();
         execvp(argv[0], const_cast<char**>(argv.data()));
         PLOG(ERROR) << "exec in ForkExecvp";
         _exit(EXIT_FAILURE);
@@ -734,8 +742,10 @@ status_t ForkExecvp(const std::vector<std::string>& args, std::vector<std::strin
         return -errno;
     }
 
-    pipe_write.reset();
-    auto st = ReadLinesFromFdAndLog(output, std::move(pipe_read));
+    pipe_write_out.reset();
+    pipe_write_err.reset();
+    auto st = ReadLinesFromFdAndLog(output, std::move(pipe_read_out));
+    st &= ReadLinesFromFdAndLog(output, std::move(pipe_read_err));
     if (st != 0) return st;
 
     int status;
