@@ -1144,9 +1144,9 @@ int VolumeManager::createStubVolume(const std::string& sourcePath, const std::st
     passedFlags |= (flags & android::vold::Disk::Flags::kUsb);
     passedFlags |= (flags & android::vold::Disk::Flags::kSd);
     if (flags & android::vold::Disk::Flags::kStubVisible) {
-        passedFlags |= (flags & android::vold::Disk::Flags::kStubVisible);
+        passedFlags |= android::vold::Disk::Flags::kStubVisible;
     } else {
-        passedFlags |= (flags & android::vold::Disk::Flags::kStubInvisible);
+        passedFlags |= android::vold::Disk::Flags::kStubInvisible;
     }
     // StubDisk doesn't have device node corresponds to it. So, a fake device
     // number is used.
