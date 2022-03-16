@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a862aec_807288f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2022-03-16T12:38:01Z",
+      "side": 1,
+      "message": "Zim, would you mind taking a look when you have time?\n\nThe motivation is that we\u0027d like to call IVold.createStubVolume() just using constants defined in DiskInfo.java. Currently, DiskInfo.FLAG_STUB_VISIBLE is defined but DiskInfo.FLAG_STUB_INVISIBLE is not [1]. As a result, we need to pass kStubInvisible as a magic number.\n\nIf this CL\u0027s change does not look good, it would be nice if we can define DiskInfo.FLAG_STUB_INVISIBLE. Also, even in that case, I think we should modify VolumeManager::createStubVolume() somehow so as to make sure either of kStubVisible and kStubInvisible is always set:\n```\nbool visiblePassed \u003d (flags \u0026 android::vold::Disk::Flags::kStubVisible) !\u003d 0;\nbool invisiblePassed \u003d (flags \u0026 android::vold::Disk::Flags::kStubInvisible) !\u003d 0;\nif (!visiblePassed \u0026\u0026 !invisiblePassed) {\n    // Log and return error.\n}\nif (visiblePassed \u0026\u0026 invisiblePassed) {\n    // Log and return error (optional).\n}\npassedFlags |\u003d visiblePassed ? android::vold::Disk::Flags::kStubVisible\n                             : android::vold::Disk::Flags::kStubInvisible;\n```\n\n[1] https://cs.android.com/android/platform/frameworks/base/+/master:core/java/android/os/storage/DiskInfo.java",
+      "revId": "190c2a006f96e9428a6578858881de7b438501bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
