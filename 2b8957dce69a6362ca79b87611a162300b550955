@@ -34,6 +34,23 @@
       "parentUuid": "39ba2840_36b7e5fe",
       "revId": "2b8957dce69a6362ca79b87611a162300b550955",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af42e579_fbdc2d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-03-23T16:03:58Z",
+      "side": 1,
+      "message": "Killing usr/grp quota files will be controlled by https://r.android.com/2037219.",
+      "revId": "2b8957dce69a6362ca79b87611a162300b550955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
