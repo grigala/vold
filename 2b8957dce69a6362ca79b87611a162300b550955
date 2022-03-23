@@ -16,6 +16,24 @@
       "message": "It looks like in the mkfs.f2fs documentation, -g is just referred to as \"the default Android options\". Are the exact options documented anywhere?",
       "revId": "2b8957dce69a6362ca79b87611a162300b550955",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29a72d2_f81911eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-03-23T02:30:30Z",
+      "side": 1,
+      "message": "Good point. I post a patch to add it in man page -- https://lore.kernel.org/linux-f2fs-devel/20220323022846.1318136-1-jaegeuk@kernel.org/T/#u",
+      "parentUuid": "39ba2840_36b7e5fe",
+      "revId": "2b8957dce69a6362ca79b87611a162300b550955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
