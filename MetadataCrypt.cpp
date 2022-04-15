@@ -170,7 +170,7 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     table.AddTarget(std::move(target));
 
     auto& dm = DeviceMapper::Instance();
-    if (!dm.CreateDevice(dm_name, table, crypto_blkdev, std::chrono::seconds(5))) {
+    if (!dm.CreateDevice(dm_name, table, crypto_blkdev, std::chrono::seconds(10))) {
         PLOG(ERROR) << "Could not create default-key device " << dm_name;
         return false;
     }
