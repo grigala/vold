@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a44a44_dd75d794",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T20:53:41Z",
+      "side": 1,
+      "message": "Scary mutable global variable! A draft coding standard for Android C++ suggests prefixing these with `g_` and that makes sense to me.\n\nhttps://docs.google.com/document/d/1kbDXlGaxI7DJI76N7ouD_DtJBKRfwLo91JgBPVkQsQo/edit#heading\u003dh.3i589r3jivn",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4a0216_12740c97",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T20:53:41Z",
+      "side": 1,
+      "message": "Comment to call out that we\u0027re initializing a scary mutable global variable here",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a083fa_8bbb977a",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T20:53:41Z",
+      "side": 1,
+      "message": "If this code is needed, doesn\u0027t that mean that `/data/data` might be a real directory which has real contents, and therefore that the bind mount below would be bad? Don\u0027t we need to move `/data/data` to `/data/user/0` in the instance that the former exists and the latter doesn\u0027t?",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c675dcec_0d5188d1",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T20:53:41Z",
+      "side": 1,
+      "message": "This returns false if `lstat` fails - comment on why that\u0027s OK?",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
