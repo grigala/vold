@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "255ce8c6_c29f4108",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T22:20:23Z",
+      "side": 1,
+      "message": "I think `s_` means \"static\". They aren\u0027t marked as static as they probably should be, but they aren\u0027t declared in any header files either.",
+      "parentUuid": "c7048a31_2547724c",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4a0216_12740c97",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Added a comment to this function, but I kept it brief since it seems pretty self-explanatory to me.",
       "parentUuid": "c675dcec_0d5188d1",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1bb228_062059c7",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T22:20:23Z",
+      "side": 1,
+      "message": "I guess I was worrying about errors other than `ENOENT`, but it probably isn\u0027t worth worrying about.",
+      "parentUuid": "0babef1c_61081bf4",
       "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
