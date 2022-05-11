@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7048a31_2547724c",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-05-11T22:05:23Z",
+      "side": 1,
+      "message": "Done, but I used `s_` to be consistent with the other mutable global variables right next to it.  If we want to use `g_` they should all be changed.",
+      "parentUuid": "71a44a44_dd75d794",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4a0216_12740c97",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-11T20:53:41Z",
       "side": 1,
       "message": "Comment to call out that we\u0027re initializing a scary mutable global variable here",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a15e7e8_eae085b8",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-05-11T22:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4a0216_12740c97",
       "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +119,24 @@
       "writtenOn": "2022-05-11T20:53:41Z",
       "side": 1,
       "message": "This returns false if `lstat` fails - comment on why that\u0027s OK?",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0babef1c_61081bf4",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-05-11T22:05:23Z",
+      "side": 1,
+      "message": "Added a comment to this function, but I kept it brief since it seems pretty self-explanatory to me.",
+      "parentUuid": "c675dcec_0d5188d1",
       "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
