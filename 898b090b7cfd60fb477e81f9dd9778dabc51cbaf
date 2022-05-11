@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eae0dac_1bbd0440",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-05-11T23:50:34Z",
+      "side": 1,
+      "message": "They are actually in an anonymous namespace!  One of my least favorite C++ features...",
+      "parentUuid": "255ce8c6_c29f4108",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4a0216_12740c97",
