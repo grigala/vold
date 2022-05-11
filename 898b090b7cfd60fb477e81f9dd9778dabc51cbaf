@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf75bed_0bc1a2df",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-11T20:55:35Z",
+      "side": 1,
+      "message": "Oops I get it now - `/data/data` is still always a real directory, and it\u0027s just that `/data/user/0` changed from a symlink to a bind mount.",
+      "parentUuid": "82a083fa_8bbb977a",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c675dcec_0d5188d1",
