@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2949f6d_a34c8efc",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-05-12T00:49:44Z",
+      "side": 1,
+      "message": "oh yeah, someone told me that in C++ the Right Thing is to use anonymous namespaces instead of static. No idea if that\u0027s right. So I think they are static in spirit :)",
+      "parentUuid": "9eae0dac_1bbd0440",
+      "revId": "898b090b7cfd60fb477e81f9dd9778dabc51cbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4a0216_12740c97",
