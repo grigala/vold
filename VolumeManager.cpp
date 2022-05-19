@@ -914,6 +914,7 @@ int VolumeManager::reset() {
     updateVirtualDisk();
     mAddedUsers.clear();
     mStartedUsers.clear();
+    abortFuse();
     return 0;
 }
 
