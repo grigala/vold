@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf136627_394341cb",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-06-03T22:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a2fa72_a1c3d30e",
+      "range": {
+        "startLine": 245,
+        "startChar": 29,
+        "endLine": 245,
+        "endChar": 63
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39fa3c6f_de6f9bc2",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5fb9ebe_0c9e330c",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-06-03T22:43:00Z",
+      "side": 1,
+      "message": "Can we use nr_sec for iv_offset?",
+      "parentUuid": "39fa3c6f_de6f9bc2",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 68
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "450c8ebc_98cc7623",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-03T20:32:26Z",
       "side": 1,
       "message": "Why doesn\u0027t this need to be updated to encrypt the zoned_device in-place as well?",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 13
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c63a65_8aa759ed",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-06-03T22:43:00Z",
+      "side": 1,
+      "message": "The zoned device does not support in-place update, so we cannot do this.",
+      "parentUuid": "450c8ebc_98cc7623",
       "range": {
         "startLine": 330,
         "startChar": 0,
