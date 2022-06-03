@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "023c6a34_45ae14fd",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-06-03T17:44:41Z",
+      "side": 1,
+      "message": "Sure. Making that change may be nontrivial: I\u0027m not sure there is a version of logwrap_fork_execvp() that accepts a pointer to a std::string array as argument.",
+      "parentUuid": "fd546518_cfc1bdd9",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "f9fcfc930ccf078d36904af7cb971d25bbd14460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b9afc13_052c2009",
