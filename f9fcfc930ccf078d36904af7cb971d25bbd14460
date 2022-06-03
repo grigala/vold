@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c697b6_5ba49720",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-06-03T16:56:34Z",
+      "side": 1,
+      "message": "Consider changing \" zoned_device:\" into \" and zoned device \".",
+      "range": {
+        "startLine": 245,
+        "startChar": 30,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "f9fcfc930ccf078d36904af7cb971d25bbd14460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e481c5fc_7e357510",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-06-03T16:56:34Z",
+      "side": 1,
+      "message": "failed zoned -\u003e failed for zoned?",
+      "range": {
+        "startLine": 305,
+        "startChar": 61,
+        "endLine": 305,
+        "endChar": 73
+      },
+      "revId": "f9fcfc930ccf078d36904af7cb971d25bbd14460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ced32d_d1380ef3",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-06-03T16:56:34Z",
+      "side": 1,
+      "message": "How about changing the type of cmd from std::vector\u003cchar const*\u003e into std::vector\u003cstring\u003e? That will make it easier to verify the code below since that conversion removes the need to analyze whether the lifetime of zoned_device is longer than that of the cmd vector.",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "f9fcfc930ccf078d36904af7cb971d25bbd14460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9afc13_052c2009",
+        "filename": "fs/F2fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2022-06-03T16:56:34Z",
+      "side": 1,
+      "message": "Please change \u0027 \u003d nullptr\u0027 into \u0027 \u003d \"\"\u0027. \u0027 \u003d nullptr\u0027 is confusing since what it does is not assigning the value \u0027nullptr\u0027 to the reference but instead it causes the value nullptr to be passed to the std::string constructor. I\u0027m not sure that is allowed in C++.",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "f9fcfc930ccf078d36904af7cb971d25bbd14460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
