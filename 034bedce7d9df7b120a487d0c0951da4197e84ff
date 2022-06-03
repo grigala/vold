@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a2fa72_a1c3d30e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-03T20:32:26Z",
+      "side": 1,
+      "message": "If zoned_device is going to be logged here, blk_device should be logged too.",
+      "range": {
+        "startLine": 245,
+        "startChar": 29,
+        "endLine": 245,
+        "endChar": 63
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fa3c6f_de6f9bc2",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-03T20:32:26Z",
+      "side": 1,
+      "message": "As both block devices are being encrypted with the same key using the same iv_offset, (key, IV) pairs will be reused across these two devices.  That\u0027s insecure and not compliant with the CDD.\n\nAre the lifetimes of these block devices different?  If so, two different keys would be needed.  Otherwise, one key would be sufficient if the iv_offset of the second default-key target is set to the 1 + the last IV of the first target.",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 68
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450c8ebc_98cc7623",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-03T20:32:26Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this need to be updated to encrypt the zoned_device in-place as well?",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 13
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
