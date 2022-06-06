@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ea46a14_4c6f36d4",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-06-06T19:06:44Z",
+      "side": 1,
+      "message": "Should we just use different keys for each device? Agreed on the wider discussion though.",
+      "parentUuid": "06ddf6a6_70a048f3",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 68
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "450c8ebc_98cc7623",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 3
