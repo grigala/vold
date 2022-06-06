@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06ddf6a6_70a048f3",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-06T18:51:07Z",
+      "side": 1,
+      "message": "nr_sec is in 512-byte sectors, whereas the encryption sector size is 4096 bytes.  So setting iv_offset of the second device to nr_sec of the first device would leave a gap in the IVs, which seems unexpected and would unnecessarily increase the maximum DUN used.  I think iv_offset should be set to the size of the first device in 4096-byte sectors.\n\nAnyway, we may be getting ahead of ourselves here.  I think there first needs to be a wider discussion on whether Android\u0027s existing metadata encryption model (which assumes a traditional block device) makes sense for zoned block devices.",
+      "parentUuid": "a5fb9ebe_0c9e330c",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 68
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "450c8ebc_98cc7623",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 3
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "The zoned device does not support in-place update, so we cannot do this.",
       "parentUuid": "450c8ebc_98cc7623",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 13
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e1cc45_2eeb528e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-06T18:51:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87c63a65_8aa759ed",
       "range": {
         "startLine": 330,
         "startChar": 0,
