@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4eecea_49e3cb09",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-06-07T19:08:59Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this line.",
+      "revId": "41e065df71e3be0814deffb4d6499a612bcd3d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a720661b_037ade55",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-06-07T19:08:59Z",
+      "side": 1,
+      "message": "argh this is unfortunate but I think we\u0027ve boxed ourselves in on this one :(",
+      "range": {
+        "startLine": 304,
+        "startChar": 51,
+        "endLine": 304,
+        "endChar": 59
+      },
+      "revId": "41e065df71e3be0814deffb4d6499a612bcd3d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
