@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499b68cb_4f222335",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-07T21:28:38Z",
+      "side": 1,
+      "message": "LOG(ERROR)",
+      "range": {
+        "startLine": 315,
+        "startChar": 12,
+        "endLine": 315,
+        "endChar": 22
+      },
+      "revId": "0996c90bb5710d064016088b9fed21988da0b54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
