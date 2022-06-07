@@ -530,6 +530,20 @@ status_t KillProcessesWithTmpfsMountPrefix(const std::string& path) {
 }
 
 status_t KillProcessesUsingPath(const std::string& path) {
+    // Force GC before killing processes. This is really only important for the FUSE daemon.
+    // Since we don't have the pid here to detect FUSE daemon, we just force GC for everyone.
+    // Forcing GC works around a bug introduced in Android T (b/233216232) where Bundles containing
+    // fds keep the fd open until the next GC. Killing the daemon with an open fd will trigger a
+    // vold kill as per below and forcing GC reduces the chances of the daemon getting killed.
+    //
+    // Note that we don't sleep after GC because in local testing it doesn't seem necessary and
+    // would only add delays to the volume unmount path. In the worst case, if the daemon gets
+    // killed with open fds, we reccover gracefully, but there can be significant delays in
+    // recovery, ~20s. This is particularly noticeable when ejecting USB volumes.
+    if (KillProcessesWithOpenFiles(path, SIGUSR1, true /* killFuseDaemon */) == 0) {
+        return OK;
+    }
+
     if (KillProcessesWithOpenFiles(path, SIGINT, false /* killFuseDaemon */) == 0) {
         return OK;
     }
