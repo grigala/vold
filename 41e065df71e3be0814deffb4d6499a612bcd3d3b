@@ -81,6 +81,30 @@
       },
       "revId": "41e065df71e3be0814deffb4d6499a612bcd3d3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f96536_1eed1ff8",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-07T19:58:37Z",
+      "side": 1,
+      "message": "For that to make sense, the other key would need to be alongside it, like metadata_key_dir/default, rather than directly in the parent directory metadata_key_dir.  That would require adding code that moves the existing key directory if there is one.  It\u0027s probably not worth it, and both directories could always be moved later if desired...",
+      "parentUuid": "079667a6_6a826e14",
+      "range": {
+        "startLine": 304,
+        "startChar": 51,
+        "endLine": 304,
+        "endChar": 59
+      },
+      "revId": "41e065df71e3be0814deffb4d6499a612bcd3d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
