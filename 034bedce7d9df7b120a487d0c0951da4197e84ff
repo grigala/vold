@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a167d36c_383d0842",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-07T19:12:14Z",
+      "side": 1,
+      "message": "Yeah, different keys for each device is probably better.  It does have the disadvantage that two keyslots would be needed rather than one.  Though actually the current keyslot management logic in Linux would assign two keyslots anyway, since keys are identified by their addresses rather than their contents, and each dm-default-key target would have its key at a different address.",
+      "parentUuid": "ac7ea650_6ab6c0cd",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 68
+      },
+      "revId": "034bedce7d9df7b120a487d0c0951da4197e84ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "450c8ebc_98cc7623",
