@@ -122,7 +122,7 @@ status_t EmulatedVolume::mountFuseBindMounts() {
     // cannot access these dirs directly.
     std::string androidDataSource = StringPrintf("%s/data", androidSource.c_str());
     std::string androidDataTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/data", userId, label.c_str(), userId));
+            StringPrintf("/mnt/user/0/%s/%d/Android/data", label.c_str(), userId));
     status = doFuseBindMount(androidDataSource, androidDataTarget, pathsToUnmount);
     if (status != OK) {
         return status;
@@ -130,7 +130,7 @@ status_t EmulatedVolume::mountFuseBindMounts() {
 
     std::string androidObbSource = StringPrintf("%s/obb", androidSource.c_str());
     std::string androidObbTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
+            StringPrintf("/mnt/user/0/%s/%d/Android/obb", label.c_str(), userId));
     status = doFuseBindMount(androidObbSource, androidObbTarget, pathsToUnmount);
     if (status != OK) {
         return status;
@@ -200,7 +200,7 @@ status_t EmulatedVolume::unmountFuseBindMounts() {
 
     // Always unmount data and obb dirs as they are mounted to lowerfs for speeding up access.
     std::string androidDataTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/data", userId, label.c_str(), userId));
+            StringPrintf("/mnt/user/0/%s/%d/Android/data", label.c_str(), userId));
 
     LOG(INFO) << "Unmounting " << androidDataTarget;
     auto status = UnmountTree(androidDataTarget);
@@ -210,7 +210,7 @@ status_t EmulatedVolume::unmountFuseBindMounts() {
     LOG(INFO) << "Unmounted " << androidDataTarget;
 
     std::string androidObbTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
+            StringPrintf("/mnt/user/0/%s/%d/Android/obb", label.c_str(), userId));
 
     LOG(INFO) << "Unmounting " << androidObbTarget;
     status = UnmountTree(androidObbTarget);
