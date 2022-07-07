@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a960500_8a1016de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2022-07-07T18:41:19Z",
+      "side": 1,
+      "message": "Zimuzo, I resolved your comment. Can you check it out?",
+      "revId": "37cf9d79abc24c87a7507c6225123891aa88c339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
