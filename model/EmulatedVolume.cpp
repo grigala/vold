@@ -18,6 +18,7 @@
 
 #include "AppFuseUtil.h"
 #include "Utils.h"
+#include "VolumeBase.h"
 #include "VolumeManager.h"
 
 #include <android-base/logging.h>
@@ -68,7 +69,7 @@ EmulatedVolume::EmulatedVolume(const std::string& rawPath, dev_t device, const s
 
 EmulatedVolume::~EmulatedVolume() {}
 
-std::string EmulatedVolume::getLabel() {
+std::string EmulatedVolume::getLabel() const {
     // We could have migrated storage to an adopted private volume, so always
     // call primary storage "emulated" to avoid media rescans.
     if (getMountFlags() & MountFlags::kPrimary) {
@@ -89,6 +90,28 @@ static status_t doFuseBindMount(const std::string& source, const std::string& ta
     LOG(INFO) << "Bind mounted " << source << " on " << target;
     pathsToUnmount.push_front(target);
     return OK;
+}
+
+status_t EmulatedVolume::bindMountCloneVolume(const EmulatedVolume& cloneVolume,
+                                              std::list<std::string>& pathsToUnmount) {
+    int userId = getMountUserId();
+    int cloneUserId = cloneVolume.getMountUserId();
+    std::string label = cloneVolume.getLabel();
+
+    // eg /mnt/user/95/emulated/95
+    std::string srcUserPath = GetFuseMountPathForUser(cloneUserId, label);
+    std::string srcPath = StringPrintf("%s/%d", srcUserPath.c_str(), cloneUserId);
+    // eg /mnt/user/0/emulated/95
+    std::string dstUserPath = GetFuseMountPathForUser(userId, label);
+    std::string dstPath = StringPrintf("%s/%d", dstUserPath.c_str(), cloneUserId);
+
+    auto status = doFuseBindMount(srcPath, dstPath, pathsToUnmount);
+    if (status == OK) {
+        // Store the mount path, so we can unmount it when this volume goes away
+        mCloneMountPath = dstPath;
+    }
+
+    return status;
 }
 
 status_t EmulatedVolume::mountFuseBindMounts() {
@@ -152,6 +175,55 @@ status_t EmulatedVolume::mountFuseBindMounts() {
         }
     }
 
+    // For users that are a clone profile and share their volume with a parent
+    // user, the current mount setup can cause cache inconsistency issues.
+    // Let's say this is clone user 10, and the parent profile has user 0.
+    // Then:
+    // * The FUSE daemon for user 0 serves /mnt/user/0
+    // * The FUSE daemon for user 10 serves /mnt/user/10
+    // The emulated volume for user 10 would be located at two paths:
+    // /mnt/user/0/emulated/10
+    // /mnt/user/95/emulated/10
+    // Since these paths refer to the same files but are served by different FUSE
+    // daemons, this can result in cache inconsistency issues. To prevent this,
+    // bind mount the relevant paths for the involved users:
+    // 1. /mnt/user/95/emulated/95 =B=> /mnt/user/0/emulated/95
+    // 2. /mnt/user/0/emulated/0 =B=> /mnt/user/95/emulated/0
+    userid_t cloneParentUserId = VolumeManager::Instance()->getCloneParentUser(userId);
+    if (cloneParentUserId != USER_UNKNOWN) {
+        auto filter_fn = [&](const VolumeBase& vol) {
+            if (vol.getState() != VolumeBase::State::kMounted) {
+                // The volume must be mounted
+                return false;
+            }
+            if (vol.getType() != VolumeBase::Type::kEmulated) {
+                return false;
+            }
+            if (vol.getMountUserId() != cloneParentUserId) {
+                return false;
+            }
+            if ((vol.getMountFlags() & MountFlags::kPrimary) == 0) {
+                // We only care about the primary emulated volume, so not a private
+                // volume with an emulated volume stacked on top.
+                return false;
+            }
+            return true;
+        };
+        auto vol = VolumeManager::Instance()->findVolumeWithFilter(filter_fn);
+        if (vol != nullptr) {
+            auto emulatedCloneVol = static_cast<EmulatedVolume*>(vol.get());
+            // Bind mount this volume in the other user's primary volume
+            status = emulatedCloneVol->bindMountCloneVolume(*this, pathsToUnmount);
+            if (status != OK) {
+                return status;
+            }
+            // And vice-versa
+            status = bindMountCloneVolume(*emulatedCloneVol, pathsToUnmount);
+            if (status != OK) {
+                return status;
+            }
+        }
+    }
     unmount_guard.Disable();
     return OK;
 }
@@ -160,6 +232,14 @@ status_t EmulatedVolume::unmountFuseBindMounts() {
     std::string label = getLabel();
     int userId = getMountUserId();
 
+    if (!mCloneMountPath.empty()) {
+        LOG(INFO) << "Unmounting " << mCloneMountPath;
+        auto status = UnmountTree(mCloneMountPath);
+        if (status != OK) {
+            LOG(ERROR) << "Failed to unmount " << mCloneMountPath;
+        }
+        mCloneMountPath = "";
+    }
     if (mUseSdcardFs || mAppDataIsolationEnabled) {
         std::string installerTarget(
                 StringPrintf("/mnt/installer/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
