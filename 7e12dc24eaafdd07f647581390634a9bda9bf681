@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abf2233_cdf48e58",
+        "filename": "KeyBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-15T22:19:03Z",
+      "side": 1,
+      "message": "how attached are you to this? switching to \u003cstring.h\u003e should get rid of the lint. (this is one reason why i always recommend _against_ using the \u003cc*\u003e headers and prefer the \u003c*.h\u003e headers.)\n\nalternatively, you can ignore the lint and wait until you have a new enough libc++ to have kept up with C23. (no guesses on when that might be though!)",
+      "revId": "7e12dc24eaafdd07f647581390634a9bda9bf681",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
