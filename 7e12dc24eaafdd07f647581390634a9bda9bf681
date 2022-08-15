@@ -34,6 +34,24 @@
       "parentUuid": "1abf2233_cdf48e58",
       "revId": "7e12dc24eaafdd07f647581390634a9bda9bf681",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af27f4a_6a3ffd7b",
+        "filename": "KeyBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-08-15T23:12:41Z",
+      "side": 1,
+      "message": "in that case, my usual advice is \"unless you\u0027re deliberately doing tricks to implement libc++, don\u0027t use \u003cc*\u003e because it\u0027s subtly different from \u003c*.h\u003e in ways even the folks who own libc and libc++ are necessarily aware of\" :-)\n\ndone!",
+      "parentUuid": "dad4bebc_cfa27afd",
+      "revId": "7e12dc24eaafdd07f647581390634a9bda9bf681",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
