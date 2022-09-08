@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22ea43c_b6d515e1",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "Should we give this a more generic name like just parentUserId, since this method is not special to clones?",
+      "range": {
+        "startLine": 33,
+        "startChar": 53,
+        "endLine": 33,
+        "endChar": 70
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f46ff39_b70b68a0",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "Should we give this, and also the params, a more generic name (not using clone)?",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5a8330_fc360b57",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "Just to confirm my understanding, here if src is clone and dst is user 0, then it means /mnt/user/0/emulated/95 is bind mounted on /mnt/user/95/emulated/95 and whenever /mnt/user/0/emulated/95 is accessed, it goes via user 95\u0027s Fuse daemon. Correct?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 67
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6bd4cd_cb18a409",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "10?",
+      "range": {
+        "startLine": 186,
+        "startChar": 17,
+        "endLine": 186,
+        "endChar": 19
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3753ae9e_afad35f7",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "This is page cache, right?",
+      "range": {
+        "startLine": 188,
+        "startChar": 35,
+        "endLine": 188,
+        "endChar": 40
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ef57f2_4572eac8",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "1. Replace 95 by 10 if 10 is the clone user id in the example?\n\n2. My understanding is, we are trying to make sure that:\n* /mnt/user/0/emulated/10 always goes through FUSE daemon of user 10 \n* /mnt/user/0/emulated/0 goes through FUSE daemon of user 0 and\n* /mnt/user/10/emulated/0 always goes through FUSE daemon of user 0\n* /mnt/user/10/emulated/10 always goes through FUSE daemon of user 10\n\nSo then, the bind mount would be /mnt/user/10/emulated/10 mounted on /mnt/user/0/emulated/10 \nand\n/mnt/user/0/emulated/0 bind mounted on /mnt/user/10/emulated/0?\nIf this is correct, please update the comment?",
+      "range": {
+        "startLine": 190,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 61
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcdf718_1804b0d8",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2022-09-08T16:50:00Z",
+      "side": 1,
+      "message": "This is for my understanding only: Could you please explain with an example what would be the value of \"vol\" here?\nWould vol be /mnt/user/0/emulated/95 and \"*this\" be /mnt/user/95/emulated/95?\n\nThen how would vice versa bind mount /mnt/user/0/emulated/0 to /mnt/user/95/emulated/0?",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 9
+      },
+      "revId": "1d307488aa89b3dac1c52e43b2a6c5f0e5a29490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
