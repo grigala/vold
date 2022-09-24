@@ -1045,12 +1045,16 @@ static void convert_key_to_hex_ascii(const unsigned char* master_key, unsigned i
     master_key_ascii[a] = '\0';
 }
 
+<<<<<<< HEAD   (1c542f Merge changes from topic "android11-gsi-fde-fixes" into andr)
 /*
  * If the ro.crypto.fde_sector_size system property is set, append the
  * parameters to make dm-crypt use the specified crypto sector size and round
  * the crypto device size down to a crypto sector boundary.
  */
 static int add_sector_size_param(DmTargetCrypt* target, struct crypt_mnt_ftr* ftr) {
+=======
+static unsigned int get_sector_size() {
+>>>>>>> CHANGE (d326dd cryptfs: Update the size of dm-crypt device when specific se)
     constexpr char DM_CRYPT_SECTOR_SIZE[] = "ro.crypto.fde_sector_size";
     char value[PROPERTY_VALUE_MAX];
 
@@ -1061,9 +1065,10 @@ static int add_sector_size_param(DmTargetCrypt* target, struct crypt_mnt_ftr* ft
             (sector_size & (sector_size - 1)) != 0) {
             SLOGE("Invalid value for %s: %s.  Must be >= 512, <= 4096, and a power of 2\n",
                   DM_CRYPT_SECTOR_SIZE, value);
-            return -1;
+            return 0;
         }
 
+<<<<<<< HEAD   (1c542f Merge changes from topic "android11-gsi-fde-fixes" into andr)
         target->SetSectorSize(sector_size);
 
         // With this option, IVs will match the sector numbering, instead
@@ -1072,7 +1077,11 @@ static int add_sector_size_param(DmTargetCrypt* target, struct crypt_mnt_ftr* ft
 
         // Round the crypto device size down to a crypto sector boundary.
         ftr->fs_size &= ~((sector_size / 512) - 1);
+=======
+        return sector_size;
+>>>>>>> CHANGE (d326dd cryptfs: Update the size of dm-crypt device when specific se)
     }
+
     return 0;
 }
 
@@ -1910,10 +1919,23 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
                                  real_blkdev, out_crypto_blkdev, label, flags);
 }
 
+<<<<<<< HEAD   (1c542f Merge changes from topic "android11-gsi-fde-fixes" into andr)
 int cryptfs_crypto_complete(void) {
     return do_crypto_complete("/data");
 }
+=======
+    unsigned int sector_size = get_sector_size();
+    // Round the crypto device size down to a crypto sector boundary.
+    if (sector_size) {
+        *nr_sec &= ~((sector_size / 512) - 1);
+    }
 
+    auto target = std::make_unique<DmTargetCrypt>(0, nr_sec, crypto_type.get_kernel_name(),
+                                                  key_ascii, 0, real_blkdev, 0);
+    target->AllowDiscards();
+>>>>>>> CHANGE (d326dd cryptfs: Update the size of dm-crypt device when specific se)
+
+<<<<<<< HEAD   (1c542f Merge changes from topic "android11-gsi-fde-fixes" into andr)
 int check_unmounted_and_get_ftr(struct crypt_mnt_ftr* crypt_ftr) {
     char encrypted_state[PROPERTY_VALUE_MAX];
     property_get("ro.crypto.state", encrypted_state, "");
@@ -1922,6 +1944,20 @@ int check_unmounted_and_get_ftr(struct crypt_mnt_ftr* crypt_ftr) {
             "encrypted fs already validated or not running with encryption,"
             " aborting");
         return -1;
+=======
+    if (IsFbeEnabled() &&
+        android::base::GetBoolProperty("ro.crypto.allow_encrypt_override", false)) {
+        target->AllowEncryptOverride();
+    }
+
+    // If the ro.crypto.fde_sector_size system property is set, append the
+    // parameters to make dm-crypt use the specified crypto sector size.
+    if (sector_size) {
+        target->SetSectorSize(sector_size);
+        // With this option, IVs will match the sector numbering, instead
+        // of being hard-coded to being based on 512-byte sectors.
+        target->SetIvLargeSectors();
+>>>>>>> CHANGE (d326dd cryptfs: Update the size of dm-crypt device when specific se)
     }
 
     if (get_crypt_ftr_and_key(crypt_ftr)) {
