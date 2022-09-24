@@ -94,35 +94,26 @@ static void convert_key_to_hex_ascii(const KeyBuffer& key, char* key_ascii) {
     key_ascii[a] = '\0';
 }
 
-/*
- * If the ro.crypto.fde_sector_size system property is set, append the
- * parameters to make dm-crypt use the specified crypto sector size and round
- * the crypto device size down to a crypto sector boundary.
- */
-static int add_sector_size_param(DmTargetCrypt* target, uint64_t* nr_sec) {
+static unsigned int get_crypto_sector_size() {
     constexpr char DM_CRYPT_SECTOR_SIZE[] = "ro.crypto.fde_sector_size";
     char value[PROPERTY_VALUE_MAX];
 
-    if (property_get(DM_CRYPT_SECTOR_SIZE, value, "") > 0) {
+    // 512 as default sector size
+    if (property_get(DM_CRYPT_SECTOR_SIZE, value, "512") > 0) {
         unsigned int sector_size;
 
         if (!ParseUint(value, &sector_size) || sector_size < 512 || sector_size > 4096 ||
             (sector_size & (sector_size - 1)) != 0) {
             SLOGE("Invalid value for %s: %s.  Must be >= 512, <= 4096, and a power of 2\n",
                   DM_CRYPT_SECTOR_SIZE, value);
-            return -1;
+            return 0;
         }
 
-        target->SetSectorSize(sector_size);
-
-        // With this option, IVs will match the sector numbering, instead
-        // of being hard-coded to being based on 512-byte sectors.
-        target->SetIvLargeSectors();
-
-        // Round the crypto device size down to a crypto sector boundary.
-        *nr_sec &= ~((sector_size / 512) - 1);
+        return sector_size;
+    } else {
+        SLOGE("Get property %s failed.\n", DM_CRYPT_SECTOR_SIZE);
+        return 0;
     }
-    return 0;
 }
 
 /*
@@ -152,6 +143,14 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
     char key_ascii[MAX_KEY_LEN * 2 + 1];
     convert_key_to_hex_ascii(key, key_ascii);
 
+    unsigned int sector_size = get_crypto_sector_size();
+    if (sector == 0) {
+        SLOGE("Error processing dm-crypt sector size param\n");
+        return -1;
+    }
+    // Round the crypto device size down to a crypto sector boundary.
+    nr_sec &= ~((sector_size / 512) - 1);
+
     auto target = std::make_unique<DmTargetCrypt>(0, nr_sec, crypto_type.get_kernel_name(),
                                                   key_ascii, 0, real_blkdev, 0);
     target->AllowDiscards();
@@ -160,10 +159,12 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
         android::base::GetBoolProperty("ro.crypto.allow_encrypt_override", false)) {
         target->AllowEncryptOverride();
     }
-    if (add_sector_size_param(target.get(), &nr_sec)) {
-        SLOGE("Error processing dm-crypt sector size param\n");
-        return -1;
-    }
+
+    // Append the parameters to make dm-crypt use the specified crypto sector size.
+    target->SetSectorSize(sector_size);
+    // With this option, IVs will match the sector numbering, instead
+    // of being hard-coded to being based on 512-byte sectors.
+    target->SetIvLargeSectors();
 
     DmTable table;
     table.AddTarget(std::move(target));
