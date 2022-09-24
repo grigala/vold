@@ -1128,6 +1128,7 @@ static void convert_key_to_hex_ascii(const unsigned char* master_key, unsigned i
 }
 
 /*
+<<<<<<< HEAD   (cd2c5d Merge "KeyStorage: don't request rollback resistance for wra)
  * If the ro.crypto.fde_sector_size system property is set, append the
  * parameters to make dm-crypt use the specified crypto sector size and round
  * the crypto device size down to a crypto sector boundary.
@@ -1948,6 +1949,8 @@ errout:
 }
 
 /*
+=======
+>>>>>>> CHANGE (8eeb02 cryptfs: Update the size of dm-crypt device according to sec)
  * Called by vold when it's asked to mount an encrypted external
  * storage volume. The incoming partition has no crypto header/footer,
  * as any metadata is been stored in a separate, small partition.  We
@@ -1967,6 +1970,7 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
         return -1;
     }
 
+<<<<<<< HEAD   (cd2c5d Merge "KeyStorage: don't request rollback resistance for wra)
     struct crypt_mnt_ftr ext_crypt_ftr;
     memset(&ext_crypt_ftr, 0, sizeof(ext_crypt_ftr));
     ext_crypt_ftr.fs_size = nr_sec;
@@ -1977,15 +1981,43 @@ int cryptfs_setup_ext_volume(const char* label, const char* real_blkdev, const K
     if (fscrypt_is_native() &&
         android::base::GetBoolProperty("ro.crypto.allow_encrypt_override", false))
         flags |= CREATE_CRYPTO_BLK_DEV_FLAGS_ALLOW_ENCRYPT_OVERRIDE;
+=======
+    constexpr char DM_CRYPT_SECTOR_SIZE[] = "ro.crypto.fde_sector_size";
+    char value[PROPERTY_VALUE_MAX];
+    unsigned int sector_size = 0;
+>>>>>>> CHANGE (8eeb02 cryptfs: Update the size of dm-crypt device according to sec)
 
+<<<<<<< HEAD   (cd2c5d Merge "KeyStorage: don't request rollback resistance for wra)
     return create_crypto_blk_dev(&ext_crypt_ftr, reinterpret_cast<const unsigned char*>(key.data()),
                                  real_blkdev, out_crypto_blkdev, label, flags);
 }
+=======
+    if (property_get(DM_CRYPT_SECTOR_SIZE, value, "") > 0) {
+        if (!ParseUint(value, &sector_size) || sector_size < 512 || sector_size > 4096 ||
+            (sector_size & (sector_size - 1)) != 0) {
+            SLOGE("Invalid value for %s: %s.  Must be >= 512, <= 4096, and a power of 2\n",
+                  DM_CRYPT_SECTOR_SIZE, value);
+            return -1;
+        }
+    }
+
+    // Round the crypto device size down to a crypto sector boundary.
+    if (sector_size > 0) {
+        nr_sec &= ~((sector_size / 512) - 1);
+    }
+
+    auto& dm = DeviceMapper::Instance();
+    // We need two ASCII characters to represent each byte, and need space for
+    // the '\0' terminator.
+    char key_ascii[MAX_KEY_LEN * 2 + 1];
+    convert_key_to_hex_ascii(key, key_ascii);
+>>>>>>> CHANGE (8eeb02 cryptfs: Update the size of dm-crypt device according to sec)
 
 int cryptfs_crypto_complete(void) {
     return do_crypto_complete("/data");
 }
 
+<<<<<<< HEAD   (cd2c5d Merge "KeyStorage: don't request rollback resistance for wra)
 int check_unmounted_and_get_ftr(struct crypt_mnt_ftr* crypt_ftr) {
     char encrypted_state[PROPERTY_VALUE_MAX];
     property_get("ro.crypto.state", encrypted_state, "");
@@ -1994,6 +2026,19 @@ int check_unmounted_and_get_ftr(struct crypt_mnt_ftr* crypt_ftr) {
             "encrypted fs already validated or not running with encryption,"
             " aborting");
         return -1;
+=======
+    if (IsFbeEnabled() &&
+        android::base::GetBoolProperty("ro.crypto.allow_encrypt_override", false)) {
+        target->AllowEncryptOverride();
+    }
+
+    // Append the parameters to make dm-crypt use the specified crypto sector size.
+    if (sector_size > 0) {
+        target->SetSectorSize(sector_size);
+        // With this option, IVs will match the sector numbering, instead
+        // of being hard-coded to being based on 512-byte sectors.
+        target->SetIvLargeSectors();
+>>>>>>> CHANGE (8eeb02 cryptfs: Update the size of dm-crypt device according to sec)
     }
 
     if (get_crypt_ftr_and_key(crypt_ftr)) {
