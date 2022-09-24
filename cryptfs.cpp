@@ -121,6 +121,7 @@ static int add_sector_size_param(DmTargetCrypt* target, uint64_t* nr_sec) {
 
         // Round the crypto device size down to a crypto sector boundary.
         *nr_sec &= ~((sector_size / 512) - 1);
+        target->SetSize(*nr_sec);
     }
     return 0;
 }
