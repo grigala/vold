@@ -885,7 +885,7 @@ static int load_persistent_data(void) {
 
     pdata = (crypt_persist_data*)malloc(crypt_ftr.persist_data_size);
     if (pdata == NULL) {
-        SLOGE("Cannot allocate memory for persistent data");
+        SLOGE("Cannot allocate memory for persistent data");/f
         goto err;
     }
 
@@ -1045,12 +1045,7 @@ static void convert_key_to_hex_ascii(const unsigned char* master_key, unsigned i
     master_key_ascii[a] = '\0';
 }
 
-/*
- * If the ro.crypto.fde_sector_size system property is set, append the
- * parameters to make dm-crypt use the specified crypto sector size and round
- * the crypto device size down to a crypto sector boundary.
- */
-static int add_sector_size_param(DmTargetCrypt* target, struct crypt_mnt_ftr* ftr) {
+static unsigned int get_sector_size() {
     constexpr char DM_CRYPT_SECTOR_SIZE[] = "ro.crypto.fde_sector_size";
     char value[PROPERTY_VALUE_MAX];
 
@@ -1061,18 +1056,12 @@ static int add_sector_size_param(DmTargetCrypt* target, struct crypt_mnt_ftr* ft
             (sector_size & (sector_size - 1)) != 0) {
             SLOGE("Invalid value for %s: %s.  Must be >= 512, <= 4096, and a power of 2\n",
                   DM_CRYPT_SECTOR_SIZE, value);
-            return -1;
+            return 0;
         }
 
-        target->SetSectorSize(sector_size);
-
-        // With this option, IVs will match the sector numbering, instead
-        // of being hard-coded to being based on 512-byte sectors.
-        target->SetIvLargeSectors();
-
-        // Round the crypto device size down to a crypto sector boundary.
-        ftr->fs_size &= ~((sector_size / 512) - 1);
+        return sector_size;
     }
+
     return 0;
 }
 
