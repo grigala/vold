@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85738f90_7d93c5c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-27T17:30:02Z",
+      "side": 1,
+      "message": "It would be helpful to mention here that this was only a problem when the size of the block device isn\u0027t a multiple of the crypto sector size.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac2e631_8044d9ca",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-27T17:30:02Z",
+      "side": 1,
+      "message": "Maybe `get_crypto_sector_size()` so that it\u0027s clearer what \"sector size\" means in this context.",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312f5e8d_2981b585",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-27T17:30:02Z",
+      "side": 1,
+      "message": "The default crypto sector size is 512, so how about returning 512 in the default case?  0 would then be used only for the error case, which would make it possible to continue erroring out on invalid values of `ro.crypto.fde_sector_size` rather than ignoring them as you\u0027ve done currently.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01531a48_df663c70",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-27T17:30:02Z",
+      "side": 1,
+      "message": "If the default case returned the correct sector size (512), this logic could be unconditional.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 45
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac6fe7f_cc41ce7e",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-27T17:30:02Z",
+      "side": 1,
+      "message": "This would be `if (sector_size !\u003d 512)`, if taking my suggestion to use 512 for the default case.",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
