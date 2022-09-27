@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec363475_387c1d57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-27T02:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e77e12_30153bac",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "21d08d7737d26fb75e48a1ccb1cf6634f3639559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c6b58d_9ea6d6f0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T16:10:09Z",
       "side": 1,
       "message": "The size is already passed as one of the arguments to the constructor for DmTargetCrypt.  It\u0027s confusing to override it here.  How about refactoring the code so the correct size can be provided to the constructor up-front?  Then adding the -\u003eSetSize() method to DmTarget wouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "21d08d7737d26fb75e48a1ccb1cf6634f3639559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779318e6_c4119c94",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-27T02:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c6b58d_9ea6d6f0",
       "range": {
         "startLine": 124,
         "startChar": 0,
