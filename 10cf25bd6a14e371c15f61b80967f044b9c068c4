@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69329568_4a4ef37c",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-28T03:06:15Z",
+      "side": 1,
+      "message": "Please make sure your code compiles before uploading.",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "10cf25bd6a14e371c15f61b80967f044b9c068c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ec2e95_6eeea04d",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-28T03:06:15Z",
+      "side": 1,
+      "message": "A clearer message would be \"Error getting crypto sector size\".",
+      "range": {
+        "startLine": 148,
+        "startChar": 15,
+        "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "10cf25bd6a14e371c15f61b80967f044b9c068c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

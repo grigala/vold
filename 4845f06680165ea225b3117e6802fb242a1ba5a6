@@ -234,6 +234,30 @@
       },
       "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d793faf8_fc8e38f1",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-28T03:06:15Z",
+      "side": 1,
+      "message": "Please do it the way I suggested, as dm-crypt doesn\u0027t support the sector size parameters on old kernels.",
+      "parentUuid": "249d71f6_a580a4d0",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
