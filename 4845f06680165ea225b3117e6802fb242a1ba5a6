@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276a917e_470f3ffd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-28T02:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85738f90_7d93c5c5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dac2e631_8044d9ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-27T17:30:02Z",
       "side": 1,
       "message": "Maybe `get_crypto_sector_size()` so that it\u0027s clearer what \"sector size\" means in this context.",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08513bc_6314d409",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-28T02:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac2e631_8044d9ca",
       "range": {
         "startLine": 97,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0469dba0_d35ecbcf",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-28T02:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312f5e8d_2981b585",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01531a48_df663c70",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1564f86d_fa988e14",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-28T02:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01531a48_df663c70",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 45
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac6fe7f_cc41ce7e",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-09-27T17:30:02Z",
       "side": 1,
       "message": "This would be `if (sector_size !\u003d 512)`, if taking my suggestion to use 512 for the default case.",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "4845f06680165ea225b3117e6802fb242a1ba5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249d71f6_a580a4d0",
+        "filename": "cryptfs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1966983
+      },
+      "writtenOn": "2022-09-28T02:34:36Z",
+      "side": 1,
+      "message": "property may be 512 and default sector size is 512, uncondition take",
+      "parentUuid": "3ac6fe7f_cc41ce7e",
       "range": {
         "startLine": 161,
         "startChar": 8,
