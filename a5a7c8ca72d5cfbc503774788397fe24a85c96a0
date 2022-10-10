@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63fad3f0_4546a3fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2022-10-10T12:53:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "107a1ccd_075216d1",
+      "revId": "a5a7c8ca72d5cfbc503774788397fe24a85c96a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b04f3e7_631cc1f6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-10T12:38:38Z",
       "side": 1,
       "message": "This is fine if the user is partially created, but it\u0027s bad if the failure is for some other reason. Maybe this is an OK stopgap since we don\u0027t know of another reason this might fail? The correct fix is to address this comment below:\n```\n        // TODO: switch to loading only DE_0 here once framework makes\n        // explicit calls to install DE keys for secondary users\n```\n\nMaybe we could do this in `onUserStarted`?",
+      "revId": "a5a7c8ca72d5cfbc503774788397fe24a85c96a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed00775_20b96bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2022-10-10T12:53:05Z",
+      "side": 1,
+      "message": "Thanks for reply. Yes, I have find it, the correct fix is loading only DE_0 in fscrypt_init_user0. But I\u0027m not sure when to install DE keys for other uses, and if there are any other potential problems，so just make the stopgap.",
+      "parentUuid": "9b04f3e7_631cc1f6",
       "revId": "a5a7c8ca72d5cfbc503774788397fe24a85c96a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-10T12:38:38Z",
       "side": 1,
       "message": "If we land this version of the change, the comment should read something like\n```\n            // This is probably a partially created user, so ignore\n```",
+      "revId": "a5a7c8ca72d5cfbc503774788397fe24a85c96a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd99babb_2e4357c2",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2022-10-10T12:53:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d682fe7d_30c009c8",
       "revId": "a5a7c8ca72d5cfbc503774788397fe24a85c96a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
