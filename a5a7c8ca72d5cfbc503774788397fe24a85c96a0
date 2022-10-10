@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "107a1ccd_075216d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-10-10T12:40:57Z",
+      "side": 1,
+      "message": "Rewrite as:\n\n```\nIgnore DE retrieveKey failure for non-user-0\n\nretrieveKey can fail in load_all_de_keys if a user is partially created or\npartially destroyed, so don\u0027t reboot to recovery in this instance, just\nignore the failure.\n```",
+      "revId": "a5a7c8ca72d5cfbc503774788397fe24a85c96a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9b04f3e7_631cc1f6",
