@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a0df7f_90154b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-10-10T21:25:34Z",
+      "side": 1,
+      "message": "This isn\u0027t a clean cherry-pick.  It looks correct, but I\u0027ve adjusted some whitespace and a comment in order to match the AOSP master version of this commit more closely.",
+      "revId": "8b76b865a6dd661e8aeb03f30f7f1c74b11ad644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
