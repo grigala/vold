@@ -1448,7 +1448,12 @@ bool writeStringToFile(const std::string& payload, const std::string& filename) 
 status_t AbortFuseConnections() {
     namespace fs = std::filesystem;
 
-    for (const auto& itEntry : fs::directory_iterator("/sys/fs/fuse/connections")) {
+    static constexpr const char* fuseConnections = "/sys/fs/fuse/connections";
+    if (!pathExists(fuseConnections)) {
+        return NAME_NOT_FOUND;
+    }
+
+    for (const auto& itEntry : fs::directory_iterator(fuseConnections)) {
         std::string fsPath = itEntry.path().string() + "/filesystem";
         std::string fs;
 
