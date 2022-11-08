@@ -33,6 +33,42 @@
       "message": "This message needs to be fixed",
       "revId": "fc1896f36b5c0ee892f59eabc8a5eff15cbdf3db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a79508_2708527f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-11-08T16:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14125a99_2214322c",
+      "revId": "fc1896f36b5c0ee892f59eabc8a5eff15cbdf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fce85bd_009fc329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-11-08T16:28:23Z",
+      "side": 1,
+      "message": "Done (sorry for the duplication)",
+      "parentUuid": "ae6efb9a_955ed440",
+      "revId": "fc1896f36b5c0ee892f59eabc8a5eff15cbdf3db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
