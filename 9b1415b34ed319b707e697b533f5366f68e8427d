@@ -16,6 +16,24 @@
       "message": "Rather than adding a test for one way this can fail, I\u0027d rather use the variant that takes a `std::error_code\u0026` and so doesn\u0027t throw exceptions under such circumstances.",
       "revId": "9b1415b34ed319b707e697b533f5366f68e8427d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28608fd5_734054ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1972780
+      },
+      "writtenOn": "2022-11-08T09:03:49Z",
+      "side": 1,
+      "message": "Thanks a lot for suggestion, switched to `std::error_code` in the new patchset",
+      "parentUuid": "7ca12d0a_182f3490",
+      "revId": "9b1415b34ed319b707e697b533f5366f68e8427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
