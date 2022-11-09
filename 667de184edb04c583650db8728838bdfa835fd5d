@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e3c6bc_5b1e074e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2022-11-09T08:34:37Z",
+      "side": 1,
+      "message": "LGTM (and FYI: FUSE is required on all recent Android builds).",
+      "revId": "667de184edb04c583650db8728838bdfa835fd5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
