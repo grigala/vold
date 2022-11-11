@@ -16,6 +16,24 @@
       "message": "The original patch on aosp/972633 implemented this. Any reason this was removed?",
       "revId": "77d21de6526997e6ad5dbe4897fd7d5e153bc9ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf8a407_2e822903",
+        "filename": "fs/Ntfs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2022-11-11T02:49:41Z",
+      "side": 1,
+      "message": "The Check function depends on \"system/bin/ntfsfix\", which is not available because ntfsprogs has license risk.",
+      "parentUuid": "7f2565e9_010c83c1",
+      "revId": "77d21de6526997e6ad5dbe4897fd7d5e153bc9ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
