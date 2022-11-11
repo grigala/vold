@@ -721,7 +721,7 @@ static bool fscrypt_rewrap_user_key(userid_t user_id, int serial,
     std::string ce_key_current_path = get_ce_key_current_path(directory_path);
     if (retrieveKey(ce_key_current_path, retrieve_auth, &ce_key)) {
         LOG(DEBUG) << "Successfully retrieved key";
-        // TODO(147732812): Remove this once Locksettingservice is fixed.
+        // TODO(147732812): Remove this once LockSettingsService is fixed.
         // Currently it calls fscrypt_clear_user_key_auth with a secret when lockscreen is
         // changed from swipe to none or vice-versa
     } else if (retrieveKey(ce_key_current_path, kEmptyAuthentication, &ce_key)) {
