@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b667145e_1e7a0ea7",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2022-11-14T09:02:11Z",
+      "side": 1,
+      "message": "That bug is fixed; can the TODO be removed altogether now?",
+      "range": {
+        "startLine": 724,
+        "startChar": 16,
+        "endLine": 724,
+        "endChar": 25
+      },
+      "revId": "8bbf6b3b7db889b806fb4123f522b634ed86396f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
