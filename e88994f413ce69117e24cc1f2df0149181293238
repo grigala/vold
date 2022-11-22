@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57b5675_24369f1a",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-11-22T18:04:20Z",
+      "side": 1,
+      "message": "Keys are stored atomically by `storeKeyAtomically()`.  So this shouldn\u0027t actually be possible.\n\nIs it possible you actually mean a partially removed user, not a partially created user?",
+      "range": {
+        "startLine": 421,
+        "startChar": 12,
+        "endLine": 421,
+        "endChar": 56
+      },
+      "revId": "e88994f413ce69117e24cc1f2df0149181293238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
