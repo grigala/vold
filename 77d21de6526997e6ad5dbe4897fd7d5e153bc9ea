@@ -51,6 +51,23 @@
       "parentUuid": "7f2565e9_010c83c1",
       "revId": "77d21de6526997e6ad5dbe4897fd7d5e153bc9ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859753bf_849b6e77",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1888886
+      },
+      "writtenOn": "2022-11-22T23:52:27Z",
+      "side": 1,
+      "message": "From internal review: should the \"ro\" parameter be true?",
+      "revId": "77d21de6526997e6ad5dbe4897fd7d5e153bc9ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
