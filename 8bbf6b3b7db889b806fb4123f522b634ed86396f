@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf69c8b0_4fbf5803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-11-23T19:56:01Z",
+      "side": 1,
+      "message": "Just FYI: this comment was already removed on the internal master branch",
+      "revId": "8bbf6b3b7db889b806fb4123f522b634ed86396f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b667145e_1e7a0ea7",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-14T09:02:11Z",
       "side": 1,
       "message": "That bug is fixed; can the TODO be removed altogether now?",
+      "range": {
+        "startLine": 724,
+        "startChar": 16,
+        "endLine": 724,
+        "endChar": 25
+      },
+      "revId": "8bbf6b3b7db889b806fb4123f522b634ed86396f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4c08e4_6e6a566c",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-11-23T19:56:01Z",
+      "side": 1,
+      "message": "FYI, I already removed this comment on the internal master branch before I marked b/147732812 as fixed.  I could not submit the relevant CLs to AOSP, due to dependency issues.",
+      "parentUuid": "b667145e_1e7a0ea7",
       "range": {
         "startLine": 724,
         "startChar": 16,
