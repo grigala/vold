@@ -46,6 +46,30 @@
       },
       "revId": "e88994f413ce69117e24cc1f2df0149181293238",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0fd5eb6_c4148b36",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-11-23T19:51:36Z",
+      "side": 1,
+      "message": "Sure, that is what `UserManagerService` does, but talking about \"partially created users\" is confusing here in the context of `vold`.\n\nI recommend updating this comment and your commit message to clarify that the issue is only with partially *removed* users, i.e. cases where `fscrypt_destroy_user_key()` got interrupted.\n\nOther than that this fix looks fine, thanks.",
+      "parentUuid": "e336bf80_09bfb870",
+      "range": {
+        "startLine": 421,
+        "startChar": 12,
+        "endLine": 421,
+        "endChar": 56
+      },
+      "revId": "e88994f413ce69117e24cc1f2df0149181293238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
