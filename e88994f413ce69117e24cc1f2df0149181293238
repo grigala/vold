@@ -22,6 +22,30 @@
       },
       "revId": "e88994f413ce69117e24cc1f2df0149181293238",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e336bf80_09bfb870",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2022-11-23T00:56:00Z",
+      "side": 1,
+      "message": "Yes, the issue reproduced in the case of partially removed user. \nThe test case can explain everything.\n\nTest: pm create-user foo\n      pm remove-user 10\n      adb reboot \u0026\u0026 check device not enter recovery\n      \n\"This is probably is partially created user\" not means a real partially created user. In UserManagerService##removeUserUnchecked, the situation has been taken into account, we set the UserInfo as partially created before stopping and removing the user completely.\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/services/core/java/com/android/server/pm/UserManagerService.java;l\u003d4618?q\u003dremoveUserUnchecked\n```\n// Set this to a partially created user, so that the user will be purged\n// on next startup, in case the runtime stops now before stopping and\n// removing the user completely.\nuserData.info.partial \u003d true;\n```",
+      "parentUuid": "c57b5675_24369f1a",
+      "range": {
+        "startLine": 421,
+        "startChar": 12,
+        "endLine": 421,
+        "endChar": 56
+      },
+      "revId": "e88994f413ce69117e24cc1f2df0149181293238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
