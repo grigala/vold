@@ -22,6 +22,30 @@
       },
       "revId": "2f17a41f831a233f11d2629ae248a534aecfd6f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1d18df_4e3b2879",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2022-12-07T22:27:32Z",
+      "side": 1,
+      "message": "From the bug, they were seeing that behavior after inserting a \"damaged exfat sdcard\". Not sure where the signals they\u0027re seeing are coming from, but I presume something fsck related. I haven\u0027t managed to reproduce it locally.",
+      "parentUuid": "11a8c5c3_ffd5f8ce",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "2f17a41f831a233f11d2629ae248a534aecfd6f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
