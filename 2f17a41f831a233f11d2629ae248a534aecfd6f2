@@ -46,6 +46,30 @@
       },
       "revId": "2f17a41f831a233f11d2629ae248a534aecfd6f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bcb9a2_554bd3af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2022-12-08T10:01:58Z",
+      "side": 1,
+      "message": "I think debuggerd can send a signal for backtraces (eg when triggering a BR), including to vold, but not sure that\u0027s what happened here.",
+      "parentUuid": "8a1d18df_4e3b2879",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "2f17a41f831a233f11d2629ae248a534aecfd6f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
