@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b882d197_72b2fa62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1880185
+      },
+      "writtenOn": "2022-12-13T05:52:17Z",
+      "side": 1,
+      "message": "It breaks AAOS",
+      "revId": "9f75bbe0733f1e587d1c8b8550a0d6e468ed7ed0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
