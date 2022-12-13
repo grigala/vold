@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89cc35b_ea9c0dff",
+        "filename": "Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2022-12-13T00:00:18Z",
+      "side": 1,
+      "message": "If this is called more than once, you might get an error/warning from init.",
+      "revId": "242d5b977996422706ba72eef5c62c0678941e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
