@@ -23,6 +23,7 @@
 #include <sys/param.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/utsname.h>
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
@@ -90,10 +91,22 @@ void defaultkey_precreate_dm_device() {
         return;
     }
 
-    // On newer Linux kernels (5.15+), there is no uevent until DM_TABLE_LOAD,
-    // so we make sure the device is fully ready.
     if (!dm.CreateEmptyDevice(kDmNameUserdata)) {
         LOG(ERROR) << "Failed to pre-create userdata metadata encryption device";
+    }
+
+    struct utsname uts;
+    unsigned int major, minor;
+    if ((uname(&uts) != 0) || (sscanf(uts.release, "%u.%u", &major, &minor) != 2)) {
+        LOG(ERROR) << "Could not parse the kernel version from uname";
+        return;
+    }
+
+    // On newer Linux kernels (5.15+), there is no uevent until DM_TABLE_LOAD,
+    // so we make sure the device is fully ready. On older kernels, we don't
+    // have to do this.
+    if (major < 5 || (major == 5 && minor <= 10)) {
+        return;
     }
 
     DmTable table;
