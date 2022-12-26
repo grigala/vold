@@ -1623,14 +1623,16 @@ status_t MountUserFuse(userid_t user_id, const std::string& absolute_lower_path,
         return -1;
     }
 
+    static unsigned seq = 0;
+
     // Note: leaving out default_permissions since we don't want kernel to do lower filesystem
     // permission checks before routing to FUSE daemon.
     const auto opts = StringPrintf(
         "fd=%i,"
         "rootmode=40000,"
         "allow_other,"
-        "user_id=0,group_id=0,",
-        fuse_fd->get());
+        "user_id=0,group_id=0,max_read=%u0000",
+        fuse_fd->get(), ++seq);
 
     result = TEMP_FAILURE_RETRY(mount("/dev/fuse", fuse_path.c_str(), "fuse",
                                       MS_NOSUID | MS_NODEV | MS_NOEXEC | MS_NOATIME | MS_LAZYTIME,
