@@ -7,3 +7,4 @@ service vold /system/bin/vold \
     shutdown critical
     group root reserved_disk
     reboot_on_failure reboot,vold-failed
+    capabilities CHOWN DAC_OVERRIDE DAC_READ_SEARCH FOWNER FSETID KILL MKNOD NET_ADMIN SYS_ADMIN SYS_CHROOT SYS_NICE SYS_PTRACE BLOCK_SUSPEND
