@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ba3e74_f58dc551",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-01-04T20:15:38Z",
+      "side": 1,
+      "message": "Please make this isBow - avoid double negatives!",
+      "revId": "468ec051b788d0af613a6b36f03378c247db1457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
