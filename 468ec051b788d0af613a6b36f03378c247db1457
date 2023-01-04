@@ -34,6 +34,24 @@
       "parentUuid": "c9ba3e74_f58dc551",
       "revId": "468ec051b788d0af613a6b36f03378c247db1457",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7658824d_8e54c407",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-01-04T20:36:16Z",
+      "side": 1,
+      "message": "You also have to change its use - set it to true, then change the test to isBow, then set it as isBow \u0026\u0026\u003d setBowState(..",
+      "parentUuid": "aac84f0e_402b16eb",
+      "revId": "468ec051b788d0af613a6b36f03378c247db1457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
