@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57c9c2b_7cc1fb42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307230
+      },
+      "writtenOn": "2023-01-06T16:43:35Z",
+      "side": 1,
+      "message": "Ran this in ABTD, it does fix the SeLinux failures for AOSP.\n\nPlease consider reverting or fixing the",
+      "revId": "dca3714425c3569d2329ad4a292372aed1e7a56a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
