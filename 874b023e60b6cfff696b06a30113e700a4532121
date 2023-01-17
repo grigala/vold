@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b401da8_545936d5",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-01-17T23:01:14Z",
+      "side": 1,
+      "message": "Can you call this `first_key` instead?\n\nOtherwise this looks fine.  Though the code that calls `deleteAllKeys` really should not have to exist at all.  I wonder if paulcrowley@ and others have any update on what progress has been made on eliminating the need for it.",
+      "range": {
+        "startLine": 120,
+        "startChar": 42,
+        "endLine": 120,
+        "endChar": 56
+      },
+      "revId": "874b023e60b6cfff696b06a30113e700a4532121",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
