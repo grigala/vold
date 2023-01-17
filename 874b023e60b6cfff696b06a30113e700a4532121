@@ -22,6 +22,30 @@
       },
       "revId": "874b023e60b6cfff696b06a30113e700a4532121",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742a8ec2_d9b163be",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2023-01-17T23:08:07Z",
+      "side": 1,
+      "message": "Done. By the way, can we remove deleteAllKeys?",
+      "parentUuid": "1b401da8_545936d5",
+      "range": {
+        "startLine": 120,
+        "startChar": 42,
+        "endLine": 120,
+        "endChar": 56
+      },
+      "revId": "874b023e60b6cfff696b06a30113e700a4532121",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
