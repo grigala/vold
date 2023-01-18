@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9917f64a_9a1053a4",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-01-18T22:55:27Z",
+      "side": 1,
+      "message": "Sorry, one more request.  `key` should be the last parameter, since it\u0027s an output parameter.  See the last paragraph of https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs",
+      "range": {
+        "startLine": 119,
+        "startChar": 84,
+        "endLine": 120,
+        "endChar": 35
+      },
+      "revId": "a6da2c0fe1a4a2820fa389fe9cda33c8a5010015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
