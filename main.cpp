@@ -74,7 +74,8 @@ int main(int argc, char** argv) {
     LOG(DEBUG) << "Detected support for:"
                << (android::vold::IsFilesystemSupported("ext4") ? " ext4" : "")
                << (android::vold::IsFilesystemSupported("f2fs") ? " f2fs" : "")
-               << (android::vold::IsFilesystemSupported("vfat") ? " vfat" : "");
+               << (android::vold::IsFilesystemSupported("vfat") ? " vfat" : "")
+               << (android::vold::IsFilesystemSupported("ntfs") ? " ntfs" : "");
 
     VolumeManager* vm;
     NetlinkManager* nm;
@@ -156,11 +157,12 @@ int main(int argc, char** argv) {
 
 static void parse_args(int argc, char** argv) {
     static struct option opts[] = {
-        {"blkid_context", required_argument, 0, 'b'},
-        {"blkid_untrusted_context", required_argument, 0, 'B'},
-        {"fsck_context", required_argument, 0, 'f'},
-        {"fsck_untrusted_context", required_argument, 0, 'F'},
-        {nullptr, 0, nullptr, 0},
+            {"blkid_context", required_argument, 0, 'b'},
+            {"blkid_untrusted_context", required_argument, 0, 'B'},
+            {"fsck_context", required_argument, 0, 'f'},
+            {"fsck_untrusted_context", required_argument, 0, 'F'},
+            {"fuseblk_fs_context", required_argument, 0, 'u'},
+            {nullptr, 0, nullptr, 0},
     };
 
     int c;
@@ -171,7 +173,8 @@ static void parse_args(int argc, char** argv) {
         case 'B': android::vold::sBlkidUntrustedContext = optarg; break;
         case 'f': android::vold::sFsckContext = optarg; break;
         case 'F': android::vold::sFsckUntrustedContext = optarg; break;
-                // clang-format on
+        case 'u': android::vold::sFuseblkFsContext = optarg; break;
+            // clang-format on
         }
     }
 
@@ -179,6 +182,7 @@ static void parse_args(int argc, char** argv) {
     CHECK(android::vold::sBlkidUntrustedContext != nullptr);
     CHECK(android::vold::sFsckContext != nullptr);
     CHECK(android::vold::sFsckUntrustedContext != nullptr);
+    CHECK(android::vold::sFuseblkFsContext != nullptr);
 }
 
 static void do_coldboot(DIR* d, int lvl) {
