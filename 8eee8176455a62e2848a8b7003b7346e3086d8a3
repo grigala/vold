@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763bf0b3_cfaa825c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-23T13:37:46Z",
+      "side": 1,
+      "message": "Need to merge https://android-review.git.corp.google.com/c/platform/system/vold/+/2398952?tab\u003dcomments first. Failures are from a conflict between AOSP and internal commits.",
+      "revId": "8eee8176455a62e2848a8b7003b7346e3086d8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
