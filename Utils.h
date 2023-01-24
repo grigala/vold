@@ -45,6 +45,11 @@ extern char* sBlkidContext;
 extern char* sBlkidUntrustedContext;
 extern char* sFsckContext;
 extern char* sFsckUntrustedContext;
+extern char* sFuseblkFsContext;
+
+// Name of NTFS-3G binary.
+extern const char* kNtfsName;
+extern const char* kNtfsMntPath;
 
 // TODO remove this with better solution, b/64143519
 extern bool sSleepOnUnmount;

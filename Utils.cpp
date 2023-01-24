@@ -72,6 +72,7 @@ char* sBlkidContext = nullptr;
 char* sBlkidUntrustedContext = nullptr;
 char* sFsckContext = nullptr;
 char* sFsckUntrustedContext = nullptr;
+char* sFuseblkFsContext = nullptr;
 
 bool sSleepOnUnmount = true;
 
@@ -80,6 +81,9 @@ static const char* kKeyPath = "/data/misc/vold";
 
 static const char* kProcDevices = "/proc/devices";
 static const char* kProcFilesystems = "/proc/filesystems";
+
+const char* kNtfsName = "ntfs-3g";
+const char* kNtfsMntPath = "/system/bin/ntfs-3g";
 
 static const char* kAndroidDir = "/Android/";
 static const char* kAppDataDir = "/Android/data/";
@@ -1051,6 +1055,13 @@ bool IsFuseDaemon(const pid_t pid) {
 
 bool IsFilesystemSupported(const std::string& fsType) {
     std::string supported;
+
+    // Special check for fuseblk filesystems, since they won't be in
+    // the /procs/filesystems list.
+    if (fsType == kNtfsName) {
+        return access(kNtfsMntPath, X_OK) == 0;
+    }
+
     if (!ReadFileToString(kProcFilesystems, &supported)) {
         PLOG(ERROR) << "Failed to read supported filesystems";
         return false;

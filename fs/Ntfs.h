@@ -25,7 +25,8 @@ namespace android {
 namespace vold {
 namespace ntfs {
 
-bool IsSupported();
+bool IsMountSupported();
+bool IsFormatSupported();
 
 status_t Check(const std::string& source);
 status_t Mount(const std::string& source, const std::string& target, bool ro, bool remount,

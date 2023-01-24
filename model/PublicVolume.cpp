@@ -111,7 +111,7 @@ status_t PublicVolume::doMount() {
             LOG(ERROR) << getId() << " failed filesystem check";
             return -EIO;
         }
-    } else if (mFsType == "ntfs" && ntfs::IsSupported()) {
+    } else if (mFsType == "ntfs" && ntfs::IsMountSupported()) {
         if (ntfs::Check(mDevPath)) {
             LOG(ERROR) << getId() << " failed filesystem check";
             return -EIO;
@@ -322,7 +322,7 @@ status_t PublicVolume::doUnmount() {
 status_t PublicVolume::doFormat(const std::string& fsType) {
     bool isVfatSup = vfat::IsSupported();
     bool isExfatSup = exfat::IsSupported();
-    bool isNtfsSup = ntfs::IsSupported();
+    bool isNtfsSup = ntfs::IsFormatSupported();
     status_t res = OK;
 
     enum { NONE, VFAT, EXFAT, NTFS } fsPick = NONE;
