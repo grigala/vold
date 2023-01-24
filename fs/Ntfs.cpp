@@ -55,11 +55,9 @@ namespace ntfs {
 static const char* kFsckPath = "/system/bin/ntfsfix";
 static const char* kMkfsPath = "/system/bin/mkntfs";
 
-static const char* fsName = "ntfs3";
-
 bool IsSupported() {
     return access(kFsckPath, X_OK) == 0 && access(kMkfsPath, X_OK) == 0 &&
-           IsFilesystemSupported(fsName);
+           IsFilesystemSupported("ntfs");
 }
 
 status_t Check(const std::string& source) {
@@ -87,22 +85,37 @@ status_t Check(const std::string& source) {
 
 status_t Mount(const std::string& source, const std::string& target, bool ro, bool remount,
                bool executable, int ownerUid, int ownerGid, int permMask) {
-    unsigned long flags = MS_NODEV | MS_NOSUID | MS_DIRSYNC | MS_NOATIME;
+    std::string flags = "nodev,nosuid,dirsync,noatime";
 
-    flags |= (executable ? 0 : MS_NOEXEC);
-    flags |= (ro ? MS_RDONLY : 0);
-    flags |= (remount ? MS_REMOUNT : 0);
+    if (!executable) {
+        flags.append(",noexec");
+    }
 
-    // Android mount does not support "utf8" as an option. We use the deprecated iocharset instead.
-    auto mountData = android::base::StringPrintf("uid=%d,gid=%d,fmask=%o,dmask=%o,iocharset=%s",
-                                                 ownerUid, ownerGid, permMask, permMask, "utf8");
+    if (ro) {
+        flags.append(",rdonly");
+    }
 
-    int rc = mount(source.c_str(), target.c_str(), fsName, flags, mountData.c_str());
+    if (remount) {
+        flags.append(",remount");
+    }
 
-    if (rc && errno == EROFS) {
-        LOG(ERROR) << source << " appears to be a read only filesystem - retrying mount RO";
-        flags |= MS_RDONLY;
-        rc = mount(source.c_str(), target.c_str(), fsName, flags, mountData.c_str());
+    auto mountData =
+            android::base::StringPrintf("uid=%d,gid=%d,fmask=%o,dmask=%o,utf8,shortname=mixed,%s",
+                                        ownerUid, ownerGid, permMask, permMask, flags.c_str());
+
+    std::vector<std::string> cmd;
+    cmd.push_back(android::vold::kNtfsMntPath);
+    cmd.push_back(source.c_str());
+    cmd.push_back(target.c_str());
+    cmd.push_back("-o");
+    cmd.push_back(mountData.c_str());
+
+    int rc = ForkExecvpTimeout(cmd, kUntrustedFsckSleepTime, sFuseblkFsContext);
+
+    if (rc == 0) {
+        PLOG(INFO) << "Mount NTFS OK";
+    } else {
+        PLOG(ERROR) << "Mount failed (source " << source << ")";
     }
 
     return rc;
