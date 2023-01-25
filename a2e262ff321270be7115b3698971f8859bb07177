@@ -16,6 +16,24 @@
       "message": "This commit is obsolete, as we are merging support for NTFS-3G into vold in another commit.\n\nhttps://android-review.git.corp.google.com/c/platform/system/vold/+/2394213\n\n@gmontoir@google.com Would it be reasonable to close this commit?",
       "revId": "a2e262ff321270be7115b3698971f8859bb07177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7fc1d8_56e34547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-25T10:57:04Z",
+      "side": 1,
+      "message": "Yes, we should close this commit.",
+      "parentUuid": "f11309bb_eefbe5b0",
+      "revId": "a2e262ff321270be7115b3698971f8859bb07177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
