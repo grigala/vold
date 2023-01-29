@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771b0f22_de3f3ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2023-01-29T07:37:23Z",
+      "side": 1,
+      "message": "`mkntfs` should not be added to system.\n`ntfs-3g` is distributed under GPLv2, but `boot.c` used by `mkntfs` is distributed under GPLv3.\nhttps://github.com/tuxera/ntfs-3g/blob/edge/ntfsprogs/boot.c",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
