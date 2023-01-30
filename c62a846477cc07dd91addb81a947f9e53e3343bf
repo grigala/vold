@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c2bfbb2_305805f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-01-30T20:14:20Z",
+      "side": 1,
+      "message": "Commit subjects should use the imperative tense.  \"Add support ...\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "771b0f22_de3f3ce3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -68,6 +91,29 @@
       "side": 1,
       "message": "That makes sense to me; thanks for elaborating.\n\nI will remove the requirement for kMkfsPath from IsSupported, and split the check into a IsMountSupported and IsFormatSupported. This should allow developers to interact with Format if required, but makes Format functionality for NTFS and the mkntfs file optional, and still implementable if the developer has a custom version of mkntfs or accepts the terms of the GPLv3 license.\n\nDo you see any particular problem with this approach?",
       "parentUuid": "b994a290_fb5fe593",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ef1aa7_2bd7b76b",
+        "filename": "Utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-01-30T20:14:20Z",
+      "side": 1,
+      "message": "Can you call this something else, like \"ntfs-3g\" or \"fuseblk.ntfs\", to avoid confusion with the in-kernel NTFS implementations?",
+      "range": {
+        "startLine": 1060,
+        "startChar": 19,
+        "endLine": 1060,
+        "endChar": 23
+      },
       "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
