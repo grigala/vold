@@ -52,6 +52,24 @@
       "parentUuid": "4647ff0d_e5de4284",
       "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4952dc8e_c54e22e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-30T12:43:45Z",
+      "side": 1,
+      "message": "That makes sense to me; thanks for elaborating.\n\nI will remove the requirement for kMkfsPath from IsSupported, and split the check into a IsMountSupported and IsFormatSupported. This should allow developers to interact with Format if required, but makes Format functionality for NTFS and the mkntfs file optional, and still implementable if the developer has a custom version of mkntfs or accepts the terms of the GPLv3 license.\n\nDo you see any particular problem with this approach?",
+      "parentUuid": "b994a290_fb5fe593",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
