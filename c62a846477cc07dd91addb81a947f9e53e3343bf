@@ -16,6 +16,24 @@
       "message": "`mkntfs` should not be added to system.\n`ntfs-3g` is distributed under GPLv2, but `boot.c` used by `mkntfs` is distributed under GPLv3.\nhttps://github.com/tuxera/ntfs-3g/blob/edge/ntfsprogs/boot.c",
       "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4647ff0d_e5de4284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-30T09:38:16Z",
+      "side": 1,
+      "message": "Hey LongPing,\n\nTo be clear, we are not adding ntfs-3g, mkntfs, or ntfsfix in this CL; we are only adding hooks for the OS to interact with it. However, GPLv3 is an approved license alongside GPLv2 for distributing third party Android code in the external directory.\n\nCan you elaborate on what specific problem on you see that would prevent this CL from merging? \n\nThanks!",
+      "parentUuid": "771b0f22_de3f3ce3",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
