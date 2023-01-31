@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb50d6b3_5049bd13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-31T10:21:33Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "4c2bfbb2_305805f8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "771b0f22_de3f3ce3",
@@ -115,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "883e9d3d_d4d27937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-31T10:21:33Z",
+      "side": 1,
+      "message": "Due to security concerns, support for ntfs3 cannot be included in vold.\n\nFor format, we would like to support format in Ntfs.cpp for completeness, but we don\u0027t want to encourage users to format their drives with NTFS. The code is provided to be consistent with other filesystems supported, but there shouldn\u0027t be a pathway through StorageManagerService to activate it normally.\n\nWe would prefer, if we had a choice between file formats, that users format with vfat or exfat, as they are more thoroughly supported and tested by Android. You can imagine a situation where a user formats a drive on an NTFS-supported Android device, then can\u0027t read it on another Android device that lacks NTFS support.",
+      "parentUuid": "7a4a2d37_a1b9da98",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00ef1aa7_2bd7b76b",
         "filename": "Utils.cpp",
         "patchSetId": 3
@@ -126,6 +168,30 @@
       "writtenOn": "2023-01-30T20:14:20Z",
       "side": 1,
       "message": "Can you call this something else, like \"ntfs-3g\" or \"fuseblk.ntfs\", to avoid confusion with the in-kernel NTFS implementations?",
+      "range": {
+        "startLine": 1060,
+        "startChar": 19,
+        "endLine": 1060,
+        "endChar": 23
+      },
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf53e23_cd7c7d68",
+        "filename": "Utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-01-31T10:21:33Z",
+      "side": 1,
+      "message": "Renamed to \"ntfs-3g\" to avoid confusion.",
+      "parentUuid": "00ef1aa7_2bd7b76b",
       "range": {
         "startLine": 1060,
         "startChar": 19,
