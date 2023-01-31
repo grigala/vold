@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58f52d0_83305cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2023-01-31T19:15:01Z",
+      "side": 1,
+      "message": "Will send an e-mail shortly about how to move forward with this - for now, please don\u0027t check into AOSP.",
+      "revId": "2ea373ee48ae21311317fa8831227bc712bdcbd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
