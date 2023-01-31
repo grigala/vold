@@ -97,6 +97,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a4a2d37_a1b9da98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2023-01-31T01:32:06Z",
+      "side": 1,
+      "message": "```java\n    public void format(String volId) {\n        enforcePermission(android.Manifest.permission.MOUNT_FORMAT_FILESYSTEMS);\n\n        final VolumeInfo vol \u003d findVolumeByIdOrThrow(volId);\n        final String fsUuid \u003d vol.fsUuid;\n        try {\n            mVold.format(vol.id, \"auto\");\n```\nIf you need to support formatting in ntfs format, you may need to do more. At present, vold/StorageManagerService will format the device with vfat or exfat automatically according to the capacity of device.\n\n\nHow about using ntfs-3g and ntfs3 implemented in the kernel as optional support, giving priority to ntfs3 mounting when ntfs3 is supported?",
+      "parentUuid": "4952dc8e_c54e22e5",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00ef1aa7_2bd7b76b",
         "filename": "Utils.cpp",
         "patchSetId": 3
