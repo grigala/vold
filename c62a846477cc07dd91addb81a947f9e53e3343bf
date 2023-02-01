@@ -173,6 +173,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f5cb6d_f1c623bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963014
+      },
+      "writtenOn": "2023-02-01T10:05:59Z",
+      "side": 1,
+      "message": "Unfortunately, we\u0027re going to have to abandon this CL for now.\n\nThank you for taking the time to comment.",
+      "parentUuid": "5188880d_05175a32",
+      "revId": "c62a846477cc07dd91addb81a947f9e53e3343bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ef1aa7_2bd7b76b",
