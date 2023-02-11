@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf600bad_9f2606b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-11T00:01:46Z",
+      "side": 1,
+      "message": "Note to vold OWNERS: I originally thought this broke the device, so I asked to wait until we had the ability to mock the FS in the fuzzing engine, but it seems that it doesn\u0027t entirely break the device, so if it gets us some coverage, I think that\u0027s great! :D",
+      "revId": "00889ab1c236861dcaf550d6d6729e7a0cb31c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
