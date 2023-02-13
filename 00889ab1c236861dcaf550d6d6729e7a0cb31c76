@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a7bfe9_e2358ab6",
+        "filename": "tests/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2023-02-13T19:02:16Z",
+      "side": 1,
+      "message": "I had referenced these libs from vold binary config defined here: https://source.corp.google.com/android/system/vold/Android.bp;l\u003d197.\n\nHealth storage libs weren\u0027t necessary for fuzzer. Removed them and made rest of the libs static.",
+      "parentUuid": "93139b38_b3175bfa",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "00889ab1c236861dcaf550d6d6729e7a0cb31c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdf61604_830240ca",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-02-13T07:54:16Z",
       "side": 1,
       "message": "nit: unused?",
+      "revId": "00889ab1c236861dcaf550d6d6729e7a0cb31c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc13b63_949b5898",
+        "filename": "tests/VoldFuzzer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2023-02-13T19:02:16Z",
+      "side": 1,
+      "message": "This is needed for compilation. sehandle is referenced here : https://source.corp.google.com/android-internal/system/vold/Utils.cpp;l\u003d106. \n\nFor vold binary, it is defined inside main.cpp here: https://source.corp.google.com/android-internal/system/vold/main.cpp;l\u003d59",
+      "parentUuid": "cdf61604_830240ca",
       "revId": "00889ab1c236861dcaf550d6d6729e7a0cb31c76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
