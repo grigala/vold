@@ -98,6 +98,24 @@
       "parentUuid": "cdf61604_830240ca",
       "revId": "00889ab1c236861dcaf550d6d6729e7a0cb31c76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130a2683_cfa9948e",
+        "filename": "tests/VoldFuzzer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2023-02-14T08:41:49Z",
+      "side": 1,
+      "message": "Oh, I see how this works now, thanks!",
+      "parentUuid": "9dc13b63_949b5898",
+      "revId": "00889ab1c236861dcaf550d6d6729e7a0cb31c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
