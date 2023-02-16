@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b5e397_aa904a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-02-16T00:30:14Z",
+      "side": 1,
+      "message": "What permissions will this service be fuzzed with?  There have been multiple attempts to fuzz vold in the past, and they tend not to work well because vold operations are usually privileged and can easily break the device.\n\nIf you\u0027re just fuzzing it with the permissions of an app, that should be fine.  But if you\u0027re, say, trying to fuzz it with the permissions of system_server, that\u0027s not going to work well.",
+      "revId": "be7086124239c731273440930e3f31f98a31bbbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
