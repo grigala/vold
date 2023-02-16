@@ -16,6 +16,24 @@
       "message": "There\u0027s no harm in increasing this, but a couple questions:\n\nShould there be a timeout at all?\n\nWhat about the other 5s timeout, 4 lines below this one?",
       "revId": "5ed64b246a4ca2d469baf26475faae6a893cdc32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a92693_f7ac46cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1244013
+      },
+      "writtenOn": "2023-02-16T06:40:10Z",
+      "side": 1,
+      "message": "From our experience, 5 sec is enough for dm.CreateDevice. We don\u0027t think it is needed.",
+      "parentUuid": "98fcaabb_f9403fd9",
+      "revId": "5ed64b246a4ca2d469baf26475faae6a893cdc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
