@@ -19,6 +19,7 @@
 #include <iomanip>
 #include <sstream>
 #include <string>
+#include <thread>
 
 #include <fcntl.h>
 #include <linux/fscrypt.h>
@@ -38,6 +39,10 @@ namespace vold {
 
 using android::fscrypt::EncryptionOptions;
 using android::fscrypt::EncryptionPolicy;
+
+// This must be acquired before calling fscrypt ioctls that operate on keys.
+// This prevents race conditions between evicting and reinstalling keys.
+std::mutex fscrypt_key_mutex;
 
 const KeyGeneration neverGen() {
     return KeyGeneration{0, false, false};
@@ -267,6 +272,7 @@ static bool installFsKeyringKey(const std::string& mountpoint, const EncryptionO
 
 bool installKey(const std::string& mountpoint, const EncryptionOptions& options,
                 const KeyBuffer& key, EncryptionPolicy* policy) {
+    const std::lock_guard<std::mutex> lock(fscrypt_key_mutex);
     policy->options = options;
     // Put the fscrypt_add_key_arg in an automatically-zeroing buffer, since we
     // have to copy the raw key into it.
@@ -360,7 +366,47 @@ static bool evictProvisioningKey(const std::string& ref) {
     return true;
 }
 
+void waitForBusyFiles(const struct fscrypt_remove_key_arg orig_arg, const std::string ref,
+                      const std::string mountpoint) {
+    android::base::unique_fd fd(open(mountpoint.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    if (fd == -1) {
+        PLOG(ERROR) << "Failed to open " << mountpoint << " to evict key";
+        return;
+    }
+
+    int waitTime = 800;
+    int totalWaitTime = 0;
+    while (waitTime <= 12800) {
+        totalWaitTime += waitTime;
+        std::this_thread::sleep_for(std::chrono::milliseconds(waitTime));
+
+        struct fscrypt_remove_key_arg arg = orig_arg;
+
+        const std::lock_guard<std::mutex> lock(fscrypt_key_mutex);
+        if (ioctl(fd, FS_IOC_REMOVE_ENCRYPTION_KEY, &arg) != 0) {
+            PLOG(ERROR) << "Failed to clean up busy files for fscrypt key with ref " << ref
+                        << " from " << mountpoint;
+            return;
+        }
+        if (arg.removal_status_flags & FSCRYPT_KEY_REMOVAL_STATUS_FLAG_OTHER_USERS) {
+            // Should never happen because keys are only added/removed as root.
+            LOG(ERROR) << "Unexpected case: key with ref " << ref
+                       << " is still added by other users!";
+        } else if (!(arg.removal_status_flags & FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY)) {
+            LOG(DEBUG) << "Successfully cleaned up busy files for key with ref " << ref
+                       << ".  After waiting " << totalWaitTime << "ms.";
+            return;
+        }
+        waitTime *= 2;
+    }
+    LOG(ERROR) << "Files still open after waiting " << totalWaitTime
+               << "ms for them to close.  "
+                  "Files using key with ref "
+               << ref << " were not locked!";
+}
+
 bool evictKey(const std::string& mountpoint, const EncryptionPolicy& policy) {
+    const std::lock_guard<std::mutex> lock(fscrypt_key_mutex);
     if (policy.options.version == 1 && !isFsKeyringSupported()) {
         return evictKeyLegacy(policy.key_raw_ref);
     }
@@ -392,6 +438,13 @@ bool evictKey(const std::string& mountpoint, const EncryptionPolicy& policy) {
     } else if (arg.removal_status_flags & FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY) {
         LOG(ERROR) << "Files still open after removing key with ref " << ref
                    << ".  These files were not locked!";
+        // Processes are killed asynchronously in ActivityManagerService due to performance issues
+        // with synchronous kills.  If there were busy files they will probably be killed soon. Wait
+        // for them asynchronously.
+        memset(&arg, 0, sizeof(arg));
+        buildKeySpecifier(&arg.key_spec, policy);
+        std::thread busyFilesThread(waitForBusyFiles, arg, ref, mountpoint);
+        busyFilesThread.detach();
     }
 
     if (!evictProvisioningKey(ref)) return false;
