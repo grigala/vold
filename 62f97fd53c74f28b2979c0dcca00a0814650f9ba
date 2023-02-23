@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0be6fc06_a1655751",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1730345
+      },
+      "writtenOn": "2023-02-23T00:07:46Z",
+      "side": 1,
+      "message": "It depends on the current load. Directly after boot it takes around 5000ms, subsequent evictions don\u0027t run this code because the killing is fast enough.",
+      "parentUuid": "0d582924_b69a7e20",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 23
+      },
+      "revId": "62f97fd53c74f28b2979c0dcca00a0814650f9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdde3ce9_b75fe210",
         "filename": "KeyUtil.cpp",
         "patchSetId": 3
@@ -83,6 +107,30 @@
       "writtenOn": "2023-02-22T23:25:33Z",
       "side": 1,
       "message": "I think this works, because you made the call to FS_IOC_ADD_ENCRYPTION_KEY be protected by the same mutex.  This pattern is a little unusual, though, since normally code like this would have a race condition (the state could change between getting the state and doing the action).  Note that vold already has the `s_ce_policies` map which keeps track of which keys are added.  Did you consider using that instead of getting the key\u0027s state from the kernel?",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 9
+      },
+      "revId": "62f97fd53c74f28b2979c0dcca00a0814650f9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240f20c4_57ce789f",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1730345
+      },
+      "writtenOn": "2023-02-23T00:07:46Z",
+      "side": 1,
+      "message": "Yes, I was trying to avoid applying the fix to only CE keys. I\u0027d have to lift the error from `evictKey` to `evict_ce_key` and start the worker thread there. I can do that, but it felt like a layering violation.\n\nThe busy files issue is currently occurring on CE keys due to killing asynchronously, but trying to handle `FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY` in the general case seemed useful.",
+      "parentUuid": "bdde3ce9_b75fe210",
       "range": {
         "startLine": 388,
         "startChar": 0,
