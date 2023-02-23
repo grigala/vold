@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9353a6_959d6032",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-02-23T18:55:50Z",
+      "side": 1,
+      "message": "Only CE keys are ever evicted.\n\nAnyway, this is fine for now.",
+      "parentUuid": "240f20c4_57ce789f",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 9
+      },
+      "revId": "62f97fd53c74f28b2979c0dcca00a0814650f9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e8e508_8a37b6f4",
@@ -391,6 +415,30 @@
       "side": 1,
       "message": "Without these lines the waiting code never finishes. Maybe I\u0027m missing something.",
       "parentUuid": "197e8c7d_42dd7761",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 49
+      },
+      "revId": "62f97fd53c74f28b2979c0dcca00a0814650f9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d835b58_39a37518",
+        "filename": "KeyUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-02-23T18:55:50Z",
+      "side": 1,
+      "message": "That\u0027s very weird!  I\u0027d like to understand why this is needed.  What is the value of the key_spec in `waitForBusyFiles()` with and without these two lines?",
+      "parentUuid": "e9313110_e36e8c33",
       "range": {
         "startLine": 463,
         "startChar": 0,
