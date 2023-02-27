@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "727c2cbe_3ce23b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-02-27T21:02:57Z",
+      "side": 1,
+      "message": "These conditionals are left over from when SELinux support was initially added to Android.  See https://android-review.git.corp.google.com/c/platform/system/vold/+/109323.\n\nSELinux has been required for a long time now, so I don\u0027t think this is something we need to worry about anymore.",
+      "parentUuid": "ac779a7c_4bf69a66",
+      "revId": "1c60f1c153dd3861d7ecfac8bcb60827d41207e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4459dbcb_f24a7965",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-27T20:42:43Z",
       "side": 1,
       "message": "I know this is copied from the way the code was before, but I am confused by this line, any light you can shed would be interesting - thanks!",
+      "revId": "1c60f1c153dd3861d7ecfac8bcb60827d41207e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b7edd5_2e4c1511",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-02-27T21:02:57Z",
+      "side": 1,
+      "message": "It\u0027s just replacing the value stored in the unique_ptr `secontext` with a new one, which involves freeing the old value.  I\u0027ve removed the comment since it is confusing.",
+      "parentUuid": "4459dbcb_f24a7965",
       "revId": "1c60f1c153dd3861d7ecfac8bcb60827d41207e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
