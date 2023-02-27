@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac779a7c_4bf69a66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-02-27T20:42:43Z",
+      "side": 1,
+      "message": "I have this worry that we added all these conditionals because the code has to work \"when SELinux is switched off\". I\u0027m not sure quite what that means though, and if there\u0027s no Treehugger test that catches such issues then I guess it can\u0027t really matter :)",
+      "revId": "1c60f1c153dd3861d7ecfac8bcb60827d41207e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4459dbcb_f24a7965",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-02-27T20:42:43Z",
+      "side": 1,
+      "message": "I know this is copied from the way the code was before, but I am confused by this line, any light you can shed would be interesting - thanks!",
+      "revId": "1c60f1c153dd3861d7ecfac8bcb60827d41207e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
