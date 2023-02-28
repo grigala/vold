@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711088cb_69037cee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-02-28T22:06:37Z",
+      "side": 1,
+      "message": "FYI, this is the error that is causing the issue:\n\n```\n02-28 21:12:57.227   282   405 E vold    : Failed to look up selabel for directory /mnt/appfuse/10220_9: No such file or directory\n```\n\nLooks like some paths don\u0027t actually have an SELinux label defined?",
+      "revId": "b0f997deae8edd0a3f7e3ebfc8da5b62bbea10c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
