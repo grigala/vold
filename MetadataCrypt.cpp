@@ -36,6 +36,7 @@
 #include "Checkpoint.h"
 #include "CryptoType.h"
 #include "EncryptInplace.h"
+#include "FsCrypt.h"
 #include "KeyStorage.h"
 #include "KeyUtil.h"
 #include "Keystore.h"
@@ -65,7 +66,6 @@ struct CryptoOptions {
 static const std::string kDmNameUserdata = "userdata";
 static const std::string kDmNameUserdataZoned = "userdata_zoned";
 
-// The first entry in this table is the default crypto type.
 constexpr CryptoType supported_crypto_types[] = {aes_256_xts, adiantum};
 
 static_assert(validateSupportedCryptoTypes(64, supported_crypto_types,
@@ -205,8 +205,24 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     return true;
 }
 
-static const CryptoType& lookup_cipher(const std::string& cipher_name) {
-    if (cipher_name.empty()) return supported_crypto_types[0];
+static bool ShouldDefaultToFbeOptions() {
+    return GetFirstApiLevel() >= __ANDROID_API_U__;
+}
+
+static const CryptoType& lookup_cipher(const std::string& cipher_name,
+                                       const android::fscrypt::EncryptionOptions& fbe_options) {
+    if (cipher_name.empty()) {
+        if (ShouldDefaultToFbeOptions()) {
+            for (size_t i = 0; i < array_length(supported_crypto_types); i++) {
+                if (fbe_options.contents_mode == supported_crypto_types[i].get_fscrypt_mode_num()) {
+                    return supported_crypto_types[i];
+                }
+            }
+            LOG(WARNING) << "No default metadata encryption mode for fscrypt mode "
+                         << fbe_options.contents_mode;
+        }
+        return aes_256_xts;
+    }
     for (size_t i = 0; i < array_length(supported_crypto_types); i++) {
         if (cipher_name == supported_crypto_types[i].get_config_name()) {
             return supported_crypto_types[i];
@@ -215,22 +231,29 @@ static const CryptoType& lookup_cipher(const std::string& cipher_name) {
     return invalid_crypto_type;
 }
 
-static bool parse_options(const std::string& options_string, CryptoOptions* options) {
+static bool parse_options(const std::string& options_string,
+                          const android::fscrypt::EncryptionOptions& fbe_options,
+                          CryptoOptions* options) {
     auto parts = android::base::Split(options_string, ":");
     if (parts.size() < 1 || parts.size() > 2) {
         LOG(ERROR) << "Invalid metadata encryption option: " << options_string;
         return false;
     }
     std::string cipher_name = parts[0];
-    options->cipher = lookup_cipher(cipher_name);
+    options->cipher = lookup_cipher(cipher_name, fbe_options);
     if (options->cipher.get_kernel_name() == nullptr) {
         LOG(ERROR) << "No metadata cipher named " << cipher_name << " found";
         return false;
     }
 
+    if (ShouldDefaultToFbeOptions() && fbe_options.use_hw_wrapped_key) {
+        options->use_hw_wrapped_key = true;
+    }
     if (parts.size() == 2) {
         if (parts[1] == "wrappedkey_v0") {
             options->use_hw_wrapped_key = true;
+        } else if (parts[1] == "nowrappedkey_v0") {
+            options->use_hw_wrapped_key = false;
         } else {
             LOG(ERROR) << "Invalid metadata encryption flag: " << parts[1];
             return false;
@@ -278,7 +301,11 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
             return false;
         }
     } else if (options_format_version == 2) {
-        if (!parse_options(data_rec->metadata_encryption_options, &options)) return false;
+        android::fscrypt::EncryptionOptions fbe_options;
+        if (!android::fscrypt::ParseOptions(data_rec->encryption_options, &fbe_options))
+            return false;
+        if (!parse_options(data_rec->metadata_encryption_options, fbe_options, &options))
+            return false;
     } else {
         LOG(ERROR) << "Unknown options_format_version: " << options_format_version;
         return false;
@@ -361,8 +388,10 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
 }
 
 static bool get_volume_options(CryptoOptions* options) {
+    android::fscrypt::EncryptionOptions fbe_options;
+    if (!fscrypt_get_volume_file_encryption_options(&fbe_options)) return false;
     return parse_options(android::base::GetProperty("ro.crypto.volume.metadata.encryption", ""),
-                         options);
+                         fbe_options, options);
 }
 
 bool defaultkey_volume_keygen(KeyGeneration* gen) {

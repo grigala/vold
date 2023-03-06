@@ -271,7 +271,7 @@ static bool install_storage_key(const std::string& mountpoint, const EncryptionO
 }
 
 // Retrieve the options to use for encryption policies on adoptable storage.
-static bool get_volume_file_encryption_options(EncryptionOptions* options) {
+bool fscrypt_get_volume_file_encryption_options(EncryptionOptions* options) {
     // If we give the empty string, libfscrypt will use the default (currently XTS)
     auto contents_mode = android::base::GetProperty("ro.crypto.volume.contents_mode", "");
     // HEH as default was always a mistake. Use the libfscrypt default (CTS)
@@ -702,7 +702,7 @@ static bool read_or_create_volkey(const std::string& misc_path, const std::strin
     android::vold::KeyAuthentication auth(secdiscardable_hash);
 
     EncryptionOptions options;
-    if (!get_volume_file_encryption_options(&options)) return false;
+    if (!fscrypt_get_volume_file_encryption_options(&options)) return false;
     KeyBuffer key;
     if (!retrieveOrGenerateKey(key_path, key_path + "_tmp", auth, makeGen(options), &key))
         return false;

@@ -48,6 +48,7 @@ using namespace std::chrono_literals;
 
 #define TABLE_LOAD_RETRIES 10
 
+// .set_fscrypt_mode_num() is intentionally omitted here.
 constexpr CryptoType aes_128_cbc = CryptoType()
                                            .set_config_name("AES-128-CBC")
                                            .set_kernel_name("aes-cbc-essiv:sha256")

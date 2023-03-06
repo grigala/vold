@@ -18,6 +18,9 @@
 #include <vector>
 
 #include <cutils/multiuser.h>
+#include <fscrypt/fscrypt.h>
+
+bool fscrypt_get_volume_file_encryption_options(android::fscrypt::EncryptionOptions* options);
 
 bool fscrypt_initialize_systemwide_keys();
 
