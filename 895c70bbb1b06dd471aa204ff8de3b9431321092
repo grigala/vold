@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90da43e_c4fdf833",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-03-08T00:38:15Z",
+      "side": 1,
+      "message": "Should be `\u003e` right?",
+      "range": {
+        "startLine": 209,
+        "startChar": 30,
+        "endLine": 209,
+        "endChar": 32
+      },
+      "revId": "895c70bbb1b06dd471aa204ff8de3b9431321092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48134a9_99d6dc9d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-03-08T00:38:15Z",
+      "side": 1,
+      "message": "Why \"nowrappedkey_v0\" over \"nowrappedkey\" here? When we add \"wrappedkey\" here, I\u0027d have guessed the flags should contain at most one of \"wrappedkey_v0\", \"wrappedkey\", and this third option to use software keys.",
+      "range": {
+        "startLine": 255,
+        "startChar": 32,
+        "endLine": 255,
+        "endChar": 47
+      },
+      "revId": "895c70bbb1b06dd471aa204ff8de3b9431321092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
