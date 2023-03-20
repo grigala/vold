@@ -21,6 +21,7 @@
 #include "VolumeManager.h"
 #include "fs/Exfat.h"
 #include "fs/Vfat.h"
+#include "fs/Ext4.h"
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
@@ -110,6 +111,8 @@ status_t PublicVolume::doMount() {
             LOG(ERROR) << getId() << " failed filesystem check";
             return -EIO;
         }
+    } else if ((mFsType == "ext3" || mFsType == "ext4") && ext4::IsSupported()) {
+        LOG(INFO) << getId() << " filesystem " << mFsType;
     } else {
         LOG(ERROR) << getId() << " unsupported filesystem " << mFsType;
         return -EIO;
@@ -149,6 +152,17 @@ status_t PublicVolume::doMount() {
     } else if (mFsType == "exfat") {
         if (exfat::Mount(mDevPath, mRawPath, AID_ROOT,
                          (isVisible ? AID_MEDIA_RW : AID_EXTERNAL_STORAGE), 0007)) {
+            PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
+            return -EIO;
+        }
+    } else if (mFsType == "ext3" || mFsType == "ext4") {
+        status_t rc = ext4::Check(mDevPath, mRawPath);
+        /*rc 0: No errors. 1: File system errors corrected, please see e2fsck.h FSCK_OK and FSCK_NONDESTRUCT.*/
+        if (rc != 0 && rc != 1) {
+            LOG(ERROR) << getId() << " failed filesystem check, rc=" << rc;
+            return -EIO;
+        }
+        if (ext4::Mount(mDevPath, mRawPath, false, false, true)) {
             PLOG(ERROR) << getId() << " failed to mount " << mDevPath;
             return -EIO;
         }

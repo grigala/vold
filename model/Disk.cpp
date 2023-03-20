@@ -389,6 +389,7 @@ status_t Disk::readPartitions() {
                     case 0x0b:  // W95 FAT32 (LBA)
                     case 0x0c:  // W95 FAT32 (LBA)
                     case 0x0e:  // W95 FAT16 (LBA)
+                    case 0x83:
                         createPublicVolume(partDevice);
                         break;
                 }
@@ -398,10 +399,12 @@ status_t Disk::readPartitions() {
                 if (++it == split.end()) continue;
                 auto partGuid = *it;
 
-                if (android::base::EqualsIgnoreCase(typeGuid, kGptBasicData)) {
-                    createPublicVolume(partDevice);
-                } else if (android::base::EqualsIgnoreCase(typeGuid, kGptAndroidExpand)) {
+                if (android::base::EqualsIgnoreCase(typeGuid, kGptAndroidExpand)) {
                     createPrivateVolume(partDevice, partGuid);
+                } else if (android::base::EqualsIgnoreCase(typeGuid, kGptAndroidMeta)) {
+                    //Ignore kGptAndroidMeta partition
+                } else {
+                    createPublicVolume(partDevice);
                 }
             }
         }
