@@ -108,14 +108,21 @@ status_t Check(const std::string& source, const std::string& target) {
                    << " (executable not in system image)";
     } else {
         LOG(DEBUG) << "Running " << kFsckPath << " on " << c_source;
+        security_context_t context = sFsckContext;
+
+        // If set sFsckContext for public volume, e2fsck would be executed fail because of neverallow selinux.
+        // Please see system/sepolicy/public/fsck.te neverallow fsck to rw vold device.
+        if (source.find("vold/public") != std::string::npos) {
+            context = sFsckUntrustedContext;
+        }
 
         std::vector<std::string> cmd;
         cmd.push_back(kFsckPath);
         cmd.push_back("-y");
         cmd.push_back(c_source);
 
-        // ext4 devices are currently always trusted
-        return ForkExecvp(cmd, nullptr, sFsckContext);
+        //Private ext4 devices are always trusted while public ext4 devices are untrusted.
+        return ForkExecvp(cmd, nullptr, context);
     }
 
     return 0;
@@ -135,12 +142,22 @@ status_t Mount(const std::string& source, const std::string& target, bool ro, bo
     flags |= (ro ? MS_RDONLY : 0);
     flags |= (remount ? MS_REMOUNT : 0);
 
-    rc = mount(c_source, c_target, "ext4", flags, NULL);
+    const void* mountData = NULL;
+
+    if (source.find("vold/public") != std::string::npos) {
+        mountData = "defcontext=u:object_r:labeledfs:s0";
+    }
+
+    rc = mount(c_source, c_target, "ext4", flags, mountData);
 
     if (rc && errno == EROFS) {
         LOG(ERROR) << source << " appears to be a read only filesystem - retrying mount RO";
         flags |= MS_RDONLY;
-        rc = mount(c_source, c_target, "ext4", flags, NULL);
+        rc = mount(c_source, c_target, "ext4", flags, mountData);
+    } else if (rc) {
+        LOG(ERROR) << "mount ext4 fail:" << errno;
+    } else {
+        LOG(INFO) << "mount ext4 ok, source=" << c_source << ", mountData=" << mountData;
     }
 
     return rc;
