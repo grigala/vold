@@ -617,6 +617,7 @@ void SetGCUrgentPace(int32_t neededSegments, int32_t minSegmentThreshold, float 
 
 static int32_t getLifeTimeWrite() {
     std::list<std::string> paths;
+
     addFromFstab(&paths, PathTypes::kBlkDevice, true);
     if (paths.empty()) {
         LOG(WARNING) << "There is no valid blk device path for data partition";
@@ -630,7 +631,12 @@ static int32_t getLifeTimeWrite() {
         return -1;
     }
 
-    long long writeBytes = std::stoll(writeKbytesStr);
+    char* endp;
+    long long writeBytes = std::strtoll(writeKbytesStr.c_str(), &endp, 10);
+    if (endp == writeKbytesStr.c_str() || *endp != '\0') {
+        PLOG(WARNING) << "Error parsing lifetime_write_kbytes: " << writeKbytesStr;
+        return -1;
+    }
     return writeBytes / KBYTES_IN_SEGMENT;
 }
 
