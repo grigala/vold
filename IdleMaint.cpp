@@ -630,7 +630,12 @@ static int32_t getLifeTimeWrite() {
         return -1;
     }
 
-    long long writeBytes = std::stoll(writeKbytesStr);
+    char* endp;
+    long long writeBytes = std::strtoll(writeKbytesStr.c_str(), &endp, 10);
+    if (endp == writeKbytesStr.c_str() || *endp != '\n') {
+        PLOG(WARNING) << "Error parsing lifetime_write_kbytes: " << writeKbytesStr;
+        return -1;
+    }
     return writeBytes / KBYTES_IN_SEGMENT;
 }
 
