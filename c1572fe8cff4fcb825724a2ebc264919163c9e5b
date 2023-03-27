@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c478cc_a0ffc53c",
+        "filename": "IdleMaint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-03-27T21:57:51Z",
+      "side": 0,
+      "message": "Why did this fail in the first place?  The string being parsed here is read from a sysfs file that has a fixed format.\n\nI have an idea.  The kernel code is:\n\n```\nstatic ssize_t lifetime_write_kbytes_show(struct f2fs_attr *a,                   \n                struct f2fs_sb_info *sbi, char *buf)                             \n{                                                                                \n        return sysfs_emit(buf, \"%llu\\n\",                                         \n                        (unsigned long long)(sbi-\u003ekbytes_written +               \n                        ((f2fs_get_sectors_written(sbi) -                        \n                                sbi-\u003esectors_written_start) \u003e\u003e 1)));             \n}                                                                                \n```\n\nI\u0027m guessing that `sbi-\u003esectors_written_start` was greater than `f2fs_get_sectors_written(sbi)`, resulting in a value larger than `LLONG_MAX` being emitted to the file.  That would explain why `std::stoll` threw `std::out_of_range`.\n\nIsn\u0027t this a bug in f2fs?  Shouldn\u0027t that kernel bug should be fixed, separately from anything we do here to work around it in `vold`?\n\nAlso, I think we should do something a bit differently here.  First, we should use `std::strtoull` to match the kernel code which uses `unsigned long long`, not `long long`.  Second, we should not require `\\n` at the end as that is unnecessarily fragile.  It\u0027s safe to assume that the file contains a number; we just need to make sure it\u0027s in range.  So I recommend:\n\n```\n    unsigned long long writeBytes \u003d std::strtoull(writeKbytesStr, NULL, 0);\n    /* Careful: values \u003e LLONG_MAX can appear in the file due to a kernel bug. */     \n    if (writeBytes / KBYTES_IN_SEGMENT \u003e INT32_MAX) {                            \n        LOG(WARNING) \u003c\u003c \"Bad lifetime_write_kbytes: \" \u003c\u003c writeKbytesStr;        \n        return -1;                                                               \n    }                                                                            \n    return writeBytes / KBYTES_IN_SEGMENT;                                       \n```\n\n(The reason for `INT32_MAX` is because the return value of the function is `int32_t`.  Also, `LOG` instead of `PLOG` because `errno` shouldn\u0027t be shown here.)",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 54
+      },
+      "revId": "c1572fe8cff4fcb825724a2ebc264919163c9e5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
