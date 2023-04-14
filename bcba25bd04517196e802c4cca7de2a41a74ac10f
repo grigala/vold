@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1fd7f7_6cd7b057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "According to the research results of the Japanese market, 4TB HDDs are more popular, and 2TB HDDs are basically unavailable. However, the max volume size supported by fat32(vfat) is 2TB, and exfat is supported by Linux only from \nkernel 5.4. Therefore, ext4 with kindly Linux support and a maximum volume size of 256TB is selected.",
+      "parentUuid": "dc82ae13_dd701a66",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49187ac8_8c0bb79a",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2baa8993_1cdda1a8",
+        "filename": "fs/Ext4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "Thanks for your helpful suggestion, the comment has been changed to distinguish private/public ext4 volume.",
+      "parentUuid": "49187ac8_8c0bb79a",
+      "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16ebc3fa_8bdbec3a",
         "filename": "model/Disk.cpp",
         "patchSetId": 2
@@ -54,6 +96,24 @@
       "writtenOn": "2023-03-27T08:54:50Z",
       "side": 1,
       "message": "Can you explain this behaviour change? It looks like the previous control flow is:\n\nif basic, public, if expand, private.\n\nThis control flow looks like:\n\nif expand, private, if meta, ignore, else public.\n\nIs there a reason why we aren\u0027t checking for public volumes anymore, and why we are explicitly ignoring meta when we were not previously?",
+      "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b51e954_f38928c1",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "With previous control flow, once the GUID is different from kGptBasicData, GPT partition type HDD devices can\u0027t be mounted. \n \nVold will create two partitions (android_meta and android_expand) for adoptable storage, the android_meta is a reserved space for feature for future use. That\u0027s why we ignore kGptAndroidMeta partition.",
+      "parentUuid": "16ebc3fa_8bdbec3a",
       "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

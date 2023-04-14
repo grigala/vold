@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "398f06dc_b1ac561b",
+        "filename": "fs/Ext4.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "For private ext4 volume in AOSP code, ext4 devices are trusted. Only for external ext4 HDDs, the public ext4 volume would be changed to untrusted context.",
+      "parentUuid": "fe9d89cd_56c2e01c",
+      "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88f2d127_3e01d27e",
         "filename": "fs/Ext4.cpp",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Please explain in comment why this is required; it is unclear to me reading this comment why we are doing this.",
       "parentUuid": "88f2d127_3e01d27e",
+      "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b71465_6c45259f",
+        "filename": "fs/Ext4.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "The comment has been deleted.",
+      "parentUuid": "84f14867_a4b6246e",
       "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -108,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab02dcc5_af22afdb",
+        "filename": "fs/Ext4.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "Thanks for your useful advice, there is no StringPrintf anymore and the defContext definition is moved inside the if statement.",
+      "parentUuid": "ce874286_090bed6b",
+      "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "569d2e75_e48fa71a",
         "filename": "model/Disk.cpp",
         "patchSetId": 1
@@ -119,6 +173,24 @@
       "writtenOn": "2023-03-27T01:59:01Z",
       "side": 1,
       "message": "Can you please add a comment?",
+      "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956e68e7_c7bfea02",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "Comment has been added.",
+      "parentUuid": "569d2e75_e48fa71a",
       "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -142,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a4033be_af524634",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "Thanks for your helpful suggestion, we remove ext3 and limit to ext4 in the latest code.",
+      "parentUuid": "fb43420f_ca01a398",
+      "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d7fdcf1_04f08e15",
         "filename": "model/PublicVolume.cpp",
         "patchSetId": 1
@@ -153,6 +243,24 @@
       "writtenOn": "2023-03-27T01:59:01Z",
       "side": 1,
       "message": "same as above, is the ext3 check really needed?",
+      "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60414e0c_b243a1bc",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:05:26Z",
+      "side": 1,
+      "message": "Thanks for your helpful suggestion, we remove ext3 and limit to ext4 in the latest code.",
+      "parentUuid": "2d7fdcf1_04f08e15",
       "revId": "27bcfa8360b4a9a1352d2c59ad5f4c5f482990e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
