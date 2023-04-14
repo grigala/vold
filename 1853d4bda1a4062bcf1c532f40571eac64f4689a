@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369457ae_270058e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-04-14T20:27:47Z",
+      "side": 1,
+      "message": "As explained in the bug, we will not be taking this patch.",
+      "revId": "1853d4bda1a4062bcf1c532f40571eac64f4689a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
