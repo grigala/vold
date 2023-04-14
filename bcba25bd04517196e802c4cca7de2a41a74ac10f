@@ -133,6 +133,24 @@
       "message": "Nit: Would it make sense to log a 1 rc in info or verbose? Might make troubleshooting easier if you can see that e2fsck fixed some errors.",
       "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e51492_bfa38cba",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1866958
+      },
+      "writtenOn": "2023-04-14T03:15:33Z",
+      "side": 1,
+      "message": "Thanks for your helpful suggestion,  we added log printing when rc \u003d1 to remind  that e2fsck fixed some file system errors.",
+      "parentUuid": "d208d967_c6cd6eeb",
+      "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
