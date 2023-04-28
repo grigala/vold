@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef132082_54a2ae14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-04-28T19:28:47Z",
+      "side": 1,
+      "message": "Unfortunately I don\u0027t think this would actually work as intended, since ext4 volumes are not portable to Windows and Mac.\n\nLarge public volumes are also already supported via exFAT, supported by the android12-5.10 and later kernels.  I don\u0027t think it makes sense to add ext4 public volume support to the AOSP master branch, i.e. Android 15 and later where it would then need to be supported indefinitely, when at best it is a workaround that has already become obsolete.\n\nIf you are dealing with a device whose kernel lacks exFAT support, you could upgrade its kernel to one that has exFAT support.",
+      "parentUuid": "0d1fd7f7_6cd7b057",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "bcba25bd04517196e802c4cca7de2a41a74ac10f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49187ac8_8c0bb79a",
         "filename": "fs/Ext4.cpp",
         "patchSetId": 2
