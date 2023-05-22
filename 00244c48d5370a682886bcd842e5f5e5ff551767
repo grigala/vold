@@ -34,6 +34,52 @@
       "parentUuid": "96e50f59_10986ba6",
       "revId": "00244c48d5370a682886bcd842e5f5e5ff551767",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1372c7_55f49782",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-05-22T22:46:03Z",
+      "side": 1,
+      "message": "I don\u0027t think vold actually uses `libdiskconfig`.  It doesn\u0027t include the corresponding header `diskconfig/diskconfig.h`.  The last time it did was 6 years ago, before http://ag/3091110.  So, wouldn\u0027t it be better to just remove the reference to it from here?\n\nAlso, since `libdiskconfig` seems to have no other users, shouldn\u0027t it be entirely removed from the source tree (`rm -r system/core/libdiskconfig`) as well?",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "00244c48d5370a682886bcd842e5f5e5ff551767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2ae415_8a30e377",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-05-22T22:46:03Z",
+      "side": 1,
+      "message": "The libs specified for the cc_binary `vold` are duplicated with the libs specified for the cc_library_static `libvold`.  Since `libvold` is included in `vold` as a static lib, would it be possible to remove all libs from `vold` except for `libvold`?  If so, we should do that.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "00244c48d5370a682886bcd842e5f5e5ff551767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
