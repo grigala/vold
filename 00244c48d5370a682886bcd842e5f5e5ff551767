@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f3d6a5_7d0af556",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-05-23T00:38:53Z",
+      "side": 1,
+      "message": "Looks like you\u0027re right!\n\nRemoved the reference and the unused library.",
+      "parentUuid": "aa1372c7_55f49782",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "00244c48d5370a682886bcd842e5f5e5ff551767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f2ae415_8a30e377",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-05-22T22:46:03Z",
       "side": 1,
       "message": "The libs specified for the cc_binary `vold` are duplicated with the libs specified for the cc_library_static `libvold`.  Since `libvold` is included in `vold` as a static lib, would it be possible to remove all libs from `vold` except for `libvold`?  If so, we should do that.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "00244c48d5370a682886bcd842e5f5e5ff551767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e7ee78_a2425930",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-05-23T00:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2ae415_8a30e377",
       "range": {
         "startLine": 178,
         "startChar": 0,
