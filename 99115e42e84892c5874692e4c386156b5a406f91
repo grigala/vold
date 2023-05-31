@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd076c96_7b55888d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1880185
+      },
+      "writtenOn": "2023-05-31T03:43:33Z",
+      "side": 1,
+      "message": "seems to me the isBow \u0026\u003d on all fstab entries cause issue on the overlay.img",
+      "revId": "99115e42e84892c5874692e4c386156b5a406f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
