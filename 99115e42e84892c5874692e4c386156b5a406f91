@@ -16,6 +16,23 @@
       "message": "seems to me the isBow \u0026\u003d on all fstab entries cause issue on the overlay.img",
       "revId": "99115e42e84892c5874692e4c386156b5a406f91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13881601_b4fb9dfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-06-02T00:01:31Z",
+      "side": 1,
+      "message": "Ping.\n\nIs it intended behavior that the entire `/data` partition is reformatted, with every sector overwritten, on first boot?",
+      "revId": "99115e42e84892c5874692e4c386156b5a406f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
