@@ -128,6 +128,10 @@ interface IVold {
 
     FileDescriptor openAppFuseFile(int uid, int mountId, int fileId, int flags);
 
+    @utf8InCpp String openStorageArea(int uid, @utf8InCpp String packageName, @utf8InCpp String storageAreaName, in byte[] secret);
+    void lockStorageArea(int uid, @utf8InCpp String packageName, @utf8InCpp String storageAreaName);
+    void deleteStorageArea(int uid, @utf8InCpp String packageName, @utf8InCpp String storageAreaName);
+
     boolean incFsEnabled();
     IncrementalFileSystemControlParcel mountIncFs(@utf8InCpp String backingPath, @utf8InCpp String targetDir, int flags, @utf8InCpp String sysfsName);
     void unmountIncFs(@utf8InCpp String dir);
