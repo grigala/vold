@@ -43,6 +43,7 @@ cc_defaults {
         "libfs_mgr",
         "libsquashfs_utils",
         "libvold_binder",
+        "android_security_flags_aconfig_c_lib",
     ],
     shared_libs: [
         "android.hardware.boot@1.0",
@@ -67,6 +68,7 @@ cc_defaults {
         "libselinux",
         "libsysutils",
         "libutils",
+        "server_configurable_flags",
     ],
 }
 
@@ -131,6 +133,7 @@ cc_library_static {
         "NetlinkHandler.cpp",
         "NetlinkManager.cpp",
         "Process.cpp",
+        "StorageArea.cpp",
         "Utils.cpp",
         "VoldNativeService.cpp",
         "VoldNativeServiceValidation.cpp",
@@ -249,9 +252,12 @@ cc_binary {
         "liblogwrap",
         "libselinux",
         "libutils",
+        "server_configurable_flags",
     ],
     static_libs: [
         "libvold_binder",
+        "libfscrypt",
+        "android_security_flags_aconfig_c_lib",
     ],
 }
 
