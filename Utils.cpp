@@ -1165,6 +1165,11 @@ std::string BuildDataUserDePath(const std::string& volumeUuid, userid_t userId) 
     return StringPrintf("%s/user_de/%u", data.c_str(), userId);
 }
 
+// Builds the path to the directory containing all the user's storage areas.
+std::string BuildDataStorageAreaPath(userid_t userId) {
+    return StringPrintf("/data/storage_area/%u", userId);
+}
+
 dev_t GetDevice(const std::string& path) {
     struct stat sb;
     if (stat(path.c_str(), &sb)) {
