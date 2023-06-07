@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+#include "StorageArea.h"
+
 #include <string>
 #include <vector>
 
 #include <cutils/multiuser.h>
+#include <utils/Errors.h>
 
 bool fscrypt_initialize_systemwide_keys();
 
@@ -36,3 +39,8 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
 bool fscrypt_destroy_user_storage(const std::string& volume_uuid, userid_t user_id, int flags);
 
 bool fscrypt_destroy_volume_keys(const std::string& volume_uuid);
+
+android::status_t fscrypt_open_storage_area(const StorageArea& area,
+                                            const std::vector<uint8_t>& secret);
+android::status_t fscrypt_lock_storage_area(const StorageArea& area);
+android::status_t fscrypt_delete_storage_area(const StorageArea& area);
