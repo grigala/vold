@@ -41,7 +41,13 @@
 #include <private/android_filesystem_config.h>
 
 static void usage(const char* progname) {
-    std::cerr << "Usage: " << progname << " [ prepare | destroy ] <volume_uuid> <user_id> <flags>"
+    std::cerr << "Usage: " << progname <<
+                " [ prepare | destroy ] <volume_uuid> <user_id> <flags>"
+              << "\nOr:\n " << progname <<
+                " delete_storage_area_dir <storage_area_name> <user_id>"
+              << "\nOr:\n " << progname <<
+                 " make_and_lchown_storage_area_dir "
+              << "<storage_area_name> <user_id> <uid>"
               << std::endl;
     exit(-1);
 }
@@ -52,6 +58,32 @@ static bool small_int(const std::string& s) {
 
 static bool valid_uuid(const std::string& s) {
     return s.size() < 40 && s.find_first_not_of("0123456789abcdefABCDEF-_") == std::string::npos;
+}
+
+// storage area names need to have only alphanumeric or - or _ characters
+// `vold_prepare_subdirs` receives `pkgName/storageAreaName`
+// so we make sure the string received is a path of this form
+static bool valid_pkg_dir_storage_area(const std::string& s) {
+    auto is_valid_char_for_storage_area_name = [](char c) {
+        return isalnum((unsigned char) c) || c == '_' || c == '-';
+    };
+    auto slash_ind = s.find_first_of("/");
+    if (slash_ind == std::string::npos || slash_ind != s.find_last_of("/")) {
+    	return false;
+    }
+    auto _pkg_area_name = s.substr(0, slash_ind);
+    auto storage_area_name = s.substr(slash_ind + 1);
+    for(const char& c: storage_area_name) {
+        if (!is_valid_char_for_storage_area_name(c)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static bool directory_exists(const std::string& dir_path) {
+    struct stat buf;
+    return stat(dir_path.c_str(), &buf) == 0 && S_ISDIR(buf.st_mode);
 }
 
 static bool prepare_dir_for_user(struct selabel_handle* sehandle, mode_t mode, uid_t uid, gid_t gid,
@@ -225,9 +257,16 @@ static bool prepare_subdirs(const std::string& volume_uuid, int user_id, int fla
         }
 
         if (volume_uuid.empty()) {
+            auto storage_area_path = android::vold::BuildDataStorageAreaPath(user_id);
+            if (!prepare_dir_for_user(sehandle, 0771, AID_SYSTEM, AID_SYSTEM, storage_area_path,
+                                      user_id)) {
+                return false;
+            }
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/vold")) return false;
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/storaged")) return false;
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/rollback")) return false;
+            if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/storage_area_keys"))
+                return false;
             // TODO: Return false if this returns false once sure this should succeed.
             prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/apexrollback");
             prepare_apex_subdirs(sehandle, misc_ce_path);
@@ -287,22 +326,115 @@ static bool destroy_subdirs(const std::string& volume_uuid, int user_id, int fla
     return res;
 }
 
+// create a storage area of a specified name, for a package
+// does not use vold's PrepareDir() because the SELinux context is not set from file_contexts;
+// instead it is set via type transition rules in app.te
+static bool make_storage_area_dir(int user_id, const std::string& pkg_dir_storage_area, int uid) {
+    auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
+    auto storage_area_directory_path = user_dir_of_storage_areas + "/" + pkg_dir_storage_area;
+    if (!directory_exists(user_dir_of_storage_areas)) {
+        PLOG(ERROR) << "make_storage_area_dir: user's directory of storage areas " <<
+                    user_dir_of_storage_areas << " is not an existing directory";
+        return false;
+    }
+
+    if (mkdir(storage_area_directory_path.c_str(), 0700) != 0 && errno != EEXIST) {
+        PLOG(ERROR) << "Unable to create storage area directory " << storage_area_directory_path;
+        return false;
+    }
+    LOG(VERBOSE) << "Success in vold_prepare_subdirs make_storage_area_dir: mkdir on " <<
+                storage_area_directory_path;
+    return true;
+}
+
+// lchown a storage area of a specified name, for a user, with uid
+static bool lchown_storage_area_dir(int user_id, const std::string& pkg_dir_storage_area, int uid) {
+    auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
+    auto storage_area_directory_path = user_dir_of_storage_areas + "/" + pkg_dir_storage_area;
+    if (lchown(storage_area_directory_path.c_str(), uid, uid) != 0) {
+        if (errno == ENOENT) {
+            PLOG(ERROR) << "lchown_storage_area_dir: storage area " << storage_area_directory_path
+                        << " is not an existing directory";
+        } else {
+            PLOG(ERROR) << "Unable to lchown storage area directory "
+                        << storage_area_directory_path;
+        }
+        return false;
+    }
+    LOG(VERBOSE) << "Success in vold_prepare_subdirs lchown_storage_area: lchown on " <<
+                storage_area_directory_path << " for uid " << uid;
+    return true;
+}
+
+// delete a storage area of a specified name, for a user (its contents must have already
+// been deleted by the storage manager)
+static bool delete_storage_area_dir(int user_id, const std::string& pkg_dir_storage_area) {
+    auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
+    auto storage_area_directory_path = user_dir_of_storage_areas + "/" + pkg_dir_storage_area;
+    // delete the empty directory -- directory contents should be removed already
+    // (by StorageManager)
+    if (TEMP_FAILURE_RETRY(rmdir(storage_area_directory_path.c_str())) < 0) {
+        if (errno == ENOENT) {
+            // don't throw an error if trying to delete a non-existing storage area.
+            // the StorageManager may choose to check for non-existence and throw
+            // an error
+            return true;
+        } else {
+            PLOG(ERROR) << "vold_prepare_subdirs: delete_storage_area: rmdir failed on " <<
+                        storage_area_directory_path;
+        }
+        return false;
+    }
+    LOG(VERBOSE) << "Success in vold_prepare_subdirs delete_storage_area: rmdir on " <<
+                storage_area_directory_path;
+    return true;
+}
+
 int main(int argc, const char* const argv[]) {
     android::base::InitLogging(const_cast<char**>(argv));
     std::vector<std::string> args(argv + 1, argv + argc);
-
-    if (args.size() != 4 || !valid_uuid(args[1]) || !small_int(args[2]) || !small_int(args[3])) {
+    if (args.size() < 3) {
         usage(argv[0]);
         return -1;
     }
 
-    auto volume_uuid = args[1];
-    int user_id = stoi(args[2]);
-    int flags = stoi(args[3]);
+    int user_id = std::atoi(args[2].c_str());
     if (args[0] == "prepare") {
+        auto volume_uuid = args[1];
+        if (!valid_uuid(volume_uuid) || args.size() != 4) {
+            usage(argv[0]);
+            return -1;
+        }
+        int flags = std::atoi(args[3].c_str());
         if (!prepare_subdirs(volume_uuid, user_id, flags)) return -1;
     } else if (args[0] == "destroy") {
+        auto volume_uuid = args[1];
+        if (!valid_uuid(volume_uuid) || args.size() != 4) {
+            usage(argv[0]);
+            return -1;
+        }
+        int flags = std::atoi(args[3].c_str());
         if (!destroy_subdirs(volume_uuid, user_id, flags)) return -1;
+    } else if (args[0] == "make_and_lchown_storage_area_dir") {
+        auto pkg_dir_storage_area = args[1];
+        if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 4) {
+            usage(argv[0]);
+            return -1;
+        }
+        if (!small_int(args[3])) {
+            usage(argv[0]);
+            return -1;
+        }
+        int uid = std::atoi(args[3].c_str());
+        if (!make_storage_area_dir(user_id, pkg_dir_storage_area, uid)) return -1;
+        if (!lchown_storage_area_dir(user_id, pkg_dir_storage_area, uid)) return -1;
+    } else if (args[0] == "delete_storage_area_dir") {
+        auto pkg_dir_storage_area = args[1];
+        if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 3) {
+            usage(argv[0]);
+            return -1;
+        }
+        if (!delete_storage_area_dir(user_id, pkg_dir_storage_area)) return -1;
     } else {
         usage(argv[0]);
         return -1;
