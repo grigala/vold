@@ -34,6 +34,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <linux/fscrypt.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -57,6 +58,7 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 
+using android::status_t;
 using android::base::Basename;
 using android::base::Realpath;
 using android::base::StartsWith;
@@ -956,6 +958,8 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
         auto vendor_ce_path = android::vold::BuildDataVendorCePath(user_id);
         auto media_ce_path = android::vold::BuildDataMediaCePath(volume_uuid, user_id);
         auto user_ce_path = android::vold::BuildDataUserCePath(volume_uuid, user_id);
+        // Storage areas
+        auto storage_area_path = android::vold::BuildDataStorageAreaPath(user_id);
 
         if (IsFbeEnabled()) {
             auto it = s_ce_policies.find(user_id);
@@ -980,6 +984,10 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
                 return false;
             if (!prepare_dir_with_policy(vendor_ce_path, 0771, AID_ROOT, AID_ROOT, ce_policy))
                 return false;
+            // /data/storage_area/$user_id is not encrypted directly.
+            if (!prepare_dir(storage_area_path, 0771, AID_SYSTEM, AID_SYSTEM)) {
+                return false;
+            }
         }
         if (!prepare_dir_with_policy(media_ce_path, 02770, AID_MEDIA_RW, AID_MEDIA_RW, ce_policy))
             return false;
@@ -1024,6 +1032,8 @@ bool fscrypt_destroy_user_storage(const std::string& volume_uuid, userid_t user_
         auto vendor_ce_path = android::vold::BuildDataVendorCePath(user_id);
         auto media_ce_path = android::vold::BuildDataMediaCePath(volume_uuid, user_id);
         auto user_ce_path = android::vold::BuildDataUserCePath(volume_uuid, user_id);
+        // Storage areas
+        auto storage_area_path = android::vold::BuildDataStorageAreaPath(user_id);
 
         res &= destroy_dir(media_ce_path);
         res &= destroy_dir(misc_ce_path);
@@ -1031,6 +1041,7 @@ bool fscrypt_destroy_user_storage(const std::string& volume_uuid, userid_t user_
         if (volume_uuid.empty()) {
             res &= destroy_dir(system_ce_path);
             res &= destroy_dir(vendor_ce_path);
+            res &= destroy_dir(storage_area_path);
         } else {
             if (IsFbeEnabled()) {
                 auto misc_ce_empty_volume_path = android::vold::BuildDataMiscCePath("", user_id);
@@ -1118,4 +1129,193 @@ bool fscrypt_destroy_volume_keys(const std::string& volume_uuid) {
     erase_volume_policies(s_ce_policies, volume_uuid);
     erase_volume_policies(s_de_policies, volume_uuid);
     return res;
+}
+
+// Ensures that the specified storage area directory exists and has the correct encryption policy
+// and ownership.
+//
+// Does not use PrepareDir() because the SELinux context needs to be inherited from the parent
+// directory, not set from file_contexts.
+//
+// Does not use fs_prepare_dir(), because we need full control over whether the symlink is
+// dereferenced if the path is a symlink.  We must not dereference it, since a malicious app might
+// have created a symlink at the path, pointing to anywhere.
+static bool prepare_storage_area_dir(const StorageArea& area, const EncryptionPolicy& policy) {
+    const std::string& path = area.dir_path();
+
+    if (0 != android::vold::ForkExecvp(
+                 std::vector<std::string>{prepare_subdirs_path, "make_storage_area_dir",
+                        (area.pkg_name() + "/" + area.area_name()),
+                        std::to_string(area.user_id()), std::to_string(area.uid())})) {
+        PLOG(ERROR) << "vold_prepare_subdirs failed in a call to make_storage_area_dir for area "
+                    << area.dir_path();
+        return false;
+    }
+    if (!EnsurePolicy(policy, path)) {
+        return false;
+    }
+    if (0 != android::vold::ForkExecvp(
+                 std::vector<std::string>{prepare_subdirs_path, "lchown_storage_area_dir",
+                        (area.pkg_name() + "/" + area.area_name()),
+                        std::to_string(area.user_id()), std::to_string(area.uid())})) {
+        PLOG(ERROR) << "vold_prepare_subdirs failed in a call to lchown_storage_area_dir for area "
+                    << area.dir_path();
+        return false;
+    }
+    return true;
+}
+
+status_t fscrypt_open_storage_area(const StorageArea& area, const std::string& secret_hex) {
+    if (s_ce_policies.count(area.user_id()) == 0) {
+        LOG(WARNING) << "Cannot open storage area before CE storage is unlocked";
+        return -ENOKEY;
+    }
+    if (!IsFbeEnabled()) {
+        LOG(WARNING) << "FBE is not enabled; storage areas are unsupported";
+        return -EOPNOTSUPP;
+    }
+    if (s_data_options.version == 1) {
+        LOG(WARNING) << "Device uses v1 encryption policies; storage areas are unsupported";
+        return -EOPNOTSUPP;
+    }
+    auto auth = authentication_from_hex(secret_hex);
+    if (!auth) {
+        return -EINVAL;
+    }
+    KeyBuffer key;
+    if (android::vold::pathExists(area.key_path())) {
+        if (!retrieveKey(area.key_path(), *auth, &key)) {
+            return -EINVAL;
+        }
+    } else {
+        if (!generateStorageKey(makeGen(s_data_options), &key)) {
+            return -EINVAL;
+        }
+        if (!android::vold::MkdirsSync(area.key_path(), 0700)) {
+            return -EINVAL;
+        }
+        if (!android::vold::storeKeyAtomically(area.key_path(), area.key_path() + ".temp", *auth,
+                                               key)) {
+            return -EINVAL;
+        }
+    }
+
+    EncryptionPolicy policy;
+    if (!install_storage_key(DATA_MNT_POINT, s_data_options, key, &policy)) {
+        LOG(ERROR) << "Failed to install key for storage area " << area.dir_path();
+        return -EINVAL;
+    }
+    if (!prepare_storage_area_dir(area, policy)) {
+        LOG(ERROR) << "Failed to prepare storage area directory " << area.dir_path();
+        return -EINVAL;
+    }
+    return 0;
+}
+
+static status_t get_key_spec_for_storage_area(const StorageArea& area,
+                                              struct fscrypt_key_specifier* key_spec) {
+    android::base::unique_fd fd(
+            open(area.dir_path().c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
+    if (fd == -1) {
+        PLOG(ERROR) << "Failed to open " << area.dir_path();
+        return -errno;
+    }
+    struct fscrypt_get_policy_ex_arg arg;
+    arg.policy_size = sizeof(arg.policy);
+    if (ioctl(fd, FS_IOC_GET_ENCRYPTION_POLICY_EX, &arg) != 0) {
+        PLOG(ERROR) << "Failed to get encryption policy of storage area " << area.dir_path();
+        return -errno;
+    }
+    if (arg.policy.version != FSCRYPT_POLICY_V2) {
+        LOG(ERROR) << "Storage area " << area.dir_path()
+                   << " uses unexpected encryption policy version";
+        return -EOPNOTSUPP;
+    }
+    key_spec->type = FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER;
+    memcpy(key_spec->u.identifier, arg.policy.v2.master_key_identifier,
+           FSCRYPT_KEY_IDENTIFIER_SIZE);
+    return 0;
+}
+
+status_t fscrypt_lock_storage_area(const StorageArea& area) {
+    struct fscrypt_remove_key_arg arg;
+    memset(&arg, 0, sizeof(arg));
+
+    status_t res = get_key_spec_for_storage_area(area, &arg.key_spec);
+    if (res != 0) {
+        return res;
+    }
+    android::base::unique_fd fd(open(DATA_MNT_POINT, O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    if (fd == -1) {
+        PLOG(ERROR) << "Failed to open " << DATA_MNT_POINT;
+        return -errno;
+    }
+    if (ioctl(fd, FS_IOC_REMOVE_ENCRYPTION_KEY, &arg) != 0) {
+        if (errno == ENOKEY) {
+            return 0;
+        }
+        PLOG(ERROR) << "Failed to evict key for storage area " << area.dir_path();
+        return -errno;
+    }
+    if (arg.removal_status_flags & FSCRYPT_KEY_REMOVAL_STATUS_FLAG_OTHER_USERS) {
+        // Should never happen because keys are only added/removed as root.
+        LOG(ERROR) << "Unexpected case: storage area key was added by multiple users!";
+        return -EINVAL;
+    }
+    if (arg.removal_status_flags & FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY) {
+        LOG(WARNING) << "Storage area " << area.dir_path() << " is still open!";
+        return -EBUSY;
+    }
+    return 0;
+}
+
+static status_t delete_storage_area_dir(const StorageArea& area) {
+    struct statx stbuf;
+    if (statx(AT_FDCWD, area.dir_path().c_str(), 0, STATX_BASIC_STATS, &stbuf) != 0) {
+        if (errno == ENOENT) {
+            return 0;
+        }
+        PLOG(WARNING) << "Unexpected error accessing " << area.dir_path();
+        return -errno;
+    }
+    if (stbuf.stx_attributes & STATX_ATTR_ENCRYPTED) {
+        status_t res = fscrypt_lock_storage_area(area);
+        if (res != 0) {
+            if (res == -EBUSY) {
+                LOG(WARNING) << "Cannot delete still-open storage area " << area.dir_path();
+            }
+            return res;
+        }
+    } else {
+        LOG(WARNING) << "Deleting incompletely created storage area " << area.dir_path();
+    }
+    if (0 != android::vold::ForkExecvp(
+                 std::vector<std::string>{prepare_subdirs_path, "delete_storage_area_dir",
+                    (area.pkg_name() + "/" + area.area_name()), std::to_string(area.user_id())})) {
+        PLOG(ERROR) << "vold_prepare_subdirs failed in a call to delete_storage_area_dir for area "
+                    << area.dir_path();
+        return false;
+    }
+    LOG(DEBUG) << "Deleted " << area.dir_path();
+    return 0;
+}
+
+static status_t delete_storage_area_key(const StorageArea& area) {
+    if (!android::vold::pathExists(area.key_path())) {
+        return 0;
+    }
+    if (!android::vold::destroyKey(area.key_path())) {
+        LOG(ERROR) << "Error while destroying " << area.key_path();
+        return -EINVAL;
+    }
+    LOG(DEBUG) << "Deleted " << area.key_path();
+    return 0;
+}
+
+status_t fscrypt_delete_storage_area(const StorageArea& area) {
+    status_t res = delete_storage_area_dir(area);
+    if (res != 0) {
+        return res;
+    }
+    return delete_storage_area_key(area);
 }
