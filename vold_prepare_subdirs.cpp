@@ -225,6 +225,11 @@ static bool prepare_subdirs(const std::string& volume_uuid, int user_id, int fla
         }
 
         if (volume_uuid.empty()) {
+            auto storage_area_path = android::vold::BuildDataStorageAreaPath(user_id);
+            if (!prepare_dir_for_user(sehandle, 0771, AID_SYSTEM, AID_SYSTEM, storage_area_path,
+                                      user_id)) {
+                return false;
+            }
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/vold")) return false;
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/storaged")) return false;
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/rollback")) return false;
