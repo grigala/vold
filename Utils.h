@@ -159,6 +159,7 @@ std::string BuildDataMiscCePath(const std::string& volumeUuid, userid_t userid);
 std::string BuildDataMiscDePath(const std::string& volumeUuid, userid_t userid);
 std::string BuildDataUserCePath(const std::string& volumeUuid, userid_t userid);
 std::string BuildDataUserDePath(const std::string& volumeUuid, userid_t userid);
+std::string BuildDataStorageAreaPath(userid_t userId);
 
 dev_t GetDevice(const std::string& path);
 

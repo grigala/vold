@@ -804,6 +804,39 @@ binder::Status VoldNativeService::earlyBootEnded() {
     return Ok();
 }
 
+binder::Status VoldNativeService::openStorageArea(int32_t uid, const std::string& packageName,
+                                                  const std::string& storageAreaName,
+                                                  const std::string& secret,
+                                                  std::string* _aidl_return) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    StorageArea area(uid, packageName, storageAreaName);
+    status_t res = fscrypt_open_storage_area(area, secret);
+    if (res == 0) {
+        *_aidl_return = area.dir_path();
+    }
+    return translate(res);
+}
+
+binder::Status VoldNativeService::lockStorageArea(int32_t uid, const std::string& packageName,
+                                                  const std::string& storageAreaName) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    StorageArea area(uid, packageName, storageAreaName);
+    return translate(fscrypt_lock_storage_area(area));
+}
+
+binder::Status VoldNativeService::deleteStorageArea(int32_t uid, const std::string& packageName,
+                                                    const std::string& storageAreaName) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    ACQUIRE_CRYPT_LOCK;
+
+    StorageArea area(uid, packageName, storageAreaName);
+    return translate(fscrypt_delete_storage_area(area));
+}
+
 binder::Status VoldNativeService::incFsEnabled(bool* _aidl_return) {
     ENFORCE_SYSTEM_OR_ROOT;
 

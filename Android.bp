@@ -131,6 +131,7 @@ cc_library_static {
         "NetlinkHandler.cpp",
         "NetlinkManager.cpp",
         "Process.cpp",
+        "StorageArea.cpp",
         "Utils.cpp",
         "VoldNativeService.cpp",
         "VoldNativeServiceValidation.cpp",
