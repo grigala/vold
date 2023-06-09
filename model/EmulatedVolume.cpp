@@ -140,39 +140,6 @@ status_t EmulatedVolume::mountFuseBindMounts() {
     }
 
     status_t status = OK;
-    // Zygote will unmount these dirs if app data isolation is enabled, so apps
-    // cannot access these dirs directly.
-    std::string androidDataSource = StringPrintf("%s/data", androidSource.c_str());
-    std::string androidDataTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/data", userId, label.c_str(), userId));
-    status = doFuseBindMount(androidDataSource, androidDataTarget, pathsToUnmount);
-    if (status != OK) {
-        return status;
-    }
-
-    std::string androidObbSource = StringPrintf("%s/obb", androidSource.c_str());
-    std::string androidObbTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
-    status = doFuseBindMount(androidObbSource, androidObbTarget, pathsToUnmount);
-    if (status != OK) {
-        return status;
-    }
-
-    // Installers get the same view as all other apps, with the sole exception that the
-    // OBB dirs (Android/obb) are writable to them. On sdcardfs devices, this requires
-    // a special bind mount, since app-private and OBB dirs share the same GID, but we
-    // only want to give access to the latter.
-    if (mUseSdcardFs) {
-        std::string obbSource(StringPrintf("/mnt/runtime/write/%s/%d/Android/obb",
-                label.c_str(), userId));
-        std::string obbInstallerTarget(StringPrintf("/mnt/installer/%d/%s/%d/Android/obb",
-                userId, label.c_str(), userId));
-
-        status = doFuseBindMount(obbSource, obbInstallerTarget, pathsToUnmount);
-        if (status != OK) {
-            return status;
-        }
-    }
 
     // For users that share their volume with another user (eg a clone
     // profile), the current mount setup can cause page cache inconsistency
@@ -227,6 +194,41 @@ status_t EmulatedVolume::mountFuseBindMounts() {
             }
         }
     }
+
+    // Zygote will unmount these dirs if app data isolation is enabled, so apps
+    // cannot access these dirs directly.
+    std::string androidDataSource = StringPrintf("%s/data", androidSource.c_str());
+    std::string androidDataTarget(
+            StringPrintf("/mnt/user/%d/%s/%d/Android/data", userId, label.c_str(), userId));
+    status = doFuseBindMount(androidDataSource, androidDataTarget, pathsToUnmount);
+    if (status != OK) {
+        return status;
+    }
+
+    std::string androidObbSource = StringPrintf("%s/obb", androidSource.c_str());
+    std::string androidObbTarget(
+            StringPrintf("/mnt/user/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
+    status = doFuseBindMount(androidObbSource, androidObbTarget, pathsToUnmount);
+    if (status != OK) {
+        return status;
+    }
+
+    // Installers get the same view as all other apps, with the sole exception that the
+    // OBB dirs (Android/obb) are writable to them. On sdcardfs devices, this requires
+    // a special bind mount, since app-private and OBB dirs share the same GID, but we
+    // only want to give access to the latter.
+    if (mUseSdcardFs) {
+        std::string obbSource(StringPrintf("/mnt/runtime/write/%s/%d/Android/obb",
+                label.c_str(), userId));
+        std::string obbInstallerTarget(StringPrintf("/mnt/installer/%d/%s/%d/Android/obb",
+                userId, label.c_str(), userId));
+
+        status = doFuseBindMount(obbSource, obbInstallerTarget, pathsToUnmount);
+        if (status != OK) {
+            return status;
+        }
+    }
+
     unmount_guard.Disable();
     return OK;
 }
