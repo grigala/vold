@@ -81,6 +81,15 @@ int main(int argc, char** argv) {
 
     parse_args(argc, argv);
 
+    /* Configure HwBinder thread state. */
+    android::hardware::configureRpcThreadpool(1, false /* callerWillJoin */);
+
+    /* Configure Binder thread state. */
+    android::IPCThreadState::self()->disableBackgroundScheduling(true);
+    android::sp<android::ProcessState> ps(android::ProcessState::self());
+    ps->startThreadPool();
+    ps->giveThreadPoolName();
+
     sehandle = selinux_android_file_context_handle();
     if (!sehandle) {
         LOG(ERROR) << "Failed to get SELinux file contexts handle";
@@ -117,8 +126,6 @@ int main(int argc, char** argv) {
     if (process_config(vm, &configs)) {
         PLOG(ERROR) << "Error reading configuration... continuing anyways";
     }
-
-    android::hardware::configureRpcThreadpool(1, false /* callerWillJoin */);
 
     ATRACE_BEGIN("VoldNativeService::start");
     if (android::vold::VoldNativeService::start() != android::OK) {

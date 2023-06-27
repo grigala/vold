@@ -117,14 +117,10 @@ static binder::Status translateBool(bool status) {
 }  // namespace
 
 status_t VoldNativeService::start() {
-    IPCThreadState::self()->disableBackgroundScheduling(true);
     status_t ret = BinderService<VoldNativeService>::publish();
     if (ret != android::OK) {
         return ret;
     }
-    sp<ProcessState> ps(ProcessState::self());
-    ps->startThreadPool();
-    ps->giveThreadPoolName();
     return android::OK;
 }
 
