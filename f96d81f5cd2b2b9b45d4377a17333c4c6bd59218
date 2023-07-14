@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da48fbd_34b666e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-07-14T14:48:35Z",
+      "side": 1,
+      "message": "@maco, could you please help with Presubmit-Verified -1",
+      "revId": "f96d81f5cd2b2b9b45d4377a17333c4c6bd59218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
