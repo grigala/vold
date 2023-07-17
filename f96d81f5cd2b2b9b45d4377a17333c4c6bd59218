@@ -33,6 +33,24 @@
       "message": "Thanks @maco for your support on this 😊",
       "revId": "f96d81f5cd2b2b9b45d4377a17333c4c6bd59218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae4cb28_57093009",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2023-07-17T08:07:57Z",
+      "side": 1,
+      "message": "Thank you for your work and patience ;-)",
+      "parentUuid": "4dcc0b3d_8d23277c",
+      "revId": "f96d81f5cd2b2b9b45d4377a17333c4c6bd59218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
