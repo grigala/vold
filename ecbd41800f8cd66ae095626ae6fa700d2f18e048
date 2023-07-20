@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9895f6a7_226e9019",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-20T00:16:15Z",
+      "side": 1,
+      "message": "Now that `s_volume_ce_policies` and `s_volume_de_policies` exist, it might be worth evicting the user\u0027s DE and CE keys from adoptable storage volumes here.  This runs when a user is being destroyed.  Currently it only evicts the DE and CE keys for internal storage.\n\nNote: if this is not done, then `s_volume_de_policies` is not actually needed and can be removed.",
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7139ae22_01d6f87f",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-20T00:16:15Z",
+      "side": 1,
+      "message": "Ideally the map update would happen right next to the `installKey()` so that it can\u0027t be missed.  Could you consider creating helper functions like the following?\n\n```\nstatic bool read_or_create_de_volkey(const std::string\u0026 volume_uuid, userid_t user_id,\n                                     EncryptionPolicy* policy) {\n    if (!read_or_create_volkey(android::vold::BuildDataMiscDePath(\"\", user_id), volume_uuid,\n                               policy))\n        return false;\n    s_volume_de_policies[volume_uuid][user_id] \u003d *policy;\n    return true;\n}\n\nstatic bool read_or_create_ce_volkey(const std::string\u0026 volume_uuid, userid_t user_id,\n                                     EncryptionPolicy* policy) {\n    if (!read_or_create_volkey(android::vold::BuildDataMiscCePath(\"\", user_id), volume_uuid,\n                               policy))\n        return false;\n    s_volume_ce_policies[volume_uuid][user_id] \u003d *policy;\n    return true;\n}\n```\n\nThen each would be called from both `fscrypt_prepare_user_storage()` and `fscrypt_unlock_user_volume_key()`.",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 71
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a955277_1595080e",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-20T00:16:15Z",
+      "side": 1,
+      "message": "This `if` is not necessary; just do the erasures unconditionally.  `fscrypt_destroy_volume_keys()` is never called with an empty `volume_uuid`, and even if it was, it would still be safe to erase.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 4,
+        "endLine": 1078,
+        "endChar": 31
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64da99a5_f541412c",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-20T00:16:15Z",
+      "side": 1,
+      "message": "The DE key should not be evicted here.  Only the CE key should be evicted.",
+      "range": {
+        "startLine": 1111,
+        "startChar": 0,
+        "endLine": 1115,
+        "endChar": 9
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f9e00b_ad295ad3",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-20T00:16:15Z",
+      "side": 1,
+      "message": "As I mentioned on the StorageManagerService change, I\u0027m thinking it would be simpler to just make unlockUserKey and lockUserKey automatically process all the volumes.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
