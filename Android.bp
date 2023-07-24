@@ -224,6 +224,8 @@ cc_binary {
     static_libs: [
         "libvold_binder",
     ],
+
+    bootstrap: true,
 }
 
 cc_binary {
