@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99390d8_e1de11a2",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-07-30T05:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9895f6a7_226e9019",
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7139ae22_01d6f87f",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-20T00:16:15Z",
       "side": 1,
       "message": "Ideally the map update would happen right next to the `installKey()` so that it can\u0027t be missed.  Could you consider creating helper functions like the following?\n\n```\nstatic bool read_or_create_de_volkey(const std::string\u0026 volume_uuid, userid_t user_id,\n                                     EncryptionPolicy* policy) {\n    if (!read_or_create_volkey(android::vold::BuildDataMiscDePath(\"\", user_id), volume_uuid,\n                               policy))\n        return false;\n    s_volume_de_policies[volume_uuid][user_id] \u003d *policy;\n    return true;\n}\n\nstatic bool read_or_create_ce_volkey(const std::string\u0026 volume_uuid, userid_t user_id,\n                                     EncryptionPolicy* policy) {\n    if (!read_or_create_volkey(android::vold::BuildDataMiscCePath(\"\", user_id), volume_uuid,\n                               policy))\n        return false;\n    s_volume_ce_policies[volume_uuid][user_id] \u003d *policy;\n    return true;\n}\n```\n\nThen each would be called from both `fscrypt_prepare_user_storage()` and `fscrypt_unlock_user_volume_key()`.",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 71
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca84e6e_c029ace2",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-07-30T05:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7139ae22_01d6f87f",
       "range": {
         "startLine": 898,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebdbaea_9dddfc26",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-07-30T05:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a955277_1595080e",
+      "range": {
+        "startLine": 1078,
+        "startChar": 4,
+        "endLine": 1078,
+        "endChar": 31
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64da99a5_f541412c",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdef338_0c72b088",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-07-30T05:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64da99a5_f541412c",
+      "range": {
+        "startLine": 1111,
+        "startChar": 0,
+        "endLine": 1115,
+        "endChar": 9
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4f9e00b_ad295ad3",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-07-20T00:16:15Z",
       "side": 1,
       "message": "As I mentioned on the StorageManagerService change, I\u0027m thinking it would be simpler to just make unlockUserKey and lockUserKey automatically process all the volumes.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "ecbd41800f8cd66ae095626ae6fa700d2f18e048",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2153ed9_453ade1e",
+        "filename": "binder/android/os/IVold.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-07-30T05:28:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d4f9e00b_ad295ad3",
       "range": {
         "startLine": 98,
         "startChar": 0,
