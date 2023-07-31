@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d822714e_2d1edab3",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2023-07-31T13:02:53Z",
+      "side": 1,
+      "message": "Why should unmounting the volume depend on the status of shared storage for a user?",
+      "range": {
+        "startLine": 316,
+        "startChar": 12,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "f361f8919f16b1892a350f0400836f92294fc759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
