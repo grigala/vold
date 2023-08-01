@@ -70,6 +70,24 @@
       "parentUuid": "f49e07dd_e3689d37",
       "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870c03c4_ab69d00a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-01T18:06:08Z",
+      "side": 1,
+      "message": "\u003e If that\u0027s the case, do you recommend that we prepare storage non-CE prepared users everytime we execute either of these operations (and in the future all other operations that required adopted to be unlocked).\n\nI think that\u0027s indeed necessary.  Do you have any concerns with that?",
+      "parentUuid": "05a84f91_1ac21c4b",
+      "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
