@@ -16,6 +16,29 @@
       "message": "Adding Oli for review who added the feature (creating apexdata dirs)",
       "revId": "31c438d8b01d537ae940615855774d7db8bb9de2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fda11f2_dab9eee1",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2023-08-01T11:46:11Z",
+      "side": 1,
+      "message": "Is service manager, and apexservice, guaranteed to be available when this runs?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 71
+      },
+      "revId": "31c438d8b01d537ae940615855774d7db8bb9de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
