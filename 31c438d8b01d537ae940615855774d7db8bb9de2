@@ -39,6 +39,30 @@
       },
       "revId": "31c438d8b01d537ae940615855774d7db8bb9de2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5eedca_d61c6a2f",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-08-01T12:25:11Z",
+      "side": 1,
+      "message": "AFAIK, this little program is supposed to be invoked by vold, which, in turn, invoked via binder call. And, it already has an assumption that /apex/ directory is populated by apexd. (apexd relies on vold as well). Hence, I think so.",
+      "parentUuid": "0fda11f2_dab9eee1",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 71
+      },
+      "revId": "31c438d8b01d537ae940615855774d7db8bb9de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
