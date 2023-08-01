@@ -102,9 +102,18 @@ std::set<userid_t> s_ephemeral_users;
 // The system DE encryption policy
 EncryptionPolicy s_device_policy;
 
-// Map user ids to encryption policies
+// These maps hold the EncryptionPolicy for each user CE and DE key that is currently installed
+// (added to the kernel) for internal storage.  They are protected by CRYPT_LOCK.
 std::map<userid_t, EncryptionPolicy> s_de_policies;
 std::map<userid_t, EncryptionPolicy> s_ce_policies;
+
+// These maps hold the EncryptionPolicy for each user CE and DE key that is currently installed for
+// each adoptable storage volume.  Indexed firstly by volume_uuid.  Protected by CRYPT_LOCK.
+//
+// In general, for each user the CE/DE status matches across all volumes.  However, unlockUserKey
+// unlocks CE internal storage slightly before prepareUserStorage unlocks CE adoptable storage.
+std::map<std::string, std::map<userid_t, EncryptionPolicy>> s_volume_de_policies;
+std::map<std::string, std::map<userid_t, EncryptionPolicy>> s_volume_ce_policies;
 
 }  // namespace
 
@@ -640,29 +649,47 @@ static void drop_caches_if_needed() {
     }
 }
 
-static bool evict_ce_key(userid_t user_id) {
+// Evicts a user key from a volume.  Specifically, if |policy_map[user_id]| exists, this evicts the
+// policy's key from the volume with UUID |volume_uuid|, then deletes the map entry.  The volume can
+// be either internal (empty UUID) or adoptable (nonempty UUID).  The key can be either the CE key
+// or the DE key, depending on which map is passed.
+static bool evict_key_if_present(const std::string& volume_uuid,
+                                 std::map<userid_t, EncryptionPolicy>& policy_map,
+                                 userid_t user_id) {
     bool success = true;
     EncryptionPolicy policy;
-    // If we haven't loaded the CE key, no need to evict it.
-    if (lookup_policy(s_ce_policies, user_id, &policy)) {
-        success &= android::vold::evictKey(DATA_MNT_POINT, policy);
+    if (lookup_policy(policy_map, user_id, &policy)) {
+        success &= android::vold::evictKey(BuildDataPath(volume_uuid), policy);
+        policy_map.erase(user_id);
         drop_caches_if_needed();
     }
-    s_ce_policies.erase(user_id);
     return success;
 }
 
+// Evicts all the user's keys of one type from all adoptable storage volumes.  This evicts either CE
+// keys or DE keys, depending on which map is passed.
+static bool evict_user_volume_keys(
+        std::map<std::string, std::map<userid_t, EncryptionPolicy>>& policy_map, userid_t user_id) {
+    bool success = true;
+    for (auto& it : policy_map) {
+        success &= evict_key_if_present(it.first, it.second, user_id);
+    }
+    return success;
+}
+
+// Evicts and destroys all CE and DE keys for a user.  This is called when the user is removed.
 bool fscrypt_destroy_user_key(userid_t user_id) {
     LOG(DEBUG) << "fscrypt_destroy_user_key(" << user_id << ")";
     if (!IsFbeEnabled()) {
         return true;
     }
     bool success = true;
-    success &= evict_ce_key(user_id);
-    EncryptionPolicy de_policy;
-    success &= lookup_policy(s_de_policies, user_id, &de_policy) &&
-               android::vold::evictKey(DATA_MNT_POINT, de_policy);
-    s_de_policies.erase(user_id);
+
+    success &= evict_key_if_present("", s_ce_policies, user_id);
+    success &= evict_key_if_present("", s_de_policies, user_id);
+    success &= evict_user_volume_keys(s_volume_ce_policies, user_id);
+    success &= evict_user_volume_keys(s_volume_de_policies, user_id);
+
     auto it = s_ephemeral_users.find(user_id);
     if (it != s_ephemeral_users.end()) {
         s_ephemeral_users.erase(it);
@@ -809,7 +836,9 @@ std::vector<int> fscrypt_get_unlocked_users() {
     return user_ids;
 }
 
-// TODO: rename to 'install' for consistency, and take flags to know which keys to install
+// Unlocks internal CE storage for the given user.  This only unlocks internal storage, since
+// fscrypt_prepare_user_storage() has to be called for each adoptable storage volume anyway (since
+// the volume might have been absent when the user was created), and that handles the unlocking.
 bool fscrypt_unlock_user_key(userid_t user_id, int serial, const std::string& secret_hex) {
     LOG(DEBUG) << "fscrypt_unlock_user_key " << user_id << " serial=" << serial;
     if (IsFbeEnabled()) {
@@ -827,13 +856,14 @@ bool fscrypt_unlock_user_key(userid_t user_id, int serial, const std::string& se
     return true;
 }
 
-// TODO: rename to 'evict' for consistency
+// Locks CE storage for the given user.  This locks both internal and adoptable storage.
 bool fscrypt_lock_user_key(userid_t user_id) {
     LOG(DEBUG) << "fscrypt_lock_user_key " << user_id;
-    if (IsFbeEnabled()) {
-        return evict_ce_key(user_id);
-    }
-    return true;
+    if (!IsFbeEnabled()) return true;
+    bool success = true;
+    success &= evict_key_if_present("", s_ce_policies, user_id);
+    success &= evict_user_volume_keys(s_volume_ce_policies, user_id);
+    return success;
 }
 
 static bool prepare_subdirs(const std::string& action, const std::string& volume_uuid,
@@ -893,6 +923,7 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
                 if (!read_or_create_volkey(misc_de_empty_volume_path, volume_uuid, &de_policy)) {
                     return false;
                 }
+                s_volume_de_policies[volume_uuid][user_id] = de_policy;
             }
         }
 
@@ -937,6 +968,7 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
                 if (!read_or_create_volkey(misc_ce_empty_volume_path, volume_uuid, &ce_policy)) {
                     return false;
                 }
+                s_volume_ce_policies[volume_uuid][user_id] = ce_policy;
             }
         }
 
@@ -1064,12 +1096,20 @@ static bool destroy_volume_keys(const std::string& directory_path, const std::st
     return res;
 }
 
+// Destroys all CE and DE keys for an adoptable storage volume that is permanently going away.
+// Requires CRYPT_LOCK.
 bool fscrypt_destroy_volume_keys(const std::string& volume_uuid) {
     bool res = true;
+    if (!IsFbeEnabled()) return true;
     LOG(DEBUG) << "fscrypt_destroy_volume_keys for volume " << escape_empty(volume_uuid);
     auto secdiscardable_path = volume_secdiscardable_path(volume_uuid);
     res &= android::vold::runSecdiscardSingle(secdiscardable_path);
     res &= destroy_volume_keys("/data/misc_ce", volume_uuid);
     res &= destroy_volume_keys("/data/misc_de", volume_uuid);
+    // Drop the CE and DE policies stored in memory, as they are not needed anymore.  Note that it's
+    // not necessary to also evict the corresponding keys from the kernel, as that happens
+    // automatically as a result of the volume being unmounted.
+    s_volume_ce_policies.erase(volume_uuid);
+    s_volume_de_policies.erase(volume_uuid);
     return res;
 }
