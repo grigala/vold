@@ -52,6 +52,24 @@
       "parentUuid": "f9a3e358_24729f0e",
       "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a84f91_1ac21c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-08-01T05:57:52Z",
+      "side": 1,
+      "message": "Agreed to your point, but keys reside in the internal storage itself (`misc_de/\u003cuser_id\u003e/vold/volume_keys` \u0026 `misc_ce/\u003cuser_id\u003e/vold/volume_keys` if I am not wrong), so we will be creating \u0026 storing the keys for the user for the volume for the use-case you are talking about.\n\nIf we do unlock independent of prepare we\u0027ll just fetch and install (won\u0027t create).\n\nI understand that until the prepare step we cannot operate on adopted storage, but at the same time, we have to do a trade-off whether or not we want to prepare the user storage every time there is an move app or move storage is executed.\n\nIf that\u0027s the case, do you recommend that we prepare storage non-CE prepared users *everytime* we execute either of these operations (and in the future all other operations that required adopted to be unlocked).\n\nPlease let me know your thoughts",
+      "parentUuid": "f49e07dd_e3689d37",
+      "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
