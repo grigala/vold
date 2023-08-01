@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be55d820_ed8078bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-08-01T05:25:29Z",
+      "side": 1,
+      "message": "Great as is, some ideas inline but feel free to ignore.",
+      "revId": "a8224b84d54da3c5d9efdc8eebd78dbabfae0a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930ced2f_7451df4d",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-08-01T05:25:29Z",
+      "side": 1,
+      "message": "Should we do away with these and just use s_volume_de_policies with a zero length key?",
+      "revId": "a8224b84d54da3c5d9efdc8eebd78dbabfae0a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b21150_d9fbac85",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-08-01T05:25:29Z",
+      "side": 1,
+      "message": "Should we key by userid_t first and std::string second?",
+      "revId": "a8224b84d54da3c5d9efdc8eebd78dbabfae0a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06412ba4_5dc55529",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-08-01T05:25:29Z",
+      "side": 1,
+      "message": "slightly weird that this takes the volume_uuid but doesn\u0027t use it to do a map lookup, my suggestions above would address...",
+      "revId": "a8224b84d54da3c5d9efdc8eebd78dbabfae0a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce91317_2e55739e",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-08-01T05:25:29Z",
+      "side": 1,
+      "message": "My suggestions make this more complicated though :(",
+      "revId": "a8224b84d54da3c5d9efdc8eebd78dbabfae0a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
