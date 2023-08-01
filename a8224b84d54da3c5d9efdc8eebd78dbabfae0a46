@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f48f075a_b269fe7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-01T20:21:20Z",
+      "side": 1,
+      "message": "Thanks for the suggestions regarding the maps!  I had considered `std::map\u003cstd::string, std::map\u003cuserid_t, EncryptionPolicy\u003e\u003e`, but it makes sense to have user ID be the top-level key instead.\n\nI think that storing the internal storage policy under `\"\"` doesn\u0027t actually work too well, as it\u0027s special and is always present whenever the user has any policies at all.\n\nSo I\u0027ve changed it to `std::map\u003cuserid_t, UserPolicies\u003e`, where `UserPolicies` is:\n\n```\nstruct UserPolicies {\n    EncryptionPolicy internal;\n    std::map\u003cstd::string, EncryptionPolicy\u003e volume;\n};\n```\n\nAnyway, I\u0027ve unfortunately had to move this CL to internal `main` due to merge conflicts, so the review will need to move there...  I\u0027ll add this to my list of things to cherry-pick to AOSP after the Android 14 push which is coming up soon...",
+      "parentUuid": "be55d820_ed8078bc",
+      "revId": "a8224b84d54da3c5d9efdc8eebd78dbabfae0a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "930ced2f_7451df4d",
         "filename": "FsCrypt.cpp",
         "patchSetId": 1
