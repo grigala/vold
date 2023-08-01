@@ -88,6 +88,24 @@
       "parentUuid": "05a84f91_1ac21c4b",
       "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b96fcfe_3e9f94f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-08-01T18:22:43Z",
+      "side": 1,
+      "message": "I am okay with the approach 😊. It\u0027s just that I wanted to make sure that we are willing to do a trade-off of preparing the storage.\n\nShall I go ahead and raise the code change?\nIf yes, do we want to prepare the storage conditionally or un-conditionally. By conditionally I mean, in case of move storage check the media folder exists or not and then only prepare (for both source and destination directory) or do we want to prepare both irrespective of the previous condition?\nI had done a similar code change for move app following the former: https://android-review.googlesource.com/c/platform/frameworks/base/+/2646419",
+      "parentUuid": "870c03c4_ab69d00a",
+      "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
