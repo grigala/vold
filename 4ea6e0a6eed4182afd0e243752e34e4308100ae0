@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6347b791_d72b6552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-01T04:23:12Z",
+      "side": 1,
+      "message": "Hi, thanks for the updates!\n\nIMO, the \"fix locking of adoptable storage\" part should be split from the \"make unlockUserKey unlock adoptable storage\" part.  And I\u0027m thinking we shouldn\u0027t actually do the latter part, since it seems prepareUserStorage is needed on the adoptable storage anyway, and prepareUserStorage has unlocking built-in for adoptable storage.\n\nThere are also quite a few things I wanted to clean up.  So to save time, I went ahead and uploaded a CL myself that just fixes the locking: https://r.android.com/2685268.  Can you please let me know what you think of that, and whether you still need a change to unlockUserKey too?  (If a change to unlockUserKey is still needed, I\u0027d do it as a separate CL on top of that one.)",
+      "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
