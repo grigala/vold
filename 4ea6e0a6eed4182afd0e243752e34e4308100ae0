@@ -34,6 +34,24 @@
       "parentUuid": "6347b791_d72b6552",
       "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49e07dd_e3689d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-01T05:18:32Z",
+      "side": 1,
+      "message": "I think the main issue, which I documented in a comment in my CL, is that an adoptable storage volume might not have been present when the user was initially created.  So just unlocking the volume for the user, which in that case would actually mean \"create and install the user\u0027s keys\" since the keys wouldn\u0027t exist yet, doesn\u0027t really make sense.  prepareUserStorage is what\u0027s needed.  Internal storage does not have this same concern, as it is always present.",
+      "parentUuid": "f9a3e358_24729f0e",
+      "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
