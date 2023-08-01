@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1383f5_40e209da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2023-08-01T16:46:29Z",
+      "side": 1,
+      "message": "I had an offline chat with Jooyung and I am fully convinced with this approach, thus +2. (I know this is still blocked on owner review vote)",
+      "revId": "443a73b100b71b14de180c0772112c7405130534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
