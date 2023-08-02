@@ -142,6 +142,24 @@
       "parentUuid": "650792c5_6ce5bdfe",
       "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac44ece_9b96748c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-02T02:44:05Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t think either of your \"Adopted Storage: Unlock/Lock CE directories\" changes are required.\n\nI\u0027ll submit my change \"Evict adoptable storage CE and DE keys when possible\" which fixes the key eviction issue that you identified.  (I\u0027ll unfortunately have to submit it to the internal branch first, so I\u0027ll have to abandon the AOSP version https://r.android.com/2685268.  I\u0027m super eagerly awaiting the push of Android 14 to AOSP, which will greatly reduce the divergence between the branches and allow returning to an AOSP-first policy in `system/vold`.)",
+      "parentUuid": "c5d618ee_d08d2ca0",
+      "revId": "4ea6e0a6eed4182afd0e243752e34e4308100ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
