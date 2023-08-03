@@ -16,6 +16,23 @@
       "message": "please review",
       "revId": "5b224dc33767649c9136629dbbac8baabc0c0f26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2233c37_aee07c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947929
+      },
+      "writtenOn": "2023-08-03T03:28:20Z",
+      "side": 1,
+      "message": "Not submit yet and Removed Presubmit-Verified+2 by Treehugger Robot, Please help to review.",
+      "revId": "5b224dc33767649c9136629dbbac8baabc0c0f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
