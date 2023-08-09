@@ -46,6 +46,30 @@
       },
       "revId": "f361f8919f16b1892a350f0400836f92294fc759",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efefcd88_22f12d42",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1817140
+      },
+      "writtenOn": "2023-08-09T13:53:41Z",
+      "side": 1,
+      "message": "I am not sure I understand...for work profile etc we are anyway not mounting the volume. Do you know what happens if we try to unmount this for a user the volume wasn\u0027t mounted for, i.e. if we remove this condition? \nLooking at the method code, it seems like this case is handled gracefully? https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/refs/heads/main:system/vold/Utils.cpp;l\u003d479;drc\u003dc55508f87775532b86dcd38b7ab8dbd5285491af",
+      "parentUuid": "e6fd7e3e_5c8dcf67",
+      "range": {
+        "startLine": 316,
+        "startChar": 12,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "f361f8919f16b1892a350f0400836f92294fc759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
