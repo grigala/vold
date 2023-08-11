@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "037f889c_8cd133f9",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-08-11T16:11:41Z",
+      "side": 1,
+      "message": "This function is first invoked by init_user0 command and it comes after perform_apex_config. So, I think it should be okay. Added a note for future reference.\n\n/data/misc/apexdata is labelled as apex_module_data_file and vold_prepare_subdirs has read permissions.",
+      "parentUuid": "a6c2c0d4_e5fcfde0",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 63
+      },
+      "revId": "00f155c18879651b9946a8ebded9438f1d79c1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5e98147_a95fd3ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-11T15:56:39Z",
       "side": 1,
       "message": "apexdata?",
+      "range": {
+        "startLine": 151,
+        "startChar": 72,
+        "endLine": 151,
+        "endChar": 76
+      },
+      "revId": "00f155c18879651b9946a8ebded9438f1d79c1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e668e410_3a7383be",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-08-11T16:11:41Z",
+      "side": 1,
+      "message": "Thank you for catching this!",
+      "parentUuid": "b5e98147_a95fd3ab",
       "range": {
         "startLine": 151,
         "startChar": 72,
