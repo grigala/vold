@@ -52,6 +52,24 @@
       "parentUuid": "2953edec_97b6ae1e",
       "revId": "0c95c01118be68044b0f07ef51d226729dcf5856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf605930_d516a8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004972
+      },
+      "writtenOn": "2023-08-11T19:02:32Z",
+      "side": 1,
+      "message": "1. OK! I already modified it. :))\n2. Indeed, the UI does display a successful result, but I believe this is an error that the framework layer should handle. As a result, vold does return the expected result (format failed). Additionally, I observed that prior to this modification, even when other format errors occurred (e.g., permission denied), the UI would still show success.",
+      "parentUuid": "d3ea2bcf_a8ac0caa",
+      "revId": "0c95c01118be68044b0f07ef51d226729dcf5856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
