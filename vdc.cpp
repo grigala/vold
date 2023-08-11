@@ -101,7 +101,7 @@ int main(int argc, char** argv) {
         args.erase(args.begin());
     }
 
-    if (args.size() < 2) {
+    if (args.size() < 1) {
         usage(argv[0]);
         exit(5);
     }
@@ -177,6 +177,10 @@ int main(int argc, char** argv) {
         checkStatus(args, vold->resetCheckpoint());
     } else if (args[0] == "keymaster" && args[1] == "earlyBootEnded") {
         checkStatus(args, vold->earlyBootEnded());
+    } else if (args[0] == "getStorageSize") {
+        int64_t size;
+        checkStatus(args, vold->getStorageSize(&size));
+        LOG(INFO) << size;
     } else {
         LOG(ERROR) << "Raw commands are no longer supported";
         exit(EINVAL);

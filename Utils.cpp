@@ -1791,5 +1791,92 @@ bool IsFuseBpfEnabled() {
     }
 }
 
+status_t GetStorageSize(int64_t* storageSize) {
+    // Read the list of mounts
+    std::string mounts;
+    if (!ReadFileToString("/proc/mounts", &mounts, true)) {
+        PLOG(ERROR) << "Failed to read /proc/mounts";
+        return -errno;
+    }
+
+    // Find the unique entry for /data
+    std::string dataDevice;
+    std::stringstream ssMounts(mounts);
+    std::string mount;
+    while (std::getline(ssMounts, mount, '\n')) {
+        std::string device, mountPoint;
+        std::stringstream(mount) >> device >> mountPoint;
+        if (mountPoint == "/data") {
+            if (dataDevice.empty()) {
+                dataDevice = device;
+            } else {
+                LOG(ERROR) << "Multiple mounts on /data";
+                return EINVAL;
+            }
+        }
+    }
+
+    // Look up in sysfs and walk the list of slave devices
+    std::string sysfs;
+    for (;;) {
+        std::size_t leaf = dataDevice.rfind('/');
+        if (leaf == std::string::npos) {
+            LOG(ERROR) << "data device " << dataDevice << " is not a path";
+            return EINVAL;
+        }
+        if (dataDevice.substr(0, leaf) != "/dev/block") {
+            LOG(ERROR) << "data device " << dataDevice << " is not a block device";
+            return EINVAL;
+        }
+
+        sysfs = std::string() + "/sys/block/" + dataDevice.substr(leaf + 1);
+        struct stat stats;
+        std::string slavePath = sysfs + "/slaves";
+        if (stat(slavePath.c_str(), &stats)) {
+            break;
+        }
+
+        dataDevice = std::string();
+        for (const auto& entry : std::filesystem::directory_iterator(slavePath)) {
+            if (!dataDevice.empty()) {
+                LOG(ERROR) << "Multiple slaves on " << slavePath;
+                return EINVAL;
+            }
+            dataDevice = std::string() + "/dev/block/" + entry.path().filename().string();
+        }
+
+        if (dataDevice.empty()) {
+            LOG(ERROR) << "Slave folder " << slavePath << " empty";
+            return EINVAL;
+        }
+    }
+
+    // Look for a directory containing size where the root is a shortened version
+    // Typically we have something like /sys/block/sda4. and we want /sys/block/sda
+    std::string size;
+    std::string sizeFile;
+    for (std::string sysfsDir = sysfs;; sysfsDir = sysfsDir.substr(0, sysfsDir.size() - 1)) {
+        if (sysfsDir.back() == '/') {
+            LOG(ERROR) << "Could not find valid block device from " << sysfs;
+            return EINVAL;
+        }
+        sizeFile = sysfsDir + "/size";
+        if (ReadFileToString(sizeFile, &size, true)) {
+            break;
+        }
+    }
+
+    // Read the size file and done
+    std::stringstream ssSize(size);
+    ssSize >> *storageSize;
+    if (ssSize.fail()) {
+        LOG(ERROR) << sizeFile << " cannot be read as an integer";
+        return EINVAL;
+    }
+
+    *storageSize *= 512;
+    return OK;
+}
+
 }  // namespace vold
 }  // namespace android
