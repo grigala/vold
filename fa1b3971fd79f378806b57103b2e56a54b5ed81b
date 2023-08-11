@@ -70,6 +70,30 @@
       },
       "revId": "fa1b3971fd79f378806b57103b2e56a54b5ed81b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac73a9d_debf878f",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-08-11T21:00:27Z",
+      "side": 1,
+      "message": "We can try. I just made checkbuild to pass, so at this point it would be \"only\" the downstream. And if that\u0027s a problem, I could skip merging the change enforcing it.\n\nMoving all internal users over is much more straightforward rather than carefully cherry-picking ones that are Binder-related. If we make it deprecated (instead of hiding) this will still give bonus points for moving all of our code off of deprecated method on day 1.",
+      "parentUuid": "97bad68a_141638ff",
+      "range": {
+        "startLine": 65,
+        "startChar": 59,
+        "endLine": 65,
+        "endChar": 86
+      },
+      "revId": "fa1b3971fd79f378806b57103b2e56a54b5ed81b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
