@@ -242,4 +242,6 @@ class VolumeManager {
     bool mSecureKeyguardShowing;
 };
 
+android::status_t GetStorageSize(int64_t* storageSize);
+
 #endif
