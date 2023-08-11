@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c2c0d4_e5fcfde0",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2023-08-11T15:56:39Z",
+      "side": 1,
+      "message": "Are we sure that happens before this?\nDo we have the necessary access?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 63
+      },
+      "revId": "00f155c18879651b9946a8ebded9438f1d79c1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e98147_a95fd3ab",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2023-08-11T15:56:39Z",
+      "side": 1,
+      "message": "apexdata?",
+      "range": {
+        "startLine": 151,
+        "startChar": 72,
+        "endLine": 151,
+        "endChar": 76
+      },
+      "revId": "00f155c18879651b9946a8ebded9438f1d79c1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
