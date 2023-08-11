@@ -16,6 +16,24 @@
       "message": "What is WDT?\n\nAnd what happens when the timeout occurs?",
       "revId": "0c95c01118be68044b0f07ef51d226729dcf5856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2953edec_97b6ae1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004972
+      },
+      "writtenOn": "2023-08-11T07:06:06Z",
+      "side": 1,
+      "message": "Hi Paul,\n1. WDT means watchdog timeout. Should I modify WDT to watchdog timeout in commit message?\n2. When watchdog timeout trigger, system_server will found that StorageManagerService was blocked and reboot system.\n\u003e\nSystem restart cause by\n    subject: \"Blocked in monitor com.android.server.StorageManagerService on foreground thread (android.fg)\"",
+      "parentUuid": "f9ed578b_ca8592fb",
+      "revId": "0c95c01118be68044b0f07ef51d226729dcf5856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
