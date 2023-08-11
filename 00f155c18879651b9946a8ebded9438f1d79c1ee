@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffb0cfc7_3c67f996",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-08-11T16:21:52Z",
+      "side": 1,
+      "message": "I got many test failures (including CtsPackageSettingHostTestCases) when vold_prepare_subdirs failed to create apexdata directories for all apexes. Does this mean sufficient? (Of course I agree we\u0027d better have a more focused test for this, but..) Probably, Oli might have better answer, who added apexdata feature.",
+      "parentUuid": "ea53a870_df8b7d54",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 63
+      },
+      "revId": "00f155c18879651b9946a8ebded9438f1d79c1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5e98147_a95fd3ab",
         "filename": "vold_prepare_subdirs.cpp",
         "patchSetId": 1
