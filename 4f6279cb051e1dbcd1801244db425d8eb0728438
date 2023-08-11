@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da8b1c5_3382f145",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "What is this for?  Can you add an explanation to the commit message?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0afba67_d5464808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "Sorry for the unsolicited review comments, but I happened to notice this change since I watch some projects on AOSP, and it looked interesting.",
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b252a8de_6ef17c47",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "Are you sure you want only internal storage?  What about adoptable storage?",
+      "range": {
+        "startLine": 1802,
+        "startChar": 4,
+        "endLine": 1802,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84931688_dd6ed91b",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "`get_data_file_encryption_options()` in `FsCrypt.cpp` already has some code for getting the raw userdata block device, and it\u0027s simpler than what you\u0027ve implemented.  Can you consider using that approach instead, and perhaps factoring it out into a new helper function in `Utils.cpp`?",
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de932d2f_95a7fbc6",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "It\u0027s necessary to strip off the whole number, since e.g. `sda11` needs to turn into `sda`, not `sda1`",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1867,
+        "endChar": 5
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4a4a23_89a2e2d0",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this have a permission check?",
+      "range": {
+        "startLine": 949,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 69
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6c6109_b83de9fe",
+        "filename": "VoldNativeService.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "Needs to be a type that is guaranteed to be 64 bits",
+      "range": {
+        "startLine": 166,
+        "startChar": 34,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f94cc1f_ce050512",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-11T22:16:29Z",
+      "side": 1,
+      "message": "All the existing commands have the syntax `vdc \u003ccategory\u003e \u003ccommand\u003e`.  How about putting the new command under the `volume` category?  This would also fix an out-of-bounds read which this change would otherwise introduce.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
