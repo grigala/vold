@@ -46,6 +46,30 @@
       },
       "revId": "fa1b3971fd79f378806b57103b2e56a54b5ed81b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bad68a_141638ff",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-08-11T20:53:25Z",
+      "side": 1,
+      "message": "do we need to change vold though? I don\u0027t think we\u0027re going to replace many other users with this, and it\u0027s unlikely we\u0027ll move downstream. We can mark it as deprecated, I guess, but it\u0027s a lot of cleanup effort. I don\u0027t think we\u0027d want to make partners switch.",
+      "parentUuid": "e6ffe402_a51d294d",
+      "range": {
+        "startLine": 65,
+        "startChar": 59,
+        "endLine": 65,
+        "endChar": 86
+      },
+      "revId": "fa1b3971fd79f378806b57103b2e56a54b5ed81b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
