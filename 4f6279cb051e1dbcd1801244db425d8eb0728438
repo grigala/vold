@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28c6d34a_512619e7",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T22:45:41Z",
+      "side": 1,
+      "message": "I also do not know what StorageManagerService tracks.",
+      "parentUuid": "6854b78f_10fa2b04",
+      "range": {
+        "startLine": 1802,
+        "startChar": 4,
+        "endLine": 1802,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84931688_dd6ed91b",
         "filename": "Utils.cpp",
         "patchSetId": 1
@@ -316,6 +340,30 @@
       "side": 1,
       "message": "\u003e This code does that - it\u0027s a loop, looking for the longest prefix that exists as a directory in this folder. \n\nSo in other words it tries `sda1` before `sda`.",
       "parentUuid": "791e5f1f_e56a7ff6",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1867,
+        "endChar": 5
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984e2f7a_a3cf2f34",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T22:45:41Z",
+      "side": 1,
+      "message": "Correct. I have no idea what the conventions are here - it seems that with conventional scsi devices and virtual devices only sdx and vdx exist here, so there won\u0027t be an sda1 to fool it. If this is guaranteed behavior, I will happily change it to simply remove trailing digits (isdigit) But with nvme devices, the behavior is different, and from what I\u0027m reading (I don\u0027t have a device to hand, unfortunately) a little complex. I guess I was hoping this would handle more cases, but happy to simply remove trailing digits if you say that is the best solution.",
+      "parentUuid": "7a2dbcde_e889e0b3",
       "range": {
         "startLine": 1854,
         "startChar": 0,
