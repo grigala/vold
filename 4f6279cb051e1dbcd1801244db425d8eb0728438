@@ -400,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9619e181_364f5e3e",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-14T23:07:26Z",
+      "side": 1,
+      "message": "\u003e Stripping trailing digits still does the right thing: nvme0n1p2 (device 0, namespace 1, partition 2) \u003d\u003e nvme0n1.\n\nSorry, correction: the `p` would need to be stripped.\n\nSo yes, if you\u0027re using the strip method instead of the \"parent directory in sysfs\" method, I guess it needs to be the code you\u0027ve written.  I just got tripped up by the difference between `/sys/block` and `/sys/class/block`.  The code comment even mentions `/sys/block/sda4`, which can never exist, which makes it confusing IMO.",
+      "parentUuid": "c0df11c0_4b9c345d",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1867,
+        "endChar": 5
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba4a4a23_89a2e2d0",
         "filename": "VoldNativeService.cpp",
         "patchSetId": 1
