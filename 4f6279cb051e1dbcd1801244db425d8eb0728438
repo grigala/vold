@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cf4564f2_6810e4d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da8b1c5_3382f145",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f0afba67_d5464808",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9550626a_1c38f63d",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "We can add adoptable storage later if there is a need, but initially this will be wired into the internal storage route in StorageStatsManager.getTotalBytes",
+      "parentUuid": "6e0fc621_10bc81f6",
+      "range": {
+        "startLine": 1802,
+        "startChar": 4,
+        "endLine": 1802,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84931688_dd6ed91b",
@@ -129,6 +177,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "608343fa_ea6d83ff",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "There\u0027s no such function that I can see - I assume you mean init_data_file_encryption_options?\n\nI tried the approach there - start with GetEntryForMountPoint. That returns a symbolic link, which I then have to follow - I don\u0027t see any code to do that anywhere?\n\nAlso using that function means this code can\u0027t be in Utils.cpp, because that\u0027s linked into vdc as well as vold. Moved to VolumeManager\n\nResolved-ish. Let me know if you think this approach is better, or if you meant something else",
+      "parentUuid": "84931688_dd6ed91b",
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de932d2f_95a7fbc6",
@@ -142,6 +208,30 @@
       "writtenOn": "2023-08-11T22:16:29Z",
       "side": 1,
       "message": "It\u0027s necessary to strip off the whole number, since e.g. `sda11` needs to turn into `sda`, not `sda1`",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1867,
+        "endChar": 5
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791e5f1f_e56a7ff6",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "This code does that - it\u0027s a loop, looking for the longest prefix that exists as a directory in this folder. I wrote it this way because I have a memory that nvme devices use a more complex number/letter scheme. If you can be sure that simply stripping off the trailing \u00270-9\u0027 characters is guaranteed to work, I can change it to that",
+      "parentUuid": "de932d2f_95a7fbc6",
       "range": {
         "startLine": 1854,
         "startChar": 0,
@@ -175,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafebf70_4cc641a4",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4a4a23_89a2e2d0",
+      "range": {
+        "startLine": 949,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 69
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef6c6109_b83de9fe",
@@ -198,6 +312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fe315d_6780da5e",
+        "filename": "VoldNativeService.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef6c6109_b83de9fe",
+      "range": {
+        "startLine": 166,
+        "startChar": 34,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f94cc1f_ce050512",
@@ -211,6 +349,30 @@
       "writtenOn": "2023-08-11T22:16:29Z",
       "side": 1,
       "message": "All the existing commands have the syntax `vdc \u003ccategory\u003e \u003ccommand\u003e`.  How about putting the new command under the `volume` category?  This would also fix an out-of-bounds read which this change would otherwise introduce.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac68b43_ca1ee4ac",
+        "filename": "vdc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T20:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f94cc1f_ce050512",
       "range": {
         "startLine": 104,
         "startChar": 8,
