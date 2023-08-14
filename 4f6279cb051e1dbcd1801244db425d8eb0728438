@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c22e1a36_ae38fe39",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-14T17:41:32Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not very familiar with adoptable storage.\n\nThat feature is owned by your team, so I would recommend getting up to speed on it.\n\n\u003e Does the adoptable storage have it\u0027s own volumeUUID? Is it also mounted on /data?\n\nAn adoptable storage volume (also called an external private volume) has a non-empty volume UUID and is mounted at `/mnt/expand/${volume_uuid}`.\n\n\u003e For all other UUIDs we will keep using the current implementation (http://shortn/_UFCzi5vj9S)\n\nSo it\u0027s already able to get the disk size from StorageManagerService:\n\n```\n            final VolumeInfo vol \u003d mStorage.findVolumeByUuid(volumeUuid);\n            if (vol \u003d\u003d null) {\n                throw new ParcelableException(\n                        new IOException(\"Failed to find storage device for UUID \" + volumeUuid));\n            }\n            return FileUtils.roundStorageSize(vol.disk.size);\n```\n\nThat raises the question: does StorageManagerService keep track of the internal disk size too?  If yes, then it should be used and the new vold API is not needed.  If no, why not?",
+      "parentUuid": "6e0fc621_10bc81f6",
+      "range": {
+        "startLine": 1802,
+        "startChar": 4,
+        "endLine": 1802,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84931688_dd6ed91b",
         "filename": "Utils.cpp",
         "patchSetId": 1
