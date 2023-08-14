@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e0fc621_10bc81f6",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1978180
+      },
+      "writtenOn": "2023-08-14T16:33:26Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with adoptable storage.\nThis whole CL is required to implement getTotalBytes in StorageStatsService (b/295358118).\n\nPreviously we were just checking the size of /data folder. But now we need something more precise.\n\nDoes the adoptable storage have it\u0027s own volumeUUID? Is it also mounted on /data?\n\nIf it\u0027s a separate thing and the number of bytes returned by this new API will always be higher than a previous implementation (size of /data directory), than I think only implementing this for internal storage is fine. \n\nFor all other UUIDs we will keep using the current implementation (http://shortn/_UFCzi5vj9S)",
+      "parentUuid": "b252a8de_6ef17c47",
+      "range": {
+        "startLine": 1802,
+        "startChar": 4,
+        "endLine": 1802,
+        "endChar": 38
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84931688_dd6ed91b",
         "filename": "Utils.cpp",
         "patchSetId": 1
