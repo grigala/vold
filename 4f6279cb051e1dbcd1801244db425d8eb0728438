@@ -376,6 +376,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0df11c0_4b9c345d",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-14T23:02:56Z",
+      "side": 1,
+      "message": "\u003e with conventional scsi devices and virtual devices only sdx and vdx exist here\n\nAh, it\u0027s because you\u0027re using `/sys/block` instead of `/sys/class/block`.  `/sys/block` only contains the disks, whereas `/sys/class/block` contains all block devices.  This is easy to miss.  A comment would help.\n\n\u003e But with nvme devices, the behavior is different\n\nStripping trailing digits still does the right thing: `nvme0n1p2` (device 0, namespace 1, partition 2) \u003d\u003e `nvme0n1`.\n\nAnyway, it\u0027s up to you which method you want to use; please just make the code clear.  There\u0027s also a method that doesn\u0027t require stripping the partition number from the block device name: `$(realpath /sys/class/block/$name)/../size`.  But I believe the strip method is reliable too.",
+      "parentUuid": "984e2f7a_a3cf2f34",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1867,
+        "endChar": 5
+      },
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba4a4a23_89a2e2d0",
         "filename": "VoldNativeService.cpp",
         "patchSetId": 1
