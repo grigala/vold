@@ -213,6 +213,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48127166_290f3300",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-08-14T22:20:31Z",
+      "side": 1,
+      "message": "OK, I\u0027ve used the method in that function. I have to say that the amount of code seems insufficient to justify refactoring. But thanks - using that has definitely improved the quality.",
+      "parentUuid": "36fb51e4_9b9e25d5",
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de932d2f_95a7fbc6",
