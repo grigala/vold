@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36fb51e4_9b9e25d5",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-14T20:11:01Z",
+      "side": 1,
+      "message": "\u003e There\u0027s no such function that I can see - I assume you mean init_data_file_encryption_options?\n\nSorry, it depends on whether you\u0027re looking at AOSP main or internal main.  vold is currently diverged due to dependencies elsewhere in the system.\n\n\u003e That returns a symbolic link, which I then have to follow - I don\u0027t see any code to do that anywhere?\n\nIt\u0027s in MightBeEmmcStorage() which it calls.",
+      "parentUuid": "608343fa_ea6d83ff",
+      "revId": "4f6279cb051e1dbcd1801244db425d8eb0728438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de932d2f_95a7fbc6",
         "filename": "Utils.cpp",
         "patchSetId": 1
