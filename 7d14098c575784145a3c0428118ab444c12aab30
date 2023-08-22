@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfb5a01_0af24360",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2023-08-22T10:48:41Z",
+      "side": 1,
+      "message": "should we check the return value here?",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "7d14098c575784145a3c0428118ab444c12aab30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5725e841_127179dc",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2023-08-22T10:48:41Z",
+      "side": 1,
+      "message": "I\u0027d move this logic out to the callers, to keep this function simple. Otherwise the code that calls this function could be read as \u0027hey we do the bind mount for every user\u0027.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 5
+      },
+      "revId": "7d14098c575784145a3c0428118ab444c12aab30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
