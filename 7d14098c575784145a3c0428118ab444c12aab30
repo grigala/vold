@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35084e31_eeb71a37",
+        "filename": "model/PublicVolume.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2023-08-29T08:43:24Z",
+      "side": 1,
+      "message": "I think we could log an error but continue in this case.",
+      "parentUuid": "dd9cdb0f_255524b5",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "7d14098c575784145a3c0428118ab444c12aab30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5725e841_127179dc",
         "filename": "model/PublicVolume.cpp",
         "patchSetId": 4
