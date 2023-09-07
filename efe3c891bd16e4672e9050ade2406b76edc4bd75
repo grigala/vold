@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc97115e_81616272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2023-09-07T21:21:04Z",
+      "side": 1,
+      "message": "Requesting owners approval for fuzzer seed corpus.",
+      "revId": "efe3c891bd16e4672e9050ade2406b76edc4bd75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
