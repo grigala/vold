@@ -56,6 +56,9 @@ bool storeKeyAtomically(const std::string& key_path, const std::string& tmp_path
 // Retrieve the key from the named directory.
 bool retrieveKey(const std::string& dir, const KeyAuthentication& auth, KeyBuffer* key);
 
+// Securely destroy the user key taking into account checkpoint.
+bool destroyUserKey(const std::string& dir);
+
 // Securely destroy the key stored in the named directory and delete the directory.
 bool destroyKey(const std::string& dir);
 
