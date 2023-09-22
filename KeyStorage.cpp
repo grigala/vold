@@ -651,6 +651,27 @@ static bool recursiveDeleteKey(const std::string& dir) {
     return true;
 }
 
+static void deferredDestroyKey(const std::string& dir) {
+    while (!android::base::WaitForProperty("vold.checkpoint_committed", "1")) {
+        LOG(ERROR) << "Wait for checkpoint commit timed out";
+    }
+
+    LOG(INFO) << "Deferred key destruction : " + dir;
+    if (!destroyKey(dir)) {
+        LOG(ERROR) << "Deferred key destruction failed: " + dir;
+    }
+}
+
+bool destroyKeyAfterCheckpoint(const std::string& dir) {
+    if (cp_needsCheckpoint()) {
+        std::thread(deferredDestroyKey, dir).detach();
+        LOG(INFO) << "Deferring key destruction during upgrade";
+        return true;
+    } else {
+        return destroyKey(dir);
+    }
+}
+
 bool destroyKey(const std::string& dir) {
     bool success = true;
 

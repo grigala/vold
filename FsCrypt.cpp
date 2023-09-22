@@ -669,13 +669,13 @@ bool fscrypt_destroy_user_key(userid_t user_id) {
     } else {
         auto ce_path = get_ce_key_directory_path(user_id);
         for (auto const path : get_ce_key_paths(ce_path)) {
-            success &= android::vold::destroyKey(path);
+            success &= android::vold::destroyKeyAfterCheckpoint(path);
         }
         success &= destroy_dir(ce_path);
 
         auto de_key_path = get_de_key_path(user_id);
         if (android::vold::pathExists(de_key_path)) {
-            success &= android::vold::destroyKey(de_key_path);
+            success &= android::vold::destroyKeyAfterCheckpoint(de_key_path);
         } else {
             LOG(INFO) << "Not present so not erasing: " << de_key_path;
         }
@@ -742,7 +742,7 @@ static bool read_or_create_volkey(const std::string& misc_path, const std::strin
 static bool destroy_volkey(const std::string& misc_path, const std::string& volume_uuid) {
     auto path = volkey_path(misc_path, volume_uuid);
     if (!android::vold::pathExists(path)) return true;
-    return android::vold::destroyKey(path);
+    return android::vold::destroyKeyAfterCheckpoint(path);
 }
 
 static bool fscrypt_rewrap_user_key(userid_t user_id, int serial,
