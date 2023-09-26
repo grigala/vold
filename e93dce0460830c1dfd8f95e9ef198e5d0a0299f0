@@ -16,6 +16,46 @@
       "message": "Thanks for the patch!  It sounds like this issue is specific to the case where pre-created users exist.  Did you consider making UserManagerService remove pre-created users after the checkpoint is committed rather than before?  That would ensure that the user\u0027s locksettings state doesn\u0027t get deleted too early either, which this patch does not address.",
       "revId": "e93dce0460830c1dfd8f95e9ef198e5d0a0299f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae2f5aa_685f924d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-09-26T21:06:29Z",
+      "side": 1,
+      "message": "destroyKey is a low-level function that is sometimes used where deferral isn\u0027t appropriate, eg in KeyStorage.cpp and MetadataCrypt.cpp. So it shouldn\u0027t be changed in this way. If changes are needed, they go in FsCrypt.cpp.",
+      "revId": "e93dce0460830c1dfd8f95e9ef198e5d0a0299f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eea86fc_506f6459",
+        "filename": "KeyStorage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-09-26T21:06:29Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Common Typos: Common typo found: \"defered\" -- should it be \"deferred\"?\n\nAnalyzer Description: Linter for catching common typos motivated by go/todo-fail and go/lol-codesearch. Shared with google3 common typos library go/common-typos.\nOwner: ayeaye-team@google.com\n\nCommon typo found: \"defered\" -- should it be \"deferred\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 671,
+        "startChar": 20,
+        "endLine": 671,
+        "endChar": 27
+      },
+      "revId": "e93dce0460830c1dfd8f95e9ef198e5d0a0299f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
