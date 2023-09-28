@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24cf0abe_95681cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-09-28T18:35:31Z",
+      "side": 1,
+      "message": "On devices that support the Weaver HAL, the locksettings state for each user includes a Weaver slot.  The Weaver slot is in the Secure Element, and when it gets deleted, it\u0027s permanent; rolling back the userdata filesystem checkpoint won\u0027t recover it.  So, there are actually multiple different ways in which user removal cannot be rolled back.  Your proposed patch just considers one.  That\u0027s why I think that delaying user removal until the filesystem checkpoint is committed might be the more comprehensive solution.  I expect that just delaying precreated users would be enough, as other types of users shouldn\u0027t be removed so early, though I\u0027m not 100% sure.  Would you mind proposing a patch to delay the removal of precreated users and asking the owners of UserManagerService to give their feedback on it?",
+      "parentUuid": "ebee62a8_2a1fb737",
+      "revId": "e93dce0460830c1dfd8f95e9ef198e5d0a0299f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eea86fc_506f6459",
         "filename": "KeyStorage.cpp",
         "patchSetId": 4
