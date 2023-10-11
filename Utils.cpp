@@ -530,6 +530,13 @@ status_t KillProcessesWithTmpfsMountPrefix(const std::string& path) {
 }
 
 status_t KillProcessesUsingPath(const std::string& path) {
+    if (KillProcessesWithOpenFiles(path, 0, false) == 0) {
+        return OK;
+    }
+    // Apps might still be handling eject request, so wait before
+    // we start sending signals if any process actually has file descriptor
+    if (sSleepOnUnmount) sleep(5);
+
     if (KillProcessesWithOpenFiles(path, SIGINT, false /* killFuseDaemon */) == 0) {
         return OK;
     }
