@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c10b1526_1e4439dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2049838
+      },
+      "writtenOn": "2023-10-12T10:55:13Z",
+      "side": 1,
+      "message": "Framework team said precreated users are deprecated and it\u0027s better not to apply fix for deprecated feature - https://android-review.googlesource.com/c/platform/frameworks/base/+/2769201?usp\u003dsearch.\nAnyway, I\u0027d like to receive your comment (if it\u0027s possible) if this change have some obvious problems?",
+      "parentUuid": "24cf0abe_95681cfb",
+      "revId": "e93dce0460830c1dfd8f95e9ef198e5d0a0299f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eea86fc_506f6459",
         "filename": "KeyStorage.cpp",
         "patchSetId": 4
