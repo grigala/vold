@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7751cb79_ef37890e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-10-12T20:19:14Z",
+      "side": 1,
+      "message": "Hmm, if the frameworks team isn\u0027t willing to fix that, then I don\u0027t think this vold change should be submitted in place of that.  I don\u0027t see anything obviously unsafe about either change, though as I mentioned the vold one isn\u0027t complete on devices that support Weaver.",
+      "parentUuid": "c10b1526_1e4439dc",
+      "revId": "e93dce0460830c1dfd8f95e9ef198e5d0a0299f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eea86fc_506f6459",
         "filename": "KeyStorage.cpp",
         "patchSetId": 4
