@@ -16,6 +16,24 @@
       "message": "I believe we\u0027d actually like to speed up the killing of processes, not slow it down even more.  The long sleep times here have been causing problems.",
       "revId": "582e8eb1a290177e5928710fa55cba87fe6a5ae4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82d0343_2f3fd02e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2045061
+      },
+      "writtenOn": "2023-10-12T08:26:30Z",
+      "side": 1,
+      "message": "Thanks for your comment.\nThe additional sleep doesn\u0027t happen if no file is open.\nIf a file is opened, in our case, KillProcessesUsingPath() took 15 seconds before the process was killed by SIGKILL.\nIt becomes 5 seconds if the good-mannered process closes the file after receiving the EJECTED intent. Also, the good-mannered process is never killed here.",
+      "parentUuid": "243c1190_7806f5a2",
+      "revId": "582e8eb1a290177e5928710fa55cba87fe6a5ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
