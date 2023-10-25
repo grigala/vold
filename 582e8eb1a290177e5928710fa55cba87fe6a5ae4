@@ -70,6 +70,24 @@
       "parentUuid": "fcd94a9f_f3bc4412",
       "revId": "582e8eb1a290177e5928710fa55cba87fe6a5ae4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ebcb77_4549e1ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-10-25T04:23:45Z",
+      "side": 1,
+      "message": "One of the problems is that it makes the vold lock be held for a very long time.  That can trigger the watchdog timer of the system server.  Yes, as I mentioned we\u0027d like to reduce the time.",
+      "parentUuid": "ba1cc630_66ce41e1",
+      "revId": "582e8eb1a290177e5928710fa55cba87fe6a5ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
