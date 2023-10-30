@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1e26f0_3885b4f2",
+        "filename": "Process.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1594173
+      },
+      "writtenOn": "2023-10-30T16:06:09Z",
+      "side": 1,
+      "message": "totalTerminatedPids / totalKilledPids\n\n`pidsKilled` means the variable stores the pids that were killed and not the count.",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 18
+      },
+      "revId": "92fd2bc81762e38c0dc3be849bd1b39e4651d1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
