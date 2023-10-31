@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd73b8b_f4d2192f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2023-10-31T15:53:11Z",
+      "side": 1,
+      "message": "I believe a similar strategy was tried several years ago, but it proved to be inaccurate, possibly due to how OEMs slice up their eMMC even before it\u0027s presented to the Linux kernel. 😞\n\nHere\u0027s the CL that tried reading the size from the underlying block devices; is that similar to what you\u0027re reading here?\n\nhttps://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/1524672/3/core/java/android/os/storage/StorageManager.java#142",
+      "revId": "d73dfd4ab0ff4cbf704034750b2a25832da7fb0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
