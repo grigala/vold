@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed56740d_cfed99aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-11-01T14:51:23Z",
+      "side": 1,
+      "message": "I think this is OK. My concern is that if we need to wait 5 seconds after a pid is killed by us, why do we not need to wait 5 seconds if a pid happens to have been killed by someone else?",
+      "revId": "d7c42966b95e8540c8166cd8689cca5fe0a53e0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
