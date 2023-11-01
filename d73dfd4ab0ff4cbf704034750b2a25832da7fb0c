@@ -16,6 +16,24 @@
       "message": "I believe a similar strategy was tried several years ago, but it proved to be inaccurate, possibly due to how OEMs slice up their eMMC even before it\u0027s presented to the Linux kernel. 😞\n\nHere\u0027s the CL that tried reading the size from the underlying block devices; is that similar to what you\u0027re reading here?\n\nhttps://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/1524672/3/core/java/android/os/storage/StorageManager.java#142",
       "revId": "d73dfd4ab0ff4cbf704034750b2a25832da7fb0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67914e39_df1dc93f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2023-11-01T15:03:07Z",
+      "side": 1,
+      "message": "The old approach used this structure to find the block device:    \n    \n    // TODO: the location of the primary storage block varies from device to device, so we need to\n    // try the most likely candidates - a long-term solution would be a device-specific vold\n    // function that returns the calculated size.\n    private static final String[] INTERNAL_STORAGE_SIZE_PATHS \u003d {\n            \"/sys/block/mmcblk0/size\",\n            \"/sys/block/sda/size\"\n    };\n    \n    My approach is a little bit more sophisticated - it actually looks up where storage is based on what is mounted on /data. Let\u0027s see if it survives actual devices ...",
+      "parentUuid": "7fd73b8b_f4d2192f",
+      "revId": "d73dfd4ab0ff4cbf704034750b2a25832da7fb0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
