@@ -16,6 +16,24 @@
       "message": "I think this is OK. My concern is that if we need to wait 5 seconds after a pid is killed by us, why do we not need to wait 5 seconds if a pid happens to have been killed by someone else?",
       "revId": "d7c42966b95e8540c8166cd8689cca5fe0a53e0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75dd15dc_49d9c158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2023-11-01T17:45:43Z",
+      "side": 1,
+      "message": "So this method is called when unmounting a volume. The reason `KillProcessesWithOpenFiles` is needed is explained in a comment in `EmulatedVolume::doUnmount`:\n \n```\nKill all processes using the filesystem before we unmount it. If we unmount the filesystem first, most file system operations will return ENOTCONN until the unmount completes. This is an exotic and unusual error code and might cause broken behaviour in applications.\n```\n\nTherefore, `vold` has to make sure every pid is killed before unmounting. From my research it is not clear why we need to wait for 5 seconds, but the intention seems to be to wait for a few seconds to wait for all the processes to handle the sent signal. In the `If22595380faaae321705b06c87d877419620da48` change, which changes the `ForceUnmount` method, Jeff Sharkey commented: `Wait a few seconds before issuing first signal when force unmounting.`\n\nThis means that in our case, it is okay not to wait the 5 seconds since the `ESRCH` signal means: [The target process or process group does not exist](https://man7.org/linux/man-pages/man2/kill.2.html). Hence, no signal handling will be done, that we need to wait for.",
+      "parentUuid": "ed56740d_cfed99aa",
+      "revId": "d7c42966b95e8540c8166cd8689cca5fe0a53e0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
