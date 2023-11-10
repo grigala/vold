@@ -300,9 +300,10 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
         LOG(ERROR) << "create_crypto_blk_dev failed in mountFstab";
         return false;
     }
+    std::string kDmNameUserdata = "/dev/block/mapper/userdata";
 
     // create dm-default-key for zoned device
-    std::string crypto_zoned_blkdev;
+    std::string kDmNameUserdataZoned;
     if (!zoned_device.empty()) {
         auto zoned_metadata_key_dir = data_rec->metadata_key_dir + "/zoned";
 
@@ -310,12 +311,14 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
             LOG(ERROR) << "read_key failed with zoned device: " << zoned_device;
             return false;
         }
+        std::string crypto_zoned_blkdev;
         if (!create_crypto_blk_dev(kDmNameUserdataZoned, zoned_device, key, options,
                                    &crypto_zoned_blkdev, &nr_sec)) {
             LOG(ERROR) << "fscrypt_mount_metadata_encrypted: failed with zoned device: "
                        << zoned_device;
             return false;
         }
+        kDmNameUserdataZoned = "/dev/block/mapper/userdata_zoned";
     }
 
     if (needs_encrypt) {
@@ -323,9 +326,9 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
             status_t error;
 
             if (fs_type == "ext4") {
-                error = ext4::Format(crypto_blkdev, 0, mount_point);
+                error = ext4::Format(kDmNameUserdata, 0, mount_point);
             } else if (fs_type == "f2fs") {
-                error = f2fs::Format(crypto_blkdev, crypto_zoned_blkdev);
+                error = f2fs::Format(kDmNameUserdata, kDmNameUserdataZoned);
             } else {
                 LOG(ERROR) << "Unknown filesystem type: " << fs_type;
                 return false;
@@ -341,7 +344,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
                 LOG(ERROR) << "encrypt_inplace cannot support zoned device; should format it.";
                 return false;
             }
-            if (!encrypt_inplace(crypto_blkdev, blk_device, nr_sec)) {
+            if (!encrypt_inplace(kDmNameUserdata, blk_device, nr_sec)) {
                 LOG(ERROR) << "encrypt_inplace failed in mountFstab";
                 return false;
             }
@@ -349,7 +352,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     }
 
     LOG(DEBUG) << "Mounting metadata-encrypted filesystem:" << mount_point;
-    mount_via_fs_mgr(mount_point.c_str(), crypto_blkdev.c_str(), needs_encrypt);
+    mount_via_fs_mgr(mount_point.c_str(), kDmNameUserdata.c_str(), needs_encrypt);
 
     // Record that there's at least one fstab entry with metadata encryption
     if (!android::base::SetProperty("ro.crypto.metadata.enabled", "true")) {
