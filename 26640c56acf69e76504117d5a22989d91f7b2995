@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ad20ff_528031c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2023-11-11T00:24:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t init already create symlinks? /dev/block/mapper/userdata and /dev/block/mapper/userdata-zoned",
+      "revId": "26640c56acf69e76504117d5a22989d91f7b2995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
