@@ -46,6 +46,30 @@
       },
       "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0afd8c9_ddd76c71",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-11-13T23:24:44Z",
+      "side": 1,
+      "message": "The whole point of this CL is that the paths that were being used are not the right ones to use, at least for multi-device filesystems, right?",
+      "parentUuid": "8201b493_e049c1ed",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
