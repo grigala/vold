@@ -22,6 +22,30 @@
       },
       "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8201b493_e049c1ed",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2023-11-13T23:21:14Z",
+      "side": 1,
+      "message": "What do you mean \"incorrect\" path?\n\nIt\u0027s returned by the dm target path?\n\nsystem/core/fs_mgr/libdm/dm.cpp;l\u003d501",
+      "parentUuid": "fd92991c_93d4c3c0",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
