@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69923079_3ac7cd9d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2023-11-13T18:49:27Z",
+      "side": 1,
+      "message": "Use kDmNameUserdata / kDmNameUserdataZoned?",
+      "revId": "7eb11773d1d29960ce12c50ab0a980fcb6f4f6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
