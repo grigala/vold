@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd92991c_93d4c3c0",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-11-13T21:47:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t `create_crypto_blk_dev()` be changed to return the correct path, instead of having it continue to return the \"incorrect\" path and ignoring it?  Also, it would be helpful to add a code comment that explains why a particular path needs to be used.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
