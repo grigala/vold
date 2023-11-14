@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0df851_7a4a56a2",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-11-14T20:16:09Z",
+      "side": 1,
+      "message": "Is this symlink guaranteed to exist as soon as `dm.CreateDevice()` or `dm.WaitForDevice()` returns, or does it need to be waited for separately from the returned path?\n\nAlso, the documentation for these functions in https://android.googlesource.com/platform/system/core/+/master/fs_mgr/libdm/include/libdm/dm.h does not mention the behavior with regards to this symlink.  Does this documentation need to be updated?",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 56
+      },
+      "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
