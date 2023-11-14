@@ -190,6 +190,30 @@
       },
       "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab42b4f5_b0d995be",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2023-11-14T01:00:30Z",
+      "side": 1,
+      "message": "Yes, these are created by ueventd.",
+      "parentUuid": "857d3cb0_10d28b32",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
