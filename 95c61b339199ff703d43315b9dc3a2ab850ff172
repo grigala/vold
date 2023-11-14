@@ -22,6 +22,30 @@
       },
       "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b36a548_fa4c73d0",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2023-11-14T20:20:57Z",
+      "side": 1,
+      "message": "CreateDevice/WaitForDevice with a \u003e0ms timeout will guarantee the symlink is ready.",
+      "parentUuid": "5b0df851_7a4a56a2",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 56
+      },
+      "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
