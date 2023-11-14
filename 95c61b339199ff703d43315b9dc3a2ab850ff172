@@ -46,6 +46,30 @@
       },
       "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b688195d_ed8b4ca1",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2023-11-14T21:23:50Z",
+      "side": 1,
+      "message": "Thanks, David for the confirmation. Do we have other topic specific to this CL?",
+      "parentUuid": "3b36a548_fa4c73d0",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 56
+      },
+      "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
