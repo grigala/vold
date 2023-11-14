@@ -118,6 +118,30 @@
       },
       "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6226152d_a7a5aeca",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2023-11-14T23:19:00Z",
+      "side": 1,
+      "message": "It\u0027s not an implementation detail, it\u0027s part of the CreateDevice/WaitForDevice contract that ueventd\u0027s symlinks are created when the call returns. The actual creation is handled in ueventd. We rely on these in a bunch of places.",
+      "parentUuid": "1c5a131e_34861fa8",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 56
+      },
+      "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
