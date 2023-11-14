@@ -142,6 +142,30 @@
       },
       "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd1c727_b63fecdb",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2023-11-14T00:52:49Z",
+      "side": 1,
+      "message": "/dev/block/mapper/* looks created by default? Not sure who defaultkey_setup_ext_volume uses.",
+      "parentUuid": "4cde1e8b_7cc2013d",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
