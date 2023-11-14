@@ -70,6 +70,30 @@
       },
       "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f08ce6_8392ee96",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-11-14T22:09:13Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned that this seems to be relying on an implementation detail of libdm.  Can we make sure that this behavior is unit tested and documented in libdm?",
+      "parentUuid": "b688195d_ed8b4ca1",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 56
+      },
+      "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
