@@ -214,6 +214,30 @@
       },
       "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491501b9_90665c36",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2023-11-14T01:00:50Z",
+      "side": 1,
+      "message": "Ok, just to avoid any risk, let me do only for userdata/userdata_zoned.",
+      "parentUuid": "857d3cb0_10d28b32",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "c8a7edb3355121fbe92577e872da0084dc4a980a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
