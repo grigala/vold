@@ -142,6 +142,30 @@
       },
       "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d387db9d_4611a8f7",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-11-14T23:41:28Z",
+      "side": 1,
+      "message": "If you\u0027re confident in it I guess that\u0027s fine.  It does seem that it needs to be documented (and this may be the only chance to ask for it before people forget).",
+      "parentUuid": "6226152d_a7a5aeca",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 56
+      },
+      "revId": "95c61b339199ff703d43315b9dc3a2ab850ff172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
