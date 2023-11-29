@@ -921,10 +921,6 @@ int VolumeManager::abortFuse() {
 int VolumeManager::reset() {
     // Tear down all existing disks/volumes and start from a blank slate so
     // newly connected framework hears all events.
-    for (const auto& vol : mInternalEmulatedVolumes) {
-        vol->destroy();
-    }
-    mInternalEmulatedVolumes.clear();
 
     // Destroy and recreate all disks except that StubVolume disks are just
     // destroyed and removed from both mDisks and mPendingDisks.
@@ -940,6 +936,11 @@ int VolumeManager::reset() {
     const auto isStub = [](const auto& disk) { return disk->isStub(); };
     mDisks.remove_if(isStub);
     mPendingDisks.remove_if(isStub);
+
+    for (const auto& vol : mInternalEmulatedVolumes) {
+        vol->destroy();
+    }
+    mInternalEmulatedVolumes.clear();
 
     updateVirtualDisk();
     mAddedUsers.clear();
@@ -958,11 +959,11 @@ int VolumeManager::shutdown() {
         return 0;  // already shutdown
     }
     android::vold::sSleepOnUnmount = false;
-    for (const auto& vol : mInternalEmulatedVolumes) {
-        vol->destroy();
-    }
     for (const auto& disk : mDisks) {
         disk->destroy();
+    }
+    for (const auto& vol : mInternalEmulatedVolumes) {
+        vol->destroy();
     }
 
     mInternalEmulatedVolumes.clear();
@@ -978,11 +979,11 @@ int VolumeManager::unmountAll() {
     ATRACE_NAME("VolumeManager::unmountAll()");
 
     // First, try gracefully unmounting all known devices
-    for (const auto& vol : mInternalEmulatedVolumes) {
-        vol->unmount();
-    }
     for (const auto& disk : mDisks) {
         disk->unmountAll();
+    }
+    for (const auto& vol : mInternalEmulatedVolumes) {
+        vol->unmount();
     }
 
     // Worst case we might have some stale mounts lurking around, so
