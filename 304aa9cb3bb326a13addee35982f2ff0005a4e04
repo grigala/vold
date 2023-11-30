@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "556a312b_4005a452",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2023-11-30T02:20:35Z",
+      "side": 1,
+      "message": "That\u0027s roughly the same as a survey of filesizes on device. I\u0027ve not collected that data myself. Assuming randomly sized files, you\u0027d expect a loss of ~8k per file, vs ~2k, plus more if attrs roll over to their own block. Naturally if there are many small files that makes it worse.\n\nEither way, at the moment F2FS does not support a 4K block size on a 16k page size device, and it\u0027s not likely to for some time. Having these patches in will make it easier to test 16K page devices.",
+      "parentUuid": "3a24d3bd_df6d2507",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "304aa9cb3bb326a13addee35982f2ff0005a4e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de5c4644_295234fd",
         "filename": "fs/F2fs.cpp",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95ebd9c2_cff52f0b",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2023-11-30T02:20:35Z",
+      "side": 1,
+      "message": "I noticed we already had code that would do that in fs_mgr_overlayfs, and was following that pattern. I recall having issues booting cuttlefish until I changed the sector size. I\u0027m checking with the maintainers to see what their recommendation is there.",
+      "parentUuid": "de5c4644_295234fd",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "304aa9cb3bb326a13addee35982f2ff0005a4e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd8334ec_b73797fc",
         "filename": "fs/F2fs.cpp",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-29T23:27:14Z",
       "side": 1,
       "message": "The `-b` option to `mkfs.f2fs` is undocumented; it\u0027s not mentioned in the man page https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/tree/man/mkfs.f2fs.8?h\u003ddev-test.  I assume it sets the block size?  Can you please fix the documentation?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 41
+      },
+      "revId": "304aa9cb3bb326a13addee35982f2ff0005a4e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851195c6_88d72b2d",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2023-11-30T02:20:35Z",
+      "side": 1,
+      "message": "I did add that to the usage page, but missed that man page is independent of that. I\u0027ll go ahead and send a patch for that.",
+      "parentUuid": "cd8334ec_b73797fc",
       "range": {
         "startLine": 108,
         "startChar": 0,
