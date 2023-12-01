@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fc2a1f_ad219515",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2023-12-01T00:07:44Z",
+      "side": 1,
+      "message": "The -w option has no effect on on disk format, other than changing how the requested filesystem size is interpreted. It is only used in get_device_info where it scales the requested number of total sectors if that is specified.",
+      "parentUuid": "95ebd9c2_cff52f0b",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "304aa9cb3bb326a13addee35982f2ff0005a4e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd8334ec_b73797fc",
