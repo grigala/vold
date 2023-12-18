@@ -16,6 +16,24 @@
       "message": "Waiting to submit this until after 24Q1 is branched on Dec 4",
       "revId": "b37cdf180c2562cb3dc086d15e782feaccd558c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e850f03d_6e52983b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-12-18T18:10:38Z",
+      "side": 1,
+      "message": "Had to wait longer than planned for 24Q1, and now it\u0027s too close to the holidays, so going to submit this in early January instead",
+      "parentUuid": "20aa78a2_ceed76e0",
+      "revId": "b37cdf180c2562cb3dc086d15e782feaccd558c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
