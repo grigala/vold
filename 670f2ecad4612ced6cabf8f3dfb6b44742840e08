@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53316253_e5ada63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2024-01-09T17:09:08Z",
+      "side": 1,
+      "message": "Trying Jeff to start with for a review, as I know he also added support for exfat. Jeff, can you nominate a good OWNER for this if not you? The pickings are slim.\n\nNote: I had enh@ do a first pass internally for obvious issues at http://ag/25837158 - feel free to put comments there if you prefer.\n\nAlso, seeking advice:\n\nI put in the \"if (true)\" in case partners (see bug 315058275) want more time to use the Kernel syncing. The time_offset flag takes precedence over sys_tz so they may want to disable this if they cling to that. But, I plan to remove the kernel syncing logic entirely eventually, so this may be overkill.\n\nMy proposal is to just land this without any flagging - it\u0027s not a feature, it\u0027s a (mostly cosmetic) reaction to a regression so I\u0027d like to treat as a bug fix. I hesitate to call it a \"fix\" as FAT32 is broken by design, but it gets us closer to where Android was before I turned off kernel syncing. If we want to flag it, the if (true) is the obvious place where the check would go.",
+      "revId": "670f2ecad4612ced6cabf8f3dfb6b44742840e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
