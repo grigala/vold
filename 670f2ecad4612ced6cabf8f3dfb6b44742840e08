@@ -34,6 +34,24 @@
       "parentUuid": "53316253_e5ada63a",
       "revId": "670f2ecad4612ced6cabf8f3dfb6b44742840e08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45da5f02_db700975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2024-01-19T17:43:26Z",
+      "side": 1,
+      "message": "Missed the comment - sorry.\n\nThe precedence is that this \"beats\" using sys_tz / kernel syncing behavior. So, if a partner insists on using the kernel syncing and wants to try to persuade us that Android should go back to kernel syncing, in the meantime they can set this to false. I am probably being overly nice to give them the condition at all.\n\nI will leave a note on the bug to remove this condition when deleting the kernel tz syncing flag too.",
+      "parentUuid": "a9f92a69_53f97c93",
+      "revId": "670f2ecad4612ced6cabf8f3dfb6b44742840e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
