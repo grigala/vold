@@ -31,6 +31,8 @@ class StorageArea {
     int32_t user_id() const { return multiuser_get_user_id(uid_); }
     const std::string& dir_path() const { return dir_path_; }
     const std::string& key_path() const { return key_path_; }
+    const std::string& pkg_name() const { return pkg_name_; }
+    const std::string& area_name() const { return area_name_; }
 
   private:
     uid_t uid_;

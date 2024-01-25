@@ -292,22 +292,95 @@ static bool destroy_subdirs(const std::string& volume_uuid, int user_id, int fla
     return res;
 }
 
+// create a storage area of a specified name, for a user
+static bool make_storage_area_dir(int user_id, const std::string& storage_area_name) {
+    auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
+    auto storage_area_directory_path = user_dir_of_storage_areas + "/" + storage_area_name;
+    // TODO: the user's directory of storage areas should already exist; error if not
+
+    if (mkdir(storage_area_directory_path.c_str(), 0700) != 0 && errno != EEXIST) {
+        PLOG(ERROR) << "Unable to create storage area directory " << storage_area_directory_path;
+        return false;
+    }
+    return true;
+}   
+
+// lchown a storage area of a specified name, for a user, with uid
+static bool lchown_storage_area_dir(int user_id, const std::string& storage_area_name, int uid) {
+    auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
+    auto storage_area_directory_path = user_dir_of_storage_areas + "/" + storage_area_name;
+    
+    // TODO: the storage area directory should already exist; error if not
+
+    if (lchown(storage_area_directory_path.c_str(), uid, uid) != 0) {
+        PLOG(ERROR) << "Unable to chown storage area directory " << storage_area_directory_path;
+        return false;
+    }
+    return true;
+}   
+
+// delete a storage area of a specified name, for a user, and its contents
+static bool delete_storage_area_dir(int user_id, const std::string& storage_area_name) {
+    auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
+    auto storage_area_directory_path = user_dir_of_storage_areas + "/" + storage_area_name;
+    // TODO: the user's directory of storage areas should already exist; error if not
+
+    if (!rmrf_contents(storage_area_directory_path)) {
+        PLOG(ERROR) << "Unable to delete contents of storage area directory " << storage_area_directory_path;
+        return false;
+    }
+    // now delete the empty directory
+    // code taken from vold's Utils.cpp DeleteDirContentsAndDir
+    if (TEMP_FAILURE_RETRY(rmdir(storage_area_directory_path.c_str())) < 0 && errno != ENOENT) {
+        PLOG(ERROR) << "vold_prepare_subdirs: delete_storage_area: rmdir failed on " << storage_area_directory_path;
+        return false;
+    }
+    LOG(VERBOSE) << "Success in vold_prepare_subdirs delete_storage_area: rmdir on " << storage_area_directory_path;
+    return true;
+}   
+
 int main(int argc, const char* const argv[]) {
     android::base::InitLogging(const_cast<char**>(argv));
     std::vector<std::string> args(argv + 1, argv + argc);
 
-    if (args.size() != 4 || !valid_uuid(args[1]) || !small_int(args[2]) || !small_int(args[3])) {
+    // TODO FIX THE USAGE
+    // if (args.size() < 4 || !valid_uuid(args[1]) || !small_int(args[2]) || !small_int(args[3])) {
+    //     usage(argv[0]);
+    //     return -1;
+    // }
+    if (args.size() < 4 || !small_int(args[2])) {
         usage(argv[0]);
         return -1;
     }
 
-    auto volume_uuid = args[1];
     int user_id = stoi(args[2]);
-    int flags = stoi(args[3]);
     if (args[0] == "prepare") {
+        auto volume_uuid = args[1];
+        if (!valid_uuid(volume_uuid)) {
+            usage(argv[0]);
+            return -1;
+        }
+        int flags = stoi(args[3]);
         if (!prepare_subdirs(volume_uuid, user_id, flags)) return -1;
     } else if (args[0] == "destroy") {
+        auto volume_uuid = args[1];
+        if (!valid_uuid(volume_uuid)) {
+            usage(argv[0]);
+            return -1;
+        }
+        int flags = stoi(args[3]);
         if (!destroy_subdirs(volume_uuid, user_id, flags)) return -1;
+    } else if (args[0] == "make_storage_area_dir") { 
+        auto storage_area_name = args[3];
+        if (!make_storage_area_dir(user_id, storage_area_name)) return -1;
+    } else if (args[0] == "lchown_storage_area_dir") { 
+        auto storage_area_name = args[3];
+        // TODO CHECK THIS ARG
+        int uid = stoi(args[4]);
+        if (!lchown_storage_area_dir(user_id, storage_area_name, uid)) return -1;
+    } else if (args[0] == "delete_storage_area_dir") {
+        auto storage_area_name = args[3];
+        if (!delete_storage_area_dir(user_id, storage_area_name)) return -1;
     } else {
         usage(argv[0]);
         return -1;
