@@ -1155,14 +1155,9 @@ bool fscrypt_destroy_volume_keys(const std::string& volume_uuid) {
 static bool prepare_storage_area_dir(const StorageArea& area, const EncryptionPolicy& policy) {
     const std::string& path = area.dir_path();
 
-    // replace this with a call to make_storage_area_dir in vold_prepare_subdirs
-    // if (mkdir(path.c_str(), 0700) != 0 && errno != EEXIST) {
-    //     PLOG(ERROR) << "Failed to create " << path;
-    //     return false;
-    // }
     if (0 != android::vold::ForkExecvp(
-                 std::vector<std::string>{prepare_subdirs_path, "make_storage_area_dir", "0", // no volume ID required
-                                          std::to_string(area.user_id()), (area.pkg_name() + "/" + area.area_name())})) {
+                 std::vector<std::string>{prepare_subdirs_path, "make_storage_area_dir", 
+                                          (area.pkg_name() + "/" + area.area_name()), std::to_string(area.user_id())})) {
         PLOG(ERROR) << "vold_prepare_subdirs failed in a call to make_storage_area_dir for area " << area.dir_path();
         return false;
     }
@@ -1170,14 +1165,9 @@ static bool prepare_storage_area_dir(const StorageArea& area, const EncryptionPo
         return false;
     }
     
-    // replace this with a call to lchown_storage_area_fir in vold_prepare_subdirs
-    // if (lchown(path.c_str(), area.uid(), area.uid()) != 0) {
-    //     PLOG(ERROR) << "Failed to chown " << path;
-    //     return false;
-    // }
     if (0 != android::vold::ForkExecvp(
-                 std::vector<std::string>{prepare_subdirs_path, "lchown_storage_area_dir", "0", // no volume ID required
-                                          std::to_string(area.user_id()), (area.pkg_name() + "/" + area.area_name()), std::to_string(area.uid())})) {
+                 std::vector<std::string>{prepare_subdirs_path, "lchown_storage_area_dir", (area.pkg_name() + "/" + area.area_name()),
+                                          std::to_string(area.user_id()), std::to_string(area.uid())})) {
         PLOG(ERROR) << "vold_prepare_subdirs failed in a call to lchown_storage_area_dir for area " << area.dir_path();
         return false;
     }
@@ -1308,17 +1298,12 @@ static status_t delete_storage_area_dir(const StorageArea& area) {
     } else {
         LOG(WARNING) << "Deleting incompletely created storage area " << area.dir_path();
     }
-    // status_t res = android::vold::DeleteDirContentsAndDir(area.dir_path());
     if (0 != android::vold::ForkExecvp(
-                 std::vector<std::string>{prepare_subdirs_path, "delete_storage_area_dir", "0", // no volume ID required
-                                          std::to_string(area.user_id()), (area.pkg_name() + "/" + area.area_name())})) {
+                 std::vector<std::string>{prepare_subdirs_path, "delete_storage_area_dir",
+                                          (area.pkg_name() + "/" + area.area_name()), std::to_string(area.user_id())})) {
         PLOG(ERROR) << "vold_prepare_subdirs failed in a call to delete_storage_area_dir for area " << area.dir_path();
         return false;
     }
-    // if (res != 0) {
-    //     LOG(ERROR) << "Error deleting directory for storage area " << area.dir_path();
-    //     return res;
-    // }
     LOG(DEBUG) << "Deleted " << area.dir_path();
     return 0;
 }
