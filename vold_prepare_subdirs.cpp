@@ -44,9 +44,10 @@ static void usage(const char* progname) {
     std::cerr << "Usage: " << progname <<
                 " [ prepare | destroy ] <volume_uuid> <user_id> <flags>"
               << "\nOr:\n " << progname <<
-                "[ make_storage_area_dir | delete_storage_area_dir ] <storage_area_name> <user_id>"
+                " delete_storage_area_dir <storage_area_name> <user_id>"
               << "\nOr:\n " << progname <<
-                "lchown_storage_area_dir <storage_area_name> <user_id> <storage_area_name> <uid>"
+                "[ make_storage_area_dir | lchown_storage_area_dir ] "
+              << "<storage_area_name> <user_id> <uid>"
               << std::endl;
     exit(-1);
 }
@@ -328,8 +329,39 @@ static bool destroy_subdirs(const std::string& volume_uuid, int user_id, int fla
     return res;
 }
 
+// copied from system/core/init/selinux.cpp
+int SelinuxKlogCallback(int _type, const char* fmt, ...) {
+    char buf[1024];
+    va_list ap;
+    va_start(ap, fmt);
+    int length_written = vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    if (length_written <= 0) {
+        return 0;
+    }
+    // libselinux log messages usually contain a new line character, while
+    // Android LOG() does not expect it. Remove it to avoid empty lines in
+    // the log buffers.
+    size_t str_len = strlen(buf);
+    if (buf[str_len - 1] == '\n') {
+        buf[str_len - 1] = '\0';
+    }
+    // modification for vold_prepare_subdirs
+    // just print it with plog
+    PLOG(DEBUG) << buf;
+    return 0;
+}
+
+// copied from system/core/init/selinux.cpp
+void SelinuxSetupKernelLogging() {
+    selinux_callback cb;
+    cb.func_log = SelinuxKlogCallback;
+    selinux_set_callback(SELINUX_CB_LOG, cb);
+}
+
+
 // create a storage area of a specified name, for a package
-static bool make_storage_area_dir(int user_id, const std::string& pkg_dir_storage_area) {
+static bool make_storage_area_dir(int user_id, const std::string& pkg_dir_storage_area, int uid) {
     auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
     auto storage_area_directory_path = user_dir_of_storage_areas + "/" + pkg_dir_storage_area;
     if (!directory_exists(user_dir_of_storage_areas)) {
@@ -344,6 +376,41 @@ static bool make_storage_area_dir(int user_id, const std::string& pkg_dir_storag
     }
     LOG(VERBOSE) << "Success in vold_prepare_subdirs make_storage_area_dir: mkdir on " <<
                 storage_area_directory_path;
+
+    // get the current se context
+    char* oldsecontext_c = nullptr;
+    if (lgetfilecon(storage_area_directory_path.c_str(), &oldsecontext_c) < 0) {
+        PLOG(ERROR) << "Unable to read secontext for: " << storage_area_directory_path;
+    }
+    std::string oldsecontext = oldsecontext_c;
+    // update the context to tag it as a pkg directory of storage areas
+    // the context should look like: u:object_r:<current type>:...
+    // so, we split the string on ":" and replace the third string with the storage area dir type
+    int num_colons = 0;
+    size_t start_pos = 0;
+    while (num_colons < 2) {
+        ++start_pos;
+        start_pos = oldsecontext.find(":", start_pos);
+        if(start_pos == std::string::npos) {
+            PLOG(ERROR) << "Malformed context: " << oldsecontext 
+                        << " for storage area dir: " << storage_area_directory_path;
+            return false;
+        }
+        ++num_colons;
+    }
+    size_t end_pos = oldsecontext.find(":", start_pos + 1);
+    if(end_pos == std::string::npos) {
+        PLOG(ERROR) << "Malformed context: " << oldsecontext 
+                    << " for storage area dir: " << storage_area_directory_path;
+        return false;
+    }
+    std::string newsecontext = oldsecontext.substr(0, start_pos) 
+            + ":storage_area_app_data_file" + oldsecontext.substr(end_pos);
+    if (lsetfilecon(storage_area_directory_path.c_str(), newsecontext.c_str()) < 0) {
+        PLOG(ERROR) << "Failed to lsetfilecon for pkgdir of storage areas: " << newsecontext 
+                    << " for path: " + storage_area_directory_path;
+        return false;
+    }
     return true;
 }
 
@@ -366,7 +433,8 @@ static bool lchown_storage_area_dir(int user_id, const std::string& pkg_dir_stor
     return true;
 }
 
-// delete a storage area of a specified name, for a user, and its contents
+// delete a storage area of a specified name, for a user (its contents must have already been deleted
+// by the storage manager)
 static bool delete_storage_area_dir(int user_id, const std::string& pkg_dir_storage_area) {
     auto user_dir_of_storage_areas = android::vold::BuildDataStorageAreaPath(user_id);
     auto storage_area_directory_path = user_dir_of_storage_areas + "/" + pkg_dir_storage_area;
@@ -376,12 +444,12 @@ static bool delete_storage_area_dir(int user_id, const std::string& pkg_dir_stor
         return false;
     }
 
-    if (!rmrf_contents(storage_area_directory_path)) {
-        PLOG(ERROR) << "Unable to delete contents of storage area directory " <<
-                    storage_area_directory_path;
-        return false;
-    }
-    // now delete the empty directory
+    // if (!rmrf_contents(storage_area_directory_path)) {
+    //     PLOG(ERROR) << "Unable to delete contents of storage area directory " <<
+    //                 storage_area_directory_path;
+    //     return false;
+    // }
+    // delete the empty directory -- directory contents should be removed already (by StorageManager)
     // code taken from vold's Utils.cpp DeleteDirContentsAndDir
     if (TEMP_FAILURE_RETRY(rmdir(storage_area_directory_path.c_str())) < 0 && errno != ENOENT) {
         PLOG(ERROR) << "vold_prepare_subdirs: delete_storage_area: rmdir failed on " <<
@@ -396,6 +464,9 @@ static bool delete_storage_area_dir(int user_id, const std::string& pkg_dir_stor
 int main(int argc, const char* const argv[]) {
     android::base::InitLogging(const_cast<char**>(argv));
     std::vector<std::string> args(argv + 1, argv + argc);
+    // setup selinux logging so we can see prints
+    // from vold_prepare_subdirs calls to selinux functions
+    SelinuxSetupKernelLogging();
 
     int user_id = std::atoi(args[2].c_str());
     if (args[0] == "prepare") {
@@ -416,11 +487,12 @@ int main(int argc, const char* const argv[]) {
         if (!destroy_subdirs(volume_uuid, user_id, flags)) return -1;
     } else if (args[0] == "make_storage_area_dir") {
         auto pkg_dir_storage_area = args[1];
-        if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 3) {
+        if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 4) {
             usage(argv[0]);
             return -1;
         }
-        if (!make_storage_area_dir(user_id, pkg_dir_storage_area)) return -1;
+        int uid = std::atoi(args[3].c_str());
+        if (!make_storage_area_dir(user_id, pkg_dir_storage_area, uid)) return -1;
     } else if (args[0] == "lchown_storage_area_dir") {
         auto pkg_dir_storage_area = args[1];
         if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 4) {
