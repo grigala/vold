@@ -1157,7 +1157,8 @@ static bool prepare_storage_area_dir(const StorageArea& area, const EncryptionPo
 
     if (0 != android::vold::ForkExecvp(
                  std::vector<std::string>{prepare_subdirs_path, "make_storage_area_dir",
-                        (area.pkg_name() + "/" + area.area_name()), std::to_string(area.user_id())})) {
+                        (area.pkg_name() + "/" + area.area_name()),
+                        std::to_string(area.user_id()), std::to_string(area.uid())})) {
         PLOG(ERROR) << "vold_prepare_subdirs failed in a call to make_storage_area_dir for area "
                     << area.dir_path();
         return false;
