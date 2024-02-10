@@ -27,7 +27,7 @@ StorageArea::StorageArea(uid_t uid, const std::string& pkg_name, const std::stri
     userid_t user_id = multiuser_get_user_id(uid);
     dir_path_ = StringPrintf("%s/storage_area/%u/%s/%s", DATA_MNT_POINT, user_id, pkg_name.c_str(),
                              area_name.c_str());
-    key_path_ = StringPrintf("%s/vold/storage_area_keys/%s/%s.key",
+    key_path_ = StringPrintf("%s/storage_area_keys/%s/%s.key",
                              android::vold::BuildDataMiscCePath("", user_id).c_str(),
                              pkg_name.c_str(), area_name.c_str());
 }
