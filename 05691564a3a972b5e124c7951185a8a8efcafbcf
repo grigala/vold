@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d12597d_fd0d061b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956258
+      },
+      "writtenOn": "2024-02-12T21:03:01Z",
+      "side": 1,
+      "message": "Checking if sanitizers are only working during fuzzing",
+      "revId": "05691564a3a972b5e124c7951185a8a8efcafbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
