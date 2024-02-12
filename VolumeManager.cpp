@@ -137,7 +137,7 @@ int VolumeManager::updateVirtualDisk() {
 
         if (mVirtualDisk == nullptr) {
             if (Loop::create(kPathVirtualDisk, mVirtualDiskPath) != 0) {
-                LOG(ERROR) << "Failed to create virtual disk";
+                ALOGE("Failed to create virtual disk");
                 return -1;
             }
 
@@ -203,8 +203,8 @@ void VolumeManager::handleBlockEvent(NetlinkEvent* evt) {
     std::lock_guard<std::mutex> lock(mLock);
 
     if (mDebug) {
-        LOG(DEBUG) << "----------------";
-        LOG(DEBUG) << "handleBlockEvent with action " << (int)evt->getAction();
+        ALOGD("----------------");
+        ALOGD("handleBlockEvent with action %d", (int)evt->getAction());
         evt->dump();
     }
 
@@ -240,7 +240,7 @@ void VolumeManager::handleBlockEvent(NetlinkEvent* evt) {
             break;
         }
         case NetlinkEvent::Action::kChange: {
-            LOG(VERBOSE) << "Disk at " << major << ":" << minor << " changed";
+            ALOGV("Disk at %d:%d changed", major, minor);
             handleDiskChanged(device);
             break;
         }
@@ -249,7 +249,7 @@ void VolumeManager::handleBlockEvent(NetlinkEvent* evt) {
             break;
         }
         default: {
-            LOG(WARNING) << "Unexpected block event action " << (int)evt->getAction();
+            ALOGW("Unexpected block event action %d", (int)evt->getAction());
             break;
         }
     }
@@ -262,12 +262,12 @@ void VolumeManager::handleDiskAdded(const std::shared_ptr<android::vold::Disk>& 
     // the user to be up before we can mount a FUSE daemon to handle the disk.
     bool userZeroStarted = mStartedUsers.find(0) != mStartedUsers.end();
     if (mSecureKeyguardShowing) {
-        LOG(INFO) << "Found disk at " << disk->getEventPath()
-                  << " but delaying scan due to secure keyguard";
+        ALOGI("Found disk at %s but delaying scan due to secure keyguard",
+              disk->getEventPath().c_str());
         mPendingDisks.push_back(disk);
     } else if (!userZeroStarted) {
-        LOG(INFO) << "Found disk at " << disk->getEventPath()
-                  << " but delaying scan due to user zero not having started";
+        ALOGI("Found disk at %s but delaying scan due to user zero not having started",
+              disk->getEventPath().c_str());
         mPendingDisks.push_back(disk);
     } else {
         disk->create();
@@ -352,13 +352,13 @@ void VolumeManager::listVolumes(android::vold::VolumeBase::Type type,
 bool VolumeManager::forgetPartition(const std::string& partGuid, const std::string& fsUuid) {
     std::string normalizedGuid;
     if (android::vold::NormalizeHex(partGuid, normalizedGuid)) {
-        LOG(WARNING) << "Invalid GUID " << partGuid;
+        ALOGW("Invalid GUID %s", partGuid.c_str());
         return false;
     }
 
     std::string keyPath = android::vold::BuildKeyPath(normalizedGuid);
     if (unlink(keyPath.c_str()) != 0) {
-        LOG(ERROR) << "Failed to unlink " << keyPath;
+        ALOGE("Failed to unlink %s", keyPath.c_str());
         return false;
     }
     return true;
@@ -431,7 +431,7 @@ userid_t VolumeManager::getSharedStorageUser(userid_t userId) {
 
 int VolumeManager::onUserAdded(userid_t userId, int userSerialNumber,
                                userid_t sharesStorageWithUserId) {
-    LOG(INFO) << "onUserAdded: " << userId;
+    ALOGI("onUserAdded: %d", userId);
 
     mAddedUsers[userId] = userSerialNumber;
     if (sharesStorageWithUserId != USER_UNKNOWN) {
@@ -441,7 +441,7 @@ int VolumeManager::onUserAdded(userid_t userId, int userSerialNumber,
 }
 
 int VolumeManager::onUserRemoved(userid_t userId) {
-    LOG(INFO) << "onUserRemoved: " << userId;
+    ALOGI("onUserRemoved: %d", userId);
 
     onUserStopped(userId);
     mAddedUsers.erase(userId);
@@ -450,7 +450,7 @@ int VolumeManager::onUserRemoved(userid_t userId) {
 }
 
 int VolumeManager::onUserStarted(userid_t userId) {
-    LOG(INFO) << "onUserStarted: " << userId;
+    ALOGI("onUserStarted: %d", userId);
 
     if (mStartedUsers.find(userId) == mStartedUsers.end()) {
         createEmulatedVolumesForUser(userId);
@@ -475,8 +475,8 @@ int VolumeManager::onUserStarted(userid_t userId) {
             }
             auto bindMountStatus = pvol->bindMountForUser(userId);
             if (bindMountStatus != OK) {
-                LOG(ERROR) << "Bind Mounting Public Volume: " << pvol << " for user: " << userId
-                           << "Failed. Error: " << bindMountStatus;
+                ALOGE("Bind Mounting Public Volume: %p for user: %d Failed. Error: %d", pvol,
+                      userId, bindMountStatus);
             }
         }
     }
@@ -488,7 +488,7 @@ int VolumeManager::onUserStarted(userid_t userId) {
 }
 
 int VolumeManager::onUserStopped(userid_t userId) {
-    LOG(VERBOSE) << "onUserStopped: " << userId;
+    ALOGV("onUserStopped: %d", userId);
 
     if (mStartedUsers.find(userId) != mStartedUsers.end()) {
         destroyEmulatedVolumesForUser(userId);
@@ -585,7 +585,7 @@ bool forkAndRemountChild(uid_t uid, pid_t pid, int nsFd, const char* name, void*
             PLOG(ERROR) << "Unknown mode " << std::to_string(mountMode);
             return false;
     }
-    LOG(DEBUG) << "Remounting " << uid << " as " << storageSource;
+    ALOGD("Remounting %d as %s", uid, storageSource.c_str());
 
     // Fork a child to mount user-specific symlink helper into place
     userSource = StringPrintf("/mnt/user/%d", multiuser_get_user_id(uid));
@@ -1012,7 +1012,7 @@ int VolumeManager::unmountAll() {
     endmntent(fp);
 
     for (const auto& path : toUnmount) {
-        LOG(DEBUG) << "Tearing down stale mount " << path;
+        ALOGD("Tearing down stale mount %s", path.c_str());
         android::vold::ForceUnmount(path);
     }
 
@@ -1035,7 +1035,7 @@ int VolumeManager::setupAppDir(const std::string& path, int32_t appUid, bool fix
         bool skipIfDirExists) {
     // Only offer to create directories for paths managed by vold
     if (!StartsWith(path, "/storage/")) {
-        LOG(ERROR) << "Failed to find mounted volume for " << path;
+        ALOGE("Failed to find mounted volume for %s", path.c_str());
         return -EINVAL;
     }
 
@@ -1065,7 +1065,7 @@ int VolumeManager::setupAppDir(const std::string& path, int32_t appUid, bool fix
     };
     auto volume = findVolumeWithFilter(filter_fn);
     if (volume == nullptr) {
-        LOG(ERROR) << "Failed to find mounted volume for " << path;
+        ALOGE("Failed to find mounted volume for %s", path.c_str());
         return -EINVAL;
     }
     // Convert paths to lower filesystem paths to avoid making FUSE requests for these reasons:
@@ -1135,7 +1135,7 @@ int VolumeManager::createObb(const std::string& sourcePath, int32_t ownerGid,
         };
         auto volume = findVolumeWithFilter(filter_fn);
         if (volume == nullptr) {
-            LOG(ERROR) << "Failed to find mounted volume for " << sourcePath;
+            ALOGE("Failed to find mounted volume for %s", sourcePath.c_str());
             return -EINVAL;
         } else {
             lowerSourcePath =
@@ -1218,7 +1218,7 @@ android::status_t android::vold::GetStorageSize(int64_t* storageSize) {
     // Start with the /data mount point from fs_mgr
     auto entry = android::fs_mgr::GetEntryForMountPoint(&fstab_default, DATA_MNT_POINT);
     if (entry == nullptr) {
-        LOG(ERROR) << "No mount point entry for " << DATA_MNT_POINT;
+        ALOGE("No mount point entry for %s", DATA_MNT_POINT);
         return EINVAL;
     }
 
@@ -1240,11 +1240,11 @@ android::status_t android::vold::GetStorageSize(int64_t* storageSize) {
     // Get the potential /sys/block entry
     std::size_t leaf = dataDevice.rfind('/');
     if (leaf == std::string::npos) {
-        LOG(ERROR) << "data device " << dataDevice << " is not a path";
+        ALOGE("data device %s is not a path", dataDevice.c_str());
         return EINVAL;
     }
     if (dataDevice.substr(0, leaf) != "/dev/block") {
-        LOG(ERROR) << "data device " << dataDevice << " is not a block device";
+        ALOGE("data device %s is not a block device", dataDevice.c_str());
         return EINVAL;
     }
     std::string sysfs = std::string() + "/sys/block/" + dataDevice.substr(leaf + 1);
@@ -1258,7 +1258,7 @@ android::status_t android::vold::GetStorageSize(int64_t* storageSize) {
     std::string sizeFile;
     for (std::string sysfsDir = sysfs;; sysfsDir = sysfsDir.substr(0, sysfsDir.size() - 1)) {
         if (sysfsDir.back() == '/') {
-            LOG(ERROR) << "Could not find valid block device from " << sysfs;
+            ALOGE("Could not find valid block device from %s", sysfs.c_str());
             return EINVAL;
         }
         sizeFile = sysfsDir + "/size";
@@ -1271,7 +1271,7 @@ android::status_t android::vold::GetStorageSize(int64_t* storageSize) {
     std::stringstream ssSize(size);
     ssSize >> *storageSize;
     if (ssSize.fail()) {
-        LOG(ERROR) << sizeFile << " cannot be read as an integer";
+        ALOGE("%s cannot be read as an integer", sizeFile.c_str());
         return EINVAL;
     }
 
