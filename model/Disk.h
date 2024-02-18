@@ -106,6 +106,8 @@ class Disk {
     uint64_t mSize;
     /* User-visible label, such as manufacturer */
     std::string mLabel;
+    /* Speed Class of SDCard*/
+    int32_t mSpeedClass;
     /* Current partitions on disk */
     std::vector<std::shared_ptr<VolumeBase>> mVolumes;
     /* Nickname for this disk */

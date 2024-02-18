@@ -21,7 +21,7 @@ oneway interface IVoldListener {
     void onDiskCreated(@utf8InCpp String diskId, int flags);
     void onDiskScanned(@utf8InCpp String diskId);
     void onDiskMetadataChanged(@utf8InCpp String diskId,
-            long sizeBytes, @utf8InCpp String label, @utf8InCpp String sysPath);
+            long sizeBytes, @utf8InCpp String label, @utf8InCpp String sysPath, int speedClass);
     void onDiskDestroyed(@utf8InCpp String diskId);
 
     void onVolumeCreated(@utf8InCpp String volId,
