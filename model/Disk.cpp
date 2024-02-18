@@ -221,7 +221,7 @@ void Disk::createPrivateVolume(dev_t device, const std::string& partGuid) {
 void Disk::createStubVolume() {
     CHECK(mVolumes.size() == 1);
     auto listener = VolumeManager::Instance()->getListener();
-    if (listener) listener->onDiskMetadataChanged(getId(), mSize, mLabel, mSysPath);
+    if (listener) listener->onDiskMetadataChanged(getId(), mSize, mLabel, mSysPath, mSpeedClass);
     if (listener) listener->onDiskScanned(getId());
     mVolumes[0]->setDiskId(getId());
     mVolumes[0]->create();
@@ -237,6 +237,7 @@ void Disk::destroyAllVolumes() {
 status_t Disk::readMetadata() {
     mSize = -1;
     mLabel.clear();
+    mSpeedClass = -1;
 
     if (GetBlockDevSize(mDevPath, &mSize) != OK) {
         mSize = -1;
@@ -246,6 +247,7 @@ status_t Disk::readMetadata() {
     switch (majorId) {
         case kMajorBlockLoop: {
             mLabel = "Virtual";
+            mSpeedClass = -1;
             break;
         }
         // clang-format off
@@ -264,6 +266,7 @@ status_t Disk::readMetadata() {
             }
             tmp = android::base::Trim(tmp);
             mLabel = tmp;
+            mSpeedClass = -1;
             break;
         }
         case kMajorBlockMmc: {
@@ -290,6 +293,36 @@ status_t Disk::readMetadata() {
                 case 0x000074: mLabel = "Transcend"; break;
                     // clang-format on
             }
+
+            std::string ssrPath(mSysPath + "/device/ssr");
+            std::string ssr;
+            if (!ReadFileToString(ssrPath, &ssr)) {
+                PLOG(WARNING) << "Failed to read ssr from " << ssrPath;
+                return -errno;
+            }
+            ssr = android::base::Trim(ssr);
+            if (ssr.empty() || ssr.length() != 128) {
+                PLOG(WARNING) << "ssr is not valid" << ssr;
+                return -EINVAL;
+            }
+            int32_t speedClassId = std::stoi(ssr.substr(16, 8), nullptr, 16) >> 24;
+            switch (speedClassId) {
+                case 0:
+                    mSpeedClass = 0;
+                    break;
+                case 1:
+                    mSpeedClass = 2;
+                    break;
+                case 2:
+                    mSpeedClass = 4;
+                    break;
+                case 3:
+                    mSpeedClass = 6;
+                    break;
+                case 4:
+                    mSpeedClass = 10;
+                    break;
+            }
             break;
         }
         default: {
@@ -297,6 +330,7 @@ status_t Disk::readMetadata() {
                 LOG(DEBUG) << "Recognized experimental block major ID " << majorId
                            << " as virtio-blk (emulator's virtual SD card device)";
                 mLabel = "Virtual";
+                mSpeedClass = -1;
                 break;
             }
             if (isNvmeBlkDevice(majorId, mSysPath)) {
@@ -307,6 +341,7 @@ status_t Disk::readMetadata() {
                     return -errno;
                 }
                 mLabel = tmp;
+                mSpeedClass = -1;
                 break;
             }
             LOG(WARNING) << "Unsupported block major type " << majorId;
@@ -315,7 +350,7 @@ status_t Disk::readMetadata() {
     }
 
     auto listener = VolumeManager::Instance()->getListener();
-    if (listener) listener->onDiskMetadataChanged(getId(), mSize, mLabel, mSysPath);
+    if (listener) listener->onDiskMetadataChanged(getId(), mSize, mLabel, mSysPath, mSpeedClass);
 
     return OK;
 }
