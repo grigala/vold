@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f43fe04_eab956dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-02-21T19:46:37Z",
+      "side": 1,
+      "message": "SElinux type reassignment: I moved it to `type_transition` rules in sepolicy instead.",
+      "revId": "c036aeaf317079c98743a8b32a5d54b43ed4570e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

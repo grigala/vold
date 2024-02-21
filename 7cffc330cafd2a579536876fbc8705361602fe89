@@ -16,6 +16,24 @@
       "message": "This is the code for assigning a storage area with the correct SElinux type `storage_area_app_data_file` -- this replaces the logic I had included in libselinux before, and also removes the need for input selectors.\n@jeffv@google.com @alanstokes@google.com @tweek@google.com",
       "revId": "7cffc330cafd2a579536876fbc8705361602fe89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0703bb50_e7e5cb3b",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-02-21T19:46:37Z",
+      "side": 1,
+      "message": "Nevermind, I added a `type_transition` rule in sepolicy to change the type instead.",
+      "parentUuid": "86eed87d_b389dbf6",
+      "revId": "7cffc330cafd2a579536876fbc8705361602fe89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
