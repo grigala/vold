@@ -16,6 +16,23 @@
       "message": "LGTM from the ARC perspective. Thank you for working on this!",
       "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1531e166_60709310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951675
+      },
+      "writtenOn": "2024-02-22T11:06:14Z",
+      "side": 1,
+      "message": "Updated the patch for the option 2 of http://b/304369444#comment2. PTAL, thanks!",
+      "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
