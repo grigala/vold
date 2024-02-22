@@ -16,6 +16,24 @@
       "message": "In the description body, could you include justification for applying the order change to non-ARC devices too?",
       "revId": "33874fb6e7317c15d82bed832a8641791c4aaa7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2ba1d2_c935e465",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2024-02-22T11:01:16Z",
+      "side": 1,
+      "message": "New description LGTM.",
+      "parentUuid": "b2c0c644_6879b7bc",
+      "revId": "33874fb6e7317c15d82bed832a8641791c4aaa7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

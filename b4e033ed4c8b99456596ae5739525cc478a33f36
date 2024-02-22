@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5ebee4_ca0cdacf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1669779
+      },
+      "writtenOn": "2024-02-22T11:01:16Z",
+      "side": 1,
+      "message": "LGTM from the ARC perspective. Thank you for working on this!",
+      "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
