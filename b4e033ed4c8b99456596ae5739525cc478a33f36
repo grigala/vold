@@ -33,6 +33,23 @@
       "message": "Updated the patch for the option 2 of http://b/304369444#comment2. PTAL, thanks!",
       "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e2d869_ea5a01bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951675
+      },
+      "writtenOn": "2024-02-27T08:28:14Z",
+      "side": 1,
+      "message": "Gentle ping.",
+      "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
