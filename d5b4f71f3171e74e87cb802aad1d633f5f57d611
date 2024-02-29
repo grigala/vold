@@ -34,6 +34,24 @@
       "parentUuid": "b4443888_36207b15",
       "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8429d03_dd790995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3314444
+      },
+      "writtenOn": "2024-02-29T23:16:00Z",
+      "side": 1,
+      "message": "I will answer you tomorrow; I canot test now;\nBut from what I remember; the USB key has some part, and a very exotic type (mainly for windows).\nThanks your for your answer",
+      "parentUuid": "27aa4e7b_43ffe866",
+      "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
