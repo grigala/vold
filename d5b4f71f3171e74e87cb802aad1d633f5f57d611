@@ -16,6 +16,24 @@
       "message": "Hello;\nI\u0027ve found a minor update that increase the number of USB key \"mountable\" by vold.\nI have one USB Key (official Yoda USB key by Disney with 32GB)\n- it has some part but Ubuntu and my Samsung are mounting it as one unide drive (without any part).\n- With one very recent nexus phone; a Dialog asking for reformating the USB key (because it cannot mounting it).\n- my change make vold act like Ubuntu or Samsung\u0027s phones.\n\nI may be able to share an image of my USB key if you want to test.\n\nThanks you for your time.\nPierre-Emmanuel TOUCHET",
       "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27aa4e7b_43ffe866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-02-29T23:01:40Z",
+      "side": 1,
+      "message": "It sounds like the `sgdisk` program (executed on line 339) is reporting that your USB drive has partitions, but you\u0027d like the `sgdisk` output to be disregarded and the whole drive treated as a single filesystem.  What type of partition table is `sgdisk` reporting?  If `sgdisk` is incorrectly reporting the presence of partitions, wouldn\u0027t it make more sense to fix `sgdisk`?",
+      "parentUuid": "b4443888_36207b15",
+      "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
