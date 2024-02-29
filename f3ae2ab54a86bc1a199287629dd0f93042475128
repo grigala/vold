@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1c96c2_682e9ae6",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 3314444
+      },
+      "writtenOn": "2024-02-29T22:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7e5824_999296cb",
+      "revId": "f3ae2ab54a86bc1a199287629dd0f93042475128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "888a645f_105562a2",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a2cca5_9dc5fdad",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 3314444
+      },
+      "writtenOn": "2024-02-29T22:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888a645f_105562a2",
+      "revId": "f3ae2ab54a86bc1a199287629dd0f93042475128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19958b09_9fbaf4cb",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-02-29T22:35:10Z",
       "side": 1,
       "message": "Then we won\u0027t try the Ugly last ditch effort. And some USB key has some exotic type, but can be mount as if they have no inner part. (Like Ubuntu or Samsung\u0027s Android is doing)",
+      "revId": "f3ae2ab54a86bc1a199287629dd0f93042475128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6780e662_34087e44",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 3314444
+      },
+      "writtenOn": "2024-02-29T22:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19958b09_9fbaf4cb",
       "revId": "f3ae2ab54a86bc1a199287629dd0f93042475128",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
