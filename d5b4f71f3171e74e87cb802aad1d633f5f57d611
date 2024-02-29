@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4443888_36207b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3314444
+      },
+      "writtenOn": "2024-02-29T22:53:14Z",
+      "side": 1,
+      "message": "Hello;\nI\u0027ve found a minor update that increase the number of USB key \"mountable\" by vold.\nI have one USB Key (official Yoda USB key by Disney with 32GB)\n- it has some part but Ubuntu and my Samsung are mounting it as one unide drive (without any part).\n- With one very recent nexus phone; a Dialog asking for reformating the USB key (because it cannot mounting it).\n- my change make vold act like Ubuntu or Samsung\u0027s phones.\n\nI may be able to share an image of my USB key if you want to test.\n\nThanks you for your time.\nPierre-Emmanuel TOUCHET",
+      "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
