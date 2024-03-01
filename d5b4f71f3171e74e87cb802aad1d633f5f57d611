@@ -52,6 +52,24 @@
       "parentUuid": "27aa4e7b_43ffe866",
       "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b577312d_3c139a70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3314444
+      },
+      "writtenOn": "2024-03-01T19:45:40Z",
+      "side": 1,
+      "message": "Hello, \nYou are absolutely correct! The problem originates from sgdisk. The USB drive does not have any partitions (as described in the metadata).",
+      "parentUuid": "a8429d03_dd790995",
+      "revId": "d5b4f71f3171e74e87cb802aad1d633f5f57d611",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
