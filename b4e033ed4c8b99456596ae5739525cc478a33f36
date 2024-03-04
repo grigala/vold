@@ -50,6 +50,23 @@
       "message": "Gentle ping.",
       "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc64eaba_63264b55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951675
+      },
+      "writtenOn": "2024-03-04T10:01:58Z",
+      "side": 1,
+      "message": "Gentle ping.",
+      "revId": "b4e033ed4c8b99456596ae5739525cc478a33f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
