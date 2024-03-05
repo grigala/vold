@@ -16,6 +16,23 @@
       "message": "Hi Eric, Paul,\nPlease check the detailed info on the bug: https://partnerissuetracker.corp.google.com/u/0/issues/328163067. Let me know if you anything else. Thanks.",
       "revId": "18c1f383da3525882f14def810fc22557dc8e217",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e302883_fe2c3d2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-05T17:55:51Z",
+      "side": 1,
+      "message": "There\u0027s not actually any issue here, because the secret that protects CE keys is derived from the user\u0027s synthetic password, which is already protected by Keystore.  So Keystore is still used to protect the keys; it just happens in a different place.\n\nThis change would also break all existing devices (require factory reset).\n\nWe\u0027re also trying not to rely on Keystore\u0027s APPLICATION_ID for security, as some older KeyMint implementations have a bug where they don\u0027t cryptographically bind APPLICATION_ID to the key.",
+      "revId": "18c1f383da3525882f14def810fc22557dc8e217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
