@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b17ada_b9196ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1224044
+      },
+      "writtenOn": "2024-03-05T06:46:45Z",
+      "side": 1,
+      "message": "Hi Eric, Paul,\nPlease check the detailed info on the bug: https://partnerissuetracker.corp.google.com/u/0/issues/328163067. Let me know if you anything else. Thanks.",
+      "revId": "18c1f383da3525882f14def810fc22557dc8e217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
