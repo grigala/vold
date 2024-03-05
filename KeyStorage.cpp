@@ -99,6 +99,11 @@ static bool checkSize(const std::string& kind, size_t actual, size_t expected) {
     return true;
 }
 
+static bool userKeyNeedsAuthProtection(const KeyAuthentication& auth)
+{
+    return (auth.secret.empty() == false);
+}
+
 static void hashWithPrefix(char const* prefix, const std::string& tohash, std::string* res) {
     SHA512_CTX c;
 
@@ -548,12 +553,12 @@ static bool storeKey(const std::string& dir, const KeyAuthentication& auth, cons
     }
     if (!writeStringToFile(kCurrentVersion, dir + "/" + kFn_version)) return false;
     std::string secdiscardable_hash;
-    if (auth.usesKeystore() &&
+    if ((auth.usesKeystore() || userKeyNeedsAuthProtection(auth)) &&
         !createSecdiscardable(dir + "/" + kFn_secdiscardable, &secdiscardable_hash))
         return false;
     std::string appId = generateAppId(auth, secdiscardable_hash);
     std::string encryptedKey;
-    if (auth.usesKeystore()) {
+    if (auth.usesKeystore() || userKeyNeedsAuthProtection(auth)) {
         Keystore keystore;
         if (!keystore) return false;
         std::string ksKey;
@@ -606,7 +611,7 @@ bool retrieveKey(const std::string& dir, const KeyAuthentication& auth, KeyBuffe
     std::string appId = generateAppId(auth, secdiscardable_hash);
     std::string encryptedMessage;
     if (!readFileToString(dir + "/" + kFn_encrypted_key, &encryptedMessage)) return false;
-    if (auth.usesKeystore()) {
+    if (auth.usesKeystore() || userKeyNeedsAuthProtection(auth)) {
         Keystore keystore;
         if (!keystore) return false;
         km::AuthorizationSet keyParams = beginParams(appId);
