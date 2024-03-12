@@ -87,6 +87,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "898afa7c_b9a5bd42",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-03-12T15:55:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d6547b25_982847f2",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4ab4f1_42c00a7f",
@@ -100,6 +124,30 @@
       "writtenOn": "2024-03-05T19:04:50Z",
       "side": 1,
       "message": "The \"ssr\" file isn\u0027t mentioned in the Linux kernel\u0027s documentation for SD and MMC  device attributes: https://docs.kernel.org/driver-api/mmc/mmc-dev-attrs.html#sd-and-mmc-device-attributes\n\nDo you perhaps have a custom kernel patch that adds this file?  If so, you\u0027d need to get it into the upstream kernel, or at least the Android common kernels, before we can accept this contribution.",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 58
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbe73c8_2f7c9275",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-03-12T15:55:51Z",
+      "side": 1,
+      "message": "ssr is already part of common kernels, https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/drivers/mmc/core/sd.c;l\u003d698\nand is available in linux repo as well - https://github.com/torvalds/linux/blob/master/drivers/mmc/core/sd.c#L698",
+      "parentUuid": "7b4ab4f1_42c00a7f",
       "range": {
         "startLine": 297,
         "startChar": 0,
