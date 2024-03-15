@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6160862c_21837930",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "The blurbs like this all need to be updated, since with the latest design storage areas are not necessarily protected by unlocked-device-required keys.\n\nAlso note that we\u0027re trying to avoid the term \"screen lock bound\" now.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d4a578_3ca70708",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "If this is still accurate, this comment should go closer to where the directory is being created, in vold_prepare_subdirs.\n\nHere, there should be a comment that explains why the work is delegated to vold_prepare_subdirs.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 41
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66a8e11_96227c6b",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "Isn\u0027t this no longer the case due to the SELinux updates?",
+      "range": {
+        "startLine": 1140,
+        "startChar": 0,
+        "endLine": 1142,
+        "endChar": 60
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c926247f_f141b18f",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "This is forking two processes whenever a storage area is opened, even if it\u0027s an existing storage area.  This may be a performance concern.  First, can the two calls be combined into one?  Second, is vold_prepare_subdirs needed at all if the storage area already exists?",
+      "range": {
+        "startLine": 1143,
+        "startChar": 12,
+        "endLine": 1143,
+        "endChar": 36
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f22b65c_915fec95",
+        "filename": "StorageArea.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "This is outdated",
+      "range": {
+        "startLine": 25,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 87
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160da6b5_89394871",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "`isalnum((unsigned char )c)`.  This is a common C pitfall; the argument to the `is*()` functions from `ctype.h` needs to be in the range [0, 255] or be \"EOF\", otherwise the behavior is undefined.",
+      "range": {
+        "startLine": 68,
+        "startChar": 15,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8446092d_800954e6",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "What validation would be done on it?  Maybe verify that it doesn\u0027t contain a slash?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 52
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f9ef60_5b423ebc",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "`return stat(dir_path.c_str(), \u0026buf) \u003d\u003d 0 \u0026\u0026 S_ISDIR(buf.st_mode);`\n\nFor anything trivial like this it\u0027s also not worth leaving a comment saying that the code was copied from somewhere else.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1d097c_53b7d0ad",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "Just attempt the lchown, and if it fails with ENOENT then the directory doesn\u0027t exist",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 5
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424c1192_af350891",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "Just attempt the rmdir, and if it fails with ENOENT then the directory doesn\u0027t exist.  It may also be that this should not be considered an error.",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 5
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ee1673_2b8a4750",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "This is just a simple rmdir; no need to say that the code was taken from somewhere else.",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 63
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86f653b_0eef0d6d",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "Would this make sense as a standalone change, or is it only useful because of the new subcommands?  Also, are all these messages important enough to go to the kernel log?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 32
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29af52b0_577dbff4",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-15T03:44:32Z",
+      "side": 1,
+      "message": "argc needs to be checked before accessing arguments",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 45
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
