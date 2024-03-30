@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5312504_aeb05607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-03-30T00:02:25Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve addressed the comments, and left one unresolved with a followup question.",
+      "revId": "68daddb77710d35c458dc48ab04c008dca477730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
