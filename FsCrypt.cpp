@@ -675,22 +675,39 @@ bool fscrypt_destroy_user_keys(userid_t user_id) {
     return success;
 }
 
-static bool parse_hex(const std::string& hex, std::string* result) {
-    if (hex == "!") {
+static bool parse_hex(const std::vector<char>& hex, std::string* result) {
+    std::string hex_string(hex.begin(), hex.end());
+    if (!hex_string.compare("!")) {
         *result = "";
         return true;
     }
-    if (android::vold::HexToStr(hex, *result) != 0) {
+    if (android::vold::HexToStr(hex_string, *result) != 0) {
         LOG(ERROR) << "Invalid FBE hex string";  // Don't log the string for security reasons
         return false;
     }
     return true;
 }
 
+// adapted from core/java/com/android/internal/util/HexDump.java#toHexString
+static std::vector<char> bytes_to_hex(const std::vector<uint8_t>& bytes) {
+    char digits[] =
+        { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' };
+    std::vector<char> buf(bytes.size() * 2);
+
+    int bufIndex = 0;
+    for (size_t i = 0; i < bytes.size(); ++i) {
+        uint8_t b = bytes[i];
+        buf.at(bufIndex++) = digits[(b >> 4) & 0x0F];
+        buf.at(bufIndex++) = digits[b & 0x0F];
+    }
+    return buf;
+}
+
 static std::optional<android::vold::KeyAuthentication> authentication_from_hex(
-        const std::string& secret_hex) {
+        const std::vector<uint8_t>& secret_hex) {
     std::string secret;
-    if (!parse_hex(secret_hex, &secret)) return std::optional<android::vold::KeyAuthentication>();
+    if (!parse_hex(bytes_to_hex(secret_hex), &secret))
+        return std::optional<android::vold::KeyAuthentication>();
     if (secret.empty()) {
         return kEmptyAuthentication;
     } else {
@@ -743,7 +760,7 @@ static bool destroy_volkey(const std::string& misc_path, const std::string& volu
 // re-encrypting the CE key upon upgrade from an Android version where the CE
 // key was stored with kEmptyAuthentication when the user didn't have an LSKF.
 // See the comments below for the different cases handled.
-bool fscrypt_set_ce_key_protection(userid_t user_id, const std::string& secret_hex) {
+bool fscrypt_set_ce_key_protection(userid_t user_id, const std::vector<uint8_t>& secret_hex) {
     LOG(DEBUG) << "fscrypt_set_ce_key_protection " << user_id;
     if (!IsFbeEnabled()) return true;
     auto auth = authentication_from_hex(secret_hex);
@@ -845,7 +862,7 @@ std::vector<int> fscrypt_get_unlocked_users() {
 // Unlocks internal CE storage for the given user.  This only unlocks internal storage, since
 // fscrypt_prepare_user_storage() has to be called for each adoptable storage volume anyway (since
 // the volume might have been absent when the user was created), and that handles the unlocking.
-bool fscrypt_unlock_ce_storage(userid_t user_id, const std::string& secret_hex) {
+bool fscrypt_unlock_ce_storage(userid_t user_id, const std::vector<uint8_t>& secret_hex) {
     LOG(DEBUG) << "fscrypt_unlock_ce_storage " << user_id;
     if (!IsFbeEnabled()) return true;
     if (s_ce_policies.count(user_id) != 0) {
