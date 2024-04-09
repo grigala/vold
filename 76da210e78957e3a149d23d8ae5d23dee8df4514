@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da44a677_2cb08122",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-04-09T08:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8dc65a_ddb9229d",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a32059d_68614d72",
@@ -218,6 +242,30 @@
       "writtenOn": "2024-03-05T19:04:50Z",
       "side": 1,
       "message": "Or -1 if the disk is not an SD card?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57402727_e9eef1ef",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-04-09T08:10:38Z",
+      "side": 1,
+      "message": "Yes, it will be -1 if it is not an SDCard.",
+      "parentUuid": "79fb660e_e5cda2c0",
       "range": {
         "startLine": 109,
         "startChar": 0,
