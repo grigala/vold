@@ -172,6 +172,12 @@ status_t Format(const std::string& source, unsigned long numSectors, const std::
     bool needs_casefold =
             android::base::GetBoolProperty("external_storage.casefold.enabled", false);
     bool needs_projid = true;
+    // using prop to disable projid for device lunch before R
+    if (android::base::GetIntProperty("ro.product.first_api_level", -1) <
+        __ANDROID_API_R__) {
+      needs_projid = android::base::GetBoolProperty(
+          "external_storage.projid.enabled", true);
+    }
 
     if (needs_projid) {
         cmd.push_back("-I");
