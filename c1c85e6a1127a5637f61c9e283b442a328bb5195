@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855001f8_b5ef8e79",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-12T01:00:27Z",
+      "side": 1,
+      "message": "Why convert from bytes to hex, only to convert back to bytes again?  I thought that this change was going to get rid of the roundtrip to hex and back.",
+      "revId": "c1c85e6a1127a5637f61c9e283b442a328bb5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
