@@ -16,6 +16,24 @@
       "message": "To consider this change, this functionality needs to be used in AOSP, or at least exposed through a public or system API.  As-is, your topic just introduces unused code.",
       "revId": "2911c39b2440bc76c0938632d37d1b5a071ed5e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6377a9d4_a5edf5c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-04-16T08:30:49Z",
+      "side": 1,
+      "message": "Good catch, this should have been @SystemAPI. We are in the process of moving our Settings App from system_ext to product and missed that.\nWhat we are actually using it for is to block adoptable storage on low-speed cards on certain devices.  This doesn\u0027t seem to make sense as global android behavior.  If you see potential for a global behavior change here, we\u0027d be happy to add it. For now, adding appropriate @SystemAPI behavior",
+      "parentUuid": "1fc1da96_73618815",
+      "revId": "2911c39b2440bc76c0938632d37d1b5a071ed5e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
