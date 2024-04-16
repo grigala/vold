@@ -16,6 +16,24 @@
       "message": "Why convert from bytes to hex, only to convert back to bytes again?  I thought that this change was going to get rid of the roundtrip to hex and back.",
       "revId": "c1c85e6a1127a5637f61c9e283b442a328bb5195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ead2e4f_56bd7960",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-04-16T19:40:29Z",
+      "side": 1,
+      "message": "Ah you\u0027re right -- I just changed the argument to `byte[]` instead of `string` but left all the post-processing, and just moved it to the vold side. But yes great catch, it is redundant -- deleted now.",
+      "parentUuid": "855001f8_b5ef8e79",
+      "revId": "c1c85e6a1127a5637f61c9e283b442a328bb5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
