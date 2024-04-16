@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff16ceb_e744a881",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-16T21:23:48Z",
+      "side": 1,
+      "message": "This is no longer hex",
+      "range": {
+        "startLine": 678,
+        "startChar": 69,
+        "endLine": 678,
+        "endChar": 78
+      },
+      "revId": "7636891191ec6a92dfef4d8e2a9e7f108ae600c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73294aef_bfdee13a",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-16T21:23:48Z",
+      "side": 1,
+      "message": "`std::string secret_str(secret.begin(), secret.end())`\n\nIn a follow-up change the use of `std::string` should also be eliminated here and replaced with `KeyBuffer`.",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 683,
+        "endChar": 5
+      },
+      "revId": "7636891191ec6a92dfef4d8e2a9e7f108ae600c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e537b9_b4036e7d",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-16T21:23:48Z",
+      "side": 1,
+      "message": "This is no longer hex",
+      "range": {
+        "startLine": 736,
+        "startChar": 81,
+        "endLine": 736,
+        "endChar": 91
+      },
+      "revId": "7636891191ec6a92dfef4d8e2a9e7f108ae600c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078de394_4407e5a6",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-16T21:23:48Z",
+      "side": 1,
+      "message": "This is no longer hex",
+      "range": {
+        "startLine": 838,
+        "startChar": 77,
+        "endLine": 838,
+        "endChar": 87
+      },
+      "revId": "7636891191ec6a92dfef4d8e2a9e7f108ae600c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
