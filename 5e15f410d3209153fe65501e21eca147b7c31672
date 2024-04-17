@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0557af1f_14ec8646",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:50:30Z",
+      "side": 1,
+      "message": "Replace",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ee4977_ee48a820",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:50:30Z",
+      "side": 1,
+      "message": "that are called by",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe5cb75_667c20e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:50:30Z",
+      "side": 1,
+      "message": "Is this still TBD?  I think the main thing that needs to be tested is doing an upgrade test.  Unfortunately I don\u0027t think CTS helps for this.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b66e629_2972a68e",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:50:30Z",
+      "side": 1,
+      "message": "This no longer can return an absent optional, so the return value should be changed to `android::vold::KeyAuthentication`.\n\nAlso maybe call this `authentication_from_secret()`.",
+      "range": {
+        "startLine": 678,
+        "startChar": 7,
+        "endLine": 678,
+        "endChar": 81
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2bcd96_01d1f8d3",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:50:30Z",
+      "side": 1,
+      "message": "This isn\u0027t directly related to this CL, but I believe the empty secret case isn\u0027t reached anymore.  In a follow-up CL it would be good to simplify the code accordingly.  The two callers of this function should probably just enforce that the secret is non-empty and then invoke the KeyAuthentication constructor directly.",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 682,
+        "endChar": 36
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded855cd_da6a2a0d",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:50:30Z",
+      "side": 1,
+      "message": "Please run `git clang-format @~` to format the C++ files",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 45
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
