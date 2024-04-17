@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbff89b1_687a3318",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:18:50Z",
+      "side": 1,
+      "message": "\u003e we still end up building a string (this time out of the KeyBuffer. Is that ok?\n\nNo, but:\n\n\u003e I looked at changing the KeyAuthentication to a KeyBuffer but that would require more extensive changes\n\nThis is why I\u0027m asking for it in a follow-up change.\n\nFor this change I recommend just keeping it as string.",
+      "parentUuid": "0a96c317_68e8b6f4",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 683,
+        "endChar": 5
+      },
+      "revId": "7636891191ec6a92dfef4d8e2a9e7f108ae600c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3e537b9_b4036e7d",
         "filename": "FsCrypt.cpp",
         "patchSetId": 5
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f3e537b9_b4036e7d",
+      "range": {
+        "startLine": 736,
+        "startChar": 81,
+        "endLine": 736,
+        "endChar": 91
+      },
+      "revId": "7636891191ec6a92dfef4d8e2a9e7f108ae600c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e62c1e_3583e972",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-17T16:18:50Z",
+      "side": 1,
+      "message": "Maybe go with just `secret` instead of `secret_bytes`?  We no longer represent the `secret` as hex anywhere, and the data type is now an array of bytes, so it seems redundant to call it `_bytes`.  Also, this is inconsistent with the Binder interface which just calls it `secret`.",
+      "parentUuid": "1561b9b1_4d82f221",
       "range": {
         "startLine": 736,
         "startChar": 81,
