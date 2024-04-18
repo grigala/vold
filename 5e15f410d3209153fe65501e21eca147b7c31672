@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2998e357_f0f727e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-18T00:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0557af1f_14ec8646",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ee4977_ee48a820",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-17T16:50:30Z",
       "side": 1,
       "message": "that are called by",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f869463_f0d3ec7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-18T00:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ee4977_ee48a820",
       "range": {
         "startLine": 16,
         "startChar": 32,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "769d33d1_88e539de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-18T00:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe5cb75_667c20e6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b66e629_2972a68e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-17T16:50:30Z",
       "side": 1,
       "message": "This no longer can return an absent optional, so the return value should be changed to `android::vold::KeyAuthentication`.\n\nAlso maybe call this `authentication_from_secret()`.",
+      "range": {
+        "startLine": 678,
+        "startChar": 7,
+        "endLine": 678,
+        "endChar": 81
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e80c4f_097d7140",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-18T00:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b66e629_2972a68e",
       "range": {
         "startLine": 678,
         "startChar": 7,
@@ -129,6 +225,30 @@
       "writtenOn": "2024-04-17T16:50:30Z",
       "side": 1,
       "message": "Please run `git clang-format @~` to format the C++ files",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 45
+      },
+      "revId": "5e15f410d3209153fe65501e21eca147b7c31672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225d88c3_8a1711a4",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-18T00:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded855cd_da6a2a0d",
       "range": {
         "startLine": 633,
         "startChar": 0,
