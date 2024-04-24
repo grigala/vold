@@ -29,7 +29,8 @@ bool IsSupported();
 
 status_t Check(const std::string& source);
 status_t Mount(const std::string& source, const std::string& target);
-status_t Format(const std::string& source, const std::string& zoned_device = "");
+status_t Format(const std::string& source, const std::string& zoned_device = "",
+                const std::string& userdata_exp = "");
 
 }  // namespace f2fs
 }  // namespace vold

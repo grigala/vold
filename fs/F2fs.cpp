@@ -71,7 +71,8 @@ status_t Mount(const std::string& source, const std::string& target) {
     return res;
 }
 
-status_t Format(const std::string& source, const std::string& zoned_device) {
+status_t Format(const std::string& source, const std::string& zoned_device,
+                const std::string& userdata_exp) {
     std::vector<char const*> cmd;
     cmd.emplace_back(kMkfsPath);
 
@@ -101,7 +102,10 @@ status_t Format(const std::string& source, const std::string& zoned_device) {
         cmd.emplace_back(zoned_device.c_str());
         cmd.emplace_back("-m");
     }
-
+    if (!userdata_exp.empty()) {
+        cmd.emplace_back("-c");
+        cmd.emplace_back(userdata_exp.c_str());
+    }
     std::string block_size = std::to_string(getpagesize());
     cmd.emplace_back("-b");
     cmd.emplace_back(block_size.c_str());

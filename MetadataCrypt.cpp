@@ -64,6 +64,7 @@ struct CryptoOptions {
 
 static const std::string kDmNameUserdata = "userdata";
 static const std::string kDmNameUserdataZoned = "userdata_zoned";
+static const std::string kDmNameUserdataExp = "userdata_exp";
 
 // The first entry in this table is the default crypto type.
 constexpr CryptoType supported_crypto_types[] = {aes_256_xts, adiantum};
@@ -204,7 +205,8 @@ static bool create_crypto_blk_dev(const std::string& dm_name, const std::string&
     // If there are multiple partitions used for a single mount, F2FS stores
     // their partition paths in superblock. If the paths are dm targets, we
     // cannot guarantee them across device boots. Let's use the logical paths.
-    if (dm_name == kDmNameUserdata || dm_name == kDmNameUserdataZoned) {
+    if (dm_name == kDmNameUserdata || dm_name == kDmNameUserdataZoned ||
+        dm_name == kDmNameUserdataExp) {
         *crypto_blkdev = "/dev/block/mapper/" + dm_name;
     }
     return true;
@@ -246,11 +248,12 @@ static bool parse_options(const std::string& options_string, CryptoOptions* opti
 
 bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::string& mount_point,
                                       bool needs_encrypt, bool should_format,
-                                      const std::string& fs_type, const std::string& zoned_device) {
+                                      const std::string& fs_type, const std::string& zoned_device,
+                                      const std::string& userdata_exp) {
     LOG(DEBUG) << "fscrypt_mount_metadata_encrypted: " << mount_point
                << " encrypt: " << needs_encrypt << " format: " << should_format << " with "
                << fs_type << " block device: " << blk_device
-               << " and zoned device: " << zoned_device;
+               << " and zoned device: " << zoned_device << " and " << userdata_exp;
     auto encrypted_state = android::base::GetProperty("ro.crypto.state", "");
     if (encrypted_state != "" && encrypted_state != "encrypted") {
         LOG(ERROR) << "fscrypt_mount_metadata_encrypted got unexpected starting state: "
@@ -290,7 +293,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     }
 
     auto default_metadata_key_dir = data_rec->metadata_key_dir;
-    if (!zoned_device.empty()) {
+    if (!zoned_device.empty() || !userdata_exp.empty()) {
         default_metadata_key_dir = default_metadata_key_dir + "/default";
     }
     auto gen = needs_encrypt ? makeGen(options) : neverGen();
@@ -325,6 +328,23 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
         }
     }
 
+    // create dm-default-key for userdata_exp device
+    std::string crypto_userdata_exp_blkdev;
+    if (!userdata_exp.empty()) {
+        auto exp_metadata_key_dir = data_rec->metadata_key_dir + "/exp";
+
+        if (!read_key(exp_metadata_key_dir, gen, false, &key)) {
+            LOG(ERROR) << "read_key failed with zoned device: " << userdata_exp;
+            return false;
+        }
+        if (!create_crypto_blk_dev(kDmNameUserdataExp, userdata_exp, key, options,
+                                   &crypto_userdata_exp_blkdev, &nr_sec)) {
+            LOG(ERROR) << "fscrypt_mount_metadata_encrypted: failed with userdata_exp device: "
+                       << userdata_exp;
+            return false;
+        }
+    }
+
     if (needs_encrypt) {
         if (should_format) {
             status_t error;
@@ -332,7 +352,8 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
             if (fs_type == "ext4") {
                 error = ext4::Format(crypto_blkdev, 0, mount_point);
             } else if (fs_type == "f2fs") {
-                error = f2fs::Format(crypto_blkdev, crypto_zoned_blkdev);
+                error = f2fs::Format(crypto_blkdev, crypto_zoned_blkdev,
+                                     crypto_userdata_exp_blkdev);
             } else {
                 LOG(ERROR) << "Unknown filesystem type: " << fs_type;
                 return false;
@@ -344,8 +365,9 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
             }
             LOG(DEBUG) << "Format of " << crypto_blkdev << " for " << mount_point << " succeeded.";
         } else {
-            if (!zoned_device.empty()) {
-                LOG(ERROR) << "encrypt_inplace cannot support zoned device; should format it.";
+            if (!zoned_device.empty() || !userdata_exp.empty()) {
+                LOG(ERROR) << "encrypt_inplace cannot support zoned or userdata_exp device; should "
+                              "format it.";
                 return false;
             }
             if (!encrypt_inplace(crypto_blkdev, blk_device, nr_sec)) {
