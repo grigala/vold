@@ -565,6 +565,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febd7395_5d568802",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-04-25T23:22:21Z",
+      "side": 1,
+      "message": "Update: removed the logging to KernelLog.",
+      "parentUuid": "ac85871e_9103daba",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 32
+      },
+      "revId": "f19617f310a44c605911bae7c3c89e846ce227a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29af52b0_577dbff4",
