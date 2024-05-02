@@ -295,7 +295,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     }
 
     auto default_metadata_key_dir = data_rec->metadata_key_dir;
-    if (!user_devices.empty()) {
+    if (pathExists(default_metadata_key_dir + "/default") || !user_devices.empty()) {
         default_metadata_key_dir = default_metadata_key_dir + "/default";
     }
     auto gen = needs_encrypt ? makeGen(options) : neverGen();
