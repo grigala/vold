@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823e06e6_a874bce9",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-08T22:28:53Z",
+      "side": 1,
+      "message": "Could some more explanation be included in this comment?  Why do these restorecons need to be done, and which of the CE directories are they needed for?  Notably, `/data/user` is skipped.",
+      "revId": "f32ae1b0e3627c381010d0b9acbc25b8d458816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
