@@ -43,6 +43,7 @@ cc_defaults {
         "libfs_mgr",
         "libsquashfs_utils",
         "libvold_binder",
+        "android_security_flags_aconfig_c_lib",
     ],
     shared_libs: [
         "android.hardware.boot@1.0",
@@ -253,6 +254,7 @@ cc_binary {
     ],
     static_libs: [
         "libvold_binder",
+        "android_security_flags_aconfig_c_lib",
     ],
 }
 

@@ -58,6 +58,8 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 
+#include <android_security.h>
+
 using android::status_t;
 using android::base::Basename;
 using android::base::Realpath;
@@ -970,7 +972,8 @@ bool fscrypt_prepare_user_storage(const std::string& volume_uuid, userid_t user_
             if (!prepare_dir_with_policy(vendor_ce_path, 0771, AID_ROOT, AID_ROOT, ce_policy))
                 return false;
             // /data/storage_area/$user_id is not encrypted directly.
-            if (!prepare_dir(storage_area_path, 0771, AID_SYSTEM, AID_SYSTEM)) {
+            if (android::security::unlocked_storage_api() &&
+                    !prepare_dir(storage_area_path, 0771, AID_SYSTEM, AID_SYSTEM)) {
                 return false;
             }
         }
@@ -1026,7 +1029,9 @@ bool fscrypt_destroy_user_storage(const std::string& volume_uuid, userid_t user_
         if (volume_uuid.empty()) {
             res &= destroy_dir(system_ce_path);
             res &= destroy_dir(vendor_ce_path);
-            res &= destroy_dir(storage_area_path);
+            if (android::security::unlocked_storage_api()) {
+                res &= destroy_dir(storage_area_path);
+            }
         } else {
             if (IsFbeEnabled()) {
                 auto misc_ce_empty_volume_path = android::vold::BuildDataMiscCePath("", user_id);

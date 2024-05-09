@@ -40,15 +40,19 @@
 
 #include <private/android_filesystem_config.h>
 
-static void usage(const char* progname) {
+#include <android_security.h>
+
+static void usage(const char* progname, int storage_area_api_available) {
     std::cerr << "Usage: " << progname <<
-                " [ prepare | destroy ] <volume_uuid> <user_id> <flags>"
-              << "\nOr:\n " << progname <<
-                " delete_storage_area_dir <storage_area_name> <user_id>"
-              << "\nOr:\n " << progname <<
-                 " make_and_lchown_storage_area_dir "
-              << "<storage_area_name> <user_id> <uid>"
-              << std::endl;
+                " [ prepare | destroy ] <volume_uuid> <user_id> <flags>";
+    if (storage_area_api_available) {
+        std::cerr << "\nOr:\n " << progname <<
+                    " delete_storage_area_dir <storage_area_name> <user_id>"
+                << "\nOr:\n " << progname <<
+                    " make_and_lchown_storage_area_dir "
+                << "<storage_area_name> <user_id> <uid>";
+    }
+    std::cerr << std::endl;
     exit(-1);
 }
 
@@ -201,7 +205,8 @@ static bool prepare_apex_subdirs(struct selabel_handle* sehandle, const std::str
     return true;
 }
 
-static bool prepare_subdirs(const std::string& volume_uuid, int user_id, int flags) {
+static bool prepare_subdirs(const std::string& volume_uuid, int user_id, int flags,
+        int storage_area_api_available) {
     struct selabel_handle* sehandle = selinux_android_file_context_handle();
     if (!sehandle) {
         LOG(ERROR) << "Failed to get SELinux file contexts handle";
@@ -258,14 +263,16 @@ static bool prepare_subdirs(const std::string& volume_uuid, int user_id, int fla
 
         if (volume_uuid.empty()) {
             auto storage_area_path = android::vold::BuildDataStorageAreaPath(user_id);
-            if (!prepare_dir_for_user(sehandle, 0771, AID_SYSTEM, AID_SYSTEM, storage_area_path,
-                                      user_id)) {
+            if (storage_area_api_available &&
+                    !prepare_dir_for_user(sehandle, 0771, AID_SYSTEM, AID_SYSTEM,
+                                          storage_area_path, user_id)) {
                 return false;
             }
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/vold")) return false;
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/storaged")) return false;
             if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/rollback")) return false;
-            if (!prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/storage_area_keys"))
+            if (storage_area_api_available &&
+                    !prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/storage_area_keys"))
                 return false;
             // TODO: Return false if this returns false once sure this should succeed.
             prepare_dir(sehandle, 0700, 0, 0, misc_ce_path + "/apexrollback");
@@ -392,9 +399,11 @@ static bool delete_storage_area_dir(int user_id, const std::string& pkg_dir_stor
 
 int main(int argc, const char* const argv[]) {
     android::base::InitLogging(const_cast<char**>(argv));
+    int storage_area_api_available = android::security::unlocked_storage_api();
+
     std::vector<std::string> args(argv + 1, argv + argc);
     if (args.size() < 3) {
-        usage(argv[0]);
+        usage(argv[0], storage_area_api_available);
         return -1;
     }
 
@@ -402,41 +411,41 @@ int main(int argc, const char* const argv[]) {
     if (args[0] == "prepare") {
         auto volume_uuid = args[1];
         if (!valid_uuid(volume_uuid) || args.size() != 4) {
-            usage(argv[0]);
+            usage(argv[0], storage_area_api_available);
             return -1;
         }
         int flags = std::atoi(args[3].c_str());
-        if (!prepare_subdirs(volume_uuid, user_id, flags)) return -1;
+        if (!prepare_subdirs(volume_uuid, user_id, flags, storage_area_api_available)) return -1;
     } else if (args[0] == "destroy") {
         auto volume_uuid = args[1];
         if (!valid_uuid(volume_uuid) || args.size() != 4) {
-            usage(argv[0]);
+            usage(argv[0], storage_area_api_available);
             return -1;
         }
         int flags = std::atoi(args[3].c_str());
         if (!destroy_subdirs(volume_uuid, user_id, flags)) return -1;
-    } else if (args[0] == "make_and_lchown_storage_area_dir") {
+    } else if (args[0] == "make_and_lchown_storage_area_dir" && storage_area_api_available) {
         auto pkg_dir_storage_area = args[1];
         if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 4) {
-            usage(argv[0]);
+            usage(argv[0], storage_area_api_available);
             return -1;
         }
         if (!small_int(args[3])) {
-            usage(argv[0]);
+            usage(argv[0], storage_area_api_available);
             return -1;
         }
         int uid = std::atoi(args[3].c_str());
         if (!make_storage_area_dir(user_id, pkg_dir_storage_area, uid)) return -1;
         if (!lchown_storage_area_dir(user_id, pkg_dir_storage_area, uid)) return -1;
-    } else if (args[0] == "delete_storage_area_dir") {
+    } else if (args[0] == "delete_storage_area_dir" && storage_area_api_available) {
         auto pkg_dir_storage_area = args[1];
         if (!valid_pkg_dir_storage_area(pkg_dir_storage_area) || args.size() != 3) {
-            usage(argv[0]);
+            usage(argv[0], storage_area_api_available);
             return -1;
         }
         if (!delete_storage_area_dir(user_id, pkg_dir_storage_area)) return -1;
     } else {
-        usage(argv[0]);
+        usage(argv[0], storage_area_api_available);
         return -1;
     }
     return 0;
