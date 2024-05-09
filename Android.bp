@@ -43,6 +43,7 @@ cc_defaults {
         "libfs_mgr",
         "libsquashfs_utils",
         "libvold_binder",
+        "aconfig_storage_area_c_lib_vold",
     ],
     shared_libs: [
         "android.hardware.boot@1.0",
@@ -253,6 +254,7 @@ cc_binary {
     ],
     static_libs: [
         "libvold_binder",
+        "aconfig_storage_area_c_lib_vold",
     ],
 }
 
@@ -265,4 +267,16 @@ filegroup {
         "binder/android/os/IVoldTaskListener.aidl",
     ],
     path: "binder",
+}
+
+aconfig_declarations {
+    name: "aconfig_storage_area_vold",
+    package: "android.security.vold.flag",
+    container: "system",
+    srcs: ["storage_area_flags.aconfig"],
+}
+ 
+cc_aconfig_library {
+    name: "aconfig_storage_area_c_lib_vold",
+    aconfig_declarations: "aconfig_storage_area_vold",
 }
