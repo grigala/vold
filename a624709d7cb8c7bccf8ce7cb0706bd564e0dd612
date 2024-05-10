@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a03288fc_1ebe486b",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-05-10T21:44:27Z",
+      "side": 1,
+      "message": "Hmm, good point. I agree.\nThe reason I moved the policy assignment after the `lchown` was so that the `mkdir` and `lchown` would be done within a single invocation of `vold_prepare_subdirs`. If we change this and put the policy assignment after `mkdir` but before `lchown`, then we\u0027ll have to break these calls into 2 separate calls to `vold_prepare_subdirs` (and I think it would be complicated to pass the encryption policy to `vold_prepare_subdirs`, since it cannot be directly passed as a command line argument).\nWhat do you think?",
+      "parentUuid": "4499fdb8_d89c2686",
+      "range": {
+        "startLine": 1144,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 91
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23f9efc2_a2a84f41",
         "filename": "FsCrypt.cpp",
         "patchSetId": 24
