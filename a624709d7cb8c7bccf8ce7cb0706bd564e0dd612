@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e926c06d_55642f60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "This bug is marked as a duplicate",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafd75c0_8eb6b905",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "not encrypted directly because ...",
+      "range": {
+        "startLine": 974,
+        "startChar": 15,
+        "endLine": 974,
+        "endChar": 69
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ad9603_8425b457",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "Looking at `vold_prepare_subdirs`, it just does `mkdir` followed by `lchown`.  These are not atomic, and it\u0027s possible that the system crashes in such a way that upon recovery the `mkdir` has completed but the `lchown` has not.  We need to be able to recover from that situation.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 98
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4499fdb8_d89c2686",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "Well, the proposed implementation makes it difficult, in order to discourage app developers from relying on non-API behavior.  But, I think it could be done if the app tries hard to abuse the implementation details in an unsupported way.  Apps have permission to list their directory of storage areas.  So an app could, in a thread different from the one that\u0027s creating the storage area, repeatedly list the directory until the new storage area directory shows up, and then create a file in that directory quickly.  With the proposed implementation, it\u0027s possible that could happen before the encryption policy is assigned, in which case the app would have access to an unencrypted directory.  (Though really it would still be encrypted with \"metadata encryption\" which is equivalent to DE.  But, the app might not have declared itself to be direct boot aware in its manifest, so getting access to DE might be unexpected.)\n\nOr, since the random prefix is fixed for all storage areas, an app could determine the random prefix via another storage area, then use that to predict the path for a new storage area that it then creates.  Again, this would be abusing the implementation details in a totally unsupported way, but it\u0027s theoretically possible that an app would abuse the API in this way.\n\nI\u0027d prefer a solution where we assigned the encryption policy before giving the app access to the directory.",
+      "range": {
+        "startLine": 1144,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 91
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f9efc2_a2a84f41",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "`!IsFbeEnabled()` implies `s_ce_policies.count(area.user_id()) \u003d\u003d 0`, so these two checks are in the wrong order.",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1160,
+        "endChar": 5
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b716d77c_a5cdb0bc",
+        "filename": "FsCrypt.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "Please run `git clang-format @~` to format the code",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 72
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45fe8ad_a87f2b62",
+        "filename": "StorageArea.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "Not exactly.  It\u0027s protected by a randomly generated key stored in the user\u0027s CE storage, where that key is in turn protected by the package-provided secret.  The difference is that this ensures it\u0027s at least as secure as CE.\n\n(This misleading statement also shows up in the commit message)",
+      "range": {
+        "startLine": 25,
+        "startChar": 66,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0667659b_e3a9dccb",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "Just do the check directly, no need for this lambda function",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 59
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b525a2b2_189fa454",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "Unused variable",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9811ac5f_768c64ba",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-10T19:23:12Z",
+      "side": 1,
+      "message": "bool\n\nAlso maybe `storage_area_api_available` should just be a global variable.",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 11
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
