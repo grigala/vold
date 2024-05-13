@@ -16,6 +16,24 @@
       "message": "Could some more explanation be included in this comment?  Why do these restorecons need to be done, and which of the CE directories are they needed for?  Notably, `/data/user` is skipped.",
       "revId": "f32ae1b0e3627c381010d0b9acbc25b8d458816d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7452ff_808d1c24",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2024-05-13T06:51:20Z",
+      "side": 1,
+      "message": "Added a tiny bit of extra comment (see also the other change in that topic).\n\n/data/user is not included here because its security contexts is based on seapp_contexts (which is relabelled by installd when required). /data/media/0 security contexts (and system_ce_path, vendor_ce_path and misc_ce_path) are all based on file_contexts.",
+      "parentUuid": "823e06e6_a874bce9",
+      "revId": "f32ae1b0e3627c381010d0b9acbc25b8d458816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
