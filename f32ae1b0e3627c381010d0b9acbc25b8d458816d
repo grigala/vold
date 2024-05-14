@@ -52,6 +52,24 @@
       "parentUuid": "4d7452ff_808d1c24",
       "revId": "f32ae1b0e3627c381010d0b9acbc25b8d458816d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fb2878_cb90a006",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2024-05-14T02:45:48Z",
+      "side": 1,
+      "message": "Done for the \"SELinux policy\" part.\n\nI\u0027m starting to think that the decision should be considered an implementation detail of libselinux (that is, since we are not using the SELINUX_ANDROID_RESTORECON_DATADATA flag, if we were to call RestoreconRecursive on /data/user/0, this would be effectively a no-op). So maybe, from vold\u0027s perspective, for all directories that are now available, it should call RestoreconRecursive and it\u0027s up to libselinux to decide what to do.",
+      "parentUuid": "d721ae64_c4a741c0",
+      "revId": "f32ae1b0e3627c381010d0b9acbc25b8d458816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
