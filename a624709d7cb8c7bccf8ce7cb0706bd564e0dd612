@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dad00d6_ba5945d7",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-05-21T01:45:01Z",
+      "side": 1,
+      "message": "Good point! As you suggested offline, I\u0027ve added a check to this function `prepare_storage_area_dir`, so that even if the storage area directory exists, if it is not properly setup then the vold_prepare_subdirs `ensure_setup_storage_area_dir` is called. This function checks to make sure the setup is complete, and finishes it if not.",
+      "parentUuid": "63ad9603_8425b457",
+      "range": {
+        "startLine": 1131,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 98
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4499fdb8_d89c2686",
