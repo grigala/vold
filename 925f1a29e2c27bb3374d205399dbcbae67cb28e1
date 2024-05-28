@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76141571_6d007613",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-28T18:58:08Z",
+      "side": 1,
+      "message": "git commit messages should be line-wrapped to 72 columns, as per the usual git convention",
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179ae05f_70a14b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-28T18:58:08Z",
+      "side": 1,
+      "message": "Adding @jaegeuk@google.com who added support for formatting `userdata` in vold.",
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7bf0c1_cfe50d40",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-28T18:58:08Z",
+      "side": 1,
+      "message": "Please use `git clang-format @~` to format the code",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 101
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e67922a_4c9bbde3",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-28T18:58:08Z",
+      "side": 1,
+      "message": "Where does this constant come from?",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c858138a_30ce4b27",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-28T18:58:08Z",
+      "side": 1,
+      "message": "What is this checking for?  When would a filesystem be a single sector?  Maybe this is meant to be checking if `length` was specified, in which case `length !\u003d 0` would probably make more sense?",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
