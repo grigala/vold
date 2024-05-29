@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4523ec57_cda8dffe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-05-29T10:29:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76141571_6d007613",
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "179ae05f_70a14b7f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8f54c9_6e21cc9f",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-05-29T10:29:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a7bf0c1_cfe50d40",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 101
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e67922a_4c9bbde3",
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1f7f87_42b8f6cd",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-05-29T10:29:05Z",
+      "side": 1,
+      "message": "This constant has taken reference from recovery code as reference https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/recovery_utils/roots.cpp;l\u003d254 aka page size",
+      "parentUuid": "1e67922a_4c9bbde3",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c858138a_30ce4b27",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-05-28T18:58:08Z",
       "side": 1,
       "message": "What is this checking for?  When would a filesystem be a single sector?  Maybe this is meant to be checking if `length` was specified, in which case `length !\u003d 0` would probably make more sense?",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23883e69_64cc83cc",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-05-29T10:29:05Z",
+      "side": 1,
+      "message": "We took the below reference code\nhttps://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/recovery_utils/roots.cpp;l\u003d278\n\nLet me know whether we can do like below here\nhttps://cs.android.com/android/platform/superproject/main/+/main:system/core/fs_mgr/fs_mgr_format.cpp;l\u003d139",
+      "parentUuid": "c858138a_30ce4b27",
       "range": {
         "startLine": 114,
         "startChar": 8,
