@@ -22,6 +22,30 @@
       },
       "revId": "b36fe476b6b9ad99405d41a1ab58a5491176982e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4df72b_b4af629a",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-05-31T13:38:07Z",
+      "side": 1,
+      "message": "As per VSR requirements, devices launching with Android 13 should support /data for f2fs. We dont have an usecase to test for ext4",
+      "parentUuid": "0e4c3e7a_1800ea85",
+      "range": {
+        "startLine": 341,
+        "startChar": 15,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "b36fe476b6b9ad99405d41a1ab58a5491176982e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
