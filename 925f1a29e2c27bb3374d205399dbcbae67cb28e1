@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aaf14a2_cec67ffe",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-31T22:46:09Z",
+      "side": 1,
+      "message": "I downloaded the latest patchset and it\u0027s still not done (as can also be seen from the linter warnings about overly-long lines):\n\n```\n~/a/system/vold$ git clang-format @~\nchanged files:\n    VoldNativeService.cpp\n    VoldNativeService.h\n    fs/F2fs.cpp\n    vdc.cpp\n```\n\nMake sure that you\u0027re running it from a full checkout of AOSP and not just the vold repo individually.  Thanks!",
+      "parentUuid": "83cf8844_4469bd1d",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 101
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e67922a_4c9bbde3",
         "filename": "fs/F2fs.cpp",
         "patchSetId": 7
@@ -245,6 +269,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c5a8b2c_53d7e395",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-31T22:46:09Z",
+      "side": 1,
+      "message": "The filesystem block size is not necessarily the same as the sector size, though.\n\nThis code doesn\u0027t explicitly set the sector size using `-w`.  So I\u0027m trying to understand whether it can really be assumed to be always 4096.  The manual page for `mkfs.f2fs` says that the default sector size is the block device\u0027s sector size.  That suggests that it might, in fact, be a value other than 4096 (for example 512, which is also what \"sector size\" means in other parts of `vold`).\n\nThis is important because `mkfs.f2fs` takes the filesystem size in sectors, not in bytes.  So if we ever assume the wrong sector size, we\u0027ll create the wrong sized filesystem.\n\nIf we\u0027re sure it should always be 4096 on all Android devices (I\u0027m not sure yet), then that really should be explicitly specified via one of the parameters to `mkfs.f2fs`.",
+      "parentUuid": "34b7c671_5598b770",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c858138a_30ce4b27",
         "filename": "fs/F2fs.cpp",
         "patchSetId": 7
@@ -328,6 +376,30 @@
       "side": 1,
       "message": "We are going to divide length with kSectorSize. Therefore, We cannot Keep less than kSectorSize.\n\ncmd.emplace_back(std::to_string(length/kSectorSize).c_str());",
       "parentUuid": "b7e9cc3b_05a36e9b",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30760e41_6414c075",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-31T22:46:09Z",
+      "side": 1,
+      "message": "Sure, but if someone did pass in a length of e.g. 1 byte, that would be an invalid argument.  Turning that into `mkfs.f2fs 0`, which will fail and allow the problem to be diagnosed and fixed, would probably make more sense than ignoring the invalid length.",
+      "parentUuid": "1473705e_4ce58a17",
       "range": {
         "startLine": 114,
         "startChar": 8,

@@ -46,6 +46,30 @@
       },
       "revId": "b36fe476b6b9ad99405d41a1ab58a5491176982e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2cf370_912bfcc9",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-05-31T22:46:09Z",
+      "side": 1,
+      "message": "I think ext4 was recently re-allowed, though.  And in any case this code does support ext4.  I would prefer that this bug be fixed for both filesystems, especially seeing as the commit message currently says nothing about only f2fs being fixed. `mkfs.ext4` is very similar to `mkfs.f2fs` in that the filesystem size can be specified on the command line, so it should be straightforward.",
+      "parentUuid": "8c4df72b_b4af629a",
+      "range": {
+        "startLine": 341,
+        "startChar": 15,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "b36fe476b6b9ad99405d41a1ab58a5491176982e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
