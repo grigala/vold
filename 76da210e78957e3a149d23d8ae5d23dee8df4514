@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11781f45_dc971e83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-05-31T19:37:10Z",
+      "side": 1,
+      "message": "Yes Eric, It is part of SDCard specification standards. You can refer to section 4.10.2.2 of the SD specifications https://drive.google.com/file/d/1PBWtRZWslIuq9esfOgJZ1oeOKuXq-dMJ/view?usp\u003dsharing",
+      "parentUuid": "6a32059d_68614d72",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce439bf1_e21bb725",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -332,6 +356,30 @@
       "side": 1,
       "message": "Please update the comment.",
       "parentUuid": "57402727_e9eef1ef",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e699841_4719d9d7",
+        "filename": "model/Disk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-05-31T19:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750ba48f_67e40ca2",
       "range": {
         "startLine": 109,
         "startChar": 0,
