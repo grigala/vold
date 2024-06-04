@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf61c97_de3aaac5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "Can this sentence be reworded to be more clear?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902fee22_395ddaf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "What is the etc referring to here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75227ded_f7900f88",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "Maybe factor the logic to set this variable out into a new function named something like `is_storage_area_prepared()`.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 4,
+        "endLine": 1132,
+        "endChar": 55
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62053772_72846a2e",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "uid, not user id.  In Android \"user id\" means something other than the Linux uid.\n\nAlso, the code actually checks both the encryption policy and uid.  Which I think is the correct behavior, but the comment is wrong.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 26,
+        "endLine": 1138,
+        "endChar": 33
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a325e56c_5e7846d3",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "EnsurePolicy logs an INFO message, so this is potentially going to be very noisy as apps open and close storage areas.  Maybe add a `quiet` parameter to EnsurePolicy?\n\nAlso, EnsurePolicy uses FS_IOC_SET_ENCRYPTION_POLICY.  I thought that vold would not be given permission to set encryption policies (FS_IOC_SET_ENCRYPTION_POLICY) but rather just permission to query them (FS_IOC_GET_ENCRYPTION_POLICY_EX).  This would require writing some code that compares the encryption policy returned by FS_IOC_GET_ENCRYPTION_POLICY_EX with the expected one.",
+      "range": {
+        "startLine": 1142,
+        "startChar": 13,
+        "endLine": 1142,
+        "endChar": 25
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081acc55_1c853b6e",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "s_data_options",
+      "range": {
+        "startLine": 1153,
+        "startChar": 29,
+        "endLine": 1153,
+        "endChar": 52
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5df1d8a_b25fd0d5",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "`hex_key_raw_ref` or similar, to avoid confusion with the actual key",
+      "range": {
+        "startLine": 1157,
+        "startChar": 20,
+        "endLine": 1157,
+        "endChar": 38
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ae854e_fc8f34f4",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "PLOG is only appropriate in cases where `errno` has been set.  `StrToHex()` doesn\u0027t set `errno`.",
+      "range": {
+        "startLine": 1159,
+        "startChar": 12,
+        "endLine": 1159,
+        "endChar": 16
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd602020_a40c52f8",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "user_id is computable from uid, so it should not need to be passed separately",
+      "range": {
+        "startLine": 1164,
+        "startChar": 69,
+        "endLine": 1164,
+        "endChar": 99
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bb64c7_a1f2d273",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "This function returns a `status_t`, not a `bool`.\n\nBy the way, does the framework side do anything with the error codes?  We should take advantage of them to throw better Java exceptions, especially in the case of usage errors like files still open or CE storage not yet being unlocked.  There are also those two cases where the device doesn\u0027t support storage areas at all.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 0,
+        "endLine": 1302,
+        "endChar": 21
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06baff1_27b87d0a",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "Should not have commented-out code",
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26713f42_ac5c11b1",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the code",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 41
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628cf68f_ad5880a1",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "We should aim to avoid spamming the log too much when storage areas are created or deleted.  Could we limit it to one message in each case?",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 0
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d03492_5e07f1d4",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "Since ENOENT already has a custom error message here, `LOG` should be used instead of `PLOG` to avoid getting a redundant \"No such file or directory\" at the end of the message.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 59
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb891369_8d97a196",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-04T02:13:21Z",
+      "side": 1,
+      "message": "Maybe move this block into a separate function, out of `main()`",
+      "range": {
+        "startLine": 442,
+        "startChar": 4,
+        "endLine": 442,
+        "endChar": 90
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
