@@ -355,6 +355,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512a30a9_73dded21",
+        "filename": "FsCrypt.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Ah, an intermediate change must have unformatted some files; I\u0027ll rerun it before pushing.",
+      "parentUuid": "78b0cd18_4641ef40",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 72
+      },
+      "revId": "a624709d7cb8c7bccf8ce7cb0706bd564e0dd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f45fe8ad_a87f2b62",

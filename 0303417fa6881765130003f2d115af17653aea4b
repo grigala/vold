@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f419812_360c39ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Reworded; not resolving in case of further edits",
+      "parentUuid": "1bf61c97_de3aaac5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "902fee22_395ddaf4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 27
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "What is the etc referring to here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ce3726_3d34a9cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "902fee22_395ddaf4",
       "range": {
         "startLine": 19,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "423ed231_3f0fb2c3",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Good idea; done",
+      "parentUuid": "75227ded_f7900f88",
+      "range": {
+        "startLine": 1132,
+        "startChar": 4,
+        "endLine": 1132,
+        "endChar": 55
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62053772_72846a2e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "uid, not user id.  In Android \"user id\" means something other than the Linux uid.\n\nAlso, the code actually checks both the encryption policy and uid.  Which I think is the correct behavior, but the comment is wrong.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 26,
+        "endLine": 1138,
+        "endChar": 33
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9e44eb_f058aa54",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Ah, thanks! Good catch re: comment being wrong, also I assumed user id \u003d\u003d uid, interesting.",
+      "parentUuid": "62053772_72846a2e",
       "range": {
         "startLine": 1138,
         "startChar": 26,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dfa4f7f_c5155cd4",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Good idea -- I\u0027m adding that change as another CL, but not adding it to this topic so it can merge by itself. \nRe: the second point, `EnsurePolicy` is used already in other parts of vold, (like the `prepare_dir_with_policy` function) that are not part of the storage area implementation; we could maybe get rid of these uses too but that would be a more involved/separate change.",
+      "parentUuid": "a325e56c_5e7846d3",
+      "range": {
+        "startLine": 1142,
+        "startChar": 13,
+        "endLine": 1142,
+        "endChar": 25
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "081acc55_1c853b6e",
         "filename": "FsCrypt.cpp",
         "patchSetId": 27
@@ -129,6 +249,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "s_data_options",
+      "range": {
+        "startLine": 1153,
+        "startChar": 29,
+        "endLine": 1153,
+        "endChar": 52
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0182383_6c32a00c",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081acc55_1c853b6e",
       "range": {
         "startLine": 1153,
         "startChar": 29,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64c9974_91cc9a73",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "e5df1d8a_b25fd0d5",
+      "range": {
+        "startLine": 1157,
+        "startChar": 20,
+        "endLine": 1157,
+        "endChar": 38
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86ae854e_fc8f34f4",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "PLOG is only appropriate in cases where `errno` has been set.  `StrToHex()` doesn\u0027t set `errno`.",
+      "range": {
+        "startLine": 1159,
+        "startChar": 12,
+        "endLine": 1159,
+        "endChar": 16
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2516f038_475749a9",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Ah, thanks! I didn\u0027t know that.",
+      "parentUuid": "86ae854e_fc8f34f4",
       "range": {
         "startLine": 1159,
         "startChar": 12,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8279443_3c42150f",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Ah, the user_id was the original argument to `vold_prepare_subdirs`; it\u0027s used in the `prepare_subdirs` and `destroy_subdirs` cases. Can we still use the uid for these other cases?",
+      "parentUuid": "cd602020_a40c52f8",
+      "range": {
+        "startLine": 1164,
+        "startChar": 69,
+        "endLine": 1164,
+        "endChar": 99
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4bb64c7_a1f2d273",
         "filename": "FsCrypt.cpp",
         "patchSetId": 27
@@ -221,6 +437,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "This function returns a `status_t`, not a `bool`.\n\nBy the way, does the framework side do anything with the error codes?  We should take advantage of them to throw better Java exceptions, especially in the case of usage errors like files still open or CE storage not yet being unlocked.  There are also those two cases where the device doesn\u0027t support storage areas at all.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 0,
+        "endLine": 1302,
+        "endChar": 21
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a56e87_7c3db2c7",
+        "filename": "FsCrypt.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Good point -- also, no it currently doesn\u0027t, but that\u0027s a good idea. Will update the StorageManager/Service side to do that!",
+      "parentUuid": "a4bb64c7_a1f2d273",
       "range": {
         "startLine": 1302,
         "startChar": 0,
@@ -248,6 +488,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ad60b5_8227fad3",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Ah, sorry about that!",
+      "parentUuid": "d06baff1_27b87d0a",
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26713f42_ac5c11b1",
@@ -261,6 +519,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "This doesn\u0027t match the code",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 41
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e14ce3f_6bd911b0",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "26713f42_ac5c11b1",
       "range": {
         "startLine": 363,
         "startChar": 4,
@@ -294,6 +576,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7472160_f8fe8d16",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Makes sense",
+      "parentUuid": "628cf68f_ad5880a1",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 0
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36d03492_5e07f1d4",
@@ -317,6 +623,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c179771_74574530",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Ah, noted!",
+      "parentUuid": "36d03492_5e07f1d4",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 59
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb891369_8d97a196",
@@ -330,6 +660,30 @@
       "writtenOn": "2024-06-04T02:13:21Z",
       "side": 1,
       "message": "Maybe move this block into a separate function, out of `main()`",
+      "range": {
+        "startLine": 442,
+        "startChar": 4,
+        "endLine": 442,
+        "endChar": 90
+      },
+      "revId": "0303417fa6881765130003f2d115af17653aea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9510a9c_a29e40c0",
+        "filename": "vold_prepare_subdirs.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-06-05T23:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb891369_8d97a196",
       "range": {
         "startLine": 442,
         "startChar": 4,
