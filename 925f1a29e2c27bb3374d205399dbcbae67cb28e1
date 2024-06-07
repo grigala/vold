@@ -172,6 +172,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "092a7e8b_cb19b8a3",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-06-07T18:10:56Z",
+      "side": 1,
+      "message": "Thanks for identifying this , I am new to Google cpp style coding guidelines.\nSomehow , i have done running locally external/clang/tools/clang-format/git-clang-format @~ and fixed the issues",
+      "parentUuid": "4aaf14a2_cec67ffe",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 101
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e67922a_4c9bbde3",
@@ -291,6 +315,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de0224f_ccf35f9d",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-06-07T18:10:56Z",
+      "side": 1,
+      "message": "tried adding dynamically by calling getpagesize() instead of harcode as 4096.\nCould you please suggest if this is not the way to use. Thanks",
+      "parentUuid": "7c5a8b2c_53d7e395",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c858138a_30ce4b27",
@@ -400,6 +448,30 @@
       "side": 1,
       "message": "Sure, but if someone did pass in a length of e.g. 1 byte, that would be an invalid argument.  Turning that into `mkfs.f2fs 0`, which will fail and allow the problem to be diagnosed and fixed, would probably make more sense than ignoring the invalid length.",
       "parentUuid": "1473705e_4ce58a17",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7db4b6_75eb87a3",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-06-07T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30760e41_6414c075",
       "range": {
         "startLine": 114,
         "startChar": 8,

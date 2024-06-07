@@ -70,6 +70,30 @@
       },
       "revId": "b36fe476b6b9ad99405d41a1ab58a5491176982e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205cb2d7_4415ada5",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-06-07T18:10:56Z",
+      "side": 1,
+      "message": "Updated commit as for f2fs alone. We don\u0027t have ext4 devices to do and test this change. if Google or any other partner has the ext4 configuration. please do it from yours or partner side. thanks",
+      "parentUuid": "7a2cf370_912bfcc9",
+      "range": {
+        "startLine": 341,
+        "startChar": 15,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "b36fe476b6b9ad99405d41a1ab58a5491176982e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
