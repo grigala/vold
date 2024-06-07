@@ -341,6 +341,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a9ca3a2_a6eaf12c",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-07T20:22:04Z",
+      "side": 1,
+      "message": "Using the page size is definitely not appropriate here.\n\nLooking more closely at the mkfs.f2fs code and documentation, `-g android` does imply a sector size of 4096, and that option is used here.  As this isn\u0027t obvious, can you please leave a comment that mentions that this is the sector size from `-g android`?",
+      "parentUuid": "6de0224f_ccf35f9d",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c858138a_30ce4b27",
         "filename": "fs/F2fs.cpp",
         "patchSetId": 7
@@ -472,6 +496,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "30760e41_6414c075",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52b6453_3f95a1e6",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-07T20:22:04Z",
+      "side": 1,
+      "message": "This is marked as done but there was no code change.  Did you mean to make a code change for this?",
+      "parentUuid": "7f7db4b6_75eb87a3",
       "range": {
         "startLine": 114,
         "startChar": 8,
