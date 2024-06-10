@@ -387,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c73be15_d278001e",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-10T17:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7629fc7_929493b0",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c858138a_30ce4b27",
@@ -568,6 +592,30 @@
       "side": 1,
       "message": "would probably make more sense than ignoring the invalid length.\n\u003e\u003e We are already ignoring the invalid length. Do you expect \u003e\u003d instead of \u003e ?",
       "parentUuid": "f52b6453_3f95a1e6",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "925f1a29e2c27bb3374d205399dbcbae67cb28e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b547df_1d241b38",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-10T17:09:06Z",
+      "side": 1,
+      "message": "As I mentioned it should be just `if (length)`.",
+      "parentUuid": "1554841b_2a28e617",
       "range": {
         "startLine": 114,
         "startChar": 8,
