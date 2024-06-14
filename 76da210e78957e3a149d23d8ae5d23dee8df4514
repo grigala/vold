@@ -344,6 +344,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472a3d2c_6219bc2a",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 3280207
+      },
+      "writtenOn": "2024-06-14T09:03:11Z",
+      "side": 1,
+      "message": "Which kernel API are we talking about here @Eric? We are using SSR node which is already present in linux\u0027s repo as well as in the android\u0027s common kernels. The final goal is to get the value of register SPEED_CLASS in SSR, which is located at bit 440-447 in SSR register as mentioned in the section 4.10.2.2 of the SD specifications https://drive.google.com/file/d/1PBWtRZWslIuq9esfOgJZ1oeOKuXq-dMJ/view?usp\u003dsharing",
+      "parentUuid": "31cd4378_258082e1",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 58
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "712a076a_d6fc1c69",
