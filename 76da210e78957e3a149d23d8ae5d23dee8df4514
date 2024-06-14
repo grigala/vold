@@ -368,6 +368,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e661ec83_99b4fa28",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2024-06-14T21:07:14Z",
+      "side": 1,
+      "message": "Eric is away so I\u0027m only guessing, but I think he\u0027s saying that there is code present in the kernel to provide the \"device/ssr\" file, that file is not in the list of device attributes given in Eric\u0027s first comment above, so it\u0027s an undocumented Linux API. He\u0027s hoping for a patch that adds \"ssr\" to that list in https://docs.kernel.org/driver-api/mmc/mmc-dev-attrs.html#sd-and-mmc-device-attributes",
+      "parentUuid": "472a3d2c_6219bc2a",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 58
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "712a076a_d6fc1c69",
