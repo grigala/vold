@@ -16,6 +16,24 @@
       "message": "dvander@ could you maybe approve this too, given that you reviewed the other CL in the topic?  Two Googler reviews are needed on this to meet Review-Enforcement",
       "revId": "8a398788e40a780727709986dcdee3032d3dc813",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af32ce0f_ca97f4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-06-28T22:03:04Z",
+      "side": 1,
+      "message": "Thanks.\n\nNow just needs Qualcomm-Review, which is on Qualcomm",
+      "parentUuid": "9e08bfb8_f1dd818c",
+      "revId": "8a398788e40a780727709986dcdee3032d3dc813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
