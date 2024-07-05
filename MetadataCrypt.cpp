@@ -30,8 +30,10 @@
 #include <android-base/unique_fd.h>
 #include <cutils/fs.h>
 #include <fs_mgr.h>
+#include <fs_mgr_dm_linear.h>
 #include <libdm/dm.h>
 #include <libgsi/libgsi.h>
+#include <utility.h>
 
 #include "Checkpoint.h"
 #include "CryptoType.h"
@@ -47,10 +49,14 @@
 namespace android {
 namespace vold {
 
+#define DATA_ENCRYPT_FILE "/metadata/vold/metadata_encryption/encrypt_file"
+
 using android::base::Basename;
+using android::fs_mgr::DestroyLogicalPartition;
 using android::fs_mgr::FstabEntry;
 using android::fs_mgr::GetEntryForMountPoint;
 using android::fscrypt::GetFirstApiLevel;
+using android::snapshot::WriteStringToFileAtomic;
 using android::vold::KeyBuffer;
 using namespace android::dm;
 using namespace std::chrono_literals;
@@ -93,6 +99,11 @@ void defaultkey_precreate_dm_device() {
     if (!dm.CreatePlaceholderDevice(kDmNameUserdata)) {
         LOG(ERROR) << "Failed to pre-create userdata metadata encryption device";
     }
+}
+
+static bool set_encrypt_status() {
+  WriteStringToFileAtomic("success", DATA_ENCRYPT_FILE);
+  return true;
 }
 
 static bool mount_via_fs_mgr(const char* mount_point, const char* blk_device, bool needs_encrypt) {
@@ -351,6 +362,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
                 return false;
             }
             LOG(DEBUG) << "Format of " << crypto_blkdev << " for " << mount_point << " succeeded.";
+            set_encrypt_status();
         } else {
             if (!user_devices.empty()) {
                 LOG(ERROR) << "encrypt_inplace cannot support zoned or userdata_exp device; should "
@@ -361,17 +373,23 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
                 LOG(ERROR) << "encrypt_inplace failed in mountFstab";
                 return false;
             }
+            set_encrypt_status();
         }
     }
 
     LOG(DEBUG) << "Mounting metadata-encrypted filesystem:" << mount_point;
-    mount_via_fs_mgr(mount_point.c_str(), crypto_blkdev.c_str(), needs_encrypt);
+    bool ret = mount_via_fs_mgr(mount_point.c_str(), crypto_blkdev.c_str(),
+                                needs_encrypt);
+    if (!ret) {
+      // unmap userdata device if mount failed, for retry
+      DestroyLogicalPartition(kDmNameUserdata);
+    }
 
     // Record that there's at least one fstab entry with metadata encryption
     if (!android::base::SetProperty("ro.crypto.metadata.enabled", "true")) {
         LOG(WARNING) << "failed to set ro.crypto.metadata.enabled";  // This isn't fatal
     }
-    return true;
+    return ret;
 }
 
 static bool get_volume_options(CryptoOptions* options) {

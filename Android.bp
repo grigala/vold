@@ -41,6 +41,7 @@ cc_defaults {
         "libfec_rs",
         "libfs_avb",
         "libfs_mgr",
+        "libsnapshot",
         "libsquashfs_utils",
         "libvold_binder",
     ],
@@ -175,6 +176,7 @@ cc_binary {
 
     srcs: ["main.cpp"],
     static_libs: [
+        "libsnapshot",
         "libvold",
     ],
 
