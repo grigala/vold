@@ -394,6 +394,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2eec1938_ae70b5a2",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-16T21:31:10Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct.  I\u0027m uncomfortable with relying on an undocumented API.  You could fix this by documenting the API.  Also, what\u0027s the first kernel version that supports this API?  The proposed code treats the unavailability of the API as a hard error; therefore, we need to ensure that it\u0027s available in every kernel version supported by Android.",
+      "parentUuid": "e661ec83_99b4fa28",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 58
+      },
+      "revId": "76da210e78957e3a149d23d8ae5d23dee8df4514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "712a076a_d6fc1c69",
         "filename": "model/Disk.cpp",
         "patchSetId": 1

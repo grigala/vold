@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0102399_93d915de",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-16T21:31:10Z",
+      "side": 1,
+      "message": "There\u0027s a missing space after \"valid\"",
+      "range": {
+        "startLine": 303,
+        "startChar": 45,
+        "endLine": 303,
+        "endChar": 51
+      },
+      "revId": "565ca4e2b22eefee5312b75b80078454587181d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a5335f_35372ce2",
+        "filename": "model/Disk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-16T21:31:10Z",
+      "side": 1,
+      "message": "PLOG is only for when errno is set.  This one should be LOG, not PLOG.",
+      "range": {
+        "startLine": 303,
+        "startChar": 16,
+        "endLine": 303,
+        "endChar": 20
+      },
+      "revId": "565ca4e2b22eefee5312b75b80078454587181d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
