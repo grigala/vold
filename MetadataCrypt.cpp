@@ -17,6 +17,7 @@
 #include "MetadataCrypt.h"
 #include "KeyBuffer.h"
 
+#include <fstream>
 #include <string>
 
 #include <fcntl.h>
@@ -244,6 +245,35 @@ static bool parse_options(const std::string& options_string, CryptoOptions* opti
     return true;
 }
 
+class EncryptionInProgress {
+  private:
+    std::string file_path;
+    bool* success;
+
+  public:
+    EncryptionInProgress(const FstabEntry& entry, bool* s) {
+        file_path = fs_mgr_metadata_encryption_in_progress_file_name(entry);
+        success = s;
+        std::ofstream touch(file_path);
+        if (!touch.is_open()) {
+            LOG(ERROR) << "Failed to mark metadata encryption in progress " << file_path;
+            *success = false;
+            return;
+        }
+        *success = android::vold::FsyncParentDirectory(file_path);
+        if (success) LOG(INFO) << "Marking metadata encryption in progress (" << file_path << ")";
+    }
+    ~EncryptionInProgress() {
+        *success = (std::remove(file_path.c_str()) == 0);
+        if (!success) {
+            LOG(INFO) << "Marking metadata encryption in progress (" << file_path << ")";
+            return;
+        }
+        *success = android::vold::FsyncParentDirectory(file_path);
+        if (success) LOG(INFO) << "Clearing metadata encryption in progress (" << file_path << ")";
+    }
+};
+
 bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::string& mount_point,
                                       bool needs_encrypt, bool should_format,
                                       const std::string& fs_type, bool is_zoned,
@@ -333,7 +363,10 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
         crypto_user_blkdev.push_back(crypto_blkdev_arg.c_str());
     }
 
+    bool success = true;
     if (needs_encrypt) {
+        EncryptionInProgress marker(*data_rec, &success);
+        if (!success) return false;
         if (should_format) {
             status_t error;
 
@@ -363,6 +396,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
             }
         }
     }
+    if (!success) return false;
 
     LOG(DEBUG) << "Mounting metadata-encrypted filesystem:" << mount_point;
     mount_via_fs_mgr(mount_point.c_str(), crypto_blkdev.c_str(), needs_encrypt);
