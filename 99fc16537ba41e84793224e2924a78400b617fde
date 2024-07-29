@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca89b21_e4ebb96f",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-29T22:21:18Z",
+      "side": 1,
+      "message": "What is the purpose of having the mountpoint in the name of the file?  The files associated with the metadata encryption of a particular filesystem are located in the directory named by `metadata_key_dir` in the fstab row for that filesystem.  So couldn\u0027t the file just be `$metadata_key_dir/in-progress`?",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 69
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b081ba_dcac1b62",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-29T22:21:18Z",
+      "side": 1,
+      "message": "Parent directory needs to be synced after creating the file.\n\nAlso should check for error.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4e2c67_fc780d6b",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-29T22:21:18Z",
+      "side": 1,
+      "message": "Parent directory needs to be synced after removing the file.\n\nAlso should check for error.",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 39
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
