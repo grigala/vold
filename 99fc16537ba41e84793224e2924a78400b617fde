@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4daecff_260aaa50",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1044551
+      },
+      "writtenOn": "2024-07-29T22:24:41Z",
+      "side": 1,
+      "message": "Do you need this?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce497670_b349219a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "MetadataCrypt.cpp",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca89b21_e4ebb96f",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 1
