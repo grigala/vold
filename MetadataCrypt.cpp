@@ -17,6 +17,8 @@
 #include "MetadataCrypt.h"
 #include "KeyBuffer.h"
 
+#include <cstdio>
+#include <fstream>
 #include <string>
 
 #include <fcntl.h>
@@ -244,6 +246,22 @@ static bool parse_options(const std::string& options_string, CryptoOptions* opti
     return true;
 }
 
+class EncryptionInProgress {
+  private:
+    std::string file_path;
+
+  public:
+    EncryptionInProgress(const std::string& mnt) {
+        file_path = fs_mgr_get_encryption_in_progress_file_name(mnt);
+        std::ofstream touch(file_path);
+        LOG(INFO) << "Marking Metadata Encryption in progress (" << file_path << ")";
+    }
+    ~EncryptionInProgress() {
+        std::remove(file_path.c_str());
+        LOG(INFO) << "Clearing Metadata Encryption in progress (" << file_path << ")";
+    }
+};
+
 bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::string& mount_point,
                                       bool needs_encrypt, bool should_format,
                                       const std::string& fs_type, bool is_zoned,
@@ -334,6 +352,7 @@ bool fscrypt_mount_metadata_encrypted(const std::string& blk_device, const std::
     }
 
     if (needs_encrypt) {
+        EncryptionInProgress marker(mount_point);
         if (should_format) {
             status_t error;
 
