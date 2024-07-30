@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d16362db_d4be500e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-30T17:54:35Z",
+      "side": 1,
+      "message": "The metadata_key_dir is unique per filesystem.  Note that a single filesystem can be mounted in multiple places.  I think $metadata_key_dir/in-progress makes sense because whether the encryption is in-progress is a property of how the filesystem is encrypted, just like the key is -- not a property of where the filesystem is mounted.",
+      "parentUuid": "ab1e7e7b_70c18d44",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 69
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1b081ba_dcac1b62",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 1
