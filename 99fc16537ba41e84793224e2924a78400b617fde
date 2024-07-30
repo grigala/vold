@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfaf3e26_629771bd",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-07-30T20:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efa09646_21faf4d8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ca89b21_e4ebb96f",
@@ -137,6 +161,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b646ace_0ac9f615",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-07-30T20:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16362db_d4be500e",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 69
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1b081ba_dcac1b62",
@@ -184,6 +232,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed09c18_40ccce03",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-07-30T20:59:27Z",
+      "side": 1,
+      "message": "Adjusted the error path",
+      "parentUuid": "5fdbb95d_5dfec4a4",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a4e2c67_fc780d6b",
@@ -197,6 +269,30 @@
       "writtenOn": "2024-07-29T22:21:18Z",
       "side": 1,
       "message": "Parent directory needs to be synced after removing the file.\n\nAlso should check for error.",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 39
+      },
+      "revId": "99fc16537ba41e84793224e2924a78400b617fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d7cd97_de29b5e7",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-07-30T20:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4e2c67_fc780d6b",
       "range": {
         "startLine": 260,
         "startChar": 8,
