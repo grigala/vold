@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854643cf_a42e25f3",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-30T22:03:36Z",
+      "side": 1,
+      "message": "Needs a trailing underscore, see https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 250,
+        "startChar": 5,
+        "endLine": 250,
+        "endChar": 26
+      },
+      "revId": "bd17d66485457641c4fd53c3ecf6e70315236640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5857a30c_eaa9044d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-30T22:03:36Z",
+      "side": 1,
+      "message": "I think there\u0027s a cleaner way to handle this.  How about making `EncryptionInProgress` have two bools: one that tracks whether an error has occurred and one that tracks whether cleanup is needed.  It would also have an explicit cleanup method, and its destructor would clean up only if not already done by the explicit cleanup method.  In the case where `fscrypt_mount_metadata_encrypted()` successfully formats or encrypts the filesystem, it would call the cleanup method explicitly and check whether an error occurred.  It would also check whether an error occurred after calling the constructor.",
+      "range": {
+        "startLine": 254,
+        "startChar": 50,
+        "endLine": 254,
+        "endChar": 57
+      },
+      "revId": "bd17d66485457641c4fd53c3ecf6e70315236640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
