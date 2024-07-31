@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3546347a_a5edf711",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T22:29:56Z",
+      "side": 1,
+      "message": "Now that it has all the inversions I think it\u0027s worse than before --- I had assumed you\u0027d write it more like this:\n\n```\n        if (!android::vold::FsyncParentDirectory(file_path_)) {\n            error_occurred_ \u003d true;\n            return;\n        }\n        LOG(INFO) \u003c\u003c \"Marked metadata encryption in progress (\" \u003c\u003c file_path_ \u003c\u003c \")\";\n```\n\nI think my confusion is really coming from how this field is updated by both the constructor and `Remove()`, but only the updates in the constructor actually matter.\n\nHow about removing this field and instead doing something like:\n\n```\n    EncryptionInProgress(const FstabEntry\u0026 entry) {\n        file_path_ \u003d fs_mgr_metadata_encryption_in_progress_file_name(entry);\n    }\n    \n    bool Begin() {\n        std::ofstream file(file_path_);\n        if (!file) {\n            LOG(ERROR) \u003c\u003c \"Failed to mark metadata encryption in progress \" \u003c\u003c file_path_;\n            return false;\n        }\n        need_cleanup_ \u003d true;\n        if (!android::vold::FsyncParentDirectory(file_path_)) {\n            return false;\n        }\n        LOG(INFO) \u003c\u003c \"Marked metadata encryption in progress (\" \u003c\u003c file_path_ \u003c\u003c \")\";\n        return true;\n    }\n```\n\nThen the caller would just call `Begin()` right after the constructor, and there would be no need to try to report errors from the constructor.",
+      "parentUuid": "b4c157f1_c92ca8cf",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "0ce5cd0ada16426cd0305d1832821632179ac52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c315c9_bef0fdcf",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 5

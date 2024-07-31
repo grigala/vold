@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d04740_97ee2c2b",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T22:29:56Z",
+      "side": 1,
+      "message": "Can\u0027t this be just `if (!touch)`?",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
