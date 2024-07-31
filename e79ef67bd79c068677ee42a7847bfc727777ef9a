@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c5f0ce_d4b14ae2",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-07-31T23:09:55Z",
+      "side": 1,
+      "message": "I don\u0027t think so. If the open fails, the class internally sets a fail bit. It should be initialized regardless of if it succeeded in opening the file.",
+      "parentUuid": "a4d04740_97ee2c2b",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243a9d3f_1f941130",
