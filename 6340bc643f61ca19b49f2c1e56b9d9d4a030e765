@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3769f53_8fa6e36c",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T23:26:10Z",
+      "side": 1,
+      "message": "PLOG, since open sets errno on failure",
+      "range": {
+        "startLine": 261,
+        "startChar": 12,
+        "endLine": 261,
+        "endChar": 15
+      },
+      "revId": "6340bc643f61ca19b49f2c1e56b9d9d4a030e765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b3a74a_65c6e69d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T23:26:10Z",
+      "side": 1,
+      "message": "PLOG, since remove sets errno on failure",
+      "range": {
+        "startLine": 274,
+        "startChar": 12,
+        "endLine": 274,
+        "endChar": 15
+      },
+      "revId": "6340bc643f61ca19b49f2c1e56b9d9d4a030e765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
