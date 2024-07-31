@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1665c3_fea8198e",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:14:46Z",
+      "side": 1,
+      "message": "I think this is worth a comment that we don\u0027t care about the fail bit",
+      "parentUuid": "10c5f0ce_d4b14ae2",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243a9d3f_1f941130",
