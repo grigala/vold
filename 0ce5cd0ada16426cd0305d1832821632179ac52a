@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b464b20b_9ab9508d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T21:20:09Z",
+      "side": 1,
+      "message": "I think it would be more logical to store the inverse value, like `bool error_occurred_ \u003d false`, and set it to true if an error occurs.  Otherwise `success_` is being set to true before things are fully successful, which is a little confusing.",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "0ce5cd0ada16426cd0305d1832821632179ac52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c315c9_bef0fdcf",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T21:20:09Z",
+      "side": 1,
+      "message": "This log message should go at the beginning of the function (or else it should use past tense, i.e. Marked instead of Marking, since the operation already completed)",
+      "range": {
+        "startLine": 265,
+        "startChar": 36,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "0ce5cd0ada16426cd0305d1832821632179ac52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91beaab2_b08375f4",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-07-31T21:20:09Z",
+      "side": 1,
+      "message": "Likewise, this log message either should go at the beginning or use past tense",
+      "range": {
+        "startLine": 279,
+        "startChar": 26,
+        "endLine": 279,
+        "endChar": 34
+      },
+      "revId": "0ce5cd0ada16426cd0305d1832821632179ac52a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
