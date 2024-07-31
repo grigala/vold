@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59dde719_e2921354",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "comment on the overall design of the class:\n\nIt would be nicer to hide the constructor and add `[[nodiscard]]` to a static function that returns the object. This can ensure the caller checks error_occurred_. For example:\n\n```\nclass EncryptionInProgress {\nprivate:\n  EncryptionInProgress(const FstabEntry\u0026);\npublic:\n  static [[nodiscard]] Result\u003cEncryptionInProgress\u003e Create(const FstabEntry\u0026); \n    // or optional\u003cEncryptionInProgress\u003e depending on how rich you want the error message to be\n  [[nodiscard]] bool Remove();\n  ~EncryptionInProgress() {\n    if (Remove() was not called) LOG(FATAL) \u003c\u003c ...\n}\n```\n\nThis enforces the caller to call this class in the correct way.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4d04740_97ee2c2b",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 7
@@ -19,6 +42,207 @@
         "startChar": 8,
         "endLine": 258,
         "endChar": 31
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243a9d3f_1f941130",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "Should you close `touch` here before FsyncParentDirectory? (Ignore the comment if we shouldn\u0027t close `touch` here).\n\nSuggestion:\n\n```\n    {\n        std::ofstream touch(file_path_);\n        if (!touch.is_open()) {\n            LOG(ERROR) \u003c\u003c \"Failed to mark metadata encryption in progress \" \u003c\u003c file_path_;\n            error_occurred_ \u003d true;\n            return;\n        }\n    } \n    // file is closed\n```\nWrapping the code block in braces ensures the destructor is called early and the file is closed at this point.",
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20633df_23b701ef",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "[[nodiscard]]\n\nAnd explicitly discard the value in the destructor. Or even check at the destructor that Remove() is properly called.",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2e3f40c_ad632800",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "MetadataCrypt.cpp",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "    [[nodiscard]] bool Remove() {\n"
+            },
+            {
+              "path": "MetadataCrypt.cpp",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "        if (need_cleanup_) (void)Remove();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625645d5_5499b50d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "I assume vold is single-threaded so you don\u0027t have to worry about atomicity of EncryptionInProgress or need_cleanup_. Right?",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 30
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3a3f7b_1a7b1527",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "suggest to use unlink() since we know this is a file",
+      "range": {
+        "startLine": 273,
+        "startChar": 27,
+        "endLine": 273,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c601db46_c47f3edc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "MetadataCrypt.cpp",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "        error_occurred_ \u003d (unlink(file_path_.c_str()) !\u003d 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6ebd3c_c2b9c3c7",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "If `error_occurred_` is true before calling this, the file might not exist in the first place. So, pedantically, I think this should be (pseudocode)\n\n```\nbool create_ok \u003d !error_occurred_;\nbool remove_ok \u003d (unlink(file_path_.c_str()) \u003d\u003d 0);\nif (!remove_ok) {\n    if (create_ok) {\n       PLOG(ERROR) \u003c\u003c ...\n    } else if (errno !\u003d ENOENT) {\n       PLOG(ERROR) \u003c\u003c ...\n    }\n}\n```\n\nThat is, there is no point to log if !create_ok and the file does not exist. But even if !create_ok, we should still call unlink() to ensure it is indeed cleared after Remove() is called (maybe?).",
+      "range": {
+        "startLine": 273,
+        "startChar": 8,
+        "endLine": 273,
+        "endChar": 25
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a6149c_2b08b13c",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "qq: if you unlink() but before fsync()ing the parent directory, the device reboots, then the file is still in /metadata, and we still consider it \"in progress\" -- right? And this is still a consistent state, I suppose.",
+      "range": {
+        "startLine": 278,
+        "startChar": 42,
+        "endLine": 278,
+        "endChar": 62
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af53fe5_86c9c381",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:04:04Z",
+      "side": 1,
+      "message": "Should we call Remove() unconditionally in case there is a bug and another process has touched the file?\n\nOr even check that Remove() is called (e.g. `if (need_cleanup) LOG(FATAL)\u003c\u003c...` )",
+      "range": {
+        "startLine": 285,
+        "startChar": 12,
+        "endLine": 285,
+        "endChar": 25
       },
       "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
