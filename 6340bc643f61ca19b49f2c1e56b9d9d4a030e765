@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9c259a5_94839b94",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:34:21Z",
+      "side": 1,
+      "message": "Does libcxx guarantee that errno is set properly after std::ofstream()? I don\u0027t think it is in C++\u0027s spec; all it says is that, to get the error state, check the fail bit/bad bit. It doesn\u0027t say that errno would be preserved (though it likely would be).\n\nhttps://en.cppreference.com/w/cpp/io/basic_ofstream/basic_ofstream",
+      "parentUuid": "c3769f53_8fa6e36c",
+      "range": {
+        "startLine": 261,
+        "startChar": 12,
+        "endLine": 261,
+        "endChar": 15
+      },
+      "revId": "6340bc643f61ca19b49f2c1e56b9d9d4a030e765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63b3a74a_65c6e69d",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-31T23:26:10Z",
       "side": 1,
       "message": "PLOG, since remove sets errno on failure",
+      "range": {
+        "startLine": 274,
+        "startChar": 12,
+        "endLine": 274,
+        "endChar": 15
+      },
+      "revId": "6340bc643f61ca19b49f2c1e56b9d9d4a030e765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef113c3b_b9a132ac",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-31T23:34:21Z",
+      "side": 1,
+      "message": "+1 since remove/unlink is a syscall that explicitly says errno is set",
+      "parentUuid": "63b3a74a_65c6e69d",
       "range": {
         "startLine": 274,
         "startChar": 12,
