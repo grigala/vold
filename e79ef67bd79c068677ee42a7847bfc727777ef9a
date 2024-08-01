@@ -196,6 +196,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d8db0f_e467ed52",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T00:57:11Z",
+      "side": 1,
+      "message": "I\u0027m unsure it makes a difference, since the file has no contents, but making sure it\u0027s closed beforehand with scopes seems nice.",
+      "parentUuid": "243a9d3f_1f941130",
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a20633df_23b701ef",
@@ -247,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10e4e99_226d4bcb",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T00:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a20633df_23b701ef",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 8
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "625645d5_5499b50d",
@@ -260,6 +302,30 @@
       "writtenOn": "2024-07-31T23:04:04Z",
       "side": 1,
       "message": "I assume vold is single-threaded so you don\u0027t have to worry about atomicity of EncryptionInProgress or need_cleanup_. Right?",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 30
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5f37f1_b6197497",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T00:57:11Z",
+      "side": 1,
+      "message": "Yeah. Either way, having two processes competing to format/mount the same partition would be madness, so I\u0027m confident it will never have to worry about that.",
+      "parentUuid": "625645d5_5499b50d",
       "range": {
         "startLine": 272,
         "startChar": 0,
@@ -336,6 +402,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "92ea014d_ad9bf4e5",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T00:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3a3f7b_1a7b1527",
+      "range": {
+        "startLine": 273,
+        "startChar": 27,
+        "endLine": 273,
+        "endChar": 38
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "07a6149c_2b08b13c",
         "filename": "MetadataCrypt.cpp",
         "patchSetId": 7
@@ -370,6 +460,30 @@
       "writtenOn": "2024-07-31T23:04:04Z",
       "side": 1,
       "message": "Should we call Remove() unconditionally in case there is a bug and another process has touched the file?\n\nOr even check that Remove() is called (e.g. `if (need_cleanup) LOG(FATAL)\u003c\u003c...` )",
+      "range": {
+        "startLine": 285,
+        "startChar": 12,
+        "endLine": 285,
+        "endChar": 25
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bbc684_f8b2ed35",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T00:57:11Z",
+      "side": 1,
+      "message": "The only reason this is a class right now is to have the deconstructor automatically remove the file. I want to ensure code that leaves this block removes the file, and the implicit deconstructor accomplishes that for any error path that we might add. Originally I was going to put this in a unique_ptr to get the same behavior, but a class fit better.\n\nRemove only exists to explicitly handle the case where we have somehow failed to write to the location we had to get the metadata keys from. The others are all already on a failure path.",
+      "parentUuid": "5af53fe5_86c9c381",
       "range": {
         "startLine": 285,
         "startChar": 12,
