@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6f90e6_6448de4d",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T22:03:17Z",
+      "side": 1,
+      "message": "Local testing worked for EACCES at least, so seems like it\u0027s more likely to be useful than not.",
+      "parentUuid": "a9c259a5_94839b94",
+      "range": {
+        "startLine": 261,
+        "startChar": 12,
+        "endLine": 261,
+        "endChar": 15
+      },
+      "revId": "6340bc643f61ca19b49f2c1e56b9d9d4a030e765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63b3a74a_65c6e69d",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "+1 since remove/unlink is a syscall that explicitly says errno is set",
       "parentUuid": "63b3a74a_65c6e69d",
+      "range": {
+        "startLine": 274,
+        "startChar": 12,
+        "endLine": 274,
+        "endChar": 15
+      },
+      "revId": "6340bc643f61ca19b49f2c1e56b9d9d4a030e765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a261c0d8_6e712320",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T22:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef113c3b_b9a132ac",
       "range": {
         "startLine": 274,
         "startChar": 12,

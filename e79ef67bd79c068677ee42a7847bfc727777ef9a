@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03277a86_b79b6d2a",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T22:03:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6566ede1_1f9bea67",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4d04740_97ee2c2b",
@@ -419,6 +443,30 @@
         "startChar": 27,
         "endLine": 273,
         "endChar": 38
+      },
+      "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd84c3a7_44ecbbbf",
+        "filename": "MetadataCrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-08-01T22:03:17Z",
+      "side": 1,
+      "message": "error_occured_ is gone. I\u0027m leaving it so an explicit call to Remove will attempt to remove.",
+      "parentUuid": "5a6ebd3c_c2b9c3c7",
+      "range": {
+        "startLine": 273,
+        "startChar": 8,
+        "endLine": 273,
+        "endChar": 25
       },
       "revId": "e79ef67bd79c068677ee42a7847bfc727777ef9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
