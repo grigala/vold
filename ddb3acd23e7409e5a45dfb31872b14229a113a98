@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302688c9_e2f4fb7b",
+        "filename": "Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-08-21T23:23:17Z",
+      "side": 1,
+      "message": "Some comments here would help. Specifically about the role of each forked child and why the intermediate wait_timeout_pid child is needed.",
+      "range": {
+        "startLine": 757,
+        "startChar": 9,
+        "endLine": 757,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7f37da9_539ef5a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "Utils.cpp",
+              "range": {
+                "startLine": 757,
+                "startChar": 0,
+                "endLine": 757,
+                "endChar": 0
+              },
+              "replacement": "// ForkTimeout forks a process and waits for the child process to exit.\n// If the child process does not exit within the timeout, the child process is\n// killed and the parent process returns -ETIMEDOUT.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddb3acd23e7409e5a45dfb31872b14229a113a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
