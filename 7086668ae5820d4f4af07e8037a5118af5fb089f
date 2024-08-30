@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f110d8_9f361f60",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-08-30T21:03:59Z",
+      "side": 1,
+      "message": "Please use spaces for indentation in this file instead of a tab.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 1
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf04d095_b75f4992",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-08-30T21:03:59Z",
+      "side": 1,
+      "message": "What is the \"dev sysfs path\"? Is this a reference to sysfs or to something else?",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53aac4b6_25b61b66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "std::string GetSysfsPath() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3921d7f9_e13dab85",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-08-30T21:03:59Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please don\u0027t use std::stoi* functions. Exceptions are disabled by default on Android and your code will abort. Consider atoi() if -1 is suitable for reporting errors, \u003candroid-base/parseint.h\u003e for C++, or the strtol()/scanf() family otherwi...\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease don\u0027t use std::stoi* functions. Exceptions are disabled by default on Android and your code will abort. Consider atoi() if -1 is suitable for reporting errors, \u003candroid-base/parseint.h\u003e for C++, or the strtol()/scanf() family otherwise.",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
