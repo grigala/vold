@@ -16,4 +16,16 @@
 
 #include "VoldUtil.h"
 
+#include <android-base/logging.h>
+
 android::fs_mgr::Fstab fstab_default;
+
+std::string GetSysfsPath() {
+    for (const auto& entry : fstab_default) {
+        if (!entry.sysfs_path.empty()) {
+            return entry.sysfs_path;
+        }
+    }
+    LOG(WARNING) << "Cannot find sysfs path";
+    return "";
+}
