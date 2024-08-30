@@ -19,5 +19,6 @@
 #include <fstab/fstab.h>
 
 extern android::fs_mgr::Fstab fstab_default;
+std::string GetDevSysfsPath();
 
 #define DATA_MNT_POINT "/data"
