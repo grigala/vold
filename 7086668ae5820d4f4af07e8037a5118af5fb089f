@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e580b90_acbd9c1e",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-09-05T19:29:03Z",
+      "side": 1,
+      "message": "I don\u0027t see how this addresses my comment, which was about what locking is necessary for these methods.",
+      "parentUuid": "0489e16a_23311ed1",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 17
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf04d095_b75f4992",
         "filename": "VoldUtil.cpp",
         "patchSetId": 2
@@ -355,6 +379,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "179fd960_661936ad",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-09-05T19:29:03Z",
+      "side": 1,
+      "message": "The code now has `int64_t wb_cur_buf_mib \u003d wb_cur_buf * (allocation_unit_size * segment_size / 2 / 1024);` which does not make sense because the arithmetic on the right side of the statement is 32-bit.  If you intended 64-bit arithmetic to be used then this would need e.g. a cast of `allocation_unit_size` to `int64_t`.",
+      "parentUuid": "139d79d5_148cf0f3",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 81
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35ff38f1_755816d7",
         "filename": "WriteBooster.cpp",
         "patchSetId": 2
@@ -437,6 +485,30 @@
       "side": 1,
       "message": "this returns in 10% unit.",
       "parentUuid": "c8c5263c_72e70e11",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 7
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7bcebc_7c124736",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-09-05T19:29:03Z",
+      "side": 1,
+      "message": "What is a \"10% unit\"?",
+      "parentUuid": "c2c3a0b9_d38ffd5c",
       "range": {
         "startLine": 123,
         "startChar": 0,
