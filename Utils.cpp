@@ -808,7 +808,12 @@ status_t ForkTimeout(int (*func)(void*), void* args, std::chrono::seconds timeou
 status_t ForkExecvpTimeout(const std::vector<std::string>& args, std::chrono::seconds timeout,
                            char* context) {
     int status;
-
+    sigset_t mask;
+    sigemptyset(&mask);
+    sigaddset(&mask, (__SIGRTMIN + 3));
+    if (sigprocmask(SIG_BLOCK, &mask, nullptr) == -1) {
+        PLOG(ERROR) << "failed to block debug signal in ForkExecvpAsync_timeout";
+    }
     pid_t wait_timeout_pid = fork();
     if (wait_timeout_pid == 0) {
         pid_t pid = ForkExecvpAsync(args, context);
@@ -835,6 +840,10 @@ status_t ForkExecvpTimeout(const std::vector<std::string>& args, std::chrono::se
             _exit(ECHILD);
         }
         _exit(WEXITSTATUS(status));
+    } else {
+        if (sigprocmask(SIG_UNBLOCK, &mask, nullptr) == -1) {
+            PLOG(ERROR) << "failed to unblock debug signal in ForkExecvpAsync_timeout";
+        }
     }
     if (waitpid(wait_timeout_pid, &status, 0) == -1) {
         PLOG(ERROR) << "waitpid in ForkExecvpAsync_timeout";
