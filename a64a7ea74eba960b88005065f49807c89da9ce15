@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6706b71_400dd33c",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-09-10T19:07:14Z",
+      "side": 1,
+      "message": "Where can I find more information about what `__SIGRTMIN + 3` is?",
+      "range": {
+        "startLine": 813,
+        "startChar": 22,
+        "endLine": 813,
+        "endChar": 36
+      },
+      "revId": "a64a7ea74eba960b88005065f49807c89da9ce15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa86aa0_1523084b",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-09-10T19:07:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the signal be unblocked even if `wait_timeout_pid \u003c 0`, i.e. if `fork()` failed?",
+      "range": {
+        "startLine": 843,
+        "startChar": 6,
+        "endLine": 843,
+        "endChar": 36
+      },
+      "revId": "a64a7ea74eba960b88005065f49807c89da9ce15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
