@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f6dd8fc_5d58ec47",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-09-11T00:16:51Z",
+      "side": 1,
+      "message": "Thanks.  That constant should be used in the code here.  It would also be helpful to include more details about the problem.\n\nBut, I am not sure this is the correct solution to the problem.  First, this CL leaves the debug signal blocked in the child process, which seems incorrect.  Also, if I understand correctly, the reported deadlock can affect any multithreaded native process in Android that calls `fork()`  -- not just `vold`.  The root cause of the problem seems to be the `crash_mutex` taken by `debuggerd_signal_handler()` (https://cs.android.com/search?q\u003df:debuggerd_handler.cpp%20crash_mutex\u0026sq\u003d).  I don\u0027t think signal handlers are ever supposed to take a mutex.  That mutex seems to be used to prevent concurrent debug dumps, but it is not clear to me why that can\u0027t be done in another way that doesn\u0027t use a mutex, e.g. blocking signals during the signal handler\u0027s execution.",
+      "parentUuid": "e8c1e164_245cd860",
+      "range": {
+        "startLine": 813,
+        "startChar": 22,
+        "endLine": 813,
+        "endChar": 36
+      },
+      "revId": "a64a7ea74eba960b88005065f49807c89da9ce15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa86aa0_1523084b",
         "filename": "Utils.cpp",
         "patchSetId": 1
