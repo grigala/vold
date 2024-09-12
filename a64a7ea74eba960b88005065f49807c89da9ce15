@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0fc4c2_dde2d1ea",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1944626
+      },
+      "writtenOn": "2024-09-12T08:16:33Z",
+      "side": 1,
+      "message": "Hi Eric,\n\nBIONIC_SIGNAL_DEBUGGER needs to include bionic_libc_platform_headers which is not visibility to vold.",
+      "parentUuid": "9f6dd8fc_5d58ec47",
+      "range": {
+        "startLine": 813,
+        "startChar": 22,
+        "endLine": 813,
+        "endChar": 36
+      },
+      "revId": "a64a7ea74eba960b88005065f49807c89da9ce15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffa86aa0_1523084b",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-09-10T19:07:14Z",
       "side": 1,
       "message": "Shouldn\u0027t the signal be unblocked even if `wait_timeout_pid \u003c 0`, i.e. if `fork()` failed?",
+      "range": {
+        "startLine": 843,
+        "startChar": 6,
+        "endLine": 843,
+        "endChar": 36
+      },
+      "revId": "a64a7ea74eba960b88005065f49807c89da9ce15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf2cdb0_270a0f69",
+        "filename": "Utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1944626
+      },
+      "writtenOn": "2024-09-12T08:16:33Z",
+      "side": 1,
+      "message": "good suggestion, I will update the patch.",
+      "parentUuid": "ffa86aa0_1523084b",
       "range": {
         "startLine": 843,
         "startChar": 6,
