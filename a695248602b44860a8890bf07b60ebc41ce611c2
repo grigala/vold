@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c7071e_317310c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2024-09-24T20:29:28Z",
+      "side": 1,
+      "message": "Can you test if https://android-review.git.corp.google.com/c/platform/system/core/+/3272864 addresses the problem?",
+      "revId": "a695248602b44860a8890bf07b60ebc41ce611c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
