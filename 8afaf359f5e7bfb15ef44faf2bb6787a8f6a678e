@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731175d9_176fcfb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2024-10-16T22:14:09Z",
+      "side": 1,
+      "message": "This is great as is! If I\u0027m picking nits, I\u0027d say that it might make more sense to test for the presence of the file first, and only check version information if it\u0027s absent. The file is authoritative, the version stuff is more like a heuristic.",
+      "revId": "8afaf359f5e7bfb15ef44faf2bb6787a8f6a678e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
