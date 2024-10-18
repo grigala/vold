@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e278c96_583bf973",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-18T17:59:36Z",
+      "side": 1,
+      "message": "Is the intention of this code perhaps to obtain a path like `/sys/devices/platform/3c400000.ufs`? If so, I don\u0027t think that it\u0027s a good approach to derive this information from fstab. How about deriving that path from the parent of the `/dev/block/by-name/userdata` device? An example (see also the PartitionParent() function in fs_mgr/blockdev.cpp):\n```\n# ls -l /dev/block/by-name/userdata\nlrwxrwxrwx 1 root root 16 2024-10-17 20:59 /dev/block/by-name/userdata -\u003e /dev/block/sda34\n# ls -ld /sys/class/block/*/sda34                                  \ndrwxr-xr-x 4 root root 0 2024-10-18 15:41 /sys/class/block/sda/sda34\n# find /sys/devices -name sda\n/sys/devices/platform/3c400000.ufs/host0/target0:0:0/0:0:0:0/block/sda\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3358bbc_85d6fd5f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d getDevSysfsPath(kDefaultDeviceName);\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d getDevSysfsPath(kDefaultDeviceName);\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d getDevSysfsPath(kDefaultDeviceName);\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d getDevSysfsPath(kDefaultDeviceName);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d3cb4c1dab4b780b4faca03f75a8b9799b3b9ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
