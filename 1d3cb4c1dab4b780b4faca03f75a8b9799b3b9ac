@@ -104,6 +104,30 @@
       },
       "revId": "1d3cb4c1dab4b780b4faca03f75a8b9799b3b9ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a175d2_c53620ce",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T19:34:55Z",
+      "side": 1,
+      "message": "thanks, i will use \"/dev/sys/block/bootdevice\"",
+      "parentUuid": "d078986f_6b7016d5",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "1d3cb4c1dab4b780b4faca03f75a8b9799b3b9ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
