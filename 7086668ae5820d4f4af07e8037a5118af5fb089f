@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "651bd0ad_5c507acd",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T18:01:19Z",
+      "side": 1,
+      "message": "The WriteBoosterBuffer size may change while the UFS is being utilized, so I thought locking is neeeded when retrieving the value. Would you say it is not necessary?",
+      "parentUuid": "0e580b90_acbd9c1e",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 17
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf04d095_b75f4992",
@@ -401,6 +425,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3273dfca_7084a9e5",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T18:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179fd960_661936ad",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 81
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35ff38f1_755816d7",
@@ -509,6 +557,30 @@
       "side": 1,
       "message": "What is a \"10% unit\"?",
       "parentUuid": "c2c3a0b9_d38ffd5c",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 7
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05b42ce_2fbfb3a7",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T18:01:19Z",
+      "side": 1,
+      "message": "I added an explanation in the comments.",
+      "parentUuid": "1b7bcebc_7c124736",
       "range": {
         "startLine": 123,
         "startChar": 0,

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77df7bc_a526aa9c",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T18:01:19Z",
+      "side": 1,
+      "message": "Right, the intention is to get the path sysfs of the bootdevice. I naively pulled the function from IdleMaint.cpp, tried to make it common utils. Further research would be required to have optimal solution. therefore, I placed this one as static for now.",
+      "parentUuid": "3316317d_67a82638",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "43adf6e1955b5261036975bb2fd4dd1913d9d3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4781e94b_db5eaf43",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fde5bd0_2397a778",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T18:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4781e94b_db5eaf43",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "43adf6e1955b5261036975bb2fd4dd1913d9d3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ed10537_8a6305a2",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-05T19:29:03Z",
       "side": 1,
       "message": "Would `android::base::ParseInt` perhaps be a better choice?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "43adf6e1955b5261036975bb2fd4dd1913d9d3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f9ef58_a065ba05",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-18T18:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed10537_8a6305a2",
       "range": {
         "startLine": 46,
         "startChar": 0,
