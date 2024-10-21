@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec52711_b0653552",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-21T22:24:40Z",
+      "side": 1,
+      "message": "I think yes. I believe the assumptions: 1) the bootdevice symbol exists; 2) the bootdevice symbol refers to the disk where userdata resides, are valid for time being.\n\nRegarding the external device, WriteBooster is currently supported only on UFS internal devices. It is not yet available for external storage devices, nor is there a plan to support them in the future.",
+      "parentUuid": "c6936b28_09214bb0",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "43adf6e1955b5261036975bb2fd4dd1913d9d3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4781e94b_db5eaf43",
