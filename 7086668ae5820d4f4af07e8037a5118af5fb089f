@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "feb969cb_2ed93b47",
+        "filename": "VoldNativeService.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-21T20:42:44Z",
+      "side": 1,
+      "message": "What operations is the lock meant to be synchronizing here?  It doesn\u0027t look like it protects changes to the WriteBooster buffer size.",
+      "parentUuid": "651bd0ad_5c507acd",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 17
+      },
+      "revId": "7086668ae5820d4f4af07e8037a5118af5fb089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf04d095_b75f4992",
         "filename": "VoldUtil.cpp",
         "patchSetId": 2

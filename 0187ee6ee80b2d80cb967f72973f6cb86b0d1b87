@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba07220_f2b3d852",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-21T20:42:44Z",
+      "side": 1,
+      "message": "This should be the full path that failed to be read.",
+      "range": {
+        "startLine": 45,
+        "startChar": 50,
+        "endLine": 45,
+        "endChar": 54
+      },
+      "revId": "0187ee6ee80b2d80cb967f72973f6cb86b0d1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf47b3a_ee86bcb0",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-21T20:42:44Z",
+      "side": 1,
+      "message": "android::base::Trim",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "0187ee6ee80b2d80cb967f72973f6cb86b0d1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd12850_0d48a7a0",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-21T20:42:44Z",
+      "side": 1,
+      "message": "PLOG already prints errno, so there is no need to print it redundantly",
+      "range": {
+        "startLine": 56,
+        "startChar": 55,
+        "endLine": 56,
+        "endChar": 81
+      },
+      "revId": "0187ee6ee80b2d80cb967f72973f6cb86b0d1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8ae74a_e0569621",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-21T20:42:44Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 94
+      },
+      "revId": "0187ee6ee80b2d80cb967f72973f6cb86b0d1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
