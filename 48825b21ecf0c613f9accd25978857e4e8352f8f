@@ -102,6 +102,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d5e88f_4e4c717b",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e7257d_b3ffd590",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa9d4d6_eb601a51",
@@ -149,6 +173,30 @@
           ]
         }
       ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21db4cef_a4dfcb90",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa9d4d6_eb601a51",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 21
+      },
       "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -305,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41575953_32b67a9f",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a40606_12bce1cb",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ae935a8_afd5f008",
@@ -396,6 +468,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb984177_eeb232d4",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae935a8_afd5f008",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c06ecf_320774a3",
@@ -433,6 +529,30 @@
           ]
         }
       ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f0d900_7d758c15",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c06ecf_320774a3",
+      "range": {
+        "startLine": 91,
+        "startChar": 80,
+        "endLine": 91,
+        "endChar": 91
+      },
       "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -478,6 +598,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7590348f_db53afdb",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e27f646_eff3bb12",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e34fae5_587a141c",
@@ -519,6 +663,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93745ef_74d33919",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e34fae5_587a141c",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f209b4ce_b5b5b802",
@@ -532,6 +700,30 @@
       "writtenOn": "2024-10-24T17:29:16Z",
       "side": 1,
       "message": "Please remove the semicolon.",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 6
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c33dc48_da629a52",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-10-24T22:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f209b4ce_b5b5b802",
       "range": {
         "startLine": 157,
         "startChar": 4,
