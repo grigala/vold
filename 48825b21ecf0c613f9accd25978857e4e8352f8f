@@ -1,0 +1,545 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e7257d_b3ffd590",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "As required by the Google C++ style guide, please change `const std::string\u0026` into `std::string_view`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ed60350_31d269f5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "static bool ReadHexValue(const std::string\u0026 path, T* out) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "    if (!ReadHexValue(\"/geometry_descriptor/allocation_unit_size\", \u0026allocation_unit_size)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    if (!ReadHexValue(\"/geometry_descriptor/segment_size\", \u0026segment_size)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "    if (!ReadHexValue(\"/attributes/wb_cur_buf\", \u0026wb_cur_buf)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    if (!ReadHexValue(\"/geometry_descriptor/raw_device_capacity\", \u0026raw_device_capacity)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "    if (!ReadHexValue(\"/attributes/wb_avail_buf\", \u0026out)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "    if (!ReadHexValue(\"/attributes/wb_life_time_est\", \u0026out)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa9d4d6_eb601a51",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Please change `const std::string` into `static const std::string_view`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "87abfa99_a71ca5f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    const std::string devsysfs \u003d \"/sys/block/bootdevice\";\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d \"/sys/block/bootdevice/manual_gc\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b901d3_04ce1edf",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "It is more efficient to use \u0027\u003c\u003c\u0027 here instead of \u0027+\u0027. Or even better, introduce a local variable for `devsysfs + path`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db105f19_7ae39f67",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        PLOG(WARNING) \u003c\u003c \"Reading failed for \" \u003c\u003c devsysfs \u003c\u003c path;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a40606_12bce1cb",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Please remove the slash (`/`) here and add it to the end of `/dev/sys/block/bootdevice/`. Otherwise it is harder than necessary to verify that readHexValue() separates the directory name and the path with a slash.",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3410da2e_b45a279e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    const std::string devsysfs \u003d \"/dev/sys/block/bootdevice/\";\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        PLOG(WARNING) \u003c\u003c \"Reading failed for \" \u003c\u003c devsysfs + \"/\" + path;\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "    if (!readHexValue(\"geometry_descriptor/allocation_unit_size\", \u0026allocation_unit_size)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    if (!readHexValue(\"geometry_descriptor/segment_size\", \u0026segment_size)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "    if (!readHexValue(\"attributes/wb_cur_buf\", \u0026wb_cur_buf)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    if (!readHexValue(\"geometry_descriptor/raw_device_capacity\", \u0026raw_device_capacity)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "    if (!readHexValue(\"attributes/wb_avail_buf\", \u0026out)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "    if (!readHexValue(\"attributes/wb_life_time_est\", \u0026out)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae935a8_afd5f008",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Here and elsewhere, please remove the superfluous semicolons.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "349e0874_02566d09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c06ecf_320774a3",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Please add a comment that explains where these numbers come from.",
+      "range": {
+        "startLine": 91,
+        "startChar": 80,
+        "endLine": 91,
+        "endChar": 91
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e03ca88b_d0a53083",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "    /*\n     * wb_cur_buf_allocation_units * allocation_unit_size / 2 / 1024\n     *\n     * wb_cur_buf_allocation_units: in unit of allocation_unit_size\n     * allocation_unit_size: in unit of segments\n     * segments: in unit of 512 bytes\n     * 1024: in unit of 1024 bytes\n     */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e27f646_eff3bb12",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Please remove the semicolon.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5303888_fd8da0a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e34fae5_587a141c",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Please change `std::string` into `static const std::string_view`.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c1eff56_b8cae28d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "    const std::string path \u003d \"/dev/sys/block/bootdevice/manual_gc\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f209b4ce_b5b5b802",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-10-24T17:29:16Z",
+      "side": 1,
+      "message": "Please remove the semicolon.",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 6
+      },
+      "revId": "48825b21ecf0c613f9accd25978857e4e8352f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
