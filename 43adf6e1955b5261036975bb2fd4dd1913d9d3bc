@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f19bc041_cdaf8d0f",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-25T00:58:56Z",
+      "side": 1,
+      "message": "This functionality is being exposed to apps through APIs, right?  Will the documentation for those APIs make it clear that they apply only to internal storage?",
+      "parentUuid": "3ec52711_b0653552",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "43adf6e1955b5261036975bb2fd4dd1913d9d3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4781e94b_db5eaf43",
         "filename": "WriteBooster.cpp",
         "patchSetId": 3

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dd9e16_753ebe29",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-25T00:58:56Z",
+      "side": 1,
+      "message": "If it\u0027s in \"units of 10%\", it\u0027s not a percent.  It would be a ... perdecem, I guess?  I think it would make more sense to return the value as an actual percent.  Likewise for GetWriteBoosterLifeTimeEstimate().  Yes, the values will have only 10% granularity for now, but the units can still be percent.",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "af522f60b9f1cb123ddc5414fc716a337a878458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
