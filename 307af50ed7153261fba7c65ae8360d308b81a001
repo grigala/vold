@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4148037_734e5235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-29T22:26:16Z",
+      "side": 1,
+      "message": "This sysfs file doesn\u0027t exist in the Android Common Kernels.",
+      "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
