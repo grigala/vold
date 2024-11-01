@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e49f0f_002eac75",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2024-11-01T21:29:58Z",
+      "side": 1,
+      "message": "I think there is another UAF here.\n\nI suggest just keeping everyhing in `device_names` and converting to c_str just before the exec.",
+      "revId": "7f4d9a55cda2492e812c23646c899da87dea9608",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
