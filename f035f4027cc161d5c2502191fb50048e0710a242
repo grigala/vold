@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bc955d_8c87a4c7",
+        "filename": "fs/F2fs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2024-11-01T22:42:33Z",
+      "side": 1,
+      "message": "nit: `cstrs`? up to you",
+      "fixSuggestions": [
+        {
+          "fixId": "2d71ed1f_a3f0e76e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fs/F2fs.cpp",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "    std::vector\u003cchar const*\u003e cmd_cstrs;\n"
+            },
+            {
+              "path": "fs/F2fs.cpp",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "        cmd_cstrs.emplace_back(arg.c_str());\n"
+            },
+            {
+              "path": "fs/F2fs.cpp",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "    return logwrap_fork_execvp(cmd_cstrs.size(), cmd_cstrs.data(), nullptr, false, LOG_KLOG, false,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f035f4027cc161d5c2502191fb50048e0710a242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
