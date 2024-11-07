@@ -118,6 +118,7 @@ status_t EmulatedVolume::mountFuseBindMounts() {
     std::string label = getLabel();
     int userId = getMountUserId();
     std::list<std::string> pathsToUnmount;
+    status_t status = OK;
 
     auto unmounter = [&]() {
         LOG(INFO) << "mountFuseBindMounts() unmount scope_guard running";
@@ -133,44 +134,46 @@ status_t EmulatedVolume::mountFuseBindMounts() {
     };
     auto unmount_guard = android::base::make_scope_guard(unmounter);
 
-    if (mUseSdcardFs) {
-        androidSource = StringPrintf("/mnt/runtime/default/%s/%d/Android", label.c_str(), userId);
-    } else {
-        androidSource = StringPrintf("/%s/%d/Android", mRawPath.c_str(), userId);
-    }
+    // Only do the bind-mounts when we know for sure the FUSE daemon can resolve the path.
+    if (!IsFuseBpfEnabled()) {
+        if (mUseSdcardFs) {
+            androidSource = StringPrintf("/mnt/runtime/default/%s/%d/Android", label.c_str(), userId);
+        } else {
+            androidSource = StringPrintf("/%s/%d/Android", mRawPath.c_str(), userId);
+        }
 
-    status_t status = OK;
-    // Zygote will unmount these dirs if app data isolation is enabled, so apps
-    // cannot access these dirs directly.
-    std::string androidDataSource = StringPrintf("%s/data", androidSource.c_str());
-    std::string androidDataTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/data", userId, label.c_str(), userId));
-    status = doFuseBindMount(androidDataSource, androidDataTarget, pathsToUnmount);
-    if (status != OK) {
-        return status;
-    }
-
-    std::string androidObbSource = StringPrintf("%s/obb", androidSource.c_str());
-    std::string androidObbTarget(
-            StringPrintf("/mnt/user/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
-    status = doFuseBindMount(androidObbSource, androidObbTarget, pathsToUnmount);
-    if (status != OK) {
-        return status;
-    }
-
-    // Installers get the same view as all other apps, with the sole exception that the
-    // OBB dirs (Android/obb) are writable to them. On sdcardfs devices, this requires
-    // a special bind mount, since app-private and OBB dirs share the same GID, but we
-    // only want to give access to the latter.
-    if (mUseSdcardFs) {
-        std::string obbSource(StringPrintf("/mnt/runtime/write/%s/%d/Android/obb",
-                label.c_str(), userId));
-        std::string obbInstallerTarget(StringPrintf("/mnt/installer/%d/%s/%d/Android/obb",
-                userId, label.c_str(), userId));
-
-        status = doFuseBindMount(obbSource, obbInstallerTarget, pathsToUnmount);
+        // Zygote will unmount these dirs if app data isolation is enabled, so apps
+        // cannot access these dirs directly.
+        std::string androidDataSource = StringPrintf("%s/data", androidSource.c_str());
+        std::string androidDataTarget(
+                StringPrintf("/mnt/user/%d/%s/%d/Android/data", userId, label.c_str(), userId));
+        status = doFuseBindMount(androidDataSource, androidDataTarget, pathsToUnmount);
         if (status != OK) {
             return status;
+        }
+
+        std::string androidObbSource = StringPrintf("%s/obb", androidSource.c_str());
+        std::string androidObbTarget(
+                StringPrintf("/mnt/user/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
+        status = doFuseBindMount(androidObbSource, androidObbTarget, pathsToUnmount);
+        if (status != OK) {
+            return status;
+        }
+
+        // Installers get the same view as all other apps, with the sole exception that the
+        // OBB dirs (Android/obb) are writable to them. On sdcardfs devices, this requires
+        // a special bind mount, since app-private and OBB dirs share the same GID, but we
+        // only want to give access to the latter.
+        if (mUseSdcardFs) {
+            std::string obbSource(StringPrintf("/mnt/runtime/write/%s/%d/Android/obb",
+                    label.c_str(), userId));
+            std::string obbInstallerTarget(StringPrintf("/mnt/installer/%d/%s/%d/Android/obb",
+                    userId, label.c_str(), userId));
+
+            status = doFuseBindMount(obbSource, obbInstallerTarget, pathsToUnmount);
+            if (status != OK) {
+                return status;
+            }
         }
     }
 
@@ -243,6 +246,8 @@ status_t EmulatedVolume::unmountFuseBindMounts() {
         }
         mSharedStorageMountPath = "";
     }
+    if (IsFuseBpfEnabled())
+        return OK;
     if (mUseSdcardFs || mAppDataIsolationEnabled) {
         std::string installerTarget(
                 StringPrintf("/mnt/installer/%d/%s/%d/Android/obb", userId, label.c_str(), userId));
@@ -444,12 +449,9 @@ status_t EmulatedVolume::doMount() {
             }
         }
 
-        if (!IsFuseBpfEnabled()) {
-            // Only do the bind-mounts when we know for sure the FUSE daemon can resolve the path.
-            res = mountFuseBindMounts();
-            if (res != OK) {
-                return res;
-            }
+        res = mountFuseBindMounts();
+        if (res != OK) {
+            return res;
         }
 
         ConfigureReadAheadForFuse(GetFuseMountPathForUser(user_id, label), 256u);
@@ -503,11 +505,9 @@ status_t EmulatedVolume::doUnmount() {
     if (mFuseMounted) {
         std::string label = getLabel();
 
-        if (!IsFuseBpfEnabled()) {
-            // Ignoring unmount return status because we do want to try to
-            // unmount the rest cleanly.
-            unmountFuseBindMounts();
-        }
+        // Ignoring unmount return status because we do want to try to
+        // unmount the rest cleanly.
+        unmountFuseBindMounts();
 
         if (UnmountUserFuse(userId, getInternalPath(), label) != OK) {
             PLOG(INFO) << "UnmountUserFuse failed on emulated fuse volume";
