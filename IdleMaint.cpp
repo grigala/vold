@@ -337,7 +337,6 @@ class GcCallbackImpl {
         std::unique_lock<std::mutex> lock(mMutex);
         mFinished = true;
         mResult = result;
-        lock.unlock();
         mCv.notify_all();
     }
 
@@ -434,9 +433,8 @@ int RunIdleMaint(bool needGC, const android::sp<android::os::IVoldTaskListener>&
 
     lk.lock();
     idle_maint_stat = IdleMaintStats::kStopped;
-    lk.unlock();
-
     cv_stop.notify_all();
+    lk.unlock();
 
     if (listener) {
         android::os::PersistableBundle extras;
@@ -457,9 +455,7 @@ int AbortIdleMaint(const android::sp<android::os::IVoldTaskListener>& listener) 
     std::unique_lock<std::mutex> lk(cv_m);
     if (idle_maint_stat != IdleMaintStats::kStopped) {
         idle_maint_stat = IdleMaintStats::kAbort;
-        lk.unlock();
         cv_abort.notify_one();
-        lk.lock();
         LOG(DEBUG) << "aborting idle maintenance";
         cv_stop.wait(lk, [] { return idle_maint_stat == IdleMaintStats::kStopped; });
     }
