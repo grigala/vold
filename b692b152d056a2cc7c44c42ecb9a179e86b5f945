@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b64672_4a206fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2024-11-07T12:45:45Z",
+      "side": 1,
+      "message": "Hi, Martin, Paul and Daniel\n\nThanks",
+      "revId": "b692b152d056a2cc7c44c42ecb9a179e86b5f945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
