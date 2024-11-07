@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f30ed6_2d6f38b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-11-07T23:35:17Z",
+      "side": 1,
+      "message": "Is that true? This is what I see when I am writing this piece of code:\n\nhttps://en.cppreference.com/w/cpp/thread/condition_variable/notify_one\n\nhttps://en.cppreference.com/w/cpp/thread/condition_variable/notify_all\n\n\u003e The notifying thread does not need to hold the lock on the same mutex as the one held by the waiting thread(s). Doing so may be a pessimization, since the notified thread would immediately block again, waiting for the notifying thread to release the lock, though some implementations recognize the pattern and do not attempt to wake up the thread that is notified under lock.\n\nThat was why I deliberately unlocked before notifying. \n\nIf there\u0027s a race condition because of this, it seems to me that libcxx is not using libpthread correctly.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
