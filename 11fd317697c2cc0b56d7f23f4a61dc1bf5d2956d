@@ -46,6 +46,30 @@
       },
       "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2b6710_c1dc97cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-11-08T19:06:35Z",
+      "side": 1,
+      "message": "I\u0027ll leave it to @enh@google.com to decide what\u0027s the best thing to do here, but you have my owners +1 😊",
+      "parentUuid": "07110c5f_9c37049a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
