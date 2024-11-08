@@ -70,6 +70,30 @@
       },
       "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7042b863_c2975449",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-11-08T19:12:35Z",
+      "side": 1,
+      "message": "Does \n\n\u003e Unblocks the execution of at least one atomic waiting operation on \\tcode{*ptr}\nthat is eligible to be unblocked\\iref{atomics.wait} by this call,\nif any such atomic waiting operations exist.\n\nmention anything about the mutex needs to be held? To me it just says if anything is in the wait queue then pop it, otherwise do nothing. It doesn\u0027t seem to say anything about the mutex itself.\n\nSo I still think libstdc++ should grab the mutex for the caller if it is not already held before calling pthread_signal().",
+      "parentUuid": "ea2b6710_c1dc97cb",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
