@@ -142,6 +142,30 @@
       },
       "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a49b0d2_751cae11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-11-09T01:18:01Z",
+      "side": 1,
+      "message": "clang\u0027s thread annotations should be able to detect what I reported if the standard library would be annotated (see also https://clang.llvm.org/docs/ThreadSafetyAnalysis.html).\n\nA long time ago I implemented a run-time data race detector that reports pthread_signal() calls not protected by the mutex associated with the signal. See also https://valgrind.org/docs/manual/drd-manual.html.",
+      "parentUuid": "6139b2e8_cbc59061",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
