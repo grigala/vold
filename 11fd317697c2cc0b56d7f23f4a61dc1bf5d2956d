@@ -118,6 +118,30 @@
       },
       "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6139b2e8_cbc59061",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-11-09T00:12:51Z",
+      "side": 1,
+      "message": "Wow, TIL it is a wiki! I really should have trusted the Internet less.\n\nBy the way, do we have any static analyzers that reduces this kind of behavior?",
+      "parentUuid": "30390a21_0b620284",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
