@@ -46,6 +46,30 @@
       },
       "revId": "0e4d4b1bd6267220c1363b945b0767e16a328cc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68090c2a_b847258b",
+        "filename": "model/EmulatedVolume.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2024-11-11T09:07:10Z",
+      "side": 1,
+      "message": "@maco@google.com Could we move out these code by next CL? I think refactor will be more riskful when we want to port it to release branch.",
+      "parentUuid": "84240d79_5e707257",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 46
+      },
+      "revId": "0e4d4b1bd6267220c1363b945b0767e16a328cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
