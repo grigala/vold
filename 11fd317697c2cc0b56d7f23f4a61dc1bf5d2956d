@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d89ab308_369793b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-11-12T19:17:20Z",
+      "side": 1,
+      "message": "I have done something I should have done first: I checked all the `condition_variable::wait()` and `condition_variable::wait_for()` calls. For the current code there are no races between the notify()/notify_all() calls and the wait()/wait_for() calls because all notify()/notify_all() calls are preceded by code that changes the condition to true that the wait calls wait for and that code is protected by the mutex associated with the corresponding condition variable. So there is no risk that the signals emitted by notify()/notify_all() will be lost.\n\nIf nobody objects I will mark this CL as abandoned.",
+      "parentUuid": "f790e16e_24f01629",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "11fd317697c2cc0b56d7f23f4a61dc1bf5d2956d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523160d5_2936a691",
         "filename": "IdleMaint.cpp",
         "patchSetId": 1
