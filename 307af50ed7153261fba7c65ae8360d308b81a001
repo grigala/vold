@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc1a4b5_9bb77221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-11-19T01:44:24Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. I\u0027ve updated it to use the standard method that exists in Android Common Kernels.",
+      "parentUuid": "c4148037_734e5235",
+      "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "594ef8b7_122e56ee",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-19T01:19:16Z",
       "side": 1,
       "message": "\"/sys/devices/platform/${ro.boot.boot_devices}/\" would be better.",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbb6f28_0bab3fb1",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-11-19T01:44:24Z",
+      "side": 1,
+      "message": "I appreciate the suggestion. Could you provide some reasons why your approach would be better?",
+      "parentUuid": "594ef8b7_122e56ee",
       "range": {
         "startLine": 41,
         "startChar": 46,
