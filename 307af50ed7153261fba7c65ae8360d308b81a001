@@ -81,6 +81,30 @@
       },
       "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ca6172_7a113ed9",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2024-11-19T02:30:41Z",
+      "side": 1,
+      "message": "1. I have checked the path `/dev/sys/block/bootdevice/`, and it doesn\u0027t exist just like Eric said.\n2. The nodes you want read belong to ufshcd in ACK. When ufs-host inited, ufshcd_init will be called and the nodes you want read will be inserted into sysfs of ufshcd.\n3. \"/sys/devices/platform/\" is a common path for all linux kernels. The property `ro.boot.boot_devices` will be set to the value in `/proc/bootconfig` by init.\n`ro.boot.boot_devices` is the sub-path of ufshcd of the device.\n4. https://source.android.com/docs/core/ota/dynamic_partitions/implement#kernel-command-line-changes\n\u003e A new parameter, androidboot.boot_devices, must be added to the kernel command line.",
+      "parentUuid": "1bbb6f28_0bab3fb1",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
