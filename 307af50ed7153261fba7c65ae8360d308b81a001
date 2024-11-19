@@ -16,6 +16,29 @@
       "message": "This sysfs file doesn\u0027t exist in the Android Common Kernels.",
       "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594ef8b7_122e56ee",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2024-11-19T01:19:16Z",
+      "side": 1,
+      "message": "\"/sys/devices/platform/${ro.boot.boot_devices}/\" would be better.",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
