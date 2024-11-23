@@ -105,6 +105,30 @@
       },
       "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52ede1e_e5d8bbda",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-11-23T01:16:29Z",
+      "side": 1,
+      "message": "Thank LongPing for your kind explanation. I\u0027ve revised the code as per your suggestion.",
+      "parentUuid": "86ca6172_7a113ed9",
+      "range": {
+        "startLine": 41,
+        "startChar": 46,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "307af50ed7153261fba7c65ae8360d308b81a001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
