@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59892bd9_5ea0f0b1",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2024-11-25T17:53:09Z",
+      "side": 1,
+      "message": "Please check whether GetProperty() returns an empty string or whether it returns multiple devices before using the returned value.",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12983eec_398fdca2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    std::string bootdevice \u003d GetProperty(\"ro.boot.boot_devices\", \"\");\n    if (bootdevice.empty()) {\n        PLOG(WARNING) \u003c\u003c \"ro.boot.boot_devices is empty\";\n        return false;\n    }\n    bootdevice +\u003d \"/\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7904c4be9b32aa274abf506b35748ef77aa3639d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
