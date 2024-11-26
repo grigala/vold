@@ -40,6 +40,29 @@
       ],
       "revId": "7904c4be9b32aa274abf506b35748ef77aa3639d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac95201_98fbbcfb",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1975505
+      },
+      "writtenOn": "2024-11-26T01:23:52Z",
+      "side": 1,
+      "message": "```suggestion\n    uint64_t wb_cur_buf_mib \u003d wb_cur_buf_allocation_units * allocation_unit_size / 2048ULL;\n```",
+      "range": {
+        "startLine": 110,
+        "startChar": 83,
+        "endLine": 110,
+        "endChar": 87
+      },
+      "revId": "7904c4be9b32aa274abf506b35748ef77aa3639d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
