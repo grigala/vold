@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1369cf62_49e8687b",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-12-02T18:47:02Z",
+      "side": 1,
+      "message": "Is this guaranteed to be the device that contains the userdata partition?  That seems to be what you really want.  I think I asked this before, but it looks like some of the assumptions about the \"bootdevice\" have been wrong, so it\u0027s worth checking again.  Could you at least explicitly document the assumption being made here in the code?",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
