@@ -159,6 +159,9 @@ volatile bool needsCheckpointWasCalled = false;
 // Protects isCheckpointing, needsCheckpointWasCalled and code that makes decisions based on status
 // of isCheckpointing
 std::mutex isCheckpointingLock;
+
+std::mutex listenersLock;
+std::vector<android::sp<android::system::vold::IVoldCheckpointListener>> listeners;
 }
 
 Status cp_commitChanges() {
@@ -220,6 +223,13 @@ Status cp_commitChanges() {
     isCheckpointing = false;
     if (!android::base::RemoveFileIfExists(kMetadataCPFile, &err_str))
         return error(err_str.c_str());
+
+    {
+        std::lock_guard<std::mutex> lock(listenersLock);
+        for (auto& listener : listeners) {
+            listener->onCheckpointCommit();
+        }
+    }
 
     std::thread(DoCheckpointCommittedWork).detach();
     return Status::ok();
@@ -799,6 +809,19 @@ Status cp_markBootAttempt() {
 void cp_resetCheckpoint() {
     std::lock_guard<std::mutex> lock(isCheckpointingLock);
     needsCheckpointWasCalled = false;
+}
+
+void cp_addListener(android::sp<android::system::vold::IVoldCheckpointListener> listener) {
+    std::lock_guard<std::mutex> lock(listenersLock);
+    listeners.erase(
+            std::remove_if(
+                    listeners.begin(), listeners.end(),
+                    [](android::sp<android::system::vold::IVoldCheckpointListener>& listener) {
+                        return !android::IInterface::asBinder(listener)->isBinderAlive();
+                    }),
+            listeners.end());
+
+    listeners.push_back(std::move(listener));
 }
 
 }  // namespace vold
