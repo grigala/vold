@@ -1,0 +1,454 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e206cc_85d2347d",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-12-03T23:01:40Z",
+      "side": 1,
+      "message": "set CheckpointingComplete \u003d true here.\n\nif cp_commitChanges is not called on EVERY boot, we need to move this entire block to a helper function that is ALSO called from another callpoint called when we know on EVERY boot that cp_commitChanges will not be called.",
+      "fixSuggestions": [
+        {
+          "fixId": "6cc1913e_706c68ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "// Protects isCheckpointing, needsCheckpointWasCalled and code that makes decisions\n// based on status of isCheckpointing\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "\nvoid notifyListeners() {\n    std::lock_guard\u003cstd::mutex\u003e lock(listenersLock);\n    for (auto\u0026 listener : listeners) {\n        listener-\u003eonCheckpointCommit();\n    }\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "    notifyListeners();\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "        notifyListeners();\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 313,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "        if (ret) notifyListeners();\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "static void cp_healthDaemon(std::string mnt_pnt, std::string blk_device,\n                            bool is_fs_cp) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "    uint32_t msleeptime \u003d\n        GetUintProperty(kSleepTimeProp, msleeptime_default, max_msleeptime);\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "    bool commit_on_full \u003d\n        GetBoolProperty(kCommitOnFullProp, commit_on_full_default);\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 353,
+                "startChar": 0,
+                "endLine": 354,
+                "endChar": 0
+              },
+              "replacement": "                if (android::base::ReadFileToString(bow_device + \"/bow/free\",\n                                                    \u0026content)) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "                TEMP_FAILURE_RETRY(open(mount_rec.mount_point.c_str(),\n                                        O_RDONLY | O_CLOEXEC)));\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "            LOG(INFO) \u003c\u003c \"Trimmed \" \u003c\u003c range.len \u003c\u003c \" bytes on \"\n                      \u003c\u003c mount_rec.mount_point \u003c\u003c \" in \"\n                      \u003c\u003c nanoseconds_to_milliseconds(time)\n                      \u003c\u003c \"ms for checkpoint\";\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": "        if (fstab_rec-\u003efs_mgr_flags.checkpoint_blk ||\n            fstab_rec-\u003efs_mgr_flags.checkpoint_fs) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 512,
+                "startChar": 0,
+                "endLine": 513,
+                "endChar": 0
+              },
+              "replacement": "void relocate(Relocations\u0026 relocations, sector_t dest, sector_t source,\n              int count) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 523,
+                "startChar": 0,
+                "endLine": 524,
+                "endChar": 0
+              },
+              "replacement": "        slice[dest - source + s-\u003efirst] \u003d\n            s-\u003esecond;\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 528,
+                "endChar": 0
+              },
+              "replacement": "    relocations[dest + count] \u003d\n        dest + count - dest_end-\u003efirst + dest_end-\u003esecond;\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 531,
+                "endChar": 0
+              },
+              "replacement": "    relocations.erase(relocations.lower_bound(dest),\n                      relocations.lower_bound(dest + count));\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 552,
+                "startChar": 0,
+                "endLine": 553,
+                "endChar": 0
+              },
+              "replacement": "    } else if (second_overlap !\u003d used_sectors.end() \u0026\u0026\n               second_overlap-\u003efirst \u003c end) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 575,
+                "startChar": 0,
+                "endLine": 577,
+                "endChar": 0
+              },
+              "replacement": "void restoreSector(int device_fd, Used_Sectors\u0026 used_sectors,\n                   std::vector\u003cchar\u003e\u0026 ls_buffer, log_entry* le,\n                   std::vector\u003cchar\u003e\u0026 buffer) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 614,
+                "endChar": 0
+              },
+              "replacement": "std::vector\u003cchar\u003e relocatedRead(int device_fd, Relocations const\u0026 relocations,\n                                bool validating, sector_t sector, uint32_t size,\n                                uint32_t block_size) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 627,
+                "startChar": 0,
+                "endLine": 628,
+                "endChar": 0
+              },
+              "replacement": "    for (uint32_t i \u003d 0; i \u003c size;\n         i +\u003d block_size, sector +\u003d block_size / kSectorSize) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 629,
+                "startChar": 0,
+                "endLine": 630,
+                "endChar": 0
+              },
+              "replacement": "        off64_t offset \u003d\n            (sector + relocation-\u003esecond - relocation-\u003efirst) * kSectorSize;\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 633,
+                "startChar": 0,
+                "endLine": 634,
+                "endChar": 0
+              },
+              "replacement": "        if (read(device_fd, \u0026buffer[i], block_size) !\u003d\n            static_cast\u003cssize_t\u003e(block_size)) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 658,
+                "startChar": 0,
+                "endLine": 660,
+                "endChar": 0
+              },
+              "replacement": "        if (read(device_fd, reinterpret_cast\u003cchar*\u003e(\u0026original_ls),\n                 sizeof(original_ls)) !\u003d sizeof(original_ls)) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 675,
+                "startChar": 0,
+                "endLine": 676,
+                "endChar": 0
+              },
+              "replacement": "        for (int sequence \u003d original_ls.sequence; sequence \u003e\u003d 0 \u0026\u0026 status.isOk();\n             sequence--) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 687,
+                "startChar": 0,
+                "endLine": 688,
+                "endChar": 0
+              },
+              "replacement": "            if (ls.magic !\u003d kMagic \u0026\u0026\n                (ls.magic !\u003d kPartialRestoreMagic || validating)) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 698,
+                "startChar": 0,
+                "endLine": 700,
+                "endChar": 0
+              },
+              "replacement": "                status \u003d error(EINVAL,\n                               \"Expecting log sector \" + std::to_string(sequence) +\n                                   \" but got \" + std::to_string(ls.sequence));\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 703,
+                "startChar": 0,
+                "endLine": 704,
+                "endChar": 0
+              },
+              "replacement": "            if (ls.header_size \u003c sizeof(log_sector_v1_0) ||\n                ls.header_size \u003e ls.block_size) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 707,
+                "startChar": 0,
+                "endLine": 708,
+                "endChar": 0
+              },
+              "replacement": "            if (ls.count \u003c 1 ||\n                ls.count \u003e (ls.block_size - ls.header_size) / sizeof(log_entry)) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 716,
+                "startChar": 0,
+                "endLine": 719,
+                "endChar": 0
+              },
+              "replacement": "                LOG(VERBOSE) \u003c\u003c action \u003c\u003c \" \" \u003c\u003c le-\u003esize \u003c\u003c \" bytes from sector \"\n                             \u003c\u003c le-\u003edest \u003c\u003c \" to \" \u003c\u003c le-\u003esource \u003c\u003c \" with checksum \"\n                             \u003c\u003c std::hex \u003c\u003c le-\u003echecksum;\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 724,
+                "startChar": 0,
+                "endLine": 726,
+                "endChar": 0
+              },
+              "replacement": "                auto buffer \u003d relocatedRead(device_fd, relocations, validating,\n                                            le-\u003edest, le-\u003esize, ls.block_size);\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 741,
+                "startChar": 0,
+                "endLine": 742,
+                "endChar": 0
+              },
+              "replacement": "                    relocate(relocations, le-\u003esource, le-\u003edest,\n                             (le-\u003esize - 1) / kSectorSize + 1);\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 755,
+                "startChar": 0,
+                "endLine": 756,
+                "endChar": 0
+              },
+              "replacement": "                LOG(ERROR) \u003c\u003c \"Checkpoint restore failed even though checkpoint \"\n                              \"validation passed\";\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 759,
+                "startChar": 0,
+                "endLine": 760,
+                "endChar": 0
+              },
+              "replacement": "            LOG(WARNING) \u003c\u003c \"Checkpoint validation failed - attempting to roll \"\n                            \"forward\";\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 814,
+                "startChar": 0,
+                "endLine": 815,
+                "endChar": 0
+              },
+              "replacement": "void cp_addListener(\n        android::sp\u003candroid::system::vold::IVoldCheckpointListener\u003e listener) {\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 819,
+                "startChar": 0,
+                "endLine": 821,
+                "endChar": 0
+              },
+              "replacement": "                    [](android::sp\u003candroid::system::vold::IVoldCheckpointListener\u003e\u0026\n                           listener) {\n                        return !android::IInterface::asBinder(listener)\n                                -\u003eisBinderAlive();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6a0705d5918d00c73152d8dadf32478725844ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25146d4b_f124c871",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2024-12-03T23:01:40Z",
+      "side": 1,
+      "message": "at this stage, we need to know the checkpointing state:\n- unknown yet (leading to checkpointingComplete \u003d false)\n- not needed at all (leading to checkpointingComplete \u003d true)\n- needed or on-going (leading to checkpointingComplete \u003d false)\n- complete (leading to checkpointingComplete \u003d true)\n\nAn idea to implement this is:\nassuming cp_commitChanges is called on EVERY boot, we can use the CheckpointingCOmplete status protected by the listenersLock and updated above.\n\nlet\u0027s first verify with the Vold folks to verify above assumption (cp_commitChanges is called on EVERY boot).",
+      "fixSuggestions": [
+        {
+          "fixId": "3bc621fd_1959cea1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "std::vector\u003candroid::sp\u003candroid::system::vold::IVoldCheckpointListener\u003e\u003e listeners_to_notify;\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "    std::lock_guard\u003cstd::mutex\u003e lock(listenersLock);\n    listeners_to_notify \u003d std::move(listeners);\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 813,
+                "startChar": 0,
+                "endLine": 813,
+                "endChar": 0
+              },
+              "replacement": "\nvoid cp_notifyListeners() {\n    std::lock_guard\u003cstd::mutex\u003e lock(listenersLock);\n    for (auto\u0026 listener : listeners_to_notify) {\n        listener-\u003eonCheckpointCommit();\n    }\n    listeners_to_notify.clear();\n}\n"
+            },
+            {
+              "path": "Checkpoint.cpp",
+              "range": {
+                "startLine": 825,
+                "startChar": 0,
+                "endLine": 825,
+                "endChar": 0
+              },
+              "replacement": "\n    if (cp_needsCheckpoint()) {\n        listener-\u003eonCheckpointCommit();\n    } else {\n        listener-\u003eonCheckpointComplete();\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6a0705d5918d00c73152d8dadf32478725844ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
