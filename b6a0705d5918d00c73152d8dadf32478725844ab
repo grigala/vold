@@ -386,6 +386,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e6b55c_6b75eb8b",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1962190
+      },
+      "writtenOn": "2024-12-10T21:31:55Z",
+      "side": 1,
+      "message": "Think this is moot with the new interface design.",
+      "parentUuid": "03e206cc_85d2347d",
+      "revId": "b6a0705d5918d00c73152d8dadf32478725844ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25146d4b_f124c871",
@@ -447,6 +465,24 @@
           ]
         }
       ],
+      "revId": "b6a0705d5918d00c73152d8dadf32478725844ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d67bd7d_77a7d814",
+        "filename": "Checkpoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1962190
+      },
+      "writtenOn": "2024-12-10T21:31:55Z",
+      "side": 1,
+      "message": "The only way `isCheckpointing` can get set to `true` is inside `cp_needsCheckpoint` on #313 or #319 (patchset 4), so\n\n```\nmatch (needsCheckpointWasCalled, isCheckpointing) {\n  (false, false) \u003d\u003e unknown yet, save listener to call later (on commit or needsCheckpoint)\n  (true, false) \u003d\u003e complete or not needed, discard listener and return true\n  (false, true) \u003d\u003e needed or ongoing, but someone called resetCheckpoint (Should we trust the isCheckpointing \u003d true?)\n  (true, true) \u003d\u003e needed or ongoing, save listener to call when we commit\n}\n```",
+      "parentUuid": "25146d4b_f124c871",
       "revId": "b6a0705d5918d00c73152d8dadf32478725844ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
