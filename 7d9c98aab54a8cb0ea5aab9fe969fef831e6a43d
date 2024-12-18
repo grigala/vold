@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b70c235_07af00c5",
+        "filename": "main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-12-18T21:16:37Z",
+      "side": 1,
+      "message": "On `next` release configs this service will not be declared because we do not allow unfrozen interfaces to be used in releasing devices.\n\nSo we should check to see if the service is declared, if it is declared and we failed to start it then we exit, if it is not declared we should expect to not be able to register it.\n\n`android::defaultServiceManager()-\u003eisDeclared(String16(\"android.system.vold.IVold/default\")`",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "05d980fc_490b1aca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "main.cpp",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "#include \u003chidl/HidlServiceManagement.h\u003e\n"
+            },
+            {
+              "path": "main.cpp",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "    if (android::hardware::isServiceDeclared(android::hardware::VendorVoldNativeService::descriptor)) {\n        ATRACE_BEGIN(\"VendorVoldNativeService::start\");\n        if (android::vold::VendorVoldNativeService::start() !\u003d android::OK) {\n            LOG(ERROR) \u003c\u003c \"Unable to start VendorVoldNativeService\";\n            exit(1);\n        }\n        ATRACE_END();\n        LOG(DEBUG) \u003c\u003c \"VendorVoldNativeService::start() completed OK\";\n"
+            },
+            {
+              "path": "main.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7d9c98aab54a8cb0ea5aab9fe969fef831e6a43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
