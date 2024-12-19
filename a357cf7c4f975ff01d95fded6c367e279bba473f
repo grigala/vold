@@ -22,6 +22,30 @@
       },
       "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d831f345_555cf34a",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2024-12-19T22:20:10Z",
+      "side": 1,
+      "message": "Thanks for the feedback! I learned that fs_mgr already has an API (android::fs_mgr::GetEntryForMountPoint) that provides the fstab entry for the data mount point. This entry contains the path to the sysfs device for the user data partition.",
+      "parentUuid": "1369cf62_49e8687b",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
