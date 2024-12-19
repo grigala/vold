@@ -60,6 +60,30 @@
       ],
       "revId": "7d9c98aab54a8cb0ea5aab9fe969fef831e6a43d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b062b5ab_1cf5eeaa",
+        "filename": "main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-12-19T22:09:10Z",
+      "side": 1,
+      "message": "go/hal-trunk-stable-user-guide for more detailed info if you\u0027re curious.",
+      "parentUuid": "2b70c235_07af00c5",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "7d9c98aab54a8cb0ea5aab9fe969fef831e6a43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
