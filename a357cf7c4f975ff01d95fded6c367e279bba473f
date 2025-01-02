@@ -46,6 +46,30 @@
       },
       "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4e990a_e03fdf7e",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-02T17:51:06Z",
+      "side": 1,
+      "message": "What do you mean by \"the path to the sysfs device for the userdata partition\"?  Do you perhaps mean \"the sysfs directory for the disk that contains the userdata partition\"?  If so, it is possible to get that directory from the partition itself; see for example the code in `DoesHardwareSupportOnly32DunBits()` in `system/vold/FsCrypt.cpp`.  It is unclear why the decision was made to require that this information be redundantly put into the fstab.  That solution has the disadvantage that OEMs have to remember to put `sysfs_path` in their fstabs, and there is a possibility to either forget to do so or put the incorrect path.  Making the correct path be computed automatically would be much better and would ensure that your new APIs work on more devices.",
+      "parentUuid": "d831f345_555cf34a",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
