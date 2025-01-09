@@ -70,6 +70,30 @@
       },
       "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5732cd9_ae75a1df",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-09T21:50:01Z",
+      "side": 1,
+      "message": "Eric, thanks for your feedback. I have looked at the point you suggested. However, what we need here is the sysfs directory for the physical disk, e.g., `/sys/devices/platform/____0000.ufs`. The `sysfs_path` in the fstab was introduced in https://android.googlesource.com/platform/system/core/+/efd3b9c28f05c99279f6f9ff0af1956cce09f6a9%5E%21/ for this purpose and has been used so far. I wanted to use the existing method to get the sysfs directory. \n\n* @jaegeuk@google.com, any other thoughts on this? \n\n* @ebiggers@google.com, could you reconsider and review this as it is? I think sticking with the existing method is the best to go here until we have an automatic method.",
+      "parentUuid": "dc4e990a_e03fdf7e",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
