@@ -94,6 +94,30 @@
       },
       "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfac0ac_cabf88b8",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-10T17:53:47Z",
+      "side": 1,
+      "message": "It seems that what you actually want is the sysfs directory for the UFS host controller.  It\u0027s necessary to traverse a few more sysfs directories to get there from the partition, but it\u0027s still straightforward.  E.g. if userdata is `/dev/block/sda34`, then the sysfs directory that represents the UFS host controller is `/sys/class/block/sda34/../device/../../..`.\n\nUsing `sysfs_path` in the fstab to hard-code that directory is a huge hack.  It increases the number of things that OEMs have to remember to add to their fstabs -- something that we should try to avoid.  Many OEMs may forget to add that to their fstab, which will break your new APIs.  Or they may put the wrong path, which will likewise break your new APIs.  `sysfs_path` also has an unclear name, as the name doesn\u0027t indicate what type of object it is supposed to point to (UFS host controller).\n\nI would like this fixed before this functionality is exposed to APIs.",
+      "parentUuid": "d5732cd9_ae75a1df",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
