@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6102cfa1_d2ce7afb",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-10T22:49:54Z",
+      "side": 1,
+      "message": "Can these two lines be combined?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02aaab94_e9c90c1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d \"/sys/class/block/\" + Basename(real_path);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f21547_cf8b8b71",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-10T22:49:54Z",
+      "side": 1,
+      "message": "Why `WARNING` instead of `DEBUG`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4afe22fa_6f1c2f5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
