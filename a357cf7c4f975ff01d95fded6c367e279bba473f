@@ -142,6 +142,30 @@
       },
       "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6780845_f121d814",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-10T18:27:41Z",
+      "side": 1,
+      "message": "I think we can reasonably count on the structure of sysfs being stable for this.  It mirrors the hardware.\n\nTechnically userdata could be an on entire disk rather than a partition, so that will need to be handled.  E.g. try with and without the first `..` which is what takes you from the partition to the disk that contains it.",
+      "parentUuid": "721c5bb4_7e0e3ffb",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
