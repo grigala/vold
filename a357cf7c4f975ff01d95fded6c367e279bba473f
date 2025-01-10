@@ -118,6 +118,30 @@
       },
       "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721c5bb4_7e0e3ffb",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-10T18:12:32Z",
+      "side": 1,
+      "message": "Thank you for your feedback. That is helpful. I will revise the code to traverse directories and obtain the sysfs path to the UFS host controller, as you suggested. I am assuming the symlink chain leading to the path is static.",
+      "parentUuid": "6dfac0ac_cabf88b8",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a357cf7c4f975ff01d95fded6c367e279bba473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
