@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ef04db0_4ca8e9bd",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-10T23:21:06Z",
+      "side": 1,
+      "message": "This should be called something like `GetUfsHostControllerSysfsPath()`.\n\nIt should also be documented that it returns an empty string on failure.  Or maybe make it return a bool to make it obvious?\n\nCan it also be made to cleanly fail if the device isn\u0027t using UFS storage?  Android devices can also use eMMC, virtual disk, etc.  Identifying UFS could be done by checking for the presence of UFS-specific files in the final directory, but maybe there is a better way.",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6102cfa1_d2ce7afb",
         "filename": "VoldUtil.cpp",
         "patchSetId": 15
@@ -79,6 +102,52 @@
           ]
         }
       ],
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8047cad4_d9c7468e",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-10T23:21:06Z",
+      "side": 1,
+      "message": "There should be a comment that explains that this is walking up to the UFS host controller\u0027s directory from the SCSI device\u0027s directory.",
+      "range": {
+        "startLine": 64,
+        "startChar": 28,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35fc1ea_cfc9bac0",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-10T23:21:06Z",
+      "side": 1,
+      "message": "The code should be rearranged to only find the UFS host controller\u0027s sysfs directory once, regardless of how many values are being read from it.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
       "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
