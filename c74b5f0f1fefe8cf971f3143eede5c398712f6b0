@@ -3,6 +3,127 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "426807ef_867dc582",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-15T20:18:00Z",
+      "side": 1,
+      "message": "The implementation of this function is not thread-safe. Please consider something like the following:\n```\nstatic std::string GetUfsHostControllerSysfsPathImpl() {\n   ...\n}\n\nstd::string GetUfsHostControllerSysfsPath() {\n   static std::string ufshc_sysfs_path \u003d GetUfsHostControllerSysfsPathImpl();\n   return ufshc_sysfs_path;\n}\n```\nThe above is thread-safe because C++ compilers must serialize initialization of static variables declared inside a function.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7386e04_83779671",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "static std::string ufshc_sysfs_path \u003d \"\";\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    static std::once_flag once;\n    std::call_once(once, []() {\n        auto entry \u003d android::fs_mgr::GetEntryForMountPoint(\u0026fstab_default, DATA_MNT_POINT);\n        if (entry \u003d\u003d nullptr) {\n            LOG(ERROR) \u003c\u003c \"No mount point entry for \" \u003c\u003c DATA_MNT_POINT;\n            return;\n        }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "        // Handle symlinks.\n        std::string real_path;\n        if (!Realpath(entry-\u003eblk_device, \u0026real_path)) {\n            real_path \u003d entry-\u003eblk_device;\n        }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "        // Handle logical volumes.\n        auto\u0026 dm \u003d android::dm::DeviceMapper::Instance();\n        for (;;) {\n            auto parent \u003d dm.GetParentBlockDeviceByPath(real_path);\n            if (!parent.has_value()) break;\n            real_path \u003d *parent;\n        }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "        std::string name \u003d Basename(real_path);\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "        if (StartsWith(name, \"mmcblk\") || StartsWith(name, \"vd\")) {\n            LOG(ERROR) \u003c\u003c \"The block device (\" \u003c\u003c name \u003c\u003c \") of \" \u003c\u003c DATA_MNT_POINT \u003c\u003c \" is not UFS.\";\n            return;\n        }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "        std::string path \u003d \"/sys/class/block/\" + name;\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "        // Walk up the directory tree from the SCSI device\u0027s directory\n        // (e.g, /sys/class/block/sda34)\n        // to reach the UFS host controller\u0027s directory.\n        // (e.g., /sys/devices/platform/00000000.ufs)\n        // Userdata could be on entire disk (e.g., sda) or a partition\n        // (e.g., sda34). For a partition, \"device\" is in the parent.\n        if (android::vold::pathExists(path + \"/../device\")) {\n            path +\u003d \"/../device/../../..\";\n        } else if (android::vold::pathExists(path + \"/device\")) {\n            path +\u003d \"/device/../../..\";\n        } else {\n            LOG(WARNING) \u003c\u003c \"Failed to get sysfs_path for user data partition\";\n            path \u003d \"\";\n        }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "        ufshc_sysfs_path \u003d path;\n    });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6b91bd0_8f51cd8c",
         "filename": "VoldUtil.cpp",
         "patchSetId": 16
