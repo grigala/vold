@@ -124,6 +124,67 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2e6940e_297b0629",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-15T20:25:54Z",
+      "side": 1,
+      "message": "Using `auto` here and below reduces readability of the code. From https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Type_deduction: \"The fundamental rule is: use type deduction only to make the code clearer or safer, and do not use it merely to avoid the inconvenience of writing an explicit type.\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "014ff1f4_1a41fc5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    std::unique_ptr\u003candroid::fs_mgr::FstabEntry\u003e entry \u003d android::fs_mgr::GetEntryForMountPoint(\u0026fstab_default, DATA_MNT_POINT);\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    android::dm::DeviceMapper\u0026 dm \u003d android::dm::DeviceMapper::Instance();\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "        std::optional\u003cstd::string\u003e parent \u003d dm.GetParentBlockDeviceByPath(real_path);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6b91bd0_8f51cd8c",
         "filename": "VoldUtil.cpp",
         "patchSetId": 16
@@ -155,6 +216,328 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a4a0d1_a158c8b7",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-15T20:25:54Z",
+      "side": 1,
+      "message": "Please consider changing the return value into `Result\u003cT\u003e` and leaving out the `T* out` argument. See also system/libbase/include/android-base/result.h.",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ea465ed_63d0934d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "#include \u003candroid-base/result.h\u003e\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "static android::base::Result\u003cT\u003e readHexValue(const std::string_view path) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "        return android::base::Error();\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "        return android::base::Error();\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    T out;\n    if (!android::base::ParseUint(s, \u0026out)) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "        return android::base::Error();\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    return out;\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    auto allocation_unit_size \u003d readHexValue\u003cuint8_t\u003e(\"geometry_descriptor/allocation_unit_size\");\n    if (!allocation_unit_size.ok()) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "    auto segment_size \u003d readHexValue\u003cuint32_t\u003e(\"geometry_descriptor/segment_size\");\n    if (!segment_size.ok()) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    auto wb_cur_buf \u003d readHexValue\u003cuint32_t\u003e(\"attributes/wb_cur_buf\");\n    if (!wb_cur_buf.ok()) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "    auto raw_device_capacity \u003d readHexValue\u003cuint64_t\u003e(\"geometry_descriptor/raw_device_capacity\");\n    if (!raw_device_capacity.ok()) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    if (allocation_unit_size.value() \u003d\u003d 0) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    if (segment_size.value() \u003d\u003d 0) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    uint64_t wb_cur_buf_allocation_units \u003d static_cast\u003cuint64_t\u003e(wb_cur_buf.value()) * segment_size.value();\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    if (wb_cur_buf_allocation_units \u003e (raw_device_capacity.value() / allocation_unit_size.value())) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    uint64_t wb_cur_buf_mib \u003d wb_cur_buf_allocation_units * allocation_unit_size.value() / 2048ULL;\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "    auto out \u003d readHexValue\u003cuint8_t\u003e(\"attributes/wb_avail_buf\");\n    if (!out.ok()) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    if (out.value() \u003e 10) {\n        PLOG(WARNING) \u003c\u003c \"Invalid wb_avail_buf (\" \u003c\u003c out.value() \u003c\u003c \")\";\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "    return static_cast\u003cint32_t\u003e(out.value() * 10);\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "    auto out \u003d readHexValue\u003cuint8_t\u003e(\"attributes/wb_life_time_est\");\n    if (!out.ok()) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "    if (out.value() \u003d\u003d 0) {\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "    if (out.value() \u003e 11) {\n        PLOG(WARNING) \u003c\u003c \"Invalid wb_life_time_est (\" \u003c\u003c out.value() \u003c\u003c \")\";\n"
+            },
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "    return static_cast\u003cint32_t\u003e(10 * (out.value() - 1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8558bead_7fae162d",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-15T20:25:54Z",
+      "side": 1,
+      "message": "Why has this variable been declared `static`?\n\nIf you want to keep `static`, please declare it `static const` to prevent that accidental changes to `sysfs_path` cause race conditions.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22c22c6e_8b6e37e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "WriteBooster.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    const std::string sysfs_path \u003d GetUfsHostControllerSysfsPath();\n"
             }
           ]
         }
