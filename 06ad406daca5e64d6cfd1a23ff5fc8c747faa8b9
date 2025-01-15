@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f055cdc_679c34cd",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-15T19:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef04db0_4ca8e9bd",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6102cfa1_d2ce7afb",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc3a79f_815c4d6e",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-15T19:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6102cfa1_d2ce7afb",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 50
+      },
       "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5f324c_f16fcfe4",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-15T19:28:10Z",
+      "side": 1,
+      "message": "This should have been removed. thanks.",
+      "parentUuid": "b4f21547_cf8b8b71",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8047cad4_d9c7468e",
@@ -129,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b90abb_3d1c3230",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-15T19:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8047cad4_d9c7468e",
+      "range": {
+        "startLine": 64,
+        "startChar": 28,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35fc1ea_cfc9bac0",
@@ -142,6 +238,30 @@
       "writtenOn": "2025-01-10T23:21:06Z",
       "side": 1,
       "message": "The code should be rearranged to only find the UFS host controller\u0027s sysfs directory once, regardless of how many values are being read from it.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "06ad406daca5e64d6cfd1a23ff5fc8c747faa8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b84218_2c56c8b6",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-15T19:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35fc1ea_cfc9bac0",
       "range": {
         "startLine": 40,
         "startChar": 0,
