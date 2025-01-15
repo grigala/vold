@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b91bd0_8f51cd8c",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-15T20:09:11Z",
+      "side": 1,
+      "message": "This is not a good way to check the device type. Is it really necessary to check the device type? If so, please consider checking the base name of the `driver` soft link. An example for an NVMe device:\n```\n$ readlink /sys/class/block/nvme0n1/device/device/driver\n../../../../bus/pci/drivers/nvme\n$ basename $(readlink /sys/class/block/nvme0n1/device/device/driver)\nnvme\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63d37112_17670095",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
