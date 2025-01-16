@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad17e2ba_53b09e5d",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2025-01-16T15:06:12Z",
+      "side": 1,
+      "message": "Is there any reason why this is a lambda function instead of a regular function? If not, please convert this lambda function to a regular function. I expect that this will make the code more readable.",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "376824e1_92e307a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "static void GetUfsHostControllerSysfsPathOnce() {\n    android::fs_mgr::FstabEntry* entry \u003d\n            android::fs_mgr::GetEntryForMountPoint(\u0026fstab_default, DATA_MNT_POINT);\n    if (entry \u003d\u003d nullptr) {\n        LOG(ERROR) \u003c\u003c \"No mount point entry for \" \u003c\u003c DATA_MNT_POINT;\n        return;\n    }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "    // Handle symlinks.\n    std::string real_path;\n    if (!Realpath(entry-\u003eblk_device, \u0026real_path)) {\n        real_path \u003d entry-\u003eblk_device;\n    }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    // Handle logical volumes.\n    android::dm::DeviceMapper\u0026 dm \u003d android::dm::DeviceMapper::Instance();\n    for (;;) {\n        std::optional\u003cstd::string\u003e parent \u003d dm.GetParentBlockDeviceByPath(real_path);\n        if (!parent.has_value()) break;\n        real_path \u003d *parent;\n    }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    std::string path \u003d \"/sys/class/block/\" + Basename(real_path);\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "    // Walk up the directory tree from the SCSI device\u0027s directory (e.g, /sys/class/block/sda34)\n    // to reach the UFS host controller\u0027s directory (e.g., /sys/devices/platform/00000000.ufs).\n    // Userdata could be on entire disk (e.g., sda) or a partition (e.g., sda34).\n    // For a partition, \"device\" is in the parent.\n    if (android::vold::pathExists(path + \"/../device\")) {\n        path +\u003d \"/../device/../../..\";\n    } else if (android::vold::pathExists(path + \"/device\")) {\n        path +\u003d \"/device/../../..\";\n    } else {\n        LOG(WARNING) \u003c\u003c \"Failed to get sysfs_path for user data partition\";\n        path \u003d \"\";\n    }\n\n    // Verify the block device is UFS by checking for the presence of \"uic_link_state\",\n    // which is UFS interconnect layer link state.\n    // If not UFS, return an empty path.\n    if (!path.empty() \u0026\u0026 !android::vold::pathExists(path + \"/uic_link_state\")) {\n        LOG(ERROR) \u003c\u003c \"The block device (\" \u003c\u003c Basename(real_path) \u003c\u003c \") of \" \u003c\u003c DATA_MNT_POINT\n                   \u003c\u003c \" is not UFS.\";\n        path \u003d \"\";\n    }\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    ufshc_sysfs_path \u003d path;\n}\n"
+            },
+            {
+              "path": "VoldUtil.cpp",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "// get sysfs directory for the ufs host controller containing userdata\n// returns an empty string on failures.\nstd::string GetUfsHostControllerSysfsPath() {\n    // try to initialize the ufshc_sysfs_path only if it is empty.\n    static std::once_flag once;\n    std::call_once(once, GetUfsHostControllerSysfsPathOnce);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad21cf18eb7dedd5d782ed3dff8374c3612fe535",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
