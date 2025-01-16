@@ -122,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1b7d87_1d4dae4f",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-16T04:06:09Z",
+      "side": 1,
+      "message": "Thanks for the feedback. I modifeid it to be thread safe using call_once.",
+      "parentUuid": "426807ef_867dc582",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e6940e_297b0629",
@@ -183,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a50a68b_caa86b75",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-16T04:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2e6940e_297b0629",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6b91bd0_8f51cd8c",
@@ -220,6 +268,30 @@
           ]
         }
       ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadab2ed_6d99ffb1",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-16T04:06:09Z",
+      "side": 1,
+      "message": "I added checking if the device is using UFS per Eric\u0027s feedback. I used a different way to veryfy by checking for the presence of uic_link_state in the final directory, which is UFS-spefic.",
+      "parentUuid": "e6b91bd0_8f51cd8c",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
       "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -505,6 +577,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36feb665_0ad70c67",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-16T04:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a4a0d1_a158c8b7",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8558bead_7fae162d",
@@ -542,6 +638,30 @@
           ]
         }
       ],
+      "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1313c1_cc65259c",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-16T04:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8558bead_7fae162d",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 10
+      },
       "revId": "c74b5f0f1fefe8cf971f3143eede5c398712f6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
