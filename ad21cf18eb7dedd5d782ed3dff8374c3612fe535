@@ -100,6 +100,30 @@
       ],
       "revId": "ad21cf18eb7dedd5d782ed3dff8374c3612fe535",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528f04a7_d0ced41e",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-16T18:07:23Z",
+      "side": 1,
+      "message": "I don\u0027t have a specific reason, but I noticed that lambda functions are frequently used with call_once in other parts under ./system. I understand your concern and will convert it to a regular function.",
+      "parentUuid": "ad17e2ba_53b09e5d",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "ad21cf18eb7dedd5d782ed3dff8374c3612fe535",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
