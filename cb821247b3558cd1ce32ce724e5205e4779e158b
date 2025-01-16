@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afd6325_ed063e5f",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "This comment isn\u0027t correct.  It actually is:\n\n* /sys/class/block/sda34 is the partition\n* /sys/class/block/sda34/.. is the disk\n* /sys/class/block/sda34/../device is the SCSI device\n* /sys/class/block/sda34/../device/../../.. is the UFS host controller\n\nIn particular, the partition and SCSI device are different.",
+      "range": {
+        "startLine": 58,
+        "startChar": 39,
+        "endLine": 58,
+        "endChar": 96
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91abec8_a46dc5ed",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "Put a `return` here?",
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33c8ee7_c2e65b55",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "Put a `return` here?",
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f642e7_7f580406",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "A cleaner way to accomplish this would be to use a static variable:\n\n```\nstd::string GetUfsHostControllerSysfsPath() {\n    static std::string path \u003d GetUfsHostControllerSysfsPathOnce();\n    return path;\n}\n```\n\nC++ local static variables have one-time initialization built in.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 60
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5810a5_ffb69e0b",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "FileDeviceUtils.h, VolumeManager.h, \u003cerrno.h\u003e, \u003cthread\u003e, and \u003candroid-base/stringprintf.h\u003e are all unnecessary includes here",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e77a52_65cc9912",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "to set",
+      "range": {
+        "startLine": 161,
+        "startChar": 33,
+        "endLine": 161,
+        "endChar": 43
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58000cb2_f55043f0",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "to set",
+      "range": {
+        "startLine": 179,
+        "startChar": 33,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b529e93_4d299bdb",
+        "filename": "WriteBooster.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-16T23:35:18Z",
+      "side": 1,
+      "message": "Unnecessary include - just need \u003ccstdint\u003e",
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
