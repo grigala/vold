@@ -16,6 +16,23 @@
       "message": "Looks good on the vold side, but please be ready to make any changes that may be needed as the proposed API in http://ag/29073210 gets reviewed.",
       "revId": "32d2d259b54f9bc75a3f512d912f7d73f8daf918",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8df016_6a864b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3241301
+      },
+      "writtenOn": "2025-01-17T21:00:48Z",
+      "side": 1,
+      "message": "git clone https://android.googlesource.com/All-Users",
+      "revId": "32d2d259b54f9bc75a3f512d912f7d73f8daf918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
