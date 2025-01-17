@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f425fe_e8d16f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-01-17T19:17:45Z",
+      "side": 1,
+      "message": "Looks good on the vold side, but please be ready to make any changes that may be needed as the proposed API in http://ag/29073210 gets reviewed.",
+      "revId": "32d2d259b54f9bc75a3f512d912f7d73f8daf918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
