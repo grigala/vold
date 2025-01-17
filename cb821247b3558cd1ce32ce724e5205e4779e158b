@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae9ae66_80b549df",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0afd6325_ed063e5f",
+      "range": {
+        "startLine": 58,
+        "startChar": 39,
+        "endLine": 58,
+        "endChar": 96
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91abec8_a46dc5ed",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-16T23:35:18Z",
       "side": 1,
       "message": "Put a `return` here?",
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4430abe6_090af207",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d91abec8_a46dc5ed",
       "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a4c7fb_86e1a3ca",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a33c8ee7_c2e65b55",
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f642e7_7f580406",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-01-16T23:35:18Z",
       "side": 1,
       "message": "A cleaner way to accomplish this would be to use a static variable:\n\n```\nstd::string GetUfsHostControllerSysfsPath() {\n    static std::string path \u003d GetUfsHostControllerSysfsPathOnce();\n    return path;\n}\n```\n\nC++ local static variables have one-time initialization built in.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 60
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310a22ec_5b2a85a1",
+        "filename": "VoldUtil.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6f642e7_7f580406",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -104,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b99032_7b2ae88a",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e5810a5_ffb69e0b",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e77a52_65cc9912",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-01-16T23:35:18Z",
       "side": 1,
       "message": "to set",
+      "range": {
+        "startLine": 161,
+        "startChar": 33,
+        "endLine": 161,
+        "endChar": 43
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce90fda4_c3a54c2d",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95e77a52_65cc9912",
       "range": {
         "startLine": 161,
         "startChar": 33,
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4abbb65_ce808432",
+        "filename": "WriteBooster.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58000cb2_f55043f0",
+      "range": {
+        "startLine": 179,
+        "startChar": 33,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b529e93_4d299bdb",
@@ -163,6 +319,24 @@
       "writtenOn": "2025-01-16T23:35:18Z",
       "side": 1,
       "message": "Unnecessary include - just need \u003ccstdint\u003e",
+      "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c67926_14d4ffe2",
+        "filename": "WriteBooster.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3058186
+      },
+      "writtenOn": "2025-01-17T06:20:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b529e93_4d299bdb",
       "revId": "cb821247b3558cd1ce32ce724e5205e4779e158b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
