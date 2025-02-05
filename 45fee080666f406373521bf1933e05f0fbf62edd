@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3298ebb2_cbe21552",
+        "filename": "tests/VoldFuzzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1137703
+      },
+      "writtenOn": "2025-02-05T18:42:59Z",
+      "side": 1,
+      "message": "b/183141167 is already marked as fixed. It doesn\u0027t make sense to add a TODO for a bug that\u0027s already fixed. Is there something additional we need to do?\n\nAnd, if b/183141167 is really fixed, do we need to ignore this signal? Or is the bug not actually fixed?",
+      "revId": "45fee080666f406373521bf1933e05f0fbf62edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
