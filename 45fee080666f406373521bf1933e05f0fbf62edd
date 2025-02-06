@@ -52,6 +52,24 @@
       "parentUuid": "10533ed0_8eb9a89e",
       "revId": "45fee080666f406373521bf1933e05f0fbf62edd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ee1190_01530995",
+        "filename": "tests/VoldFuzzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-02-06T21:01:23Z",
+      "side": 1,
+      "message": "Btw - what you are saying is a very normal comment, but I want to change the culture to stop pursuing this. Below is my argument, but frankly I recognize it\u0027s way out of proportion, I should probably copy it into a doc and post that, but anyway, here is how I think about this issue, hope you will agree.\n\nWhat I\u0027m saying is that folks should not be confused, and that\u0027s the issue we should address rather than trying to enforce, what I have found to be, an intractable requirement - to only have open bugs. I\u0027ve tried to make the global argument and failed (b/35607412 btw). It\u0027s not tractable. So, instead of trying to fix the TODO, we should instead change the culture among engineers to understand:\n- many TODOs are in the codebase and the bugs may be closed or may just be related\n- we don\u0027t need bugs/emails open issues to track every TODO - many of these are just hints or things if you are looking at the codebase you should pay attention for.\n- Bugs/emails are for what\u0027s important to solve for a business purpose, not any code issue.\n\nIn this case, I don\u0027t think anyone should track or backlog this. Maybe one day if we consider solving all on-device DOS issues, we should track this. However, it\u0027s so deeply a nice to have, it gets a reference and if people are confused, that is the issue, not the \u0027TODO\u0027 (until someone revives b/35607412).",
+      "parentUuid": "dfd1bfaa_c9fc49de",
+      "revId": "45fee080666f406373521bf1933e05f0fbf62edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
