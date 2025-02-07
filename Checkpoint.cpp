@@ -165,6 +165,7 @@ std::vector<android::sp<android::system::vold::IVoldCheckpointListener>> listene
 }  // namespace
 
 void notifyCheckpointListeners() {
+    LOG(DEBUG) << "Notifying listeners";
     std::lock_guard<std::mutex> lock(listenersLock);
 
     for (auto& listener : listeners) {
@@ -307,15 +308,20 @@ bool cp_needsCheckpoint() {
     std::string content;
     auto module = BootControlClient::WaitForService();
 
-    if (isCheckpointing) return isCheckpointing;
+    if (isCheckpointing) {
+        LOG(DEBUG) << "isCheckpointing became true somehow";
+        return isCheckpointing;
+    }
     // In case of INVALID slot or other failures, we do not perform checkpoint.
     if (module && !module->IsSlotMarkedSuccessful(module->GetCurrentSlot()).value_or(true)) {
+        LOG(DEBUG) << "isCheckpointing set true b/c slot marked unsucessful";
         isCheckpointing = true;
         return true;
     }
     ret = android::base::ReadFileToString(kMetadataCPFile, &content);
     if (ret) {
         ret = content != "0";
+        LOG(DEBUG) << "isCheckpointing set to " << ret << " b/c of file read";
         isCheckpointing = ret;
         if (!isCheckpointing) {
             notifyCheckpointListeners();
@@ -823,14 +829,20 @@ void cp_resetCheckpoint() {
 
 bool cp_registerCheckpointListener(
         android::sp<android::system::vold::IVoldCheckpointListener> listener) {
+    LOG(DEBUG) << "Calling cp_registerCheckpointListener";
     std::lock_guard<std::mutex> checkpointGuard(isCheckpointingLock);
+    LOG(DEBUG) << "isCheckpointingLock get";
     if (needsCheckpointWasCalled && !isCheckpointing) {
         // Either checkpoint already committed or we didn't need one
+        LOG(DEBUG) << "Not registering listener (needsCheckpointWasCalled: "
+                   << needsCheckpointWasCalled << " isCheckpointing: " << isCheckpointing << ")";
         return false;
     }
 
     // Either we don't know whether we need a checkpoint or we're already checkpointing,
     // so we need to save this listener to notify later.
+    LOG(DEBUG) << "Registering listener (needsCheckpointWasCalled: " << needsCheckpointWasCalled
+               << " isCheckpointing: " << isCheckpointing << ")";
     std::lock_guard<std::mutex> listenersGuard(listenersLock);
     listeners.push_back(std::move(listener));
     return true;
