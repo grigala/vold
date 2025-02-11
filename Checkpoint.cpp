@@ -165,6 +165,7 @@ std::vector<android::sp<android::system::vold::IVoldCheckpointListener>> listene
 }  // namespace
 
 void notifyCheckpointListeners() {
+    LOG(DEBUG) << "Notifying listeners";
     std::lock_guard<std::mutex> lock(listenersLock);
 
     for (auto& listener : listeners) {
@@ -233,8 +234,10 @@ Status cp_commitChanges() {
     SetProperty("vold.checkpoint_committed", "1");
     LOG(INFO) << "Checkpoint has been committed.";
     isCheckpointing = false;
-    if (!android::base::RemoveFileIfExists(kMetadataCPFile, &err_str))
+    if (!android::base::RemoveFileIfExists(kMetadataCPFile, &err_str)) {
+        LOG(DEBUG) << "Failed to remove MetadataCPFile";
         return error(err_str.c_str());
+    }
 
     notifyCheckpointListeners();
 
@@ -302,24 +305,31 @@ bool cp_needsCheckpoint() {
     // Make sure we only return true during boot. See b/138952436 for discussion
     if (needsCheckpointWasCalled) return isCheckpointing;
     needsCheckpointWasCalled = true;
+    LOG(DEBUG) << "Called cp_needsCheckpoint for the first time";
 
     bool ret;
     std::string content;
     auto module = BootControlClient::WaitForService();
 
-    if (isCheckpointing) return true;
+    if (isCheckpointing) {
+        LOG(DEBUG) << "isCheckpointing already true somehow";
+        return true;
+    }
 
     // In case of INVALID slot or other failures, we do not perform checkpoint.
     if (module && !module->IsSlotMarkedSuccessful(module->GetCurrentSlot()).value_or(true)) {
+        LOG(DEBUG) << "isCheckpointing set true b/c slot valid, but not (yet) marked sucessful";
         isCheckpointing = true;
         return true;
     }
     ret = android::base::ReadFileToString(kMetadataCPFile, &content);
     if (ret && content != "0") {
         isCheckpointing = true;
+        LOG(DEBUG) << "isCheckpointing set true b/c of kMetadataCPFile read with non-zero content";
         return true;
     }
 
+    LOG(DEBUG) << "Didn't need any checkpoint; leave isCheckpointing false";
     // Leave isCheckpointing false and notify listeners now that we know we don't need one
     notifyCheckpointListeners();
     return false;
@@ -823,14 +833,20 @@ void cp_resetCheckpoint() {
 
 bool cp_registerCheckpointListener(
         android::sp<android::system::vold::IVoldCheckpointListener> listener) {
+    LOG(DEBUG) << "Calling cp_registerCheckpointListener";
     std::lock_guard<std::mutex> checkpointGuard(isCheckpointingLock);
+    LOG(DEBUG) << "isCheckpointingLock get";
     if (needsCheckpointWasCalled && !isCheckpointing) {
         // Either checkpoint already committed or we didn't need one
+        LOG(DEBUG) << "Not registering listener (needsCheckpointWasCalled: "
+                   << needsCheckpointWasCalled << " isCheckpointing: " << isCheckpointing << ")";
         return false;
     }
 
     // Either we don't know whether we need a checkpoint or we're already checkpointing,
     // so we need to save this listener to notify later.
+    LOG(DEBUG) << "Registering listener (needsCheckpointWasCalled: " << needsCheckpointWasCalled
+               << " isCheckpointing: " << isCheckpointing << ")";
     std::lock_guard<std::mutex> listenersGuard(listenersLock);
     listeners.push_back(std::move(listener));
     return true;
