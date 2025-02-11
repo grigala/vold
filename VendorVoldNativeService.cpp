@@ -31,6 +31,7 @@
     {                                                       \
         binder::Status status = CheckUidOrRoot(AID_SYSTEM); \
         if (!status.isOk()) {                               \
+            LOG(DEBUG) << "Not root wtf";                   \
             return status;                                  \
         }                                                   \
     }
@@ -54,8 +55,11 @@ status_t VendorVoldNativeService::try_start() {
 binder::Status VendorVoldNativeService::registerCheckpointListener(
         const sp<android::system::vold::IVoldCheckpointListener>& listener,
         android::system::vold::CheckpointingState* _aidl_return) {
+    LOG(DEBUG) << "registerCheckpointListener called";
     ENFORCE_SYSTEM_OR_ROOT;
+    LOG(DEBUG) << "Was root; getting lock";
     ACQUIRE_LOCK;
+    LOG(DEBUG) << "Lock get";
 
     bool possible_checkpointing = cp_registerCheckpointListener(listener);
     *_aidl_return = possible_checkpointing
