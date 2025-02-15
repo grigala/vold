@@ -1,0 +1,145 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb736d0_a04bb963",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2025-02-15T01:31:00Z",
+      "side": 1,
+      "message": "The concept of reserved is not restricted to f2fs. Is this the same as the mount option provided by the fstab? It\u0027d be better if we can tie this to the FstabEntry\u0027s reserved_size field (something like android::fs_mgr::GetEntryForMountPoint), or at the very least leave space here to deal with other filesystems.",
+      "range": {
+        "startLine": 1251,
+        "startChar": 38,
+        "endLine": 1251,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a1ee2550_cb2fe061",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1251,
+                "startChar": 0,
+                "endLine": 1252,
+                "endChar": 0
+              },
+              "replacement": "                                       int64_t reservedSize) {\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1267,
+                "startChar": 0,
+                "endLine": 1268,
+                "endChar": 0
+              },
+              "replacement": "    } else if (reservedSize \u003e 0) {\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1270,
+                "startChar": 0,
+                "endLine": 1271,
+                "endChar": 0
+              },
+              "replacement": "            reservedSize \u003d 0;\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1274,
+                "startChar": 0,
+                "endLine": 1276,
+                "endChar": 0
+              },
+              "replacement": "    // Find a device name for reserved partition\n    std::string reservedSizeSysfs;\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1277,
+                "startChar": 0,
+                "endLine": 1278,
+                "endChar": 0
+              },
+              "replacement": "    if (reservedSize \u003e 0) {\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1281,
+                "startChar": 0,
+                "endLine": 1282,
+                "endChar": 0
+              },
+              "replacement": "            reservedSize \u003d 0;\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1283,
+                "startChar": 0,
+                "endLine": 1284,
+                "endChar": 0
+              },
+              "replacement": "        reservedSizeSysfs \u003d\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1327,
+                "startChar": 0,
+                "endLine": 1328,
+                "endChar": 0
+              },
+              "replacement": "    if (reservedSize \u003e 0) {\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1329,
+                "startChar": 0,
+                "endLine": 1331,
+                "endChar": 0
+              },
+              "replacement": "        if (!android::base::ReadFileToString(reservedSizeSysfs, \u0026size, true)) {\n            LOG(WARNING) \u003c\u003c \"Could not find valid entry from \" \u003c\u003c reservedSizeSysfs;\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1335,
+                "startChar": 0,
+                "endLine": 1336,
+                "endChar": 0
+              },
+              "replacement": "                LOG(WARNING) \u003c\u003c reservedSizeSysfs \u003c\u003c \" cannot be read as an integer\";\n"
+            },
+            {
+              "path": "VolumeManager.cpp",
+              "range": {
+                "startLine": 1355,
+                "startChar": 0,
+                "endLine": 1356,
+                "endChar": 0
+              },
+              "replacement": "    status \u003d getDeviceSize(entry-\u003eblk_device, storageSize, entry-\u003ereserved_size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "478bc2f1155f1dda479dd0a53a53faad39ce898f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
