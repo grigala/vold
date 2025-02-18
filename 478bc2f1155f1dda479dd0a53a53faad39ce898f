@@ -140,6 +140,30 @@
       ],
       "revId": "478bc2f1155f1dda479dd0a53a53faad39ce898f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ff2696_70c8f4e2",
+        "filename": "VolumeManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1651802
+      },
+      "writtenOn": "2025-02-18T16:13:08Z",
+      "side": 1,
+      "message": "This one is only supported by f2fs, since only f2fs can provide provisioning space, which must not be visible for users and will be used for filesystem level GC for ZUFS. That\u0027s why we should hide this space from users by substracting it from total space.\nThe \"reserved_size\" field for all filesystems is a little bit different from this one. That is used for reserving space for special users like root.",
+      "parentUuid": "5fb736d0_a04bb963",
+      "range": {
+        "startLine": 1251,
+        "startChar": 38,
+        "endLine": 1251,
+        "endChar": 58
+      },
+      "revId": "478bc2f1155f1dda479dd0a53a53faad39ce898f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
