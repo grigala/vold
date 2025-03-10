@@ -16,6 +16,24 @@
       "message": "Hello, any other updates for this review?\nWe need to merge this patch to prevent corner cases.",
       "revId": "adaee5838de81993d1950a1c3187dc4835eab772",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9174cfac_18295f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943016
+      },
+      "writtenOn": "2025-03-10T10:25:39Z",
+      "side": 1,
+      "message": "Hello Hyeeun, I left a comment on https://b.corp.google.com/issues/312503249 for you asking about if you had issue reports when you started adopting this change. As this change would affect performance of Blob store write operations which rely on RevocableFileDescriptors. Also, ProxyFileDescriptor is public API and if there were apps using it, they might be affected.",
+      "parentUuid": "92dc1e7a_adee5d41",
+      "revId": "adaee5838de81993d1950a1c3187dc4835eab772",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
