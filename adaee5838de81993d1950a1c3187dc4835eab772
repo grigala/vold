@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dc1e7a_adee5d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1905324
+      },
+      "writtenOn": "2025-03-10T05:31:47Z",
+      "side": 1,
+      "message": "Hello, any other updates for this review?\nWe need to merge this patch to prevent corner cases.",
+      "revId": "adaee5838de81993d1950a1c3187dc4835eab772",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
