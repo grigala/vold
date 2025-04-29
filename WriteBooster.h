@@ -18,6 +18,7 @@
 #define ANDROID_VOLD_WRITE_BOOSTER_H
 
 #include <cstdint>
+#include <string>
 
 namespace android {
 namespace vold {
@@ -27,6 +28,7 @@ int32_t GetWriteBoosterBufferAvailablePercent();
 bool SetWriteBoosterBufferFlush(bool enable);
 bool SetWriteBoosterBufferOn(bool enable);
 int32_t GetWriteBoosterLifeTimeEstimate();
+bool EnableWriteBooster(const std::string& path);
 
 }  // namespace vold
 }  // namespace android

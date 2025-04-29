@@ -24,6 +24,10 @@
 #include <android-base/result.h>
 #include <android-base/strings.h>
 
+#include <sys/ioctl.h>
+#include <sys/types.h>
+#include <sys/xattr.h>
+
 using android::base::ReadFileToString;
 using android::base::WriteStringToFile;
 
@@ -208,6 +212,83 @@ int32_t GetWriteBoosterLifeTimeEstimate() {
     }
 
     return static_cast<int32_t>(10 * (out.value() - 1));
+}
+
+#ifndef F2FS_IOCTL_MAGIC
+#define F2FS_IOCTL_MAGIC 0xF5
+#endif
+
+#ifndef F2FS_SYSTEM_ADVISE_NAME
+#define F2FS_SYSTEM_ADVISE_NAME "system.advise"
+#define FADVISE_HOT_BIT 0x20
+#endif
+
+#ifndef F2FS_IOC_IO_PRIO
+#define F2FS_IOC_IO_PRIO _IOW(F2FS_IOCTL_MAGIC, 27, uint32_t)
+#define F2FS_IOPRIO_WRITE 1
+#endif
+
+/**
+ * Enables a WriteBooster for a given file path on an F2FS filesystem.
+ *
+ * This method aims to enhance write performance for a specific file by providing
+ * two hints to the F2FS filesystem: I/O priority and data temperature.
+ *
+ * 1. **I/O Priority (via ioctl `F2FS_IOC_IO_PRIO`):**
+ * The `ioctl` call with `F2FS_IOC_IO_PRIO` and the `F2FS_IOPRIO_WRITE` flag
+ * instructs the F2FS filesystem to assign a higher priority to write operations
+ * performed through this specific file descriptor.
+ *
+ * 2. **Data Hotness (via xattr `F2FS_SYSTEM_ADVISE_NAME` with `FADVISE_HOT_BIT`):**
+ * Setting the `FADVISE_HOT_BIT` within the `F2FS_SYSTEM_ADVISE_NAME` extended
+ * attribute persistently marks the file as "hot." Marking a file as "hot" suggests to
+ * F2FS that its data is frequently accessed or performance-critical. In response, F2FS
+ * choose to allocate blocks for this file in specific "hot" log segments.
+ * These segments might be subject to have garbage collection policies
+ * tailored for frequently modified data, contributing to better performance
+ * and potentially reduced write amplification.
+ *
+ * **Interaction with Storage Device and WriteBooster:**
+ * The combination of these F2FS hints can lead to F2FS passing corresponding
+ * information (e.g., `REQ_META | REQ_PRIO` flags) to the underlying storage device
+ * driver. This, in turn, may prompt to enable WriteBooster features
+ * for the I/O operations.
+ *
+ * For UFS devices up to version 4.0, per-command WriteBooster was a vendor-specific feature.
+ * For instance, a specific `group_id` field (e.g., set to `0x11`) in a command might indicate
+ * that the write I/O should utilize WriteBooster.
+ *
+ * Since UFS 4.1, while vendor-specific methods may still exist, a standardized
+ * mechanism, called Pinned WriteBooster, can be leveraged to utlize per-command WriteBooster.
+ *
+ * @param path The filesystem path to the file for which to enable WriteBooster.
+ * @return `true` if both the I/O priority and the extended attribute were successfully set,
+ *         `false` otherwise.
+ */
+bool EnableWriteBooster(const std::string& path) {
+    int ret = -1;
+    android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(path.c_str(), O_RDONLY | O_CLOEXEC)));
+    LOG(DEBUG) << "Path: " << path;
+    if (fd == -1) {
+        PLOG(ERROR) << "Failed to open " << path << " to enable WriteBooster.";
+        return false;
+    }
+
+    unsigned int flags = F2FS_IOPRIO_WRITE;
+    ret = ioctl(fd, F2FS_IOC_IO_PRIO, &flags);
+    if (ret == -1) {
+        PLOG(ERROR) << "Failed to set IO priority for " << path << " to enable WriteBooster.";
+        return false;
+    }
+
+    unsigned char xattr_value = FADVISE_HOT_BIT;
+    ret = fsetxattr(fd, F2FS_SYSTEM_ADVISE_NAME, &xattr_value, sizeof(xattr_value), 0);
+    if (ret == -1) {
+        PLOG(ERROR) << "Failed to set xattr for " << path << " to enable WriteBooster.";
+        return false;
+    }
+
+    return true;
 }
 
 }  // namespace vold

@@ -148,6 +148,7 @@ interface IVold {
     boolean setWriteBoosterBufferFlush(boolean enable);
     boolean setWriteBoosterBufferOn(boolean enable);
     int getWriteBoosterLifeTimeEstimate();
+    boolean enableWriteBooster(@utf8InCpp String path);
 
     const int FSTRIM_FLAG_DEEP_TRIM = 1;
 

@@ -552,6 +552,15 @@ binder::Status VoldNativeService::getWriteBoosterLifeTimeEstimate(int32_t* _aidl
     return Ok();
 }
 
+binder::Status VoldNativeService::enableWriteBooster(const std::string& path, bool* _aidl_return) {
+    ENFORCE_SYSTEM_OR_ROOT;
+    CHECK_ARGUMENT_PATH(path);
+    ACQUIRE_LOCK;
+
+    *_aidl_return = EnableWriteBooster(path);
+    return Ok();
+}
+
 binder::Status VoldNativeService::setGCUrgentPace(int32_t neededSegments,
                                                   int32_t minSegmentThreshold,
                                                   float dirtyReclaimRate, float reclaimWeight,
