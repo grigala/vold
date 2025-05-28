@@ -48,12 +48,12 @@ using android::base::WriteStringToFile;
 namespace android {
 namespace vold {
 
-static const char* kSgdiskPath = "/system/bin/sgdisk";
-static const char* kSgdiskToken = " \t\n";
+static const char kSgdiskPath[] = "/system/bin/sgdisk";
+static const char kSgdiskToken[] = " \t\n";
 
-static const char* kSysfsLoopMaxMinors = "/sys/module/loop/parameters/max_part";
-static const char* kSysfsMmcMaxMinorsDeprecated = "/sys/module/mmcblk/parameters/perdev_minors";
-static const char* kSysfsMmcMaxMinors = "/sys/module/mmc_block/parameters/perdev_minors";
+static const char kSysfsLoopMaxMinors[] = "/sys/module/loop/parameters/max_part";
+static const char kSysfsMmcMaxMinorsDeprecated[] = "/sys/module/mmcblk/parameters/perdev_minors";
+static const char kSysfsMmcMaxMinors[] = "/sys/module/mmc_block/parameters/perdev_minors";
 
 static const unsigned int kMajorBlockLoop = 7;
 static const unsigned int kMajorBlockScsiA = 8;
@@ -76,9 +76,9 @@ static const unsigned int kMajorBlockMmc = 179;
 static const unsigned int kMajorBlockDynamicMin = 234;
 static const unsigned int kMajorBlockDynamicMax = 512;
 
-static const char* kGptBasicData = "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7";
-static const char* kGptAndroidMeta = "19A710A2-B3CA-11E4-B026-10604B889DCF";
-static const char* kGptAndroidExpand = "193D1EA4-B3CA-11E4-B075-10604B889DCF";
+static const char kGptBasicData[] = "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7";
+static const char kGptAndroidMeta[] = "19A710A2-B3CA-11E4-B026-10604B889DCF";
+static const char kGptAndroidExpand[] = "193D1EA4-B3CA-11E4-B075-10604B889DCF";
 
 enum class Table {
     kUnknown,
