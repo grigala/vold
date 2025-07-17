@@ -1394,6 +1394,9 @@ android::status_t android::vold::GetStorageSize(int64_t* storageSize) {
     }
 
     for (auto device : entry->user_devices) {
+        if (android::base::Basename(device) != "zoned_device")
+            continue;
+
         int64_t deviceStorageSize;
         status = getDeviceSize(device, &deviceStorageSize, false);
         if (status != OK) {
